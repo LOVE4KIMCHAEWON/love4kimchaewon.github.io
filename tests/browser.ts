@@ -43,6 +43,8 @@ async function open(context: BrowserContext, address: string, expectMissing = fa
   await page.goto(address, { waitUntil: 'networkidle' });
   return { page, problems };
 }
+/** The faces of the open 4 that a page uses, as "weight stretch". */
+const fours = (page: Page) => page.evaluate(() => document.fonts.ready.then(() => [...document.fonts].filter((face) => face.family.includes('Title Four') && face.status === 'loaded').map((face) => `${face.weight} ${face.stretch}`).sort()));
 
 const VIEWS = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'tablet', width: 820, height: 1100 }, { name: 'phone', width: 390, height: 844 }];
 const PAGES = [
@@ -222,6 +224,7 @@ await check('an unknown address shows the not-found page in the language of the 
   assert.match(await page.locator('.fault').innerText(), /EXCEPTION 404[\s\S]*Exception handler:\s*KIM CHAEWON[\s\S]*Cause:\s*Unknown page address[\s\S]*Recovery:\s*Flush pipeline/);
   assert.ok(await page.locator('.fault-picture').evaluate((image: HTMLImageElement) => image.decode().then(() => image.naturalWidth > 0)), 'the picture is shown');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
+  assert.deepEqual(await fours(page), ['700 122%', '800 118%'], 'the 4 of the name and of the number');
   await page.screenshot({ path: path.join(shots, 'not-found.png') });
   assert.match(await page.locator('[data-home]').innerText(), /^Flush Pipeline & Return Home/);
   await page.locator('[data-home]').click(); await page.waitForURL(`${home}en/`);
@@ -245,7 +248,8 @@ await check('the name is whole in the header and fills two lines of one width on
     const lines = await page.locator('.hero-title span').evaluateAll((spans) => spans.map((span) => { const range = document.createRange(); range.selectNodeContents(span); return [span.textContent, range.getBoundingClientRect().width] as const; }));
     assert.deepEqual(lines.map(([text]) => text), ['LOVE4', 'KIMCHAEWON']);
     assert.ok(Math.abs(lines[0]![1] - lines[1]![1]) < lines[1]![1] * .01, `title lines at ${width}px: ${lines.map(([, w]) => w.toFixed(1)).join(' and ')}`);
-    assert.ok(await page.evaluate(() => [...document.fonts].some((face) => face.family === 'Title Four' && face.status === 'loaded')), 'the 4 of the title has its own figure');
+    // The title and the name in the header each have a 4 of their own, matched to their weight and stretch.
+    assert.deepEqual(await fours(page), ['700 118%', width <= 600 ? '700 96%' : '700 122%'].sort(), `the 4 of the title and of the name at ${width}px (${lang})`);
     await context.close();
   }
 });

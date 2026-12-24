@@ -98,5 +98,6 @@ tests/                   unit tests and browser checks
   notification behind the heart in the footer). To change one, replace the file; `.gif`, `.jpg`, `.jpeg`, `.png`,
   `.webp` and `.avif` are accepted, and a picture keeps its own proportions. A GIF also gets a still first frame at build
   time, shown to readers who ask for less motion.
-- **Fonts**: Archivo and JetBrains Mono. The home page title takes its figure 4 from
-  `src/assets/fonts/title-four.woff2`, a one-glyph file derived from Geologica (SIL Open Font License, beside it).
+- **Fonts**: Archivo and JetBrains Mono. The home page title, the name in the header and the large 404 take their
+  figure 4 from `src/assets/fonts/title-four*.woff2`, one-glyph files derived from Geologica (SIL Open Font License,
+  beside them), one for each weight and stretch.
