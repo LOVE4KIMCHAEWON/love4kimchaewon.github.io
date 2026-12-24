@@ -258,6 +258,13 @@ await check('the picture on the home page moves, can be paused, and stands still
   assert.match(await source(), /\.webp$/);
   await page.locator('.picture-toggle').click();
   assert.match(await source(), /\.gif$/);
+  // The button is always there, below the picture and clear of everything around it, at every size of the screen.
+  for (const width of [1440, 1280, 820, 720, 390, 320]) for (const lang of ['zh', 'en']) {
+    await page.setViewportSize({ width, height: 860 }); await page.goto(`${home}${lang}/`);
+    const at = await page.evaluate(() => { const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect(); return { image: box('.hero-picture img'), button: box('.picture-toggle'), text: box('.hero-text'), entries: box('.entries') }; });
+    assert.ok(at.button.top >= at.image.bottom && at.button.bottom <= at.entries.top && at.button.left >= at.text.right, `the button touches something at ${width}px (${lang})`);
+    assert.ok(at.button.right <= width && at.button.width >= 24 && at.button.height >= 24, `the button is cut off or too small at ${width}px (${lang})`);
+  }
   await moving.close();
   const calm = await browser.newContext(desktop), still = await open(calm, `${home}en/`);
   assert.match(await still.page.locator('.hero-picture img').evaluate((image: HTMLImageElement) => image.decode().then(() => image.currentSrc)), /\.webp$/);

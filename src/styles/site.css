@@ -134,9 +134,9 @@ mark { background: color-mix(in oklab, var(--accent) 22%, transparent); color: i
 .hero-links { display: flex; gap: 24px; margin: 0; font-size: .94rem; }
 .hero-picture { grid-area: picture; position: relative; align-self: start; width: clamp(240px, 36vw, 430px); margin: 0; }
 .hero-picture img { width: 100%; }
-.picture-toggle { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius); background: #1f1917b8; color: #fff; opacity: 0; transition: opacity .16s; }
-.hero-picture:hover .picture-toggle, .picture-toggle:focus-visible, .picture-toggle[aria-pressed='true'] { opacity: 1; }
-@media (hover: none) { .picture-toggle { opacity: .8; } }
+/* Under the picture, never on it: its captions stay readable. It hangs in the space that is there anyway and takes none of its own. */
+.picture-toggle { position: absolute; top: 100%; right: -10px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--control); transition: color .16s; }
+@media (hover: hover) { .picture-toggle:hover { color: var(--muted); } }
 .picture-toggle .icon-play, .picture-toggle[aria-pressed='true'] .icon-pause { display: none; }
 .picture-toggle[aria-pressed='true'] .icon-play { display: block; }
 .entries { grid-area: entries; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin-top: 52px; border-top: 1px solid var(--strong-line); }
@@ -369,7 +369,6 @@ details[open] > summary .disclosure { rotate: 90deg; }
   .hero { container-type: inline-size; }
   .hero-title { margin-bottom: 22px; font-size: calc(100cqw / 8.75); }
   .hero-picture { width: clamp(104px, 31vw, 168px); }
-  .picture-toggle { right: 4px; bottom: 4px; width: 28px; height: 28px; }
   .tagline { font-size: 1.14rem; }
   .intro { font-size: .96rem; line-height: 1.7; }
   .entries { column-gap: 24px; margin-top: 32px; }
