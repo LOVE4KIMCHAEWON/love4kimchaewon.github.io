@@ -1,0 +1,11 @@
+---
+import type { Rendered } from '../lib/markdown.ts';
+import { l, langOf } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+interface Props { headings: Rendered['toc'] }
+const { headings } = Astro.props, lang = langOf(Astro.params);
+---
+{headings.length >= 3 && <aside class="toc"><details open data-responsive-details>
+  <summary>{l(lang, '本页目录', 'On this page')}<Icon name="chevron" size={15} class="disclosure"/></summary>
+  <nav aria-label={l(lang, '本页目录', 'On this page')}><ol>{headings.map((heading) => <li class={'depth-' + heading.depth}><a href={'#' + heading.id}>{heading.text}</a></li>)}</ol></nav>
+</details></aside>}

@@ -1,0 +1,19 @@
+---
+import type { ColumnCard } from '../lib/views.ts';
+import { counted, l, langOf } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+
+/** `contents` is how many notes of the column are listed under it. */
+interface Props { column: ColumnCard; contents?: number }
+const { column, contents = 0 } = Astro.props, lang = langOf(Astro.params);
+const listed = column.notes.slice(0, contents), more = column.notes.length - listed.length;
+---
+<section class="column-card">
+  <a class="column-head" href={column.href}>
+    <h3>{column.title}</h3>
+    <span class="column-description">{column.description}</span>
+    <span class="meta"><span>{counted(column.notes.length, lang, '篇笔记', 'note')}</span><span>{l(lang, `约 ${column.minutes} 分钟`, `about ${column.minutes} min`)}</span></span>
+  </a>
+  {listed.length > 0 && <ol class="contents">{listed.map((note) => <li><a href={note.href}>{note.title}</a></li>)}</ol>}
+  <a class="text-link" href={column.href}>{contents > 0 && more > 0 ? l(lang, `其余 ${more} 篇`, `${more} more`) : l(lang, '按顺序阅读', 'Read in order')} <Icon name="arrow" size={16}/></a>
+</section>

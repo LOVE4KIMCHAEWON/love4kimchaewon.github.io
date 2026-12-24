@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ColumnCard from '../../../components/ColumnCard.astro';
+import NoteList from '../../../components/NoteList.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import { LANGS } from '../../../lib/lang.ts';
+import { counted, l, langOf } from '../../../lib/ui.ts';
+import { columnCards, noteCards, tagsInUse } from '../../../lib/views.ts';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = langOf(Astro.params), columns = columnCards(lang), notes = noteCards(lang), tags = tagsInUse(lang);
+const loose = notes.some((note) => !note.column);
+---
+<Base title={l(lang, '笔记', 'Notes')} description={l(lang, '按专栏组织的技术笔记。', 'Technical notes organised into series.')} section="notes">
+  <header class="page-heading">
+    <h1>{l(lang, '笔记', 'Notes')}</h1>
+    <p class="lead">{l(lang, '技术笔记按专栏组织：专栏内按讲次排序，可以从头读起，也可以按标签直接找到某一篇。', 'Technical notes are organised into series. Within a series the notes are in lecture order: start at the beginning, or go straight to one by tag.')}</p>
+    <p class="meta"><span>{counted(notes.length, lang, '篇笔记', 'note')}</span><span>{counted(columns.length, lang, '个专栏', 'series', 'series')}</span></p>
+  </header>
+
+  {columns.length > 0 && <section class="section">
+    <SectionHead title={l(lang, '专栏', 'Series')}/>
+    <div class="columns">{columns.map((column) => <ColumnCard column={column}/>)}</div>
+  </section>}
+
+  <section class="section" id="all">
+    <SectionHead title={l(lang, '全部笔记', 'All notes')}/>
+    {/* Filtering happens in the page. Without JavaScript the whole list is shown, which is still complete. */}
+    <div class="note-filter" data-note-filter="note-list" hidden>
+      <div class="filter-chips" role="group" aria-label={l(lang, '按专栏筛选', 'Filter by series')}>
+        <button type="button" data-column="" aria-pressed="true">{l(lang, '全部', 'All')}</button>
+        {columns.map((column) => <button type="button" data-column={column.slug} aria-pressed="false">{column.title}</button>)}
+        {loose && <button type="button" data-column="-" aria-pressed="false">{l(lang, '独立笔记', 'Standalone')}</button>}
+      </div>
+      <label>{l(lang, '标签', 'Tag')}
+        <select>
+          <option value="">{l(lang, '全部标签', 'All tags')}</option>
+          {tags.map((tag) => <option value={tag.id}>{tag.label} ({tag.count})</option>)}
+        </select>
+      </label>
+      <span class="meta" role="status" data-count data-template={l(lang, '{n} 篇', '{n} shown')}></span>
+    </div>
+    <NoteList notes={notes} id="note-list"/>
+    <p class="filter-empty" data-filter-empty hidden>{l(lang, '没有同时符合这两个条件的笔记。', 'No note matches both filters.')} <button type="button" data-reset>{l(lang, '清除筛选', 'Clear the filters')}</button></p>
+  </section>
+</Base>

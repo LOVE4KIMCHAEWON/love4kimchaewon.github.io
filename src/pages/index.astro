@@ -1,0 +1,30 @@
+---
+/**
+ * The site's root address. A static site cannot answer with a redirect, so this small page sends the reader on:
+ * to the language they used last, or else to the language of their browser.
+ */
+import { getContent } from '../lib/content.ts';
+import { htmlLang } from '../lib/lang.ts';
+import { fileHref, href, paths } from '../lib/routes.ts';
+
+const { site } = getContent(), fallback = href(site.defaultLang, paths.home);
+const homes = { zh: href('zh', paths.home), en: href('en', paths.home) };
+---
+<!doctype html>
+<html lang={htmlLang(site.defaultLang)}>
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{site.name}</title>
+    <meta name="robots" content="noindex"/>
+    <link rel="icon" href={fileHref('/favicon.png')} type="image/png"/>
+    <script is:inline define:vars={{ homes }}>
+      var lang;
+      try { lang = localStorage.getItem('site-lang'); } catch (e) {}
+      if (lang !== 'zh' && lang !== 'en') lang = (navigator.languages || [navigator.language || '']).some(function (l) { return /^zh\b/i.test(l); }) ? 'zh' : 'en';
+      location.replace(homes[lang] + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`}/></noscript>
+    <style>body { margin: 15vh 24px; font: 16px/1.6 system-ui, sans-serif; text-align: center; color-scheme: light dark; } a { margin: 0 10px; }</style>
+  </head>
+  <body><p>{site.name}</p><p><a href={homes.zh} lang="zh-CN">中文</a><a href={homes.en} lang="en">English</a></p></body>
+</html>

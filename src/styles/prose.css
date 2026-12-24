@@ -1,0 +1,102 @@
+@import 'katex/dist/katex.min.css';
+
+/* Long-form text: notes and project documentation. */
+.prose { min-width: 0; font-size: 1.06rem; line-height: 1.78; overflow-wrap: break-word; }
+.prose:lang(zh) { font-size: 1.03rem; line-height: 1.95; }
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0 0 1.15em; }
+.prose > :is(h2, h3, h4, h5, h6) { position: relative; }
+.prose h2 { margin: 2.5em 0 .8em; font-size: 1.5em; }
+.prose h3 { margin: 2em 0 .6em; font-size: 1.22em; }
+.prose h4 { margin: 1.7em 0 .5em; font-size: 1.05em; }
+.prose :is(h5, h6) { margin: 1.5em 0 .4em; font-size: 1em; }
+.prose h2 + h3, .prose h3 + h4 { margin-top: 1em; }
+.prose .anchor { padding: 0 .35em; color: var(--accent); font-weight: 400; text-decoration: none; opacity: 0; transition: opacity .16s; }
+.prose :is(h2, h3, h4, h5, h6):hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
+.prose a:not(.zoom):not(.anchor) { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--accent-line); text-underline-offset: .22em; }
+.prose a:not(.zoom):hover { text-decoration-color: currentColor; }
+.prose .ext::after { content: '↗'; font-size: .72em; margin-left: .15em; vertical-align: .35em; line-height: 0; }
+.prose :is(ul, ol) { margin: 0 0 1.15em; padding-left: 1.5em; }
+.prose ul { list-style-type: disc; }
+.prose li ul { list-style-type: circle; }
+.prose li { margin: .4em 0; }
+.prose li::marker { color: var(--accent); }
+.prose li > p { margin: .4em 0; }
+.prose li > :is(ul, ol) { margin: .3em 0; }
+.prose .contains-task-list { list-style: none; padding-left: .2em; }
+.prose blockquote { margin: 1.5em 0; padding: 0 0 0 1.2em; border-left: 2px solid var(--strong-line); color: var(--muted); }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose hr { margin: 2.4em 0; }
+.prose :is(h2, h3, h4, h5, h6, p, li, td, th, figcaption, dt, dd, strong, em, a) > code, .article-row code, .abstract code { font-family: var(--mono); font-size: .86em; font-variant-ligatures: none; padding: .12em .34em; background: var(--surface-2); border-radius: 3px; overflow-wrap: anywhere; }
+
+/* Figures keep their natural size. Diagrams are drawn for white paper, so they stay on white in both themes. */
+.prose figure { margin: 1.9em 0; }
+.prose figcaption { margin-top: 11px; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+.prose .figure figcaption { text-wrap: balance; text-align: center; }
+.prose figcaption .credit { display: block; margin: 1px 0 0; color: var(--subtle); font-size: .8rem; }
+.prose .figure { max-width: min(100%, var(--natural, 100%)); margin-inline: auto; }
+.prose .figure .zoom { display: block; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); cursor: zoom-in; }
+.prose .figure .zoom:hover { border-color: var(--accent); }
+.prose .figure .zoom img { width: 100%; height: auto; }
+.prose .figure-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center; margin: 1.9em 0; }
+.prose .figure-row .figure { flex: 1 1 220px; margin: 0; max-width: min(var(--natural, 100%), 100%); }
+.prose .inline-image { display: inline-block; width: auto; max-width: 100%; max-height: 3em; vertical-align: middle; }
+
+.prose .code { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.prose .code figcaption { display: flex; align-items: center; gap: 12px; min-height: 36px; margin: 0; padding: 3px 5px 3px 15px; border-bottom: 1px solid var(--line); color: var(--muted); font: .78rem/1.5 var(--mono); }
+.prose .code-title { overflow-wrap: anywhere; }
+.prose .code-lang { opacity: .7; }
+.code-copy { margin-left: auto; padding: 5px 10px; border: 0; border-radius: 3px; background: none; color: var(--muted); font: .8rem var(--sans); white-space: nowrap; }
+.code-copy:hover { background: var(--surface-2); color: var(--accent); }
+.prose pre { margin: 0; padding: 15px; overflow: auto; white-space: pre; tab-size: 4; font: .86rem/1.68 var(--mono); font-variant-ligatures: none; scrollbar-width: thin; }
+.prose pre code { font: inherit; }
+.code-pre span { color: var(--shiki-light); }
+[data-theme='dark'] .code-pre span { color: var(--shiki-dark); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .code-pre span { color: var(--shiki-dark); } }
+
+.prose .math-block { margin: 1.25em 0; padding: .3em 0; overflow: auto hidden; scrollbar-width: thin; }
+.prose .katex-display { margin: 0; }
+.prose .katex { font-size: 1.1em; }
+.prose .math-error { background: var(--warn-bg); color: var(--warn); }
+
+.prose .table-wrap { margin: 1.6em 0; overflow-x: auto; scrollbar-width: thin; border-block: 1px solid var(--strong-line); }
+.prose table { width: 100%; border-collapse: collapse; font-size: .92em; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.prose :is(td, th) { padding: 9px 16px 9px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 62px; }
+.prose :is(td, th):last-child { padding-right: 0; }
+.prose [align='center'] { text-align: center; }
+.prose [align='right'] { text-align: right; }
+.prose th { font-weight: 640; border-bottom-color: var(--strong-line); }
+.prose tbody tr:last-child td { border-bottom: 0; }
+
+.prose .callout { margin: 1.6em 0; padding: 14px 18px; background: var(--surface-2); border-radius: var(--radius); font-size: .97em; }
+.prose .callout-title { margin: 0 0 .35em; font-weight: 650; }
+.prose .callout > :last-child { margin-bottom: 0; }
+.prose .callout-tip, .prose .callout-example { background: var(--accent-bg); }
+.prose :is(.callout-tip, .callout-example) .callout-title { color: var(--accent); }
+.prose :is(.callout-warning, .callout-important) { background: var(--warn-bg); }
+.prose :is(.callout-warning, .callout-important) .callout-title { color: var(--warn); }
+/* Editor's notes mark where an article departs from its sources. They read as annotations, not as warnings. */
+.prose .callout-editor { background: none; border: 1px dashed var(--strong-line); }
+.prose .callout-editor .callout-title { color: var(--muted); }
+
+.prose .diagram { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+.prose .diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.prose .diagram figcaption { text-align: center; }
+.prose .footnotes { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid var(--line); color: var(--muted); font-size: .9em; }
+.prose :is(.missing, .link-pending) { color: var(--muted); text-decoration: underline dotted; text-underline-offset: .22em; }
+.prose .missing-image { display: block; padding: 12px; border: 2px dashed currentcolor; color: #c62828; text-decoration: none; }
+.prose details { margin: 1.2em 0; padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.prose summary { font-weight: 600; }
+
+@media (max-width: 560px) {
+  .prose { font-size: 1.01rem; }
+  .prose:lang(zh) { font-size: 1rem; line-height: 1.88; }
+  .prose pre { font-size: .8rem; padding: 13px; }
+  .prose .figure .zoom { padding: 5px; }
+  .prose .callout { padding: 12px 14px; }
+}
+@media print {
+  .site-header, .site-footer, .toc, .docs-nav, .neighbours, .breadcrumb, .code-copy, .nav-actions { display: none !important; }
+  .reading, .docs { display: block; }
+  body { background: #fff; }
+}

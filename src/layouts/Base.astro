@@ -1,0 +1,89 @@
+---
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import '../styles/site.css';
+import '../styles/prose.css';
+import Avatar from '../components/Avatar.astro';
+import Icon from '../components/Icon.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import { brandImage } from '../lib/brand.ts';
+import { getContent } from '../lib/content.ts';
+import { htmlLang, otherLang, t } from '../lib/lang.ts';
+import { BASE, fileHref, href, paths } from '../lib/routes.ts';
+import { l, langOf } from '../lib/ui.ts';
+
+/** `bare` is for the page that is shown when an address does not exist: it cannot know its language or place. */
+interface Props { title?: string; description?: string; section?: 'notes' | 'projects'; kind?: 'website' | 'article'; bare?: boolean }
+const { title, description, section, kind = 'website', bare = false } = Astro.props;
+const { site } = getContent(), lang = langOf(Astro.params), alternate = otherLang(lang);
+// The address of this page without the language, so the same page can be found in the other one.
+const current = Astro.url.pathname.slice(BASE.length).replace(/^\/(?:en|zh)(?=\/|$)/, '').replace(/\/?$/, '/');
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : null);
+const canonical = absolute(href(lang, current)), desc = description || t(site.intro, lang) || t(site.tagline, lang);
+const nav = [
+  { key: 'notes', href: href(lang, paths.notes), label: l(lang, '笔记', 'Notes') },
+  { key: 'projects', href: href(lang, paths.projects), label: l(lang, '项目', 'Projects') },
+];
+const feed = href(lang, paths.notes) + 'rss.xml', approved = brandImage('approved');
+---
+<!doctype html>
+<html lang={htmlLang(lang)}>
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title ? title + ' · ' + site.name : site.name}</title>
+    <meta name="description" content={desc}/>
+    {bare ? <meta name="robots" content="noindex"/> : <Fragment>
+      {canonical && <Fragment>
+        <link rel="canonical" href={canonical}/>
+        <link rel="alternate" hreflang="zh-CN" href={absolute(href('zh', current))}/><link rel="alternate" hreflang="en" href={absolute(href('en', current))}/>
+        <meta property="og:url" content={canonical}/>
+      </Fragment>}
+      <meta property="og:title" content={title || site.name}/><meta property="og:description" content={desc}/><meta property="og:type" content={kind}/>
+      <meta property="og:site_name" content={site.name}/><meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_GB'}/>
+      <link rel="alternate" type="application/rss+xml" title={l(lang, '笔记 RSS', 'Notes RSS')} href={feed}/>
+    </Fragment>}
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f2ed"/><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141011"/>
+    <link rel="icon" href={fileHref('/favicon.png')} type="image/png"/>
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin/>
+    {/* Before the first paint: the chosen theme, and the language to open the site in next time. */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement, theme;
+        try { theme = localStorage.getItem('site-theme'); if (!/\/404/.test(location.pathname)) localStorage.setItem('site-lang', root.lang.slice(0, 2)); } catch (e) {}
+        root.dataset.theme = theme === 'dark' || theme === 'light' ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      })();
+    </script>
+    <noscript><style>.needs-script { display: none !important; }</style></noscript>
+  </head>
+  <body data-section={section}>
+    <a class="skip-link" href="#main">{l(lang, '跳到正文', 'Skip to content')}</a>
+    <header class="site-header">
+      <div class="site-width header-inner">
+        <a class="brand" href={bare ? fileHref('/') : href(lang, paths.home)} aria-label={bare ? site.name : l(lang, `${site.name} 首页`, `${site.name} home`)}><Avatar/><span class="site-name">{site.name}</span></a>
+        {!bare && <nav class="nav-links" aria-label={l(lang, '网站导航', 'Main navigation')}>{nav.map((item) => <a href={item.href} data-section={item.key} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>)}</nav>}
+        <div class="nav-actions">
+          {!bare && <button type="button" class="icon-button needs-script" data-search-open aria-haspopup="dialog" aria-label={l(lang, '搜索', 'Search')} title={l(lang, '搜索 (Ctrl+K)', 'Search (Ctrl+K)')}><Icon name="search" size={19}/></button>}
+          {!bare && <a class="lang-switch" href={href(alternate, current)} lang={htmlLang(alternate)} hreflang={htmlLang(alternate)}>{lang === 'zh' ? 'EN' : '中文'}</a>}
+          <button type="button" class="icon-button needs-script" data-theme-toggle aria-label={l(lang, '切换明暗主题', 'Toggle light and dark theme')} title={l(lang, '切换明暗主题', 'Toggle light and dark theme')}><Icon name="moon" class="theme-moon" size={19}/><Icon name="sun" class="theme-sun" size={19}/></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="site-main site-width"><slot/></main>
+    <footer class="site-footer"><div class="site-width footer-inner">
+      <span class="copyright">© {new Date().getFullYear()} {site.author}</span>
+      <nav class="footer-links" aria-label={l(lang, '页脚', 'Footer')}>
+        <a href={site.github} target="_blank" rel="noopener noreferrer me"><Icon name="github" size={15}/> GitHub</a>
+        {!bare && <Fragment><a href={nav[0]!.href}>{nav[0]!.label}</a><a href={nav[1]!.href}>{nav[1]!.label}</a><a href={feed}><Icon name="rss" size={14}/> RSS</a></Fragment>}
+      </nav>
+      <button type="button" class="heart needs-script" data-approve aria-label={l(lang, '爱心', 'Heart')} aria-controls="approved"><Icon name="heart" size={20}/></button>
+    </div></footer>
+    {/* What the heart in the footer answers with. The picture is only fetched when it is asked for. */}
+    <section class="toast" id="approved" lang="en" aria-label="Chaewon notification" hidden>
+      <header class="toast-head"><span>Chaewon notification</span><button type="button" class="toast-close" data-approve-close aria-label={l(lang, '关闭通知', 'Close notification')} lang={htmlLang(lang)}><Icon name="close" size={16}/></button></header>
+      <img class="toast-image" data-src={approved.src} data-still={approved.still} width={approved.width} height={approved.height} alt={l(lang, '金采源竖起大拇指', 'Kim Chaewon gives a thumbs up')} lang={htmlLang(lang)}/>
+      <div role="status"><p class="toast-title">CHAEWON APPROVED.</p><p class="toast-text">All checks passed.</p></div>
+      <span class="toast-timer" aria-hidden="true"></span>
+    </section>
+    {!bare && <SearchDialog/>}
+    <script src="../client/site.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+/**
+ * Shown by the host for every address that does not exist. The page is a fault report of a processor, in English
+ * for both languages. It cannot know the reader's language on its own: the link home leads to the root address,
+ * which forwards to the language used last, and the script points it straight at the language of the address.
+ */
+import Base from '../layouts/Base.astro';
+import { brandImage } from '../lib/brand.ts';
+import { fileHref, href, paths } from '../lib/routes.ts';
+
+const picture = brandImage('not-found');
+const report = [['Exception handler:', 'KIM CHAEWON'], ['Cause:', 'Unknown page address'], ['Recovery:', 'Flush pipeline']];
+---
+<Base title="404" bare>
+  <div class="fault" lang="en">
+    <p class="fault-code">EXCEPTION 404</p>
+    <p class="fault-number">404</p>
+    {/* The picture is `src/assets/brand/not-found.*`. */}
+    <img class="fault-picture" src={picture.src} width={picture.width} height={picture.height} alt="Kim Chaewon, puzzled, with a question mark in a thought bubble"/>
+    <h1>Instruction Fetch Fault</h1>
+    <dl class="fault-report">{report.map(([name, value]) => <div><dt>{name}</dt> <dd>{value}</dd></div>)}</dl>
+    <a class="button primary" data-home href={fileHref('/')} data-zh={href('zh', paths.home)} data-en={href('en', paths.home)}>Flush Pipeline &amp; Return Home →</a>
+  </div>
+</Base>
+<script is:inline>
+  // The address, or an earlier visit, tells the language to return to.
+  (function () {
+    var lang = (/\/(zh|en)\//.exec(location.pathname) || [])[1], link = document.querySelector('[data-home]');
+    try { lang = lang || localStorage.getItem('site-lang'); } catch (e) {}
+    if (lang !== 'zh' && lang !== 'en') return;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    link.href = link.dataset[lang];
+  })();
+</script>

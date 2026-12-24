@@ -1,0 +1,31 @@
+---
+import type { ProjectCard } from '../lib/views.ts';
+import { l, langOf } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+import Picture from './Picture.astro';
+
+/**
+ * `tile` is one of several equal projects side by side: picture, category, name, description, stack, links.
+ * `full` puts the picture beside the text and also lists the documentation pages.
+ */
+interface Props { project: ProjectCard; size?: 'tile' | 'full'; eager?: boolean }
+const { project, size = 'tile', eager = false } = Astro.props, lang = langOf(Astro.params);
+// On the projects page the cards come straight after the page title; elsewhere they sit under a section title.
+const pages = project.pages.slice(1), Title = size === 'full' ? 'h2' : 'h3';
+---
+<article class:list={['project', `project-${size}`]}>
+  <a href={project.href} class="project-visual" tabindex="-1" aria-hidden="true">
+    {project.cover ? <Picture image={project.cover} alt="" max={size === 'tile' ? 960 : 1440} sizes={size === 'tile' ? '(min-width: 960px) 380px, (min-width: 600px) 300px, 100vw' : '(min-width: 900px) 700px, 100vw'} eager={eager}/> : <span class="project-placeholder">{project.title}</span>}
+  </a>
+  <div class="project-text">
+    <p class="category">{project.category}</p>
+    <Title class="project-title"><a href={project.href}>{project.title}</a></Title>
+    <p class="project-description">{project.description}</p>
+    <p class="stack">{project.stack.map((name) => <span>{name}</span>)}</p>
+    {size === 'full' && pages.length > 0 && <ul class="project-pages">{pages.map((page) => <li><a href={page.href}>{page.title}</a></li>)}</ul>}
+    <p class="project-links">
+      <a class="text-link" href={project.href}>{l(lang, '阅读项目文档', 'Read the documentation')} <Icon name="arrow" size={16}/></a>
+      <a class="quiet-link" href={project.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={16}/> GitHub<span class="sr-only"> {project.title}</span></a>
+    </p>
+  </div>
+</article>

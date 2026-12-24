@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import ColumnCard from '../../components/ColumnCard.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import RecentList from '../../components/RecentList.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { brandImage } from '../../lib/brand.ts';
+import { getContent } from '../../lib/content.ts';
+import { LANGS, t } from '../../lib/lang.ts';
+import { href, paths } from '../../lib/routes.ts';
+import { counted, l, langOf } from '../../lib/ui.ts';
+import { columnCards, noteCards, projectCards, recentNotes } from '../../lib/views.ts';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = langOf(Astro.params), { site } = getContent();
+// The newest five by the day they were last worked on, whichever series they belong to.
+const projects = projectCards(lang), columns = columnCards(lang), notes = noteCards(lang), recent = recentNotes(lang, 5, Infinity);
+const notesHref = href(lang, paths.notes), projectsHref = href(lang, paths.projects);
+const pages = projects.reduce((n, p) => n + p.pages.length, 0), picture = brandImage('hero');
+// The name is set on two lines, broken after its figure: LOVE4 / KIMCHAEWON.
+const [, first = site.name, second = ''] = /^(.*?\d)(.+)$/.exec(site.name) ?? [];
+---
+<Base>
+  <section class="hero">
+    <h1 class="hero-title"><span>{first}</span>{second && <span>{second}</span>}</h1>
+    <div class="hero-text">
+      <p class="tagline">{t(site.tagline, lang)}</p>
+      <p class="intro">{t(site.intro, lang)}</p>
+      <ul class="interests">{site.interests[lang].map((item) => <li>{item}</li>)}</ul>
+      <p class="hero-links"><a class="quiet-link" href={site.github} target="_blank" rel="noopener noreferrer me"><Icon name="github" size={16}/> GitHub</a></p>
+    </div>
+    {/* The picture is `src/assets/brand/hero.*`. A GIF can be stopped, and stands still for readers who asked their system for less motion. */}
+    <figure class="hero-picture" data-moving={picture.still ? '' : undefined}>
+      <picture>
+        {picture.still && <source srcset={picture.still} media="(prefers-reduced-motion: reduce)" width={picture.width} height={picture.height}/>}
+        <img src={picture.src} width={picture.width} height={picture.height} alt={l(lang, '金采源表情包', 'A Kim Chaewon reaction picture')} fetchpriority="high" decoding="async"/>
+      </picture>
+      {picture.still && <button type="button" class="picture-toggle needs-script" aria-label={l(lang, '暂停动画', 'Pause the animation')} data-pause={l(lang, '暂停动画', 'Pause the animation')} data-play={l(lang, '播放动画', 'Play the animation')}><Icon name="pause" size={16}/><Icon name="play" size={16}/></button>}
+    </figure>
+    <nav class="entries" aria-label={l(lang, '内容入口', 'Sections')}>
+      <a class="entry" href={notesHref}>
+        <strong>{l(lang, '笔记', 'Notes')}</strong>
+        <span class="entry-count">{counted(notes.length, lang, '篇', 'note')} · {counted(columns.length, lang, '个专栏', 'series', 'series')}</span>
+        <Icon name="arrow" size={26}/>
+      </a>
+      <a class="entry" href={projectsHref}>
+        <strong>{l(lang, '项目', 'Projects')}</strong>
+        <span class="entry-count">{counted(projects.length, lang, '个项目', 'project')} · {counted(pages, lang, '页文档', 'page')}</span>
+        <Icon name="arrow" size={26}/>
+      </a>
+    </nav>
+  </section>
+
+  {projects.length > 0 && <section class="section">
+    <SectionHead title={l(lang, '项目', 'Projects')} href={projectsHref} link={l(lang, '全部项目', 'All projects')}/>
+    <div class="projects">{projects.map((project) => <ProjectCard project={project} size="tile"/>)}</div>
+  </section>}
+
+  {columns.length > 0 && <section class="section">
+    <SectionHead title={l(lang, '笔记', 'Notes')} href={notesHref} link={l(lang, '全部笔记', 'All notes')}/>
+    <div class="columns">{columns.map((column) => <ColumnCard column={column} contents={4}/>)}</div>
+  </section>}
+
+  {recent.length > 0 && <section class="section">
+    <SectionHead title={l(lang, '最近更新', 'Recently updated')}/>
+    <RecentList notes={recent}/>
+  </section>}
+
+  {t(site.about, lang) && <p class="colophon">{t(site.about, lang)}</p>}
+</Base>

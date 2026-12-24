@@ -1,0 +1,6 @@
+---
+import { l, langOf } from '../lib/ui.ts';
+interface Props { items: { title: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav class="breadcrumb" aria-label={l(langOf(Astro.params), '面包屑导航', 'Breadcrumb')}><ol>{items.map((item) => <li>{item.href ? <a href={item.href}>{item.title}</a> : <span aria-current="page">{item.title}</span>}</li>)}</ol><slot/></nav>

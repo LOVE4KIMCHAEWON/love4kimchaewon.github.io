@@ -1,0 +1,22 @@
+---
+import type { NoteCard } from '../lib/views.ts';
+import { htmlLang } from '../lib/lang.ts';
+import { dateLabel, isoDay, l, langOf } from '../lib/ui.ts';
+import Tags from './Tags.astro';
+
+/** Notes in the order they were last worked on, one line each: title, series, tags, reading time, date. */
+interface Props { notes: NoteCard[] }
+const { notes } = Astro.props, lang = langOf(Astro.params);
+---
+<ul class="recent">
+  {notes.map((note) => { const day = note.updated ?? note.date; return <li>
+    <a class="recent-title" lang={htmlLang(note.textLang)} href={note.href}>{note.title}</a>
+    <span class="meta recent-facts">
+      {note.column && <a class="quiet-link" href={note.column.href}>{note.column.title}</a>}
+      <Tags tags={note.tags.slice(0, 3)} link/>
+      <span>{note.minutes} {l(lang, '分钟', 'min read')}</span>
+      {note.draft && <span class="draft-flag">{l(lang, '草稿', 'Draft')}</span>}
+    </span>
+    <time class="recent-date" datetime={isoDay(day)}>{dateLabel(day, lang)}</time>
+  </li>; })}
+</ul>

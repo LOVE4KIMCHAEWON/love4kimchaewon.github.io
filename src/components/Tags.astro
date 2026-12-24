@@ -1,0 +1,9 @@
+---
+import type { TagView } from '../lib/views.ts';
+import { href, paths } from '../lib/routes.ts';
+import { langOf } from '../lib/ui.ts';
+/** With `link`, a tag opens the list of notes filtered by it. */
+interface Props { tags: TagView[]; link?: boolean }
+const { tags, link = false } = Astro.props, notes = href(langOf(Astro.params), paths.notes);
+---
+{tags.length > 0 && <span class="tag-list">{tags.map((tag) => link ? <a class="tag" href={notes + '?tag=' + encodeURIComponent(tag.id)}>{tag.label}</a> : <span class="tag">{tag.label}</span>)}</span>}

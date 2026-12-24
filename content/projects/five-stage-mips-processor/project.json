@@ -1,0 +1,142 @@
+{
+  "slug": "five-stage-mips-processor",
+  "order": 1,
+  "title": {
+    "zh": "五级流水线 MIPS 处理器",
+    "en": "Five-Stage MIPS Processor"
+  },
+  "description": {
+    "zh": "用 SystemVerilog 实现 Harris & Harris 图 7.58 的 32 位五级流水线 MIPS 处理器。分支在译码级判定，操作数从存储级和写回级转发，转发解决不了的情况由互锁停顿处理。四个自检测试平台在仿真中核对时序细节，包括一条在等待加载数据期间连续两个周期给出错误临时判定的分支。",
+    "en": "A 32-bit, five-stage pipelined MIPS processor in SystemVerilog, built from Figure 7.58 of Harris & Harris. It decides branches in Decode, forwards operands from Memory and Writeback, and stalls only where forwarding cannot help. Four self-checking testbenches verify the timing in simulation, including a branch whose provisional decision is wrong for two cycles while it waits for a load."
+  },
+  "category": {
+    "zh": "硬件设计",
+    "en": "Hardware design"
+  },
+  "stack": [
+    "SystemVerilog",
+    "MIPS",
+    "Icarus Verilog",
+    "Verilator",
+    "GTKWave"
+  ],
+  "github": "https://github.com/LOVE4KIMCHAEWON/ddca-mips-pipeline",
+  "release": null,
+  "cover": "assets/datapath.svg",
+  "coverAlt": {
+    "zh": "五级流水线框图：取指、译码、执行、存储、写回，级间有四组流水线寄存器，并标出分支、ALUOutM 和 ResultW 三条回送路径",
+    "en": "Block diagram of the five pipeline stages Fetch, Decode, Execute, Memory and Writeback with four pipeline registers and the return paths for the branch decision, ALUOutM and ResultW"
+  },
+  "pages": [
+    {
+      "slug": "overview",
+      "title": {
+        "zh": "项目介绍",
+        "en": "Overview"
+      },
+      "summary": {
+        "zh": "项目是什么、实现了哪些机制、技术上的看点，以及当前状态。",
+        "en": "What the project is, what it implements, what is technically interesting, and its current status."
+      }
+    },
+    {
+      "slug": "getting-started",
+      "title": {
+        "zh": "快速开始",
+        "en": "Getting started"
+      },
+      "summary": {
+        "zh": "环境要求、一条命令运行四个测试平台，以及无法运行时的处理方法。",
+        "en": "Requirements, running all four testbenches with one command, and what to do if it does not run."
+      }
+    },
+    {
+      "slug": "usage",
+      "title": {
+        "zh": "使用方法",
+        "en": "Usage"
+      },
+      "summary": {
+        "zh": "单独运行测试平台、阅读终端输出和波形、核对手工推演，以及加载自己的程序。",
+        "en": "Running a single testbench, reading its output and waveform, checking a hand trace, and loading your own program."
+      }
+    },
+    {
+      "slug": "architecture",
+      "title": {
+        "zh": "技术架构",
+        "en": "Architecture"
+      },
+      "summary": {
+        "zh": "模块层次、核心与存储器的接口、指令编码和控制信号。",
+        "en": "Module hierarchy, the interface between core and memories, instruction encodings and control signals."
+      }
+    },
+    {
+      "slug": "pipeline-datapath",
+      "title": {
+        "zh": "流水线数据通路",
+        "en": "Pipeline datapath"
+      },
+      "summary": {
+        "zh": "各级的工作、流水线寄存器的字段、寄存器堆的半周期时序，以及复位行为。",
+        "en": "What each stage does, the fields of the pipeline registers, the half-cycle register file timing, and reset."
+      }
+    },
+    {
+      "slug": "hazard-handling",
+      "title": {
+        "zh": "冒险处理",
+        "en": "Hazard handling"
+      },
+      "summary": {
+        "zh": "转发、加载-使用互锁、译码级分支判定，以及停顿与冲刷的优先级，附一个有波形记录的实例。",
+        "en": "Forwarding, the load-use interlock, branch resolution in Decode, and stall and flush priority, with a recorded example."
+      }
+    },
+    {
+      "slug": "verification",
+      "title": {
+        "zh": "仿真与验证",
+        "en": "Simulation and verification"
+      },
+      "summary": {
+        "zh": "验证方法、每个测试平台检查什么、仓库记录的结果，以及没有覆盖的内容。",
+        "en": "The method, what each testbench checks, the results recorded in the repository, and what is not covered."
+      }
+    },
+    {
+      "slug": "faq",
+      "title": {
+        "zh": "常见问题",
+        "en": "FAQ"
+      },
+      "summary": {
+        "zh": "关于停顿、延迟槽、未知值、FPGA 和许可证等问题的简要回答。",
+        "en": "Short answers about stalls, delay slots, unknown values, FPGAs and the licence."
+      }
+    }
+  ],
+  "figures": [
+    {
+      "file": "assets/datapath.svg",
+      "origin": "repository"
+    },
+    {
+      "file": "assets/branch-resolution.svg",
+      "origin": "repository"
+    },
+    {
+      "file": "assets/load-branch-trace.svg",
+      "origin": "repository"
+    },
+    {
+      "file": "assets/execute-forwarding.svg",
+      "origin": "redrawn"
+    },
+    {
+      "file": "assets/register-file-half-cycle.svg",
+      "origin": "redrawn"
+    }
+  ]
+}

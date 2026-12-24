@@ -1,0 +1,10 @@
+---
+import type { RelatedCard } from '../lib/views.ts';
+import { l, langOf } from '../lib/ui.ts';
+interface Props { related: RelatedCard[] }
+const { related } = Astro.props, lang = langOf(Astro.params);
+---
+{related.length > 0 && <section class="related">
+  <h2>{l(lang, '相关内容', 'Related')}</h2>
+  <ul>{related.map((item) => <li data-section={item.kind === 'note' ? 'notes' : 'projects'}><a href={item.href}><span>{item.title}</span><small>{item.note || (item.kind === 'note' ? l(lang, '笔记', 'Note') : l(lang, '项目', 'Project'))}</small></a></li>)}</ul>
+</section>}

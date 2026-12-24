@@ -1,0 +1,59 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import Neighbours from '../../../../components/Neighbours.astro';
+import Toc from '../../../../components/Toc.astro';
+import { getContent } from '../../../../lib/content.ts';
+import { LANGS, htmlLang } from '../../../../lib/lang.ts';
+import { prose } from '../../../../lib/prose.ts';
+import { href, paths } from '../../../../lib/routes.ts';
+import { formatBytes } from '../../../../lib/text.ts';
+import { dateLabel, l, langOf } from '../../../../lib/ui.ts';
+import { getProjectPage } from '../../../../lib/views.ts';
+
+// The first page of a project is its overview and has the project's own address.
+export const getStaticPaths = () => LANGS.flatMap((lang) => getContent().projects.flatMap((project) => project.pages.map((page, i) => ({ params: { lang, project: project.slug, page: i === 0 ? undefined : page.slug } }))));
+const lang = langOf(Astro.params), data = getProjectPage(lang, Astro.params.project!, Astro.params.page)!;
+const { project, page, nav, isOverview } = data, release = project.release;
+const body = await prose(page.body, { lang: page.textLang, dir: data.dir, eagerFirst: true });
+const title = isOverview ? project.title : page.title, summary = isOverview ? project.description : page.summary;
+---
+<Base title={isOverview ? project.title : `${title} · ${project.title}`} description={summary || project.description} section="projects" kind="article">
+  <div class="docs">
+    <Breadcrumbs items={[{ title: l(lang, '项目', 'Projects'), href: href(lang, paths.projects) }, isOverview ? { title: project.title } : { title: project.title, href: project.href }, ...(isOverview ? [] : [{ title: page.title }])]}/>
+    <aside class="docs-nav"><details open data-responsive-details>
+      <summary>{project.title}<Icon name="chevron" size={16} class="disclosure"/></summary>
+      <nav aria-label={l(lang, `${project.title} 文档`, `${project.title} documentation`)}>
+        <ol>{nav.map((item) => <li><a href={item.href} aria-current={item.slug === page.slug ? 'page' : undefined}>{item.title}</a></li>)}</ol>
+        <a class="quiet-link" href={project.github} target="_blank" rel="noopener noreferrer"><Icon name="github" size={15}/> {l(lang, '源代码', 'Source code')}</a>
+      </nav>
+    </details></aside>
+    <article class="docs-text">
+      <header class="article-header">
+        {isOverview && project.category && <p class="category">{project.category}</p>}
+        <h1>{title}</h1>
+        {summary && <p class="abstract">{summary}</p>}
+        {isOverview && <Fragment>
+          {project.stack.length > 0 && <p class="stack">{project.stack.map((name) => <span>{name}</span>)}</p>}
+          <p class="actions">
+            {release?.asset && <a class="button primary" href={release.asset.url} rel="noopener noreferrer"><Icon name="download"/> {l(lang, '下载', 'Download')} {release.version}{release.asset.size ? <small>{formatBytes(release.asset.size)}</small> : null}</a>}
+            {release && !release.asset && <a class="button" href={release.page} target="_blank" rel="noopener noreferrer">{l(lang, '发行版', 'Release')} {release.version} <Icon name="external" size={14}/></a>}
+            <a class="button" href={project.github} target="_blank" rel="noopener noreferrer"><Icon name="github"/> GitHub</a>
+          </p>
+          {release?.asset && <p class="release-facts">
+            {release.asset.name}{release.date && <Fragment> · <time datetime={release.date}>{dateLabel(Date.parse(release.date), lang)}</time></Fragment>} · <a class="quiet-link" href={release.page} target="_blank" rel="noopener noreferrer">{l(lang, '发行说明', 'Release notes')}</a>
+            {release.asset.sha256 && <Fragment><br/>SHA-256 <code>{release.asset.sha256}</code></Fragment>}
+          </p>}
+        </Fragment>}
+        {project.draft && <p class="meta"><span class="draft-flag">{l(lang, '草稿', 'Draft')}</span></p>}
+        {page.textLang !== lang && <p class="fallback-note">{l(lang, '这一页暂时只有英文版。', 'This page is only available in Chinese for now.')}</p>}
+      </header>
+      <Toc headings={body.toc}/>
+      <div class="prose" lang={htmlLang(page.textLang)} set:html={body.html}/>
+      <footer class="article-end">
+        <Neighbours prev={data.prev} next={data.next}/>
+      </footer>
+    </article>
+  </div>
+</Base>

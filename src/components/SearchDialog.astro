@@ -1,0 +1,18 @@
+---
+/** Search from any page. The index is a static file that the page loads when search is first opened. */
+import { fileHref } from '../lib/routes.ts';
+import { l, langOf } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+const lang = langOf(Astro.params);
+---
+<dialog id="search-dialog" class="search-dialog" aria-label={l(lang, '搜索', 'Search')} data-index={fileHref(`/${lang}/search.json`)}>
+  <div class="search-field" role="search">
+    <Icon name="search" size={19}/>
+    {/* A plain text field: a search field would bring the browser's own clear button, a second X beside the close control. */}
+    <input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder={l(lang, '搜索笔记和项目文档', 'Search notes and project docs')} role="combobox" aria-expanded="false" aria-controls="search-options" aria-autocomplete="list" aria-label={l(lang, '关键词', 'Keyword')}/>
+    <button type="button" class="search-close" data-search-close aria-label={l(lang, '关闭搜索', 'Close search')}><kbd aria-hidden="true">Esc</kbd><span aria-hidden="true">{l(lang, '关闭', 'Close')}</span></button>
+  </div>
+  <ul id="search-options" role="listbox" aria-label={l(lang, '搜索结果', 'Search results')}></ul>
+  <p class="search-state" role="status" data-idle={l(lang, '支持中文和英文，例如“流水线”“cache”', 'Chinese and English both work, for example “pipeline” or “流水线”')} data-none={l(lang, '没有找到相关内容', 'Nothing found')} data-failed={l(lang, '搜索索引加载失败，请稍后再试', 'The search index could not be loaded. Please try again.')} data-more={l(lang, '显示最相关的 {shown} 条，共 {total} 条', 'Showing the best {shown} of {total} results')}></p>
+  <p class="search-keys" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> {l(lang, '选择', 'choose')}</span><span><kbd>Enter</kbd> {l(lang, '打开', 'open')}</span></p>
+</dialog>

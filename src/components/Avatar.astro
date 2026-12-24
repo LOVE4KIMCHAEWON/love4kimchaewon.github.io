@@ -1,0 +1,9 @@
+---
+/** The portrait in the header: a square with slightly rounded corners, cut from `src/assets/brand/avatar.*`. */
+import { getImage } from 'astro:assets';
+import { AVATAR_CUT, brandImage } from '../lib/brand.ts';
+const avatar = brandImage('avatar'), cut = AVATAR_CUT;
+// Wide enough for the largest size in the header on a screen with three device pixels per pixel.
+const [small, large] = await Promise.all([80, 160].map((width) => getImage({ src: avatar.meta, width, format: 'webp', quality: 86 })));
+---
+<span class="avatar"><img src={small!.src} srcset={`${small!.src} 80w, ${large!.src} 160w`} sizes="52px" width={avatar.width} height={avatar.height} alt="" decoding="async" style={`width:${cut.zoom * 100}%;margin:${-cut.top * 100}% 0 0 ${-cut.left * 100}%`}/></span>

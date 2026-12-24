@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { LANGS } from '../../../lib/lang.ts';
+import { counted, l, langOf } from '../../../lib/ui.ts';
+import { projectCards } from '../../../lib/views.ts';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = langOf(Astro.params), projects = projectCards(lang);
+---
+<Base title={l(lang, '项目', 'Projects')} description={l(lang, '工程项目及其技术文档。', 'Engineering projects and their technical documentation.')} section="projects">
+  <header class="page-heading">
+    <h1>{l(lang, '项目', 'Projects')}</h1>
+    <p class="lead">{l(lang, '每个项目都附有成套的技术文档：从概览开始，依次说明设计、实现、验证和已知的局限。', 'Each project comes with a set of technical documentation. It starts with an overview and goes on to design, implementation, verification and known limits.')}</p>
+    <p class="meta"><span>{counted(projects.length, lang, '个项目', 'project')}</span></p>
+  </header>
+  <div class="projects projects-index">{projects.map((project, i) => <ProjectCard project={project} size="full" eager={i === 0}/>)}</div>
+</Base>

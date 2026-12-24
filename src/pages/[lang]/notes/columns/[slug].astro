@@ -1,0 +1,29 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Icon from '../../../../components/Icon.astro';
+import NoteList from '../../../../components/NoteList.astro';
+import { getContent } from '../../../../lib/content.ts';
+import { LANGS } from '../../../../lib/lang.ts';
+import { href, paths } from '../../../../lib/routes.ts';
+import { counted, l, langOf } from '../../../../lib/ui.ts';
+import { columnCards } from '../../../../lib/views.ts';
+
+export const getStaticPaths = () => LANGS.flatMap((lang) => getContent().columns.map((column) => ({ params: { lang, slug: column.slug } })));
+const lang = langOf(Astro.params), column = columnCards(lang).find((c) => c.slug === Astro.params.slug)!;
+const first = column.notes[0];
+---
+<Base title={column.title} description={column.description} section="notes">
+  <Breadcrumbs items={[{ title: l(lang, '笔记', 'Notes'), href: href(lang, paths.notes) }, { title: column.title }]}/>
+  <header class="page-heading">
+    <h1>{column.title}</h1>
+    <p class="lead">{column.description}</p>
+    {column.intro && <p class="section-intro">{column.intro}</p>}
+    <p class="meta"><span>{counted(column.notes.length, lang, '篇笔记', 'note')}</span><span>{l(lang, `通读约 ${column.minutes} 分钟`, `about ${column.minutes} min to read through`)}</span></p>
+    {first && <p class="actions"><a class="button primary" href={first.href}>{l(lang, '从第一篇开始', 'Start with the first note')} <Icon name="arrow" size={16}/></a></p>}
+  </header>
+  <section class="section">
+    <h2 class="sr-only">{l(lang, '目录', 'Contents')}</h2>
+    <NoteList notes={column.notes} ordered hideColumn/>
+  </section>
+</Base>

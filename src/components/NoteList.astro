@@ -1,0 +1,28 @@
+---
+import type { NoteCard } from '../lib/views.ts';
+import { inlineHtml } from '../lib/markdown.ts';
+import { htmlLang } from '../lib/lang.ts';
+import { dateLabel, isoDay, l, langOf } from '../lib/ui.ts';
+import Tags from './Tags.astro';
+
+/** `ordered` numbers the notes, for a column that is read in order. */
+interface Props { notes: NoteCard[]; ordered?: boolean; hideColumn?: boolean; id?: string }
+const { notes, ordered = false, hideColumn = false, id } = Astro.props, lang = langOf(Astro.params);
+const List = ordered ? 'ol' : 'ul';
+---
+<List id={id} class:list={['article-list', ordered && 'ordered']}>
+  {notes.map((note) => <li class="article-row" data-column={note.column?.slug ?? ''} data-tags={note.tags.map((tag) => tag.id).join(' ')}>
+    <div class="article-row-content">
+      <h3><a lang={htmlLang(note.textLang)} href={note.href}>{note.title}</a></h3>
+      {note.abstract && <p lang={htmlLang(note.textLang)} set:html={inlineHtml(note.abstract)}/>}
+      <Tags tags={note.tags.slice(0, 4)} link/>
+      <div class="meta article-facts">
+        {!hideColumn && note.column && <a class="quiet-link" href={note.column.href}>{note.column.title}</a>}
+        <span>{note.minutes} {l(lang, '分钟', 'min read')}</span>
+        {note.updated ? <time datetime={isoDay(note.updated)}>{l(lang, '更新于 ', 'Updated ')}{dateLabel(note.updated, lang)}</time> : <time datetime={isoDay(note.date)}>{dateLabel(note.date, lang)}</time>}
+        {note.textLang !== lang && <span>{note.textLang === 'zh' ? '仅中文 / Chinese only' : 'English only / 仅英文'}</span>}
+        {note.draft && <span class="draft-flag">{l(lang, '草稿', 'Draft')}</span>}
+      </div>
+    </div>
+  </li>)}
+</List>

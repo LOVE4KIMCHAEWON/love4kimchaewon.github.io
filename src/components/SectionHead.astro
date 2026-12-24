@@ -1,0 +1,15 @@
+---
+import { l, langOf } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+
+/** Every section opens with three bars, the middle one shorter and in the brand colour. */
+interface Props { title: string; href?: string; link?: string; note?: string }
+const { title, href, link, note } = Astro.props;
+---
+<header class="section-head">
+  <svg class="bars" width="18" height="17" viewBox="0 0 18 17" aria-hidden="true"><path fill="currentColor" d="M0 0h18v3H0zM0 14h18v3H0z"/><path fill="var(--accent)" d="M0 7h12v3H0z"/></svg>
+  <h2>{title}</h2>
+  <span class="rule" aria-hidden="true"></span>
+  {note && <span class="meta">{note}</span>}
+  {href && <a class="text-link" href={href}>{link || l(langOf(Astro.params), '查看全部', 'View all')} <Icon name="arrow" size={16}/></a>}
+</header>

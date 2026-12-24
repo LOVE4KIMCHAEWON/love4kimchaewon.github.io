@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import Neighbours from '../../../components/Neighbours.astro';
+import Related from '../../../components/Related.astro';
+import Tags from '../../../components/Tags.astro';
+import Toc from '../../../components/Toc.astro';
+import { getContent } from '../../../lib/content.ts';
+import { LANGS, htmlLang } from '../../../lib/lang.ts';
+import { inlineHtml, inlineText } from '../../../lib/markdown.ts';
+import { prose } from '../../../lib/prose.ts';
+import { href, paths } from '../../../lib/routes.ts';
+import { dateLabel, isoDay, l, langOf } from '../../../lib/ui.ts';
+import { getNote } from '../../../lib/views.ts';
+
+export const getStaticPaths = () => LANGS.flatMap((lang) => getContent().notes.map((note) => ({ params: { lang, slug: note.slug } })));
+const lang = langOf(Astro.params), note = getNote(lang, Astro.params.slug!)!;
+const { card } = note, column = card.column, body = await prose(note.body, { lang: card.textLang, dir: note.dir, eagerFirst: true });
+const trail = [{ title: l(lang, '笔记', 'Notes'), href: href(lang, paths.notes) }, ...(column ? [{ title: column.title, href: column.href }] : [])];
+const two = (n: number) => String(n).padStart(2, '0');
+---
+<Base title={card.title} description={inlineText(card.abstract)} section="notes" kind="article">
+  <div class="reading">
+    <Breadcrumbs items={trail}>{note.index > 0 && <span class="mono" title={l(lang, '在专栏中的位置', 'Position in the series')}><span class="sr-only">{l(lang, '专栏中的第', 'Note ')}</span>{two(note.index)} / {two(note.total)}</span>}</Breadcrumbs>
+    <article class="reading-text">
+      <header class="article-header">
+        <h1 lang={htmlLang(card.textLang)}>{card.title}</h1>
+        {card.abstract && <p class="abstract" lang={htmlLang(card.textLang)} set:html={inlineHtml(card.abstract)}/>}
+        <p class="meta">
+          <time datetime={isoDay(card.date)}>{dateLabel(card.date, lang)}</time>
+          {card.updated && <span>{l(lang, '更新于 ', 'Updated ')}<time datetime={isoDay(card.updated)}>{dateLabel(card.updated, lang)}</time></span>}
+          <span>{card.minutes} {l(lang, '分钟', 'min read')}</span>
+          {card.draft && <span class="draft-flag">{l(lang, '草稿', 'Draft')}</span>}
+          <Tags tags={card.tags} link/>
+        </p>
+        {card.textLang !== lang && <p class="fallback-note">{l(lang, '这篇笔记以英文写成。', 'This note is written in Chinese.')}</p>}
+      </header>
+      <Toc headings={body.toc}/>
+      <div class="prose" lang={htmlLang(card.textLang)} set:html={body.html}/>
+      <footer class="article-end">
+        <Neighbours prev={note.prev} next={note.next}/>
+        {column && <p><a class="text-link back" href={column.href}><Icon name="back" size={16}/> {l(lang, `返回${column.title}`, `Back to ${column.title}`)}</a></p>}
+        <Related related={note.related}/>
+      </footer>
+    </article>
+  </div>
+</Base>

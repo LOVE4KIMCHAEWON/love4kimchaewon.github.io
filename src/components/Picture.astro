@@ -1,0 +1,9 @@
+---
+/** An image of a note or project, resized by the build. `image` is its key, see `imageKey`. */
+import { imageView } from '../lib/images.ts';
+interface Props { image: string; alt: string; sizes: string; max?: number; eager?: boolean; class?: string }
+const { image, alt, sizes, max = 1080, eager = false, class: className } = Astro.props;
+const view = await imageView(image, max);
+if (!view) throw new Error(`Image not found: ${image}`);
+---
+<img class={className} src={view.src} srcset={view.srcset || undefined} sizes={view.srcset ? sizes : undefined} width={view.width} height={view.height} alt={alt} loading={eager ? undefined : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async"/>

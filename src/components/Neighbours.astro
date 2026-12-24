@@ -1,0 +1,11 @@
+---
+import { l, langOf } from '../lib/ui.ts';
+import Icon from './Icon.astro';
+interface Entry { href: string; title: string }
+interface Props { prev: Entry | null; next: Entry | null }
+const { prev, next } = Astro.props, lang = langOf(Astro.params);
+---
+{(prev || next) && <nav class="neighbours" aria-label={l(lang, '阅读顺序', 'Reading order')}>
+  {prev && <a class="prev" href={prev.href} rel="prev"><small><Icon name="back" size={14}/> {l(lang, '上一篇', 'Previous')}</small><span>{prev.title}</span></a>}
+  {next && <a class="next" href={next.href} rel="next"><small>{l(lang, '下一篇', 'Next')} <Icon name="chevron" size={14}/></small><span>{next.title}</span></a>}
+</nav>}
