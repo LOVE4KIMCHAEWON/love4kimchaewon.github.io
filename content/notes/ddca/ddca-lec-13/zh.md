@@ -231,7 +231,7 @@ ADD 在 Cycle 5 完成，DIV 在 Cycle 12 提交，ADD 在 Cycle 13 提交。假
 此时直接丢弃异常指令及其后续尚未提交的指令，并跳转到 Exception Handler。
 
 由于 ADD 没有正式修改 Architectural Register File，所以不需要撤销寄存器更新。
-## 八、如何管控重排序的结果 How to Access ROB Results
+## 八、如何进入重排序缓冲区 How to Access ROB Results
 引入 ROB 之后，又出现了一个新的问题。
 
 ```text
