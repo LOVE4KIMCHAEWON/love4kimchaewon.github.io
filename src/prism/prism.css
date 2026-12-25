@@ -1,8 +1,8 @@
 .pv{line-height:1.7;overflow-wrap:anywhere;--dock:calc(var(--header) + 70px)}
 .pv :is(h1,h2,h3){letter-spacing:-.025em;line-height:1.24;scroll-margin-top:64px}
 .pv h1{font-size:clamp(1.85rem,4.2vw,3rem);margin-bottom:16px}
-.pv h2{font-size:clamp(1.4rem,3vw,1.82rem);margin:2em 0 .7em}
-.pv h3{font-size:1.16rem;margin:1.5em 0 .55em}
+.pv h2{font-size:clamp(1.4rem,3vw,1.82rem);margin:0}
+.pv h3{font-size:1.16rem;margin:0}
 .pv p{max-width:76ch;margin:.85em 0}
 .pv :is(article,section,aside,div,fieldset){min-width:0}
 .pv :is(article,section,details,[id]){scroll-margin-top:62px}
@@ -24,9 +24,9 @@
 .pv .stats{display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid var(--line);margin-block:32px}
 .pv .stats span{padding:18px 6px;text-align:center;font-size:.86rem;color:var(--muted)}
 .pv .stats b{display:block;font-size:1.6rem;letter-spacing:-.03em;color:var(--text)}
-.pv figure{margin:22px 0}
+
 .pv figure img,.pv .preview{background:white;width:100%;border:1px solid var(--line);border-radius:var(--radius);object-fit:contain;max-height:66vh;display:block}
-.pv figcaption{margin-top:8px}
+
 .pv code,.pv .mono{font-family:var(--mono);font-size:.9em}
 .pv .scroll{max-width:100%;overflow:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:var(--radius);max-height:65vh}
 .pv table{border-collapse:collapse;width:100%;line-height:1.52;font-size:.9rem;font-variant-numeric:tabular-nums;overflow-wrap:normal}
@@ -49,9 +49,9 @@
 .pv .tokens{display:flex;gap:5px 14px;flex-wrap:wrap;font-family:var(--mono);font-size:.86rem}
 .pv .rail+.body h2:first-child,.pv .panel>:first-child{margin-top:0}
 .pv .eyebrow{font-weight:650;color:var(--accent);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
-.pv .hero-mark{width:min(360px,85%);margin:auto}
-.pv .hero-mark svg{width:100%}
-.pv .intro{color:var(--text);text-align:center;padding:38px 0 8px}
+.pv .hero-mark{width:min(364px,88%);margin:0 auto 14px}
+
+.pv .intro{color:var(--text);text-align:center;padding:18px 0 8px}
 .pv .intro h1{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:-.06em;margin:0}
 .pv .intro p{margin:.6em auto}
 .pv .intro .row{justify-content:center;margin-top:26px}
@@ -85,3 +85,43 @@
 .pv .pv-docs .prose .drawing img{height:auto;width:100%}
 .pv .pv-body{min-width:0}
 @media(max-width:850px){.pv .pv-docs .docs-nav{position:static;max-height:45vh;overflow:auto}}
+
+/* Shared reading rhythm, including long-form prose and the component-based chapters. */
+.pv {
+  --section-gap:clamp(48px, 4.5vw, 64px);
+  --heading-gap:clamp(16px, 1.5vw, 22px);
+  --figure-gap:clamp(24px, 2.2vw, 32px);
+  --caption-gap:12px;
+  --action-gap:20px;
+  --reference-gap:16px;
+}
+.pv h2, .pv .prose h2 { margin-block:var(--section-gap) var(--heading-gap); }
+.pv h3, .pv .prose h3 { margin-block:32px var(--heading-gap); }
+.pv .prose h4 { margin-block:24px var(--heading-gap); }
+.pv section > :is(h2,h3):first-child { margin-block-start:0; }
+.pv section:has(> :is(h2,h3):first-child):not(.panel) { margin-block-start:var(--section-gap); }
+.pv .article-header { margin-bottom:0; }
+.pv .prose > section:first-child { margin-block-start:var(--section-gap); }
+.pv .prose > section > :first-child { margin-top:0; }
+.pv :is(.body,.prose) > section > :last-child { margin-bottom:0; }
+.pv :is(h1,h2,h3,h4) + :is(p,figure,div,ul,ol,details,h3,h4),
+.pv .prose :is(h2,h3,h4) + * { margin-top:0; }
+.pv figure { margin-inline:0; }
+.pv figure, .pv .prose figure { margin-block:var(--figure-gap); }
+.pv figure > a { display:block; }
+.pv figcaption, .pv .prose figcaption { margin:var(--caption-gap) 0 0; line-height:1.55; }
+.pv .prose .figure-links, .pv .row:has(> a) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px;
+  margin-block:var(--action-gap);
+}
+.pv .prose .figure-links { justify-content:center; margin-block:12px 0; }
+.pv figure:has(+ .row) { margin-bottom:var(--action-gap); }
+.pv .row:has(+ .tokens) { margin-bottom:0; }
+.pv .tokens:has(> a), .pv .prose :is(.module-cards,.sheets) {
+  margin-block:var(--reference-gap) 0;
+}
+.pv .observe { margin-block:var(--action-gap); }
+.pv .prose .table-wrap { margin-block:24px; }
+.pv .prose :is(h2,h3,h4) + :is(figure,.table-wrap) { margin-top:0; }
+.pv .prose .sheets-title { margin-block:var(--action-gap) 0; }
+.pv .body section:has(> .tokens) + section { margin-top:var(--section-gap); }

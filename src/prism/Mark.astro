@@ -1,6 +1,105 @@
-<svg viewBox="0 0 420 202" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true">
-  <path d="M8 101H143"/><path d="M143 101H235" opacity=".35"/>
-  <path d="M189 21 97 181H281Z"/>
-  {['#e45149','#ec8935','#dbb128','#2ca576','#3388dc','#935bd3'].map((color,i)=>
-    <path d={'M235 101 L412 '+(32+i*27.6)} stroke={color} stroke-width="3.2"/>)}
-</svg>
+---
+import { asset, copy } from './index.ts';
+import { langOf } from '../lib/ui.ts';
+
+const L = copy(langOf(Astro.params));
+---
+<div class="prism-mark" data-prism data-source={asset('identity/flow.webp')}>
+  <img class="glass" width="400" height="304" src={asset('identity/glass.webp')} alt=""/>
+  <img class="water still" width="176" height="304" src={asset('identity/pour.webp')} alt=""/>
+  <canvas class="water" width="176" height="304" aria-hidden="true" hidden></canvas>
+  <button type="button" class="motion" hidden
+    aria-label={L('暂停水流动画','Pause water animation')}
+    data-pause={L('暂停水流动画','Pause water animation')}
+    data-play={L('播放水流动画','Play water animation')}>
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+      <path class="play" d="M4 2l10 6-10 6z"/>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .prism-mark { position:relative; width:100%; aspect-ratio:400/304; }
+  .glass { display:block; width:100%; height:auto; filter:invert(1); opacity:.88; }
+  :global([data-theme="dark"]) .glass { filter:none; opacity:1; }
+  @media (prefers-color-scheme:dark) {
+    :global(html:not([data-theme])) .glass { filter:none; opacity:1; }
+  }
+  .water { position:absolute; inset:0 auto 0 46%; width:44%; height:100%; }
+  /* Keep the prism empty until the first pour, even on a slow connection. */
+  @media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
+    .still:not([data-fallback]) { visibility:hidden; }
+  }
+  .motion { position:absolute; bottom:2%; left:0; width:36px; height:36px; display:grid; place-items:center;
+    color:var(--muted); border:1px solid var(--line); border-radius:50%; background:var(--surface); }
+  .motion:hover { color:var(--accent); border-color:currentColor; }
+  .prism-mark [hidden], .play, .motion[data-paused] .pause { display:none; }
+  .motion[data-paused] .play { display:block; }
+  @media (hover:hover) {
+    .prism-mark:not(:hover):not(:focus-within) .motion:not([data-paused]) { opacity:0; }
+  }
+</style>
+<script>
+  // The glass and the incoming stream stay fixed. Only repaint the liquid on the right.
+  for (const logo of document.querySelectorAll<HTMLElement>('[data-prism]')) {
+    const still = logo.querySelector<HTMLImageElement>('.still')!;
+    const canvas = logo.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    const fallback = () => { still.dataset.fallback = ''; };
+    if (!ctx || !('IntersectionObserver' in window)) { fallback(); continue; }
+    const toggle = logo.querySelector('button')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const frames = new Image();
+    const columns = 13, total = 91, repeat = 27, interval = 30;
+    let visible = false, paused = false, loaded = false;
+    let elapsed = 0, start = 0, request = 0, last = -1;
+    function draw(now: number) {
+      const tick = Math.floor((elapsed + now - start) / interval);
+      // The initial pour leads into a downstream splice in the last 27 frames.
+      const frame = tick < total ? tick : total - repeat + (tick - total) % repeat;
+      if (frame !== last) {
+        const {width, height} = canvas;
+        ctx!.clearRect(0, 0, width, height);
+        ctx!.drawImage(frames, frame % columns * width, Math.floor(frame / columns) * height,
+          width, height, 0, 0, width, height);
+        canvas.hidden = false;
+        still.hidden = true;
+        last = frame;
+      }
+      request = requestAnimationFrame(draw);
+    }
+    function sync() {
+      const shouldRun = visible && !document.hidden && !reduced.matches;
+      if (shouldRun && !frames.src) frames.src = logo.dataset.source!;
+      toggle.hidden = reduced.matches || !loaded;
+      if (shouldRun && loaded && !paused) {
+        if (!request) {
+          start = performance.now();
+          draw(start);
+        }
+      } else if (request) {
+        elapsed += performance.now() - start;
+        cancelAnimationFrame(request);
+        request = 0;
+      }
+      if (reduced.matches) {
+        if (paused) fallback();
+        canvas.hidden = true;
+        still.hidden = false;
+        last = -1;
+      }
+    }
+    frames.onerror = fallback;
+    frames.onload = () => { loaded = true; sync(); };
+    toggle.onclick = () => {
+      paused = !paused;
+      toggle.toggleAttribute('data-paused', paused);
+      toggle.setAttribute('aria-label', paused ? toggle.dataset.play! : toggle.dataset.pause!);
+      sync();
+    };
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => { visible = !!entry?.isIntersecting; sync(); }).observe(logo);
+  }
+</script>

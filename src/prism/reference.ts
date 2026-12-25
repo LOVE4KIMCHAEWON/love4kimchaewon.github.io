@@ -123,6 +123,9 @@ const cost:Record<string,Both>={
  selection:pair('输入规模决定选择网络深度。树形结构缩短逐项判断链，但需要传递中间授权。','Fan-in sets the selection cost. A tree can reduce serial decisions but must distribute intermediate grants.'),
  storage:pair('寄存器阵列的读端口需要选择逻辑。增加端口时还要处理同地址访问。','Flip-flop arrays need read selection. Extra ports introduce same-address cases and wider selection networks.')
 };
+// In engineering notes the dollar sign in I$ and D$ is literal, not a math delimiter.
+const note = (text:string) => text.replaceAll('$', '\\$');
+
 export function reference(m:Module):ModuleText {
  const g=groupOf(m.name),title=pair(moduleTitle(m.name,'zh'),moduleTitle(m.name,'en'));
  const net=(dir:string)=>m.ports.filter(p=>p.direction===dir).map(p=>'`'+p.name+'`');
@@ -138,10 +141,10 @@ export function reference(m:Module):ModuleText {
    params:new Map(m.parameters.map(p=>{const term=abbreviations[p.name]||[p.local?'展开时计算的局部常量':'配置参数',p.local?'Derived constant':'Configuration parameter'];return [p.name,pair(term[0]!,term[1]!)]})),
    sections:{
      why:pair(g.title.zh+'。'+g.about.zh,g.title.en+'. '+g.about.en),
-     how:pair(m.notes.comb,b||timing[m.name]||en),
+     how:pair(note(m.notes.comb),b||timing[m.name]||en),
      circuit:cells?pair('本层连接的子模块包括 '+cells+'。','The circuit connects '+cells+'.'):pair('图中展示基本逻辑和信号连接。','The drawing shows the primitive logic and its nets.'),
      flow:pair('对照输入 '+first+'，观察输出 '+last+'。','Locate '+first+' on the input side. Trace the paths ending at '+last+'.'),
-     state:pair(m.notes.seq+'。'+m.notes.ctrl,timing[m.name]||'The outputs follow the current inputs. No local register preserves an earlier result.'),
+     state:pair(note(m.notes.seq+'。'+m.notes.ctrl),timing[m.name]||'The outputs follow the current inputs. No local register preserves an earlier result.'),
      timing:pair(seq?'沿寄存器边界区分本拍的判断和下一拍的状态。':'本层不引入独立寄存器级。',seq?'Compare the pre-edge inputs with the state visible after the active edge.':'This level introduces no independent register stage.'),
      tradeoffs:cost[g.id]||pair('组合延迟取决于扇出和串联深度。检查复制到多位时的负载。','Fan-out and logic depth determine delay. Check the load when this cell is replicated across a word.'),
      verification:pair('相关测试平台为 '+checks+'。单元结果和整机提交比对覆盖不同层次。','Relevant benches include '+checks+'. Bench results cover exercised cases. Retirement comparisons check the architectural boundary.')
