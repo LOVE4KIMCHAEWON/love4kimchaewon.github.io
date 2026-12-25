@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="537" viewBox="0 0 1010 537"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1010" height="537" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">rob</text>
+<text y="40" font-size="14"><tspan x="70.2" class="z">重排序缓冲：环形队列，重命名时占位、分派时写入、完成时置位、队头按序退休</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="795" class="z">详细数据通路</tspan><tspan x="873"> · </tspan><tspan x="884.6" class="z">第</tspan><tspan x="897.6"> 4/6 </tspan><tspan x="922.9" class="z">页：有效位</tspan></text>
+<a href="rob_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="680.5" class="z">目录</tspan></text></a>
+<a href="rob_detailed_p03.svg"><text y="52.3" font-size="12" class="tl"><tspan x="718.5" class="z">上一页</tspan></text></a>
+<a href="rob_detailed_p05.svg"><text y="52.3" font-size="12" class="tl"><tspan x="768.5" class="z">下一页</tspan></text></a>
+<a href="rob_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="818.5" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/rob_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="856.5" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/retirement_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="906.5" class="z">上级</tspan><tspan x="930.5"> retirement</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> CW=2 </tspan><tspan x="74.3" class="z">画出；按实际配置画出：</tspan><tspan x="206.3">N=3</tspan><tspan x="228.7" class="z">、</tspan><tspan x="240.7">ROB_SZ=64</tspan></text>
+<path class="w" d="M22 75L987.9 75"/>
+<path class="w c" d="M191.8 176L213.8 176"/>
+<path class="w b" d="M191.8 292L213.8 292"/>
+<path class="w c" d="M191.8 176L201.8 176L201.8 326L213.8 326"/>
+<path class="w c" d="M421.2 409L431.2 409L431.2 352L443.4 352"/>
+<path class="w b" d="M421.2 177L431.2 177L431.2 309L443.4 309"/>
+<path class="w b" d="M421.2 327L443.4 327"/>
+<path class="w c" d="M421.2 465L443.2 465"/>
+<path class="w b" d="M533.8 318L556.2 318"/>
+<path class="w c" d="M534.2 456L544.2 456L544.2 352L556.2 352"/>
+<path class="w b" d="M759 353L781 353"/>
+<path class="w c" d="M759 435L769 435L769 371L781 371"/>
+<circle class="" cx="201.8" cy="176" r="2.6" fill="#1f5fbf"/>
+<path class="s" fill="#ffffff" d="M348.3 392L367.2 392L375.2 400L367.2 408L348.3 408Z"/>
+<text y="404.3" font-size="12" class="tc" x="367.2" text-anchor="end">kill</text>
+<path class="w c" d="M375.2 400L381.2 400"/>
+<path class="s" fill="#ffffff" d="M320.9 410L367.2 410L375.2 418L367.2 426L320.9 426Z"/>
+<text y="422.3" font-size="12" class="tc" x="367.2" text-anchor="end">rollback</text>
+<path class="w c" d="M375.2 418L381.2 418"/>
+<path class="s" fill="#ffffff" d="M381.2 391H397.2A18 18 0 0 1 397.2 427H381.2Z"/>
+<path class="w c" d="M415.2 409L421.2 409"/>
+<circle class="s" cx="171.8" cy="170" r="14" fill="#ffffff"/>
+<circle class="s" cx="168.8" cy="173" r="14" fill="#ffffff"/>
+<path class="w c" d="M128.7 172L134.7 162"/>
+<text y="163" font-size="11" class="tc" x="136.7">2</text>
+<text y="171.3" font-size="12" class="tg" x="121.7" text-anchor="end">i</text>
+<path class="w b c" d="M125.7 167L155.1 167"/>
+<path class="w c" d="M128.7 190L134.7 180"/>
+<text y="181" font-size="11" class="tc" x="136.7">2</text>
+<path class="s" fill="#ffffff" d="M79.3 177L117.7 177L125.7 185L117.7 193L79.3 193Z"/>
+<text y="189.3" font-size="12" class="tc" x="117.7" text-anchor="end">pop_n</text>
+<path class="w b c" d="M125.7 185L155.1 185"/>
+<circle class="s" cx="165.8" cy="176" r="14" fill="#e9e2fb"/>
+<text y="181.8" font-size="16" class="B" x="165.8" text-anchor="middle">&lt;</text>
+<path class="w c" d="M179.8 176L191.8 176"/>
+<path class="w" d="M276.4 147L282.4 137"/>
+<text y="138" font-size="11" class="tg" x="284.4">64</text>
+<text y="146.3" font-size="12" x="269.4" text-anchor="end">valid</text>
+<path class="w b" d="M273.4 142L305.6 142"/>
+<path class="w c" d="M213.8 176L305.6 176"/>
+<path class="w c" d="M282.5 199L288.5 189"/>
+<text y="190" font-size="11" class="tc" x="290.5">6</text>
+<a href="rob_detailed_p02.svg"><text y="198.3" font-size="12" class="tc" x="275.5" text-anchor="end">hd_idx[i]</text></a>
+<circle class="s" cx="220.8" cy="194" r="7.5" fill="#fff7d6"/>
+<a href="rob_detailed_p02.svg"><text y="198" font-size="11" class="tl" x="220.8" text-anchor="middle">2</text></a>
+<path class="w b c" d="M279.5 194L305.6 194"/>
+<text y="216.3" font-size="12" class="tg" x="269.4" text-anchor="end">0</text>
+<path class="w" d="M273.4 212L305.6 212"/>
+<rect class="s" x="305.6" y="91" width="83.4" height="136" fill="#f4f6f8"/>
+<text y="109.3" font-size="12" class="B"><tspan x="323.3" class="z">按项改写</tspan></text>
+<text y="124" font-size="11" class="tg"><tspan x="324.8">64 × 1 </tspan><tspan x="358.8" class="z">位</tspan></text>
+<text y="163" font-size="11" class="tg"><tspan x="311.6" class="z">写口</tspan><tspan x="333.6"> 1</tspan><tspan x="342.8" class="z">，</tspan><tspan x="353.8">i=0..2</tspan></text>
+<text y="146" font-size="11"><tspan x="310.6" class="z">原值</tspan></text>
+<text y="180" font-size="11" x="310.6">WE</text>
+<text y="198" font-size="11" x="310.6">WA</text>
+<text y="216" font-size="11" x="310.6">WD</text>
+<path class="w b" d="M389 177L421.2 177"/>
+<path class="w" d="M394 182L400 172"/>
+<text y="173" font-size="11" class="tg" x="402">64</text>
+<path class="w" d="M96.4 288L102.4 278"/>
+<text y="279" font-size="11" class="tg" x="104.4">64</text>
+<text y="287.3" font-size="12" x="89.4" text-anchor="end">valid</text>
+<path class="w b" d="M93.4 283L125.6 283"/>
+<circle class="s" cx="122.1" cy="301" r="3.5" fill="#ffffff"/>
+<path class="w" d="M89.4 306L95.4 296"/>
+<text y="297" font-size="11" class="tg" x="97.4">64</text>
+<a href="rob_detailed_p03.svg"><text y="305.3" font-size="12" x="82.4" text-anchor="end">younger</text></a>
+<circle class="s" cx="29" cy="301" r="7.5" fill="#fff7d6"/>
+<a href="rob_detailed_p03.svg"><text y="305" font-size="11" class="tl" x="29" text-anchor="middle">3</text></a>
+<path class="w b" d="M86.4 301L118.6 301"/>
+<path class="s" fill="#ffffff" d="M125.6 274H141.6A18 18 0 0 1 141.6 310H125.6Z"/>
+<path class="w b" d="M159.6 292L191.8 292"/>
+<path class="w" d="M164.6 297L170.6 287"/>
+<text y="288" font-size="11" class="tg" x="172.6">64</text>
+<path class="w" d="M276.4 297L282.4 287"/>
+<text y="288" font-size="11" class="tg" x="284.4">64</text>
+<path class="w b" d="M213.8 292L305.6 292"/>
+<path class="w c" d="M213.8 326L305.6 326"/>
+<path class="w c" d="M282.5 349L288.5 339"/>
+<text y="340" font-size="11" class="tc" x="290.5">6</text>
+<a href="rob_detailed_p02.svg"><text y="348.3" font-size="12" class="tc" x="275.5" text-anchor="end">hd_idx[i]</text></a>
+<circle class="s" cx="220.8" cy="344" r="7.5" fill="#fff7d6"/>
+<a href="rob_detailed_p02.svg"><text y="348" font-size="11" class="tl" x="220.8" text-anchor="middle">2</text></a>
+<path class="w b c" d="M279.5 344L305.6 344"/>
+<text y="366.3" font-size="12" class="tg" x="269.4" text-anchor="end">0</text>
+<path class="w" d="M273.4 362L305.6 362"/>
+<rect class="s" x="305.6" y="241" width="83.4" height="136" fill="#f4f6f8"/>
+<text y="259.3" font-size="12" class="B"><tspan x="323.3" class="z">按项改写</tspan></text>
+<text y="274" font-size="11" class="tg"><tspan x="324.8">64 × 1 </tspan><tspan x="358.8" class="z">位</tspan></text>
+<text y="313" font-size="11" class="tg"><tspan x="311.6" class="z">写口</tspan><tspan x="333.6"> 1</tspan><tspan x="342.8" class="z">，</tspan><tspan x="353.8">i=0..2</tspan></text>
+<text y="296" font-size="11"><tspan x="310.6" class="z">原值</tspan></text>
+<text y="330" font-size="11" x="310.6">WE</text>
+<text y="348" font-size="11" x="310.6">WA</text>
+<text y="366" font-size="11" x="310.6">WD</text>
+<path class="w b" d="M389 327L421.2 327"/>
+<path class="w" d="M394 332L400 322"/>
+<text y="323" font-size="11" class="tg" x="402">64</text>
+<path class="w c" d="M443.4 352L488.6 352L488.6 336"/>
+<path class="w" d="M446.4 314L452.4 304"/>
+<text y="305" font-size="11" class="tg" x="454.4">64</text>
+<path class="w b" d="M443.4 309L475.6 309"/>
+<path class="w" d="M446.4 332L452.4 322"/>
+<text y="323" font-size="11" class="tg" x="454.4">64</text>
+<path class="w b" d="M443.4 327L475.6 327"/>
+<path class="s" fill="#dff5e3" d="M475.6 296L501.6 304L501.6 332L475.6 340Z"/>
+<text y="313" font-size="11" x="480.6">0</text>
+<text y="331" font-size="11" x="480.6">1</text>
+<path class="w b" d="M501.6 318L533.8 318"/>
+<path class="w" d="M506.6 323L512.6 313"/>
+<text y="314" font-size="11" class="tg" x="514.6">64</text>
+<path class="s" fill="#ffffff" d="M381.2 441H397.2A18 18 0 0 1 397.2 477H381.2Z"/>
+<path class="s" fill="#ffffff" d="M378.2 444H394.2A18 18 0 0 1 394.2 480H378.2Z"/>
+<path class="s" fill="#ffffff" d="M300.9 448L361.2 448L369.2 456L361.2 464L300.9 464Z"/>
+<text y="460.3" font-size="12" class="tc" x="361.2" text-anchor="end">wr_dead[i]</text>
+<path class="w c" d="M369.2 456L375.2 456"/>
+<path class="s" fill="#ffffff" d="M314.9 466L361.2 466L369.2 474L361.2 482L314.9 482Z"/>
+<text y="478.3" font-size="12" class="tc" x="361.2" text-anchor="end">rollback</text>
+<path class="w c" d="M369.2 474L375.2 474"/>
+<path class="s" fill="#ffffff" d="M375.2 447H391.2A18 18 0 0 1 391.2 483H375.2Z"/>
+<path class="w c" d="M409.2 465L421.2 465"/>
+<path class="s" fill="#ffffff" d="M494.2 432H510.2A18 18 0 0 1 510.2 468H494.2Z"/>
+<path class="s" fill="#ffffff" d="M491.2 435H507.2A18 18 0 0 1 507.2 471H491.2Z"/>
+<path class="s" fill="#ffffff" d="M447.2 439L474.2 439L482.2 447L474.2 455L447.2 455Z"/>
+<text y="451.3" font-size="12" class="tc" x="474.2" text-anchor="end">wr[i]</text>
+<path class="w c" d="M482.2 447L488.2 447"/>
+<circle class="s" cx="484.7" cy="465" r="3.5" fill="#ffffff"/>
+<path class="w c" d="M443.2 465L481.2 465"/>
+<path class="s" fill="#ffffff" d="M488.2 438H504.2A18 18 0 0 1 504.2 474H488.2Z"/>
+<path class="w c" d="M522.2 456L534.2 456"/>
+<path class="w" d="M614.1 323L620.1 313"/>
+<text y="314" font-size="11" class="tg" x="622.1">64</text>
+<path class="w b" d="M556.2 318L643.4 318"/>
+<path class="w c" d="M556.2 352L643.4 352"/>
+<path class="w c" d="M620.2 375L626.2 365"/>
+<text y="366" font-size="11" class="tc" x="628.2">6</text>
+<path class="s" fill="#ffffff" d="M560.2 362L609.2 362L617.2 370L609.2 378L560.2 378Z"/>
+<text y="374.3" font-size="12" class="tc" x="609.2" text-anchor="end">wr_idx[i]</text>
+<path class="w b c" d="M617.2 370L643.4 370"/>
+<text y="392.3" font-size="12" class="tg" x="607.1" text-anchor="end">1</text>
+<path class="w" d="M611.1 388L643.4 388"/>
+<rect class="s" x="643.4" y="267" width="83.4" height="136" fill="#f4f6f8"/>
+<text y="285.3" font-size="12" class="B"><tspan x="661.1" class="z">按项改写</tspan></text>
+<text y="300" font-size="11" class="tg"><tspan x="662.6">64 × 1 </tspan><tspan x="696.5" class="z">位</tspan></text>
+<text y="339" font-size="11" class="tg"><tspan x="649.4" class="z">写口</tspan><tspan x="671.4"> 1</tspan><tspan x="680.5" class="z">，</tspan><tspan x="691.5">i=0..2</tspan></text>
+<text y="322" font-size="11"><tspan x="648.4" class="z">原值</tspan></text>
+<text y="356" font-size="11" x="648.4">WE</text>
+<text y="374" font-size="11" x="648.4">WA</text>
+<text y="392" font-size="11" x="648.4">WD</text>
+<path class="w b" d="M726.7 353L759 353"/>
+<path class="w" d="M731.7 358L737.7 348"/>
+<text y="349" font-size="11" class="tg" x="739.7">64</text>
+<path class="s" fill="#ffffff" d="M684.6 418L703 418L711 426L703 434L684.6 434Z"/>
+<text y="430.3" font-size="12" class="tc" x="703" text-anchor="end">rst</text>
+<path class="w c" d="M711 426L722.2 426"/>
+<path class="s" fill="#ffffff" d="M672.6 436L703 436L711 444L703 452L672.6 452Z"/>
+<text y="448.3" font-size="12" class="tc" x="703" text-anchor="end">flush</text>
+<path class="w c" d="M711 444L722.2 444"/>
+<path class="s" fill="#ffffff" d="M717 417Q731 435 717 453Q739 453 753 435Q739 417 717 417Z"/>
+<path class="w c" d="M753 435L759 435"/>
+<path class="w" d="M796.6 358L802.6 348"/>
+<text y="349" font-size="11" class="tg" x="804.6">64</text>
+<path class="w b" d="M781 353L825.9 353"/>
+<path class="w c" d="M781 371L825.9 371"/>
+<text y="393.3" font-size="12" class="tc" x="795.6" text-anchor="end">clk</text>
+<path class="w c" d="M799.6 389L825.9 389"/>
+<rect class="s" x="825.9" y="340" width="65.1" height="62" fill="#d9e8fb"/>
+<text y="357" font-size="11" x="830.9">D</text>
+<text y="375" font-size="11" x="830.9">RST→0</text>
+<path class="s" fill="none" d="M825.9 383L834.9 389L825.9 395"/>
+<text y="357" font-size="11" x="886" text-anchor="end">Q</text>
+<path class="w b" d="M891 353L953.9 353"/>
+<path class="w" d="M896 358L902 348"/>
+<text y="349" font-size="11" class="tg" x="904">64</text>
+<text y="348.3" font-size="12" x="923.2">valid</text>
+<circle class="s" cx="962.9" cy="353" r="7.5" fill="#fff7d6"/>
+<a href="rob_detailed_p02.svg"><text y="357" font-size="11" class="tl" x="962.9" text-anchor="middle">2</text></a>
+<circle class="s" cx="979.9" cy="353" r="7.5" fill="#fff7d6"/>
+<a href="rob_detailed_p05.svg"><text y="357" font-size="11" class="tl" x="979.9" text-anchor="middle">5</text></a>
+<path class="f" d="M22 495L987.9 495"/>
+<path class="w" d="M22 508L46 508"/>
+<path class="w b" d="M22 515L46 515"/>
+<text y="515" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 511L286.2 511"/>
+<text y="515" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 504L484.2 504L491.2 511L484.2 518L468.2 518Z"/>
+<text y="515" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+<circle class="s" cx="571.2" cy="511" r="7.5" fill="#fff7d6"/>
+<text y="515" font-size="11" class="tl" x="571.2" text-anchor="middle">2</text>
+<text y="515" font-size="11" class="tg"><tspan x="585.2" class="z">离页连接，圆内为页号</tspan></text>
+<rect class="s" x="722.2" y="501" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="719.7" y="503.5" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="717.2" y="506" width="14" height="11" fill="#ffffff"/>
+<text y="515" font-size="11" class="tg"><tspan x="743.2" class="z">叠放：每个下标各一份</tspan></text>
+</svg>

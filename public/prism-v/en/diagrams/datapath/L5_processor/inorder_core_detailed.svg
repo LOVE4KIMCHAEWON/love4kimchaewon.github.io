@@ -1,0 +1,491 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1365" height="1020" viewBox="0 0 1365 1020"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1365" height="1020" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">inorder_core</text>
+<text y="40" font-size="14" x="160.3">Fetch, decode, execute, memory and writeback form the single-issue reference pipeline. Static prediction chooses fall-through.</text>
+<text y="34.7" font-size="13" class="B" x="1342.6" text-anchor="end">Detailed datapath · sheet index</text>
+<a href="inorder_core_overview.svg"><text y="52.3" font-size="12" class="tl" x="997.8">Overview</text></a>
+<a href="../../hardware_design/L5_processor/inorder_core_structure.svg"><text y="52.3" font-size="12" class="tl" x="1061.8">Circuit</text></a>
+<a href="inorder_p3_top_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1109.8">Parent inorder_p3_top</text></a>
+<a href="inorder_top_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1243.2">Parent inorder_top</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with MUL_STAGES=3, MEM_BASE=2147483648, MEM_AW=22</text>
+<path class="w" d="M22 75L1342.6 75"/>
+<rect class="s" x="22" y="91" width="280.4" height="503" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p01.svg"><text y="110.7" font-size="13" class="B" x="162.2" text-anchor="middle">Sheet 1  imem_req, imem_addr, dmem_req</text></a>
+<text y="127" font-size="11" class="tg" x="162.2" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 147L48 147"/>
+<text y="151" font-size="11" x="55">imem_req  1 bit</text>
+<path class="w b" d="M32 165L48 165"/>
+<text y="169" font-size="11" x="55">imem_addr  32 bits</text>
+<path class="w b" d="M32 183L48 183"/>
+<text y="187" font-size="11" x="55">dmem_req  1 bit</text>
+<path class="w b" d="M32 201L48 201"/>
+<text y="205" font-size="11" x="55">dmem_we  1 bit</text>
+<path class="w b" d="M32 219L48 219"/>
+<text y="223" font-size="11" x="55">dmem_addr  32 bits</text>
+<path class="w b" d="M32 237L48 237"/>
+<text y="241" font-size="11" x="55">dmem_wdata  32 bits</text>
+<path class="w b" d="M32 255L48 255"/>
+<text y="259" font-size="11" x="55">dmem_be  4 bits</text>
+<path class="w b" d="M32 273L48 273"/>
+<text y="277" font-size="11" x="55">rvfi_valid  1 bit</text>
+<path class="w b" d="M32 291L48 291"/>
+<text y="295" font-size="11" x="55">rvfi_pc  32 bits</text>
+<path class="w b" d="M32 309L48 309"/>
+<text y="313" font-size="11" x="55">rvfi_instr  32 bits</text>
+<path class="w b" d="M32 327L48 327"/>
+<text y="331" font-size="11" x="55">rvfi_rd_we  1 bit</text>
+<path class="w b" d="M32 345L48 345"/>
+<text y="349" font-size="11" x="55">rvfi_rd  5 bits</text>
+<path class="w b" d="M32 363L48 363"/>
+<text y="367" font-size="11" x="55">rvfi_rd_val  32 bits</text>
+<path class="w b" d="M32 381L48 381"/>
+<text y="385" font-size="11" x="55">rvfi_mem_we  1 bit</text>
+<path class="w b" d="M32 399L48 399"/>
+<text y="403" font-size="11" x="55">rvfi_mem_addr  32 bits</text>
+<path class="w b" d="M32 417L48 417"/>
+<text y="421" font-size="11" x="55">rvfi_mem_data  32 bits</text>
+<path class="w b" d="M32 435L48 435"/>
+<text y="439" font-size="11" x="55">rvfi_mem_be  4 bits</text>
+<path class="w b" d="M32 453L48 453"/>
+<text y="457" font-size="11" x="55">rvfi_trap  1 bit</text>
+<path class="w b" d="M32 471L48 471"/>
+<text y="475" font-size="11" x="55">rvfi_cause  4 bits</text>
+<path class="w b" d="M32 489L48 489"/>
+<text y="493" font-size="11" x="55">ev_load_use  1 bit</text>
+<path class="w b" d="M32 507L48 507"/>
+<text y="511" font-size="11" x="55">ev_redirect  1 bit</text>
+<path class="w b" d="M32 525L48 525"/>
+<text y="529" font-size="11" x="55">ev_if_wait  1 bit</text>
+<path class="w b" d="M32 543L48 543"/>
+<text y="547" font-size="11" x="55">ev_mem_wait  1 bit</text>
+<path class="w b" d="M32 561L48 561"/>
+<text y="565" font-size="11" x="55">ev_ex_wait  1 bit</text>
+<rect class="i" x="32" y="572" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 580l4 2.5l-4 2.5"/>
+<text y="583" font-size="11" x="55">if_id.ifault  1 bit</text>
+<rect class="s" x="328.4" y="91" width="247.9" height="215" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p02.svg"><text y="110.7" font-size="13" class="B" x="452.4" text-anchor="middle">Sheet 2  if_id.instr, if_id.pc, if_id.valid</text></a>
+<text y="127" font-size="11" class="tg" x="452.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="338.4" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="361.4">if_id.instr  32 bits</text>
+<rect class="i" x="338.4" y="158" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 166l4 2.5l-4 2.5"/>
+<text y="169" font-size="11" x="361.4">if_id.pc  32 bits</text>
+<rect class="i" x="338.4" y="176" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 184l4 2.5l-4 2.5"/>
+<text y="187" font-size="11" x="361.4">if_id.valid  1 bit</text>
+<rect class="i" x="338.4" y="194" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 202l4 2.5l-4 2.5"/>
+<text y="205" font-size="11" x="361.4">id_ex.cause  4 bits</text>
+<rect class="i" x="338.4" y="212" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 220l4 2.5l-4 2.5"/>
+<text y="223" font-size="11" x="361.4">id_ex.exc  1 bit</text>
+<rect class="i" x="338.4" y="230" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 238l4 2.5l-4 2.5"/>
+<text y="241" font-size="11" x="361.4">id_ex.rs2v  32 bits</text>
+<rect class="i" x="338.4" y="248" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 256l4 2.5l-4 2.5"/>
+<text y="259" font-size="11" x="361.4">id_ex.rs1v  32 bits</text>
+<rect class="i" x="338.4" y="266" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 274l4 2.5l-4 2.5"/>
+<text y="277" font-size="11" x="361.4">id_ex.d  72 bits</text>
+<rect class="i" x="338.4" y="284" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 292l4 2.5l-4 2.5"/>
+<text y="295" font-size="11" x="361.4">id_ex.instr  32 bits</text>
+<rect class="s" x="602.4" y="91" width="280.5" height="269" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p03.svg"><text y="110.7" font-size="13" class="B" x="742.6" text-anchor="middle">Sheet 3  id_ex.pc, id_ex.valid, ex_mem.tval</text></a>
+<text y="127" font-size="11" class="tg" x="742.6" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="612.4" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="635.4">id_ex.pc  32 bits</text>
+<rect class="i" x="612.4" y="158" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 166l4 2.5l-4 2.5"/>
+<text y="169" font-size="11" x="635.4">id_ex.valid  1 bit</text>
+<rect class="i" x="612.4" y="176" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 184l4 2.5l-4 2.5"/>
+<text y="187" font-size="11" x="635.4">ex_mem.tval  32 bits</text>
+<rect class="i" x="612.4" y="194" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 202l4 2.5l-4 2.5"/>
+<text y="205" font-size="11" x="635.4">ex_mem.cause  4 bits</text>
+<rect class="i" x="612.4" y="212" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 220l4 2.5l-4 2.5"/>
+<text y="223" font-size="11" x="635.4">ex_mem.exc  1 bit</text>
+<rect class="i" x="612.4" y="230" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 238l4 2.5l-4 2.5"/>
+<text y="241" font-size="11" x="635.4">ex_mem.be  4 bits</text>
+<rect class="i" x="612.4" y="248" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 256l4 2.5l-4 2.5"/>
+<text y="259" font-size="11" x="635.4">ex_mem.data  32 bits</text>
+<rect class="i" x="612.4" y="266" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 274l4 2.5l-4 2.5"/>
+<text y="277" font-size="11" x="635.4">ex_mem.result  32 bits</text>
+<rect class="i" x="612.4" y="284" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 292l4 2.5l-4 2.5"/>
+<text y="295" font-size="11" x="635.4">ex_mem.csr_wr  1 bit</text>
+<rect class="i" x="612.4" y="302" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 310l4 2.5l-4 2.5"/>
+<text y="313" font-size="11" x="635.4">ex_mem.is_mret  1 bit</text>
+<rect class="i" x="612.4" y="320" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 328l4 2.5l-4 2.5"/>
+<text y="331" font-size="11" x="635.4">ex_mem.rd_en  1 bit</text>
+<rect class="i" x="612.4" y="338" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M612.4 346l4 2.5l-4 2.5"/>
+<text y="349" font-size="11" x="635.4">ex_mem.rd  5 bits</text>
+<rect class="s" x="908.8" y="91" width="330.3" height="431" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p04.svg"><text y="110.7" font-size="13" class="B" x="1074" text-anchor="middle">Sheet 4  ex_mem.funct3, ex_mem.fu, ex_mem.instr</text></a>
+<text y="127" font-size="11" class="tg" x="1074" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="918.8" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="941.8">ex_mem.funct3  3 bits</text>
+<rect class="i" x="918.8" y="158" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 166l4 2.5l-4 2.5"/>
+<text y="169" font-size="11" x="941.8">ex_mem.fu  3 bits</text>
+<rect class="i" x="918.8" y="176" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 184l4 2.5l-4 2.5"/>
+<text y="187" font-size="11" x="941.8">ex_mem.instr  32 bits</text>
+<rect class="i" x="918.8" y="194" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 202l4 2.5l-4 2.5"/>
+<text y="205" font-size="11" x="941.8">ex_mem.pc  32 bits</text>
+<rect class="i" x="918.8" y="212" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 220l4 2.5l-4 2.5"/>
+<text y="223" font-size="11" x="941.8">ex_mem.valid  1 bit</text>
+<rect class="i" x="918.8" y="230" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 238l4 2.5l-4 2.5"/>
+<text y="241" font-size="11" x="941.8">mem_wb.cause  4 bits</text>
+<rect class="i" x="918.8" y="248" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 256l4 2.5l-4 2.5"/>
+<text y="259" font-size="11" x="941.8">mem_wb.trap  1 bit</text>
+<rect class="i" x="918.8" y="266" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 274l4 2.5l-4 2.5"/>
+<text y="277" font-size="11" x="941.8">mem_wb.mem_be  4 bits</text>
+<rect class="i" x="918.8" y="284" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 292l4 2.5l-4 2.5"/>
+<text y="295" font-size="11" x="941.8">mem_wb.mem_data  32 bits</text>
+<rect class="i" x="918.8" y="302" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 310l4 2.5l-4 2.5"/>
+<text y="313" font-size="11" x="941.8">mem_wb.mem_addr  32 bits</text>
+<rect class="i" x="918.8" y="320" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 328l4 2.5l-4 2.5"/>
+<text y="331" font-size="11" x="941.8">mem_wb.mem_we  1 bit</text>
+<rect class="i" x="918.8" y="338" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 346l4 2.5l-4 2.5"/>
+<text y="349" font-size="11" x="941.8">mem_wb.result  32 bits</text>
+<rect class="i" x="918.8" y="356" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 364l4 2.5l-4 2.5"/>
+<text y="367" font-size="11" x="941.8">mem_wb.rd_en  1 bit</text>
+<rect class="i" x="918.8" y="374" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 382l4 2.5l-4 2.5"/>
+<text y="385" font-size="11" x="941.8">mem_wb.rd  5 bits</text>
+<rect class="i" x="918.8" y="392" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 400l4 2.5l-4 2.5"/>
+<text y="403" font-size="11" x="941.8">mem_wb.instr  32 bits</text>
+<rect class="i" x="918.8" y="410" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 418l4 2.5l-4 2.5"/>
+<text y="421" font-size="11" x="941.8">mem_wb.pc  32 bits</text>
+<rect class="i" x="918.8" y="428" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M918.8 436l4 2.5l-4 2.5"/>
+<text y="439" font-size="11" x="941.8">mem_wb.valid  1 bit</text>
+<path class="w b" d="M918.8 453L934.8 453"/>
+<text y="457" font-size="11" x="941.8">stall_mem  1 bit</text>
+<path class="w b" d="M918.8 471L934.8 471"/>
+<text y="475" font-size="11" x="941.8">stall_ex  1 bit</text>
+<path class="w b" d="M918.8 489L934.8 489"/>
+<text y="493" font-size="11" x="941.8">flush_mem  1 bit</text>
+<path class="w b" d="M918.8 507L934.8 507"/>
+<text y="511" font-size="11" x="941.8">redirect_ex  1 bit</text>
+<rect class="s" x="328.4" y="332" width="230.6" height="233" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p05.svg"><text y="351.7" font-size="13" class="B" x="443.7" text-anchor="middle">Sheet 5  target_mem, target_ex, pc</text></a>
+<text y="368" font-size="11" class="tg" x="443.7" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M338.4 388L354.4 388"/>
+<text y="392" font-size="11" x="361.4">target_mem  32 bits</text>
+<path class="w b" d="M338.4 406L354.4 406"/>
+<text y="410" font-size="11" x="361.4">target_ex  32 bits</text>
+<rect class="i" x="338.4" y="417" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 425l4 2.5l-4 2.5"/>
+<text y="428" font-size="11" x="361.4">pc  32 bits</text>
+<path class="w b" d="M338.4 442L354.4 442"/>
+<text y="446" font-size="11" x="361.4">ifault  1 bit</text>
+<path class="w b" d="M338.4 460L354.4 460"/>
+<text y="464" font-size="11" x="361.4">id_exc  1 bit</text>
+<path class="w b" d="M338.4 478L354.4 478"/>
+<text y="482" font-size="11" x="361.4">id_cause  4 bits</text>
+<path class="w b" d="M338.4 496L354.4 496"/>
+<text y="500" font-size="11" x="361.4">ex_result  32 bits</text>
+<path class="w b" d="M338.4 514L354.4 514"/>
+<text y="518" font-size="11" x="361.4">tgt_base  32 bits</text>
+<path class="w b" d="M338.4 532L354.4 532"/>
+<text y="536" font-size="11" x="361.4">mul_start  1 bit</text>
+<rect class="i" x="338.4" y="543" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 551l4 2.5l-4 2.5"/>
+<text y="554" font-size="11" x="361.4">mul_busy  1 bit</text>
+<rect class="s" x="585" y="386" width="230.6" height="161" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p06.svg"><text y="405.7" font-size="13" class="B" x="700.3" text-anchor="middle">Sheet 6  div_start, ex_live, ex_long</text></a>
+<text y="422" font-size="11" class="tg" x="700.3" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M595 442L611 442"/>
+<text y="446" font-size="11" x="618">div_start  1 bit</text>
+<path class="w b" d="M595 460L611 460"/>
+<text y="464" font-size="11" x="618">ex_live  1 bit</text>
+<path class="w b" d="M595 478L611 478"/>
+<text y="482" font-size="11" x="618">ex_long  1 bit</text>
+<path class="w b" d="M595 496L611 496"/>
+<text y="500" font-size="11" x="618">ex_done  1 bit</text>
+<path class="w b" d="M595 514L611 514"/>
+<text y="518" font-size="11" x="618">ex_exc  1 bit</text>
+<path class="w b" d="M595 532L611 532"/>
+<text y="536" font-size="11" x="618">jump  1 bit</text>
+<rect class="s" x="841.6" y="548" width="243.6" height="125" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p07.svg"><text y="567.7" font-size="13" class="B" x="963.4" text-anchor="middle">Sheet 7  ex_cause, ex_tval, mul_held</text></a>
+<text y="584" font-size="11" class="tg" x="963.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M851.6 604L867.6 604"/>
+<text y="608" font-size="11" x="874.6">ex_cause  4 bits</text>
+<path class="w b" d="M851.6 622L867.6 622"/>
+<text y="626" font-size="11" x="874.6">ex_tval  32 bits</text>
+<rect class="i" x="851.6" y="633" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M851.6 641l4 2.5l-4 2.5"/>
+<text y="644" font-size="11" x="874.6">mul_held  1 bit</text>
+<rect class="i" x="851.6" y="651" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M851.6 659l4 2.5l-4 2.5"/>
+<text y="662" font-size="11" x="874.6">mul_hold  32 bits</text>
+<rect class="s" x="1111.2" y="548" width="227" height="197" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p08.svg"><text y="567.7" font-size="13" class="B" x="1224.7" text-anchor="middle">Sheet 8  mem_access, trap, is_csr</text></a>
+<text y="584" font-size="11" class="tg" x="1224.7" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1121.2 604L1137.2 604"/>
+<text y="608" font-size="11" x="1144.2">mem_access  1 bit</text>
+<path class="w b" d="M1121.2 622L1137.2 622"/>
+<text y="626" font-size="11" x="1144.2">trap  1 bit</text>
+<path class="w b" d="M1121.2 640L1137.2 640"/>
+<text y="644" font-size="11" x="1144.2">is_csr  1 bit</text>
+<path class="w b" d="M1121.2 658L1137.2 658"/>
+<text y="662" font-size="11" x="1144.2">mem_result  32 bits</text>
+<path class="w b" d="M1121.2 676L1137.2 676"/>
+<text y="680" font-size="11" x="1144.2">trap_val  32 bits</text>
+<path class="w b" d="M1121.2 694L1137.2 694"/>
+<text y="698" font-size="11" x="1144.2">trap_cause  4 bits</text>
+<rect class="i" x="1121.2" y="706" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="716" font-size="11" x="1144.2">decoder  u_dec</text>
+<rect class="i" x="1121.2" y="724" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="734" font-size="11" x="1144.2">regfile_mp  u_rf</text>
+<rect class="s" x="585" y="573" width="174.9" height="269" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p09.svg"><text y="592.7" font-size="13" class="B" x="672.5" text-anchor="middle">Sheet 9  u_haz, u_fa, u_fb</text></a>
+<text y="609" font-size="11" class="tg" x="672.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="595" y="623" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="633" font-size="11" x="618">hazard_unit  u_haz</text>
+<rect class="i" x="595" y="641" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="651" font-size="11" x="618">mux_n  u_fa</text>
+<rect class="i" x="595" y="659" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="669" font-size="11" x="618">mux_n  u_fb</text>
+<rect class="i" x="595" y="677" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="687" font-size="11" x="618">mux_n  u_sa</text>
+<rect class="i" x="595" y="695" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="705" font-size="11" x="618">mux_n  u_sb</text>
+<rect class="i" x="595" y="713" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="723" font-size="11" x="618">alu  u_alu</text>
+<rect class="i" x="595" y="731" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="741" font-size="11" x="618">branch_cond  u_br</text>
+<rect class="i" x="595" y="749" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="759" font-size="11" x="618">prefix_adder  u_tgt</text>
+<rect class="i" x="595" y="767" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="777" font-size="11" x="618">store_align  u_sta</text>
+<rect class="i" x="595" y="785" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="795" font-size="11" x="618">mul_unit  u_mul</text>
+<rect class="i" x="595" y="803" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="813" font-size="11" x="618">divider  u_div</text>
+<rect class="i" x="595" y="821" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="831" font-size="11" x="618">load_align  u_lda</text>
+<rect class="s" x="328.4" y="591" width="164.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="inorder_core_detailed_p10.svg"><text y="610.7" font-size="13" class="B" x="410.6" text-anchor="middle">Sheet 10  u_csr</text></a>
+<text y="627" font-size="11" class="tg" x="410.6" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="338.4" y="641" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="651" font-size="11" x="361.4">csr_file  u_csr</text>
+<text y="700.3" font-size="12" class="B" x="22">Ports</text>
+<rect class="" x="22" y="708" width="257.1" height="16" fill="#eceff3"/>
+<text y="720" font-size="11" class="tg" x="28">Direction</text>
+<text y="720" font-size="11" class="tg" x="85.4">Name</text>
+<text y="720" font-size="11" class="tg" x="172.7">Width</text>
+<text y="720" font-size="11" class="tg" x="214.9">Sheets</text>
+<text y="736" font-size="11" x="28">input</text>
+<text y="736" font-size="11" x="85.4">clk</text>
+<text y="736" font-size="11" x="172.7">1</text>
+<text y="736" font-size="11" x="214.9">all registers</text>
+<path class="h" d="M22 740L279.1 740"/>
+<text y="752" font-size="11" x="28">input</text>
+<text y="752" font-size="11" x="85.4">rst</text>
+<text y="752" font-size="11" x="172.7">1</text>
+<text y="752" font-size="11" x="214.9">all registers</text>
+<path class="h" d="M22 756L279.1 756"/>
+<text y="768" font-size="11" x="28">output</text>
+<text y="768" font-size="11" x="85.4">imem_req</text>
+<text y="768" font-size="11" x="172.7">1</text>
+<text y="768" font-size="11" x="214.9">1</text>
+<path class="h" d="M22 772L279.1 772"/>
+<text y="784" font-size="11" x="28">output</text>
+<text y="784" font-size="11" x="85.4">imem_addr</text>
+<text y="784" font-size="11" x="172.7">32</text>
+<text y="784" font-size="11" x="214.9">1</text>
+<path class="h" d="M22 788L279.1 788"/>
+<text y="800" font-size="11" x="28">input</text>
+<text y="800" font-size="11" x="85.4">imem_gnt</text>
+<text y="800" font-size="11" x="172.7">1</text>
+<text y="800" font-size="11" x="214.9">1, 2, 5</text>
+<path class="h" d="M22 804L279.1 804"/>
+<text y="816" font-size="11" x="28">input</text>
+<text y="816" font-size="11" x="85.4">imem_rdata</text>
+<text y="816" font-size="11" x="172.7">32</text>
+<text y="816" font-size="11" x="214.9">2</text>
+<path class="h" d="M22 820L279.1 820"/>
+<text y="832" font-size="11" x="28">output</text>
+<text y="832" font-size="11" x="85.4">dmem_req</text>
+<text y="832" font-size="11" x="172.7">1</text>
+<text y="832" font-size="11" x="214.9">1</text>
+<path class="h" d="M22 836L279.1 836"/>
+<text y="848" font-size="11" x="28">output</text>
+<text y="848" font-size="11" x="85.4">dmem_we</text>
+<text y="848" font-size="11" x="172.7">1</text>
+<text y="848" font-size="11" x="214.9">1, 4</text>
+<path class="h" d="M22 852L279.1 852"/>
+<text y="864" font-size="11" x="28">output</text>
+<text y="864" font-size="11" x="85.4">dmem_addr</text>
+<text y="864" font-size="11" x="172.7">32</text>
+<text y="864" font-size="11" x="214.9">1, 4</text>
+<path class="h" d="M22 868L279.1 868"/>
+<text y="880" font-size="11" x="28">output</text>
+<text y="880" font-size="11" x="85.4">dmem_wdata</text>
+<text y="880" font-size="11" x="172.7">32</text>
+<text y="880" font-size="11" x="214.9">1, 4</text>
+<path class="h" d="M22 884L279.1 884"/>
+<text y="896" font-size="11" x="28">output</text>
+<text y="896" font-size="11" x="85.4">dmem_be</text>
+<text y="896" font-size="11" x="172.7">4</text>
+<text y="896" font-size="11" x="214.9">1, 4</text>
+<path class="h" d="M22 900L279.1 900"/>
+<text y="912" font-size="11" x="28">input</text>
+<text y="912" font-size="11" x="85.4">dmem_gnt</text>
+<text y="912" font-size="11" x="172.7">1</text>
+<text y="912" font-size="11" x="214.9">4</text>
+<path class="h" d="M22 916L279.1 916"/>
+<text y="928" font-size="11" x="28">input</text>
+<text y="928" font-size="11" x="85.4">dmem_rdata</text>
+<text y="928" font-size="11" x="172.7">32</text>
+<text y="928" font-size="11" x="214.9">9</text>
+<path class="h" d="M22 932L279.1 932"/>
+<text y="944" font-size="11" x="28">output</text>
+<text y="944" font-size="11" x="85.4">rvfi_valid</text>
+<text y="944" font-size="11" x="172.7">1</text>
+<text y="944" font-size="11" x="214.9">1</text>
+<path class="h" d="M22 948L279.1 948"/>
+<text y="960" font-size="11" x="28">output</text>
+<text y="960" font-size="11" x="85.4">rvfi_pc</text>
+<text y="960" font-size="11" x="172.7">32</text>
+<text y="960" font-size="11" x="214.9">1</text>
+<path class="h" d="M22 964L279.1 964"/>
+<rect class="" x="291.1" y="708" width="257.1" height="16" fill="#eceff3"/>
+<text y="720" font-size="11" class="tg" x="297.1">Direction</text>
+<text y="720" font-size="11" class="tg" x="354.5">Name</text>
+<text y="720" font-size="11" class="tg" x="441.8">Width</text>
+<text y="720" font-size="11" class="tg" x="483.9">Sheets</text>
+<text y="736" font-size="11" x="297.1">output</text>
+<text y="736" font-size="11" x="354.5">rvfi_instr</text>
+<text y="736" font-size="11" x="441.8">32</text>
+<text y="736" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 740L548.2 740"/>
+<text y="752" font-size="11" x="297.1">output</text>
+<text y="752" font-size="11" x="354.5">rvfi_rd_we</text>
+<text y="752" font-size="11" x="441.8">1</text>
+<text y="752" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 756L548.2 756"/>
+<text y="768" font-size="11" x="297.1">output</text>
+<text y="768" font-size="11" x="354.5">rvfi_rd</text>
+<text y="768" font-size="11" x="441.8">5</text>
+<text y="768" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 772L548.2 772"/>
+<text y="784" font-size="11" x="297.1">output</text>
+<text y="784" font-size="11" x="354.5">rvfi_rd_val</text>
+<text y="784" font-size="11" x="441.8">32</text>
+<text y="784" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 788L548.2 788"/>
+<text y="800" font-size="11" x="297.1">output</text>
+<text y="800" font-size="11" x="354.5">rvfi_mem_we</text>
+<text y="800" font-size="11" x="441.8">1</text>
+<text y="800" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 804L548.2 804"/>
+<text y="816" font-size="11" x="297.1">output</text>
+<text y="816" font-size="11" x="354.5">rvfi_mem_addr</text>
+<text y="816" font-size="11" x="441.8">32</text>
+<text y="816" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 820L548.2 820"/>
+<text y="832" font-size="11" x="297.1">output</text>
+<text y="832" font-size="11" x="354.5">rvfi_mem_data</text>
+<text y="832" font-size="11" x="441.8">32</text>
+<text y="832" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 836L548.2 836"/>
+<text y="848" font-size="11" x="297.1">output</text>
+<text y="848" font-size="11" x="354.5">rvfi_mem_be</text>
+<text y="848" font-size="11" x="441.8">4</text>
+<text y="848" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 852L548.2 852"/>
+<text y="864" font-size="11" x="297.1">output</text>
+<text y="864" font-size="11" x="354.5">rvfi_trap</text>
+<text y="864" font-size="11" x="441.8">1</text>
+<text y="864" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 868L548.2 868"/>
+<text y="880" font-size="11" x="297.1">output</text>
+<text y="880" font-size="11" x="354.5">rvfi_cause</text>
+<text y="880" font-size="11" x="441.8">4</text>
+<text y="880" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 884L548.2 884"/>
+<text y="896" font-size="11" x="297.1">output</text>
+<text y="896" font-size="11" x="354.5">ev_load_use</text>
+<text y="896" font-size="11" x="441.8">1</text>
+<text y="896" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 900L548.2 900"/>
+<text y="912" font-size="11" x="297.1">output</text>
+<text y="912" font-size="11" x="354.5">ev_redirect</text>
+<text y="912" font-size="11" x="441.8">1</text>
+<text y="912" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 916L548.2 916"/>
+<text y="928" font-size="11" x="297.1">output</text>
+<text y="928" font-size="11" x="354.5">ev_if_wait</text>
+<text y="928" font-size="11" x="441.8">1</text>
+<text y="928" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 932L548.2 932"/>
+<text y="944" font-size="11" x="297.1">output</text>
+<text y="944" font-size="11" x="354.5">ev_mem_wait</text>
+<text y="944" font-size="11" x="441.8">1</text>
+<text y="944" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 948L548.2 948"/>
+<text y="960" font-size="11" x="297.1">output</text>
+<text y="960" font-size="11" x="354.5">ev_ex_wait</text>
+<text y="960" font-size="11" x="441.8">1</text>
+<text y="960" font-size="11" x="483.9">1</text>
+<path class="h" d="M291.1 964L548.2 964"/>
+<text y="783.3" font-size="12" class="B" x="785.9">inorder_core: fields of one entry of if_id, id_ex, ex_mem, mem_wb, 66 bits in total</text>
+<rect class="" x="785.9" y="791" width="159.9" height="16" fill="#eceff3"/>
+<text y="803" font-size="11" class="tg" x="791.9">Bits</text>
+<text y="803" font-size="11" class="tg" x="833.5">Field</text>
+<text y="803" font-size="11" class="tg" x="871.3">Width</text>
+<text y="803" font-size="11" class="tg" x="913.4">Type</text>
+<text y="819" font-size="11" x="791.9">65</text>
+<text y="819" font-size="11" x="833.5">valid</text>
+<text y="819" font-size="11" x="871.3">1</text>
+<path class="h" d="M785.9 823L945.9 823"/>
+<text y="835" font-size="11" x="791.9">64:33</text>
+<text y="835" font-size="11" x="833.5">pc</text>
+<text y="835" font-size="11" x="871.3">32</text>
+<path class="h" d="M785.9 839L945.9 839"/>
+<text y="851" font-size="11" x="791.9">32:1</text>
+<text y="851" font-size="11" x="833.5">instr</text>
+<text y="851" font-size="11" x="871.3">32</text>
+<path class="h" d="M785.9 855L945.9 855"/>
+<text y="867" font-size="11" x="791.9">0</text>
+<text y="867" font-size="11" x="833.5">ifault</text>
+<text y="867" font-size="11" x="871.3">1</text>
+<path class="h" d="M785.9 871L945.9 871"/>
+<path class="f" d="M22 978L1342.6 978"/>
+<path class="w" d="M22 991L46 991"/>
+<path class="w b" d="M22 998L46 998"/>
+<text y="998" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+</svg>

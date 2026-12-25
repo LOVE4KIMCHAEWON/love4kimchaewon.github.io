@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2386" height="661" viewBox="0 0 2386 661"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2386" height="661" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">int_cluster</text>
+<text y="40" font-size="14" x="139.1">N issue queues and execution ports share branch, multiply and divide resources. N result buses arbitrate completion and wakeup.</text>
+<text y="34.7" font-size="13" class="B" x="2364.4" text-anchor="end">Overview datapath</text>
+<a href="int_cluster_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2119.7">Detailed datapath</text></a>
+<a href="../../hardware_design/L4_subsystems/int_cluster_structure.svg"><text y="52.3" font-size="12" class="tl" x="2227.7">Circuit</text></a>
+<a href="../L5_processor/ooo_core_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2275.7">Parent ooo_core</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn at the actual configuration: N=3, MEMP=2, MUL_STAGES=3</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L2364.4 109"/>
+<path class="w u" d="M299.1 199L394.1 199"/>
+<path class="w u" d="M299.1 217L327.1 217L327.1 293L865.1 293"/>
+<path class="w u" d="M779.1 226L846.1 226L846.1 311L865.1 311"/>
+<path class="w u" d="M836.1 419L846.1 419L846.1 329L865.1 329"/>
+<path class="w u" d="M836.1 567L855.1 567L855.1 347L865.1 347"/>
+<path class="w u" d="M299.1 235L318.1 235L318.1 441L1484.8 441"/>
+<path class="w u" d="M836.1 585L1465.8 585L1465.8 459L1484.8 459"/>
+<path class="w u" d="M1455.8 359L1474.8 359L1474.8 477L1484.8 477"/>
+<path class="w u" d="M299.1 253L309.1 253L309.1 607L1988.4 607L1988.4 462L2000.4 462"/>
+<path class="w u" d="M1978.4 480L2000.4 480"/>
+<path class="s" fill="#ffffff" d="M115.7 182L185.1 182L193.1 190L185.1 198L115.7 198Z"/>
+<text y="194.3" font-size="12" x="185.1" text-anchor="end">flush, fail +1</text>
+<path class="w u" d="M193.1 190L199.1 190"/>
+<text y="212.3" font-size="12" x="189.1" text-anchor="end">g_port[p].u_iq: sel_v, sel_op +1</text>
+<path class="w u" d="M193.1 208L199.1 208"/>
+<text y="230.3" font-size="12" x="189.1" text-anchor="end">g_port[p].u_slot: s2</text>
+<path class="w u" d="M193.1 226L199.1 226"/>
+<text y="248.3" font-size="12" x="189.1" text-anchor="end">cdb[p], ex_b_ent: cdb</text>
+<path class="w u" d="M193.1 244L199.1 244"/>
+<text y="266.3" font-size="12" class="tc" x="189.1" text-anchor="end">u_bru: res</text>
+<path class="w u c" d="M193.1 262L199.1 262"/>
+<rect class="s" x="199.1" y="134" width="94" height="141" rx="4" fill="#fed7aa"/>
+<a href="../L3_microarchitecture_units/exec_port_detailed.svg"><text y="153.7" font-size="13" class="B" x="246.1" text-anchor="middle">exec_port</text></a>
+<text y="170" font-size="11" class="tg" x="246.1" text-anchor="middle">g_port[p].u_ex</text>
+<path class="w u" d="M293.1 199L299.1 199"/>
+<path class="w u" d="M293.1 217L299.1 217"/>
+<path class="w u" d="M293.1 235L299.1 235"/>
+<path class="w u" d="M293.1 253L299.1 253"/>
+<path class="s" fill="#ffffff" d="M532.8 173L585.2 173L593.2 181L585.2 189L532.8 189Z"/>
+<text y="185.3" font-size="12" x="585.2" text-anchor="end">flush, fail</text>
+<path class="w u" d="M593.2 181L599.2 181"/>
+<path class="w u" d="M394.1 199L599.2 199"/>
+<text y="221.3" font-size="12" x="589.2" text-anchor="end">g_port[p].u_iq: sel_v, sel_cls</text>
+<path class="w u" d="M593.2 217L599.2 217"/>
+<text y="239.3" font-size="12" x="589.2" text-anchor="end">g_port[p].u_slot: s2</text>
+<path class="w u" d="M593.2 235L599.2 235"/>
+<text y="257.3" font-size="12" x="589.2" text-anchor="end">ld_slot_ok[k], rf_ra[2*p] +28: md_slot</text>
+<path class="w u" d="M593.2 253L599.2 253"/>
+<text y="275.3" font-size="12" class="tc" x="589.2" text-anchor="end">u_bru: res</text>
+<path class="w u c" d="M593.2 271L599.2 271"/>
+<rect class="s" x="599.2" y="125" width="173.9" height="159" rx="4" fill="#fed7aa"/>
+<a href="../L3_microarchitecture_units/muldiv_unit_detailed.svg"><text y="144.7" font-size="13" class="B" x="686.1" text-anchor="middle">muldiv_unit</text></a>
+<text y="161" font-size="11" class="tg" x="686.1" text-anchor="middle">u_md</text>
+<text y="203" font-size="11" x="604.2">ex_v, ex_op +2</text>
+<path class="w u" d="M773.1 226L779.1 226"/>
+<path class="s" fill="#ffffff" d="M465.5 363L548.2 363L556.2 371L548.2 379L465.5 379Z"/>
+<text y="375.3" font-size="12" x="548.2" text-anchor="end">flush, iq_wr +5</text>
+<path class="w u" d="M556.2 371L562.2 371"/>
+<text y="393.3" font-size="12" x="552.2" text-anchor="end">ld_slot_ok[k], rf_ra[2*p] +28: wake, allow</text>
+<path class="w u" d="M556.2 389L562.2 389"/>
+<text y="411.3" font-size="12" class="tc" x="552.2" text-anchor="end">u_bru: res</text>
+<path class="w u c" d="M556.2 407L562.2 407"/>
+<rect class="s" x="562.2" y="303" width="94.8" height="129" rx="4" fill="#fef3c7"/>
+<a href="../L3_microarchitecture_units/issue_queue_detailed.svg"><text y="322.7" font-size="13" class="B" x="609.6" text-anchor="middle">issue_queue</text></a>
+<text y="339" font-size="11" class="tg" x="609.6" text-anchor="middle">g_port[p].u_iq</text>
+<path class="w u" d="M657 359L663 359"/>
+<path class="s" fill="#ffffff" d="M663 351L777.7 351L785.7 359L777.7 367L663 367Z"/>
+<text y="363.3" font-size="12" x="668">iq_room1, iq_room2</text>
+<path class="w u" d="M657 383L836.1 383"/>
+<text y="378.3" font-size="12" x="663">g_port[p].u_iq: sel_v, sel_op +1</text>
+<path class="w u" d="M657 401L820.4 401"/>
+<text y="396.3" font-size="12" x="663">g_port[p].u_iq: sel_v, sel_cls</text>
+<path class="w u" d="M657 419L836.1 419"/>
+<path class="s" fill="#ffffff" d="M561.6 520L614 520L622 528L614 536L561.6 536Z"/>
+<text y="532.3" font-size="12" x="614" text-anchor="end">flush, fail</text>
+<path class="w u" d="M622 528L628 528"/>
+<text y="550.3" font-size="12" x="618" text-anchor="end">ld_slot_ok[k], rf_ra[2*p] +28: win</text>
+<path class="w u" d="M622 546L628 546"/>
+<text y="568.3" font-size="12" class="tc" x="618" text-anchor="end">u_bru: res</text>
+<path class="w u c" d="M622 564L628 564"/>
+<rect class="s" x="628" y="451" width="94" height="147" rx="4" fill="#fef3c7"/>
+<a href="../L3_microarchitecture_units/slot_pipe_detailed.svg"><text y="470.7" font-size="13" class="B" x="675" text-anchor="middle">slot_pipe</text></a>
+<text y="487" font-size="11" class="tg" x="675" text-anchor="middle">g_port[p].u_slot</text>
+<path class="w u" d="M722 507L728 507"/>
+<path class="s" fill="#ffffff" d="M728 499L748.7 499L756.7 507L748.7 515L728 515Z"/>
+<text y="511.3" font-size="12" x="733">s2</text>
+<path class="w u" d="M722 531L836.1 531"/>
+<text y="526.3" font-size="12" x="728">g_port[p].u_slot: s2</text>
+<path class="w u" d="M722 549L836.1 549"/>
+<text y="544.3" font-size="12" x="728">g_port[p].u_slot: s2</text>
+<path class="w u" d="M722 567L836.1 567"/>
+<path class="w u" d="M722 585L836.1 585"/>
+<path class="s" fill="#ffffff" d="M893.1 267L1005.8 267L1013.8 275L1005.8 283L893.1 283Z"/>
+<text y="279.3" font-size="12" x="1005.8" text-anchor="end">ld_win, csr_rdata +3</text>
+<path class="w u" d="M1013.8 275L1019.8 275"/>
+<path class="w u" d="M865.1 293L1019.8 293"/>
+<path class="w u" d="M865.1 311L1019.8 311"/>
+<path class="w u" d="M865.1 329L1019.8 329"/>
+<path class="w u" d="M865.1 347L1019.8 347"/>
+<text y="369.3" font-size="12" x="1009.8" text-anchor="end">cdb[p], ex_b_ent: ex_b_ent</text>
+<path class="w u" d="M1013.8 365L1019.8 365"/>
+<rect class="s" x="1019.8" y="219" width="208.9" height="159" rx="4" fill="#fef3c7"/>
+<text y="238.7" font-size="13" class="B" x="1124.3" text-anchor="middle">Wiring and combinational logic</text>
+<text y="255" font-size="11" class="tg" x="1124.3" text-anchor="middle">ld_slot_ok[k], rf_ra[2*p] +28</text>
+<text y="297" font-size="11" x="1024.8">rr_op, ex_op +3</text>
+<text y="315" font-size="11" x="1024.8">mul_next, div_hold +7</text>
+<text y="333" font-size="11" x="1024.8">sel_v, sel_cls +2</text>
+<text y="351" font-size="11" x="1024.8">s2</text>
+<path class="w u" d="M1228.7 281L1234.7 281"/>
+<path class="s" fill="#ffffff" d="M1234.7 273L1345.1 273L1353.1 281L1345.1 289L1234.7 289Z"/>
+<text y="285.3" font-size="12" x="1239.7">ld_slot_ok, rf_ra +8</text>
+<path class="w u" d="M1228.7 305L1435.8 305"/>
+<text y="300.3" font-size="12" x="1234.7">ld_slot_ok[k], rf_ra[2*p] +28: md_slot</text>
+<path class="w u" d="M1228.7 323L1455.8 323"/>
+<text y="318.3" font-size="12" x="1234.7">ld_slot_ok[k], rf_ra[2*p] +28: wake, allow</text>
+<path class="w u" d="M1228.7 341L1411.8 341"/>
+<text y="336.3" font-size="12" x="1234.7">ld_slot_ok[k], rf_ra[2*p] +28: win</text>
+<path class="w u" d="M1228.7 359L1455.8 359"/>
+<path class="s" fill="#ffffff" d="M1488.8 415L1596.2 415L1604.2 423L1596.2 431L1488.8 431Z"/>
+<text y="427.3" font-size="12" x="1596.2" text-anchor="end">flush, csr_illegal +1</text>
+<path class="w u" d="M1604.2 423L1610.2 423"/>
+<path class="w u" d="M1484.8 441L1610.2 441"/>
+<path class="w u" d="M1484.8 459L1610.2 459"/>
+<path class="w u" d="M1484.8 477L1610.2 477"/>
+<rect class="s" x="1610.2" y="364" width="211.5" height="129" rx="4" fill="#f1f5f9"/>
+<text y="383.7" font-size="13" class="B" x="1715.9" text-anchor="middle">State storage</text>
+<text y="400" font-size="11" class="tg" x="1715.9" text-anchor="middle">cdb[p], ex_b_ent</text>
+<text y="445" font-size="11" x="1615.2">ex_op</text>
+<text y="463" font-size="11" x="1615.2">s2s, s2</text>
+<text y="481" font-size="11" x="1615.2">g_port[*].ok, g_port[*].y</text>
+<path class="w u" d="M1821.7 420L1827.7 420"/>
+<path class="s" fill="#ffffff" d="M1827.7 412L1855 412L1863 420L1855 428L1827.7 428Z"/>
+<text y="424.3" font-size="12" x="1832.7">cdb</text>
+<path class="w u" d="M1821.7 444L1948.4 444"/>
+<text y="439.3" font-size="12" x="1827.7">cdb[p], ex_b_ent: cdb</text>
+<path class="w u" d="M1821.7 462L1978.4 462"/>
+<text y="457.3" font-size="12" x="1827.7">cdb[p], ex_b_ent: ex_b_ent</text>
+<path class="w u" d="M1821.7 480L1978.4 480"/>
+<path class="s" fill="#ffffff" d="M2004.4 436L2068.1 436L2076.1 444L2068.1 452L2004.4 452Z"/>
+<text y="448.3" font-size="12" x="2068.1" text-anchor="end">flush, head</text>
+<path class="w u" d="M2076.1 444L2082.1 444"/>
+<path class="w u" d="M2000.4 462L2082.1 462"/>
+<path class="w u" d="M2000.4 480L2082.1 480"/>
+<rect class="s" x="2082.1" y="367" width="173.9" height="147" rx="4" fill="#fed7aa"/>
+<a href="../L3_microarchitecture_units/branch_unit_detailed.svg"><text y="386.7" font-size="13" class="B" x="2169.1" text-anchor="middle">branch_unit</text></a>
+<text y="403" font-size="11" class="tg" x="2169.1" text-anchor="middle">u_bru</text>
+<text y="466" font-size="11" x="2087.1">ex_v, ex_op +2</text>
+<text y="484" font-size="11" x="2087.1">ex_b_ent</text>
+<path class="w u" d="M2256.1 423L2262.1 423"/>
+<path class="s" fill="#ffffff" d="M2262.1 415L2352.4 415L2360.4 423L2352.4 431L2262.1 431Z"/>
+<text y="427.3" font-size="12" x="2267.1">res, rd_valid +4</text>
+<path class="w u c" d="M2256.1 447L2322.1 447"/>
+<text y="442.3" font-size="12" class="tc" x="2262.1">u_bru: res</text>
+<path class="w u c" d="M2256.1 465L2322.1 465"/>
+<text y="460.3" font-size="12" class="tc" x="2262.1">u_bru: res</text>
+<path class="w u c" d="M2256.1 483L2322.1 483"/>
+<text y="478.3" font-size="12" class="tc" x="2262.1">u_bru: res</text>
+<path class="w u c" d="M2256.1 501L2322.1 501"/>
+<text y="496.3" font-size="12" class="tc" x="2262.1">u_bru: res</text>
+<path class="f" d="M22 619L2364.4 619"/>
+<path class="w" d="M22 632L46 632"/>
+<path class="w b" d="M22 639L46 639"/>
+<text y="639" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 635L313.8 635"/>
+<text y="639" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 628L526.6 628L533.6 635L526.6 642L510.6 642Z"/>
+<text y="639" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

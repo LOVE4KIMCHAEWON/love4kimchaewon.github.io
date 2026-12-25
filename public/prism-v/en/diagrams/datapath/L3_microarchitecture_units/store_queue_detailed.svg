@@ -1,0 +1,871 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2532" height="2096" viewBox="0 0 2532 2096"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2532" height="2096" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">store_queue</text>
+<text y="40" font-size="14" x="156.9">Reservations follow program order. Address and data may arrive separately, but only committed entries may drain to the data cache.</text>
+<text y="34.7" font-size="13" class="B" x="2509.7" text-anchor="end">Detailed datapath · sheet index</text>
+<a href="store_queue_overview.svg"><text y="52.3" font-size="12" class="tl" x="2343.7">Overview</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/store_queue_structure.svg"><text y="52.3" font-size="12" class="tl" x="2407.7">Circuit</text></a>
+<a href="../L4_subsystems/lsu_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2455.7">Parent lsu</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with CW=2 at the actual configuration: N=3, SQ_SZ=16, MEMP=2, DC_BANKS=2</text>
+<path class="w" d="M22 75L2509.7 75"/>
+<rect class="s" x="22" y="91" width="280.4" height="269" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p01.svg"><text y="110.7" font-size="13" class="B" x="162.2" text-anchor="middle">Sheet 1  Circular pointers and commit (1/2)</text></a>
+<text y="127" font-size="11" class="tg" x="162.2" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 147L48 147"/>
+<text y="151" font-size="11" x="55">tail  5 bits</text>
+<path class="w b" d="M32 165L48 165"/>
+<text y="169" font-size="11" x="55">free_cnt  5 bits</text>
+<path class="w b" d="M32 183L48 183"/>
+<text y="187" font-size="11" x="55">empty  1 bit</text>
+<path class="w b" d="M32 201L48 201"/>
+<text y="205" font-size="11" x="55">head  4 bits</text>
+<rect class="i" x="32" y="212" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 220l4 2.5l-4 2.5"/>
+<text y="223" font-size="11" x="55">hp  5 bits</text>
+<rect class="i" x="32" y="230" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 238l4 2.5l-4 2.5"/>
+<text y="241" font-size="11" x="55">tp  5 bits</text>
+<rect class="i" x="32" y="248" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 256l4 2.5l-4 2.5"/>
+<text y="259" font-size="11" x="55">cp  5 bits</text>
+<path class="w b" d="M32 273L48 273"/>
+<text y="277" font-size="11" x="55">cp_n  5 bits</text>
+<path class="w b" d="M32 291L48 291"/>
+<text y="295" font-size="11" x="55">want  5 bits</text>
+<path class="w b" d="M32 309L48 309"/>
+<text y="313" font-size="11" x="55">span  5 bits</text>
+<rect class="i" x="32" y="320" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 328l4 2.5l-4 2.5"/>
+<text y="331" font-size="11" x="55">room_q  5 bits</text>
+<path class="w b" d="M32 345L48 345"/>
+<text y="349" font-size="11" x="55">pop  1 bit</text>
+<rect class="s" x="328.4" y="91" width="280.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p02.svg"><text y="110.7" font-size="13" class="B" x="468.6" text-anchor="middle">Sheet 2  Circular pointers and commit (2/2)</text></a>
+<text y="127" font-size="11" class="tg" x="468.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M338.4 147L354.4 147"/>
+<text y="151" font-size="11" x="361.4">back  1 bit</text>
+<rect class="s" x="634.8" y="91" width="326.6" height="107" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p03.svg"><text y="110.7" font-size="13" class="B" x="798.1" text-anchor="middle">Sheet 3  Occupied, dead and committed bits (1/19)</text></a>
+<text y="127" font-size="11" class="tg" x="798.1" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M644.8 147L660.8 147"/>
+<text y="151" font-size="11" x="667.8">live  16 bits</text>
+<path class="w b" d="M644.8 165L660.8 165"/>
+<text y="169" font-size="11" x="667.8">gone  16 bits</text>
+<rect class="i" x="644.8" y="176" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M644.8 184l4 2.5l-4 2.5"/>
+<text y="187" font-size="11" x="667.8">bmask  16×8 bits</text>
+<rect class="s" x="987.5" y="91" width="326.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p04.svg"><text y="110.7" font-size="13" class="B" x="1150.8" text-anchor="middle">Sheet 4  Occupied, dead and committed bits (2/19)</text></a>
+<text y="127" font-size="11" class="tg" x="1150.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="997.5" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M997.5 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="1020.5">bmask  16×8 bits</text>
+<rect class="s" x="1340.1" y="91" width="326.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p05.svg"><text y="110.7" font-size="13" class="B" x="1503.4" text-anchor="middle">Sheet 5  Occupied, dead and committed bits (3/19)</text></a>
+<text y="127" font-size="11" class="tg" x="1503.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1350.1" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1350.1 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="1373.1">bmask  16×8 bits</text>
+<rect class="s" x="1692.8" y="91" width="326.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p06.svg"><text y="110.7" font-size="13" class="B" x="1856.1" text-anchor="middle">Sheet 6  Occupied, dead and committed bits (4/19)</text></a>
+<text y="127" font-size="11" class="tg" x="1856.1" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1702.8" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1702.8 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="1725.8">bmask  16×8 bits</text>
+<rect class="s" x="2045.4" y="91" width="326.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p07.svg"><text y="110.7" font-size="13" class="B" x="2208.7" text-anchor="middle">Sheet 7  Occupied, dead and committed bits (5/19)</text></a>
+<text y="127" font-size="11" class="tg" x="2208.7" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2055.4" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2055.4 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="2078.4">bmask  16×8 bits</text>
+<rect class="s" x="987.5" y="188" width="326.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p08.svg"><text y="207.7" font-size="13" class="B" x="1150.8" text-anchor="middle">Sheet 8  Occupied, dead and committed bits (6/19)</text></a>
+<text y="224" font-size="11" class="tg" x="1150.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="997.5" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M997.5 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11" x="1020.5">bmask  16×8 bits</text>
+<rect class="s" x="1340.1" y="188" width="326.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p09.svg"><text y="207.7" font-size="13" class="B" x="1503.4" text-anchor="middle">Sheet 9  Occupied, dead and committed bits (7/19)</text></a>
+<text y="224" font-size="11" class="tg" x="1503.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1350.1" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1350.1 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11" x="1373.1">bmask  16×8 bits</text>
+<rect class="s" x="1692.8" y="188" width="333.9" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p10.svg"><text y="207.7" font-size="13" class="B" x="1859.7" text-anchor="middle">Sheet 10  Occupied, dead and committed bits (8/19)</text></a>
+<text y="224" font-size="11" class="tg" x="1859.7" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1702.8" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1702.8 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11" x="1725.8">bmask  16×8 bits</text>
+<rect class="s" x="2052.6" y="188" width="333.9" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p11.svg"><text y="207.7" font-size="13" class="B" x="2219.6" text-anchor="middle">Sheet 11  Occupied, dead and committed bits (9/19)</text></a>
+<text y="224" font-size="11" class="tg" x="2219.6" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2062.6" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2062.6 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11" x="2085.6">bmask  16×8 bits</text>
+<rect class="s" x="328.4" y="224" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p12.svg"><text y="243.7" font-size="13" class="B" x="499" text-anchor="middle">Sheet 12  Occupied, dead and committed bits (10/19)</text></a>
+<text y="260" font-size="11" class="tg" x="499" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="338.4" y="273" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 281l4 2.5l-4 2.5"/>
+<text y="284" font-size="11" x="361.4">bmask  16×8 bits</text>
+<rect class="s" x="695.5" y="285" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p13.svg"><text y="304.7" font-size="13" class="B" x="866.1" text-anchor="middle">Sheet 13  Occupied, dead and committed bits (11/19)</text></a>
+<text y="321" font-size="11" class="tg" x="866.1" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="705.5" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M705.5 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11" x="728.5">bmask  16×8 bits</text>
+<rect class="s" x="1062.6" y="285" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p14.svg"><text y="304.7" font-size="13" class="B" x="1233.2" text-anchor="middle">Sheet 14  Occupied, dead and committed bits (12/19)</text></a>
+<text y="321" font-size="11" class="tg" x="1233.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1072.6" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1072.6 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11" x="1095.6">bmask  16×8 bits</text>
+<rect class="s" x="1429.7" y="285" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p15.svg"><text y="304.7" font-size="13" class="B" x="1600.3" text-anchor="middle">Sheet 15  Occupied, dead and committed bits (13/19)</text></a>
+<text y="321" font-size="11" class="tg" x="1600.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1439.7" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1439.7 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11" x="1462.7">bmask  16×8 bits</text>
+<rect class="s" x="1796.8" y="285" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p16.svg"><text y="304.7" font-size="13" class="B" x="1967.4" text-anchor="middle">Sheet 16  Occupied, dead and committed bits (14/19)</text></a>
+<text y="321" font-size="11" class="tg" x="1967.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1806.8" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1806.8 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11" x="1829.8">bmask  16×8 bits</text>
+<rect class="s" x="2163.9" y="285" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p17.svg"><text y="304.7" font-size="13" class="B" x="2334.5" text-anchor="middle">Sheet 17  Occupied, dead and committed bits (15/19)</text></a>
+<text y="321" font-size="11" class="tg" x="2334.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2173.9" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2173.9 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11" x="2196.9">bmask  16×8 bits</text>
+<rect class="s" x="328.4" y="321" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p18.svg"><text y="340.7" font-size="13" class="B" x="499" text-anchor="middle">Sheet 18  Occupied, dead and committed bits (16/19)</text></a>
+<text y="357" font-size="11" class="tg" x="499" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="338.4" y="370" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M338.4 378l4 2.5l-4 2.5"/>
+<text y="381" font-size="11" x="361.4">bmask  16×8 bits</text>
+<rect class="s" x="695.5" y="382" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p19.svg"><text y="401.7" font-size="13" class="B" x="866.1" text-anchor="middle">Sheet 19  Occupied, dead and committed bits (17/19)</text></a>
+<text y="418" font-size="11" class="tg" x="866.1" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="705.5" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M705.5 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11" x="728.5">valid  16 bits</text>
+<rect class="s" x="1062.6" y="382" width="341.1" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p20.svg"><text y="401.7" font-size="13" class="B" x="1233.2" text-anchor="middle">Sheet 20  Occupied, dead and committed bits (18/19)</text></a>
+<text y="418" font-size="11" class="tg" x="1233.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1072.6" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1072.6 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11" x="1095.6">dead  16 bits</text>
+<rect class="s" x="1429.7" y="382" width="341.1" height="125" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p21.svg"><text y="401.7" font-size="13" class="B" x="1600.3" text-anchor="middle">Sheet 21  Occupied, dead and committed bits (19/19)</text></a>
+<text y="418" font-size="11" class="tg" x="1600.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1439.7" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1439.7 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11" x="1462.7">cmt  16 bits</text>
+<path class="w b" d="M1439.7 456L1455.7 456"/>
+<text y="460" font-size="11" x="1462.7">hitk  16 bits</text>
+<path class="w b" d="M1439.7 474L1455.7 474"/>
+<text y="478" font-size="11" x="1462.7">stay  16 bits</text>
+<path class="w b" d="M1439.7 492L1455.7 492"/>
+<text y="496" font-size="11" x="1462.7">g_ent[*].rank  16×4 bits</text>
+<rect class="s" x="1796.8" y="382" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p22.svg"><text y="401.7" font-size="13" class="B" x="1947.5" text-anchor="middle">Sheet 22  Address, data and check state (1/64)</text></a>
+<text y="418" font-size="11" class="tg" x="1947.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1806.8" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1806.8 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11" x="1829.8">av  16 bits</text>
+<rect class="s" x="2124.2" y="382" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p23.svg"><text y="401.7" font-size="13" class="B" x="2274.9" text-anchor="middle">Sheet 23  Address, data and check state (2/64)</text></a>
+<text y="418" font-size="11" class="tg" x="2274.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2134.2" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2134.2 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11" x="2157.2">av  16 bits</text>
+<rect class="s" x="22" y="386" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p24.svg"><text y="405.7" font-size="13" class="B" x="172.7" text-anchor="middle">Sheet 24  Address, data and check state (3/64)</text></a>
+<text y="422" font-size="11" class="tg" x="172.7" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="435" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 443l4 2.5l-4 2.5"/>
+<text y="446" font-size="11" x="55">av  16 bits</text>
+<rect class="s" x="349.4" y="418" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p25.svg"><text y="437.7" font-size="13" class="B" x="500.1" text-anchor="middle">Sheet 25  Address, data and check state (4/64)</text></a>
+<text y="454" font-size="11" class="tg" x="500.1" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="359.4" y="467" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M359.4 475l4 2.5l-4 2.5"/>
+<text y="478" font-size="11" x="382.4">av  16 bits</text>
+<rect class="s" x="676.8" y="479" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p26.svg"><text y="498.7" font-size="13" class="B" x="827.5" text-anchor="middle">Sheet 26  Address, data and check state (5/64)</text></a>
+<text y="515" font-size="11" class="tg" x="827.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="686.8" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M686.8 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11" x="709.8">av  16 bits</text>
+<rect class="s" x="1004.2" y="479" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p27.svg"><text y="498.7" font-size="13" class="B" x="1154.9" text-anchor="middle">Sheet 27  Address, data and check state (6/64)</text></a>
+<text y="515" font-size="11" class="tg" x="1154.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1014.2" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1014.2 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11" x="1037.2">av  16 bits</text>
+<rect class="s" x="1796.8" y="479" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p28.svg"><text y="498.7" font-size="13" class="B" x="1947.5" text-anchor="middle">Sheet 28  Address, data and check state (7/64)</text></a>
+<text y="515" font-size="11" class="tg" x="1947.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1806.8" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1806.8 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11" x="1829.8">av  16 bits</text>
+<rect class="s" x="2124.2" y="479" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p29.svg"><text y="498.7" font-size="13" class="B" x="2274.9" text-anchor="middle">Sheet 29  Address, data and check state (8/64)</text></a>
+<text y="515" font-size="11" class="tg" x="2274.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2134.2" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2134.2 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11" x="2157.2">av  16 bits</text>
+<rect class="s" x="22" y="483" width="301.4" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p30.svg"><text y="502.7" font-size="13" class="B" x="172.7" text-anchor="middle">Sheet 30  Address, data and check state (9/64)</text></a>
+<text y="519" font-size="11" class="tg" x="172.7" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="532" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 540l4 2.5l-4 2.5"/>
+<text y="543" font-size="11" x="55">dv  16 bits</text>
+<rect class="s" x="349.4" y="515" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p31.svg"><text y="534.7" font-size="13" class="B" x="503.7" text-anchor="middle">Sheet 31  Address, data and check state (10/64)</text></a>
+<text y="551" font-size="11" class="tg" x="503.7" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="359.4" y="564" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M359.4 572l4 2.5l-4 2.5"/>
+<text y="575" font-size="11" x="382.4">dv  16 bits</text>
+<rect class="s" x="1331.6" y="533" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p32.svg"><text y="552.7" font-size="13" class="B" x="1485.9" text-anchor="middle">Sheet 32  Address, data and check state (11/64)</text></a>
+<text y="569" font-size="11" class="tg" x="1485.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1341.6" y="582" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1341.6 590l4 2.5l-4 2.5"/>
+<text y="593" font-size="11" x="1364.6">dv  16 bits</text>
+<rect class="s" x="684" y="576" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p33.svg"><text y="595.7" font-size="13" class="B" x="838.3" text-anchor="middle">Sheet 33  Address, data and check state (12/64)</text></a>
+<text y="612" font-size="11" class="tg" x="838.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="694" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M694 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11" x="717">dv  16 bits</text>
+<rect class="s" x="1018.6" y="576" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p34.svg"><text y="595.7" font-size="13" class="B" x="1172.9" text-anchor="middle">Sheet 34  Address, data and check state (13/64)</text></a>
+<text y="612" font-size="11" class="tg" x="1172.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1028.6" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1028.6 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11" x="1051.6">dv  16 bits</text>
+<rect class="s" x="1666.2" y="576" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p35.svg"><text y="595.7" font-size="13" class="B" x="1820.5" text-anchor="middle">Sheet 35  Address, data and check state (14/64)</text></a>
+<text y="612" font-size="11" class="tg" x="1820.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1676.2" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1676.2 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11" x="1699.2">dv  16 bits</text>
+<rect class="s" x="2000.8" y="576" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p36.svg"><text y="595.7" font-size="13" class="B" x="2155.1" text-anchor="middle">Sheet 36  Address, data and check state (15/64)</text></a>
+<text y="612" font-size="11" class="tg" x="2155.1" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2010.8" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2010.8 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11" x="2033.8">dv  16 bits</text>
+<rect class="s" x="22" y="580" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p37.svg"><text y="599.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 37  Address, data and check state (16/64)</text></a>
+<text y="616" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="629" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 637l4 2.5l-4 2.5"/>
+<text y="640" font-size="11" x="55">dv  16 bits</text>
+<rect class="s" x="356.6" y="612" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p38.svg"><text y="631.7" font-size="13" class="B" x="510.9" text-anchor="middle">Sheet 38  Address, data and check state (17/64)</text></a>
+<text y="648" font-size="11" class="tg" x="510.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M366.6 668L382.6 668"/>
+<text y="672" font-size="11" x="389.6">av_n  16 bits</text>
+<rect class="s" x="1353.2" y="630" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p39.svg"><text y="649.7" font-size="13" class="B" x="1507.5" text-anchor="middle">Sheet 39  Address, data and check state (18/64)</text></a>
+<text y="666" font-size="11" class="tg" x="1507.5" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1363.2 686L1379.2 686"/>
+<text y="690" font-size="11" x="1386.2">av_n  16 bits</text>
+<rect class="s" x="691.2" y="673" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p40.svg"><text y="692.7" font-size="13" class="B" x="845.5" text-anchor="middle">Sheet 40  Address, data and check state (19/64)</text></a>
+<text y="709" font-size="11" class="tg" x="845.5" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M701.2 729L717.2 729"/>
+<text y="733" font-size="11" x="724.2">av_n  16 bits</text>
+<rect class="s" x="1025.9" y="673" width="308.6" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p41.svg"><text y="692.7" font-size="13" class="B" x="1180.2" text-anchor="middle">Sheet 41  Address, data and check state (20/64)</text></a>
+<text y="709" font-size="11" class="tg" x="1180.2" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1035.9 729L1051.9 729"/>
+<text y="733" font-size="11" x="1058.9">av_n  16 bits</text>
+<path class="w b" d="M1035.9 747L1051.9 747"/>
+<text y="751" font-size="11" x="1058.9">dv_n  16 bits</text>
+<rect class="s" x="1687.9" y="673" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p42.svg"><text y="692.7" font-size="13" class="B" x="1842.2" text-anchor="middle">Sheet 42  Address, data and check state (21/64)</text></a>
+<text y="709" font-size="11" class="tg" x="1842.2" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1697.9 729L1713.9 729"/>
+<text y="733" font-size="11" x="1720.9">dv_n  16 bits</text>
+<rect class="s" x="2022.5" y="673" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p43.svg"><text y="692.7" font-size="13" class="B" x="2176.8" text-anchor="middle">Sheet 43  Address, data and check state (22/64)</text></a>
+<text y="709" font-size="11" class="tg" x="2176.8" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M2032.5 729L2048.5 729"/>
+<text y="733" font-size="11" x="2055.5">dv_n  16 bits</text>
+<rect class="s" x="22" y="677" width="308.6" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p44.svg"><text y="696.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 44  Address, data and check state (23/64)</text></a>
+<text y="713" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 733L48 733"/>
+<text y="737" font-size="11" x="55">dv_n  16 bits</text>
+<path class="w b" d="M32 751L48 751"/>
+<text y="755" font-size="11" x="55">ready  16 bits</text>
+<rect class="s" x="356.6" y="709" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p45.svg"><text y="728.7" font-size="13" class="B" x="510.9" text-anchor="middle">Sheet 45  Address, data and check state (24/64)</text></a>
+<text y="745" font-size="11" class="tg" x="510.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="366.6" y="758" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M366.6 766l4 2.5l-4 2.5"/>
+<text y="769" font-size="11" x="389.6">exc  16×2 bits</text>
+<rect class="s" x="1360.5" y="727" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p46.svg"><text y="746.7" font-size="13" class="B" x="1514.8" text-anchor="middle">Sheet 46  Address, data and check state (25/64)</text></a>
+<text y="763" font-size="11" class="tg" x="1514.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1370.5" y="776" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1370.5 784l4 2.5l-4 2.5"/>
+<text y="787" font-size="11" x="1393.5">exc  16×2 bits</text>
+<rect class="s" x="691.2" y="770" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p47.svg"><text y="789.7" font-size="13" class="B" x="845.5" text-anchor="middle">Sheet 47  Address, data and check state (26/64)</text></a>
+<text y="806" font-size="11" class="tg" x="845.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="701.2" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M701.2 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11" x="724.2">exc  16×2 bits</text>
+<rect class="s" x="1695.1" y="770" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p48.svg"><text y="789.7" font-size="13" class="B" x="1849.4" text-anchor="middle">Sheet 48  Address, data and check state (27/64)</text></a>
+<text y="806" font-size="11" class="tg" x="1849.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1705.1" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1705.1 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11" x="1728.1">exc  16×2 bits</text>
+<rect class="s" x="2029.7" y="770" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p49.svg"><text y="789.7" font-size="13" class="B" x="2184" text-anchor="middle">Sheet 49  Address, data and check state (28/64)</text></a>
+<text y="806" font-size="11" class="tg" x="2184" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2039.7" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2039.7 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11" x="2062.7">exc  16×2 bits</text>
+<rect class="s" x="1025.9" y="788" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p50.svg"><text y="807.7" font-size="13" class="B" x="1180.2" text-anchor="middle">Sheet 50  Address, data and check state (29/64)</text></a>
+<text y="824" font-size="11" class="tg" x="1180.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1035.9" y="837" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 845l4 2.5l-4 2.5"/>
+<text y="848" font-size="11" x="1058.9">exc  16×2 bits</text>
+<rect class="s" x="22" y="792" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p51.svg"><text y="811.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 51  Address, data and check state (30/64)</text></a>
+<text y="828" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="841" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 849l4 2.5l-4 2.5"/>
+<text y="852" font-size="11" x="55">exc  16×2 bits</text>
+<rect class="s" x="356.6" y="806" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p52.svg"><text y="825.7" font-size="13" class="B" x="510.9" text-anchor="middle">Sheet 52  Address, data and check state (31/64)</text></a>
+<text y="842" font-size="11" class="tg" x="510.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="366.6" y="855" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M366.6 863l4 2.5l-4 2.5"/>
+<text y="866" font-size="11" x="389.6">exc  16×2 bits</text>
+<rect class="s" x="1360.5" y="824" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p53.svg"><text y="843.7" font-size="13" class="B" x="1514.8" text-anchor="middle">Sheet 53  Address, data and check state (32/64)</text></a>
+<text y="860" font-size="11" class="tg" x="1514.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1370.5" y="873" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1370.5 881l4 2.5l-4 2.5"/>
+<text y="884" font-size="11" x="1393.5">exc  16×2 bits</text>
+<rect class="s" x="691.2" y="867" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p54.svg"><text y="886.7" font-size="13" class="B" x="845.5" text-anchor="middle">Sheet 54  Address, data and check state (33/64)</text></a>
+<text y="903" font-size="11" class="tg" x="845.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="701.2" y="916" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M701.2 924l4 2.5l-4 2.5"/>
+<text y="927" font-size="11" x="724.2">exc  16×2 bits</text>
+<rect class="s" x="1695.1" y="867" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p55.svg"><text y="886.7" font-size="13" class="B" x="1849.4" text-anchor="middle">Sheet 55  Address, data and check state (34/64)</text></a>
+<text y="903" font-size="11" class="tg" x="1849.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1705.1" y="916" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1705.1 924l4 2.5l-4 2.5"/>
+<text y="927" font-size="11" x="1728.1">exc  16×2 bits</text>
+<rect class="s" x="2029.7" y="867" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p56.svg"><text y="886.7" font-size="13" class="B" x="2184" text-anchor="middle">Sheet 56  Address, data and check state (35/64)</text></a>
+<text y="903" font-size="11" class="tg" x="2184" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2039.7" y="916" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2039.7 924l4 2.5l-4 2.5"/>
+<text y="927" font-size="11" x="2062.7">exc  16×2 bits</text>
+<rect class="s" x="1025.9" y="885" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p57.svg"><text y="904.7" font-size="13" class="B" x="1180.2" text-anchor="middle">Sheet 57  Address, data and check state (36/64)</text></a>
+<text y="921" font-size="11" class="tg" x="1180.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1035.9" y="934" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 942l4 2.5l-4 2.5"/>
+<text y="945" font-size="11" x="1058.9">exc  16×2 bits</text>
+<rect class="s" x="22" y="889" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p58.svg"><text y="908.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 58  Address, data and check state (37/64)</text></a>
+<text y="925" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="938" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 946l4 2.5l-4 2.5"/>
+<text y="949" font-size="11" x="55">exc  16×2 bits</text>
+<rect class="s" x="356.6" y="903" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p59.svg"><text y="922.7" font-size="13" class="B" x="510.9" text-anchor="middle">Sheet 59  Address, data and check state (38/64)</text></a>
+<text y="939" font-size="11" class="tg" x="510.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="366.6" y="952" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M366.6 960l4 2.5l-4 2.5"/>
+<text y="963" font-size="11" x="389.6">exc  16×2 bits</text>
+<rect class="s" x="1360.5" y="921" width="308.6" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p60.svg"><text y="940.7" font-size="13" class="B" x="1514.8" text-anchor="middle">Sheet 60  Address, data and check state (39/64)</text></a>
+<text y="957" font-size="11" class="tg" x="1514.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1370.5" y="970" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1370.5 978l4 2.5l-4 2.5"/>
+<text y="981" font-size="11" x="1393.5">exc  16×2 bits</text>
+<rect class="i" x="1370.5" y="988" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1370.5 996l4 2.5l-4 2.5"/>
+<text y="999" font-size="11" x="1393.5">addr  16×32 bits</text>
+<rect class="s" x="691.2" y="964" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p61.svg"><text y="983.7" font-size="13" class="B" x="845.5" text-anchor="middle">Sheet 61  Address, data and check state (40/64)</text></a>
+<text y="1000" font-size="11" class="tg" x="845.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="701.2" y="1013" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M701.2 1021l4 2.5l-4 2.5"/>
+<text y="1024" font-size="11" x="724.2">addr  16×32 bits</text>
+<rect class="s" x="1695.1" y="964" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p62.svg"><text y="983.7" font-size="13" class="B" x="1849.4" text-anchor="middle">Sheet 62  Address, data and check state (41/64)</text></a>
+<text y="1000" font-size="11" class="tg" x="1849.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1705.1" y="1013" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1705.1 1021l4 2.5l-4 2.5"/>
+<text y="1024" font-size="11" x="1728.1">addr  16×32 bits</text>
+<rect class="s" x="2029.7" y="964" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p63.svg"><text y="983.7" font-size="13" class="B" x="2184" text-anchor="middle">Sheet 63  Address, data and check state (42/64)</text></a>
+<text y="1000" font-size="11" class="tg" x="2184" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2039.7" y="1013" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2039.7 1021l4 2.5l-4 2.5"/>
+<text y="1024" font-size="11" x="2062.7">addr  16×32 bits</text>
+<rect class="s" x="1025.9" y="982" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p64.svg"><text y="1001.7" font-size="13" class="B" x="1180.2" text-anchor="middle">Sheet 64  Address, data and check state (43/64)</text></a>
+<text y="1018" font-size="11" class="tg" x="1180.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1035.9" y="1031" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 1039l4 2.5l-4 2.5"/>
+<text y="1042" font-size="11" x="1058.9">addr  16×32 bits</text>
+<rect class="s" x="22" y="986" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p65.svg"><text y="1005.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 65  Address, data and check state (44/64)</text></a>
+<text y="1022" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="1035" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 1043l4 2.5l-4 2.5"/>
+<text y="1046" font-size="11" x="55">addr  16×32 bits</text>
+<rect class="s" x="356.6" y="1000" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p66.svg"><text y="1019.7" font-size="13" class="B" x="510.9" text-anchor="middle">Sheet 66  Address, data and check state (45/64)</text></a>
+<text y="1036" font-size="11" class="tg" x="510.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="366.6" y="1049" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M366.6 1057l4 2.5l-4 2.5"/>
+<text y="1060" font-size="11" x="389.6">be  16×4 bits</text>
+<rect class="s" x="1360.5" y="1036" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p67.svg"><text y="1055.7" font-size="13" class="B" x="1514.8" text-anchor="middle">Sheet 67  Address, data and check state (46/64)</text></a>
+<text y="1072" font-size="11" class="tg" x="1514.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1370.5" y="1085" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1370.5 1093l4 2.5l-4 2.5"/>
+<text y="1096" font-size="11" x="1393.5">be  16×4 bits</text>
+<rect class="s" x="691.2" y="1061" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p68.svg"><text y="1080.7" font-size="13" class="B" x="845.5" text-anchor="middle">Sheet 68  Address, data and check state (47/64)</text></a>
+<text y="1097" font-size="11" class="tg" x="845.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="701.2" y="1110" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M701.2 1118l4 2.5l-4 2.5"/>
+<text y="1121" font-size="11" x="724.2">be  16×4 bits</text>
+<rect class="s" x="1695.1" y="1061" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p69.svg"><text y="1080.7" font-size="13" class="B" x="1849.4" text-anchor="middle">Sheet 69  Address, data and check state (48/64)</text></a>
+<text y="1097" font-size="11" class="tg" x="1849.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1705.1" y="1110" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1705.1 1118l4 2.5l-4 2.5"/>
+<text y="1121" font-size="11" x="1728.1">be  16×4 bits</text>
+<rect class="s" x="2029.7" y="1061" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p70.svg"><text y="1080.7" font-size="13" class="B" x="2184" text-anchor="middle">Sheet 70  Address, data and check state (49/64)</text></a>
+<text y="1097" font-size="11" class="tg" x="2184" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2039.7" y="1110" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2039.7 1118l4 2.5l-4 2.5"/>
+<text y="1121" font-size="11" x="2062.7">be  16×4 bits</text>
+<rect class="s" x="1025.9" y="1079" width="308.6" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p71.svg"><text y="1098.7" font-size="13" class="B" x="1180.2" text-anchor="middle">Sheet 71  Address, data and check state (50/64)</text></a>
+<text y="1115" font-size="11" class="tg" x="1180.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1035.9" y="1128" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 1136l4 2.5l-4 2.5"/>
+<text y="1139" font-size="11" x="1058.9">be  16×4 bits</text>
+<rect class="i" x="1035.9" y="1146" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 1154l4 2.5l-4 2.5"/>
+<text y="1157" font-size="11" x="1058.9">data  16×32 bits</text>
+<rect class="s" x="22" y="1083" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p72.svg"><text y="1102.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 72  Address, data and check state (51/64)</text></a>
+<text y="1119" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="1132" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 1140l4 2.5l-4 2.5"/>
+<text y="1143" font-size="11" x="55">data  16×32 bits</text>
+<rect class="s" x="356.6" y="1097" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p73.svg"><text y="1116.7" font-size="13" class="B" x="510.9" text-anchor="middle">Sheet 73  Address, data and check state (52/64)</text></a>
+<text y="1133" font-size="11" class="tg" x="510.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="366.6" y="1146" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M366.6 1154l4 2.5l-4 2.5"/>
+<text y="1157" font-size="11" x="389.6">data  16×32 bits</text>
+<rect class="s" x="1360.5" y="1133" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p74.svg"><text y="1152.7" font-size="13" class="B" x="1514.8" text-anchor="middle">Sheet 74  Address, data and check state (53/64)</text></a>
+<text y="1169" font-size="11" class="tg" x="1514.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1370.5" y="1182" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1370.5 1190l4 2.5l-4 2.5"/>
+<text y="1193" font-size="11" x="1393.5">data  16×32 bits</text>
+<rect class="s" x="691.2" y="1158" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p75.svg"><text y="1177.7" font-size="13" class="B" x="845.5" text-anchor="middle">Sheet 75  Address, data and check state (54/64)</text></a>
+<text y="1194" font-size="11" class="tg" x="845.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="701.2" y="1207" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M701.2 1215l4 2.5l-4 2.5"/>
+<text y="1218" font-size="11" x="724.2">data  16×32 bits</text>
+<rect class="s" x="1695.1" y="1158" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p76.svg"><text y="1177.7" font-size="13" class="B" x="1849.4" text-anchor="middle">Sheet 76  Address, data and check state (55/64)</text></a>
+<text y="1194" font-size="11" class="tg" x="1849.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1705.1" y="1207" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1705.1 1215l4 2.5l-4 2.5"/>
+<text y="1218" font-size="11" x="1728.1">data  16×32 bits</text>
+<rect class="s" x="2029.7" y="1158" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p77.svg"><text y="1177.7" font-size="13" class="B" x="2184" text-anchor="middle">Sheet 77  Address, data and check state (56/64)</text></a>
+<text y="1194" font-size="11" class="tg" x="2184" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2039.7" y="1207" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2039.7 1215l4 2.5l-4 2.5"/>
+<text y="1218" font-size="11" x="2062.7">chk  16 bits</text>
+<rect class="s" x="22" y="1180" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p78.svg"><text y="1199.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 78  Address, data and check state (57/64)</text></a>
+<text y="1216" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="1229" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 1237l4 2.5l-4 2.5"/>
+<text y="1240" font-size="11" x="55">chk  16 bits</text>
+<rect class="s" x="356.6" y="1194" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p79.svg"><text y="1213.7" font-size="13" class="B" x="510.9" text-anchor="middle">Sheet 79  Address, data and check state (58/64)</text></a>
+<text y="1230" font-size="11" class="tg" x="510.9" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="366.6" y="1243" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M366.6 1251l4 2.5l-4 2.5"/>
+<text y="1254" font-size="11" x="389.6">chk  16 bits</text>
+<rect class="s" x="1025.9" y="1194" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p80.svg"><text y="1213.7" font-size="13" class="B" x="1180.2" text-anchor="middle">Sheet 80  Address, data and check state (59/64)</text></a>
+<text y="1230" font-size="11" class="tg" x="1180.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1035.9" y="1243" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 1251l4 2.5l-4 2.5"/>
+<text y="1254" font-size="11" x="1058.9">chk  16 bits</text>
+<rect class="s" x="1360.5" y="1230" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p81.svg"><text y="1249.7" font-size="13" class="B" x="1514.8" text-anchor="middle">Sheet 81  Address, data and check state (60/64)</text></a>
+<text y="1266" font-size="11" class="tg" x="1514.8" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1370.5" y="1279" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1370.5 1287l4 2.5l-4 2.5"/>
+<text y="1290" font-size="11" x="1393.5">chk  16 bits</text>
+<rect class="s" x="691.2" y="1255" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p82.svg"><text y="1274.7" font-size="13" class="B" x="845.5" text-anchor="middle">Sheet 82  Address, data and check state (61/64)</text></a>
+<text y="1291" font-size="11" class="tg" x="845.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="701.2" y="1304" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M701.2 1312l4 2.5l-4 2.5"/>
+<text y="1315" font-size="11" x="724.2">chk  16 bits</text>
+<rect class="s" x="1695.1" y="1255" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p83.svg"><text y="1274.7" font-size="13" class="B" x="1849.4" text-anchor="middle">Sheet 83  Address, data and check state (62/64)</text></a>
+<text y="1291" font-size="11" class="tg" x="1849.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1705.1" y="1304" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1705.1 1312l4 2.5l-4 2.5"/>
+<text y="1315" font-size="11" x="1728.1">chk  16 bits</text>
+<rect class="s" x="2029.7" y="1255" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p84.svg"><text y="1274.7" font-size="13" class="B" x="2184" text-anchor="middle">Sheet 84  Address, data and check state (63/64)</text></a>
+<text y="1291" font-size="11" class="tg" x="2184" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2039.7" y="1304" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2039.7 1312l4 2.5l-4 2.5"/>
+<text y="1315" font-size="11" x="2062.7">chk  16 bits</text>
+<rect class="s" x="22" y="1277" width="308.6" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p85.svg"><text y="1296.7" font-size="13" class="B" x="176.3" text-anchor="middle">Sheet 85  Address, data and check state (64/64)</text></a>
+<text y="1313" font-size="11" class="tg" x="176.3" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="32" y="1326" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 1334l4 2.5l-4 2.5"/>
+<text y="1337" font-size="11" x="55">have  16 bits</text>
+<rect class="s" x="356.6" y="1291" width="242.8" height="125" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p86.svg"><text y="1310.7" font-size="13" class="B" x="478" text-anchor="middle">Sheet 86  Committed store write port</text></a>
+<text y="1327" font-size="11" class="tg" x="478" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M366.6 1347L382.6 1347"/>
+<text y="1351" font-size="11" x="389.6">s_req  1 bit</text>
+<path class="w b" d="M366.6 1365L382.6 1365"/>
+<text y="1369" font-size="11" x="389.6">s_addr  30 bits</text>
+<path class="w b" d="M366.6 1383L382.6 1383"/>
+<text y="1387" font-size="11" x="389.6">s_data  32 bits</text>
+<path class="w b" d="M366.6 1401L382.6 1401"/>
+<text y="1405" font-size="11" x="389.6">s_be  4 bits</text>
+<rect class="s" x="1025.9" y="1291" width="298.5" height="287" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p87.svg"><text y="1310.7" font-size="13" class="B" x="1175.1" text-anchor="middle">Sheet 87  Prefetch selection and recheck (1/2)</text></a>
+<text y="1327" font-size="11" class="tg" x="1175.1" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1035.9 1347L1051.9 1347"/>
+<text y="1351" font-size="11" x="1058.9">rp_valid  1 bit</text>
+<path class="w b" d="M1035.9 1365L1051.9 1365"/>
+<text y="1369" font-size="11" x="1058.9">rp_sel  1 bit</text>
+<rect class="i" x="1035.9" y="1376" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 1384l4 2.5l-4 2.5"/>
+<text y="1387" font-size="11" x="1058.9">rp_line  28 bits</text>
+<path class="w b" d="M1035.9 1401L1051.9 1401"/>
+<text y="1405" font-size="11" x="1058.9">lack  16 bits</text>
+<path class="w b" d="M1035.9 1419L1051.9 1419"/>
+<text y="1423" font-size="11" x="1058.9">cand  16 bits</text>
+<path class="w b" d="M1035.9 1437L1051.9 1437"/>
+<text y="1441" font-size="11" x="1058.9">wrapped  16 bits</text>
+<path class="w b" d="M1035.9 1455L1051.9 1455"/>
+<text y="1459" font-size="11" x="1058.9">pick  16 bits</text>
+<rect class="i" x="1035.9" y="1466" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 1474l4 2.5l-4 2.5"/>
+<text y="1477" font-size="11" x="1058.9">rq_v  1 bit</text>
+<path class="w b" d="M1035.9 1491L1051.9 1491"/>
+<text y="1495" font-size="11" x="1058.9">still  1 bit</text>
+<rect class="i" x="1035.9" y="1502" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1035.9 1510l4 2.5l-4 2.5"/>
+<text y="1513" font-size="11" x="1058.9">rq_idx  4 bits</text>
+<path class="w b" d="M1035.9 1527L1051.9 1527"/>
+<text y="1531" font-size="11" x="1058.9">lines  16×28 bits</text>
+<rect class="i" x="1035.9" y="1539" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="1549" font-size="11" x="1058.9">ps_n  u_hi</text>
+<rect class="i" x="1035.9" y="1557" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="1567" font-size="11" x="1058.9">ps_n  u_lo</text>
+<rect class="s" x="1350.4" y="1327" width="298.5" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p88.svg"><text y="1346.7" font-size="13" class="B" x="1499.6" text-anchor="middle">Sheet 88  Prefetch selection and recheck (2/2)</text></a>
+<text y="1363" font-size="11" class="tg" x="1499.6" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1360.4" y="1377" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="1387" font-size="11" x="1383.4">onehot_to_bin  u_pick</text>
+<rect class="i" x="1360.4" y="1395" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="1405" font-size="11" x="1383.4">mux_onehot  u_line</text>
+<text y="1616.3" font-size="12" class="B" x="22">Ports</text>
+<rect class="" x="22" y="1624" width="1237.9" height="16" fill="#eceff3"/>
+<text y="1636" font-size="11" class="tg" x="28">Direction</text>
+<text y="1636" font-size="11" class="tg" x="85.4">Name</text>
+<text y="1636" font-size="11" class="tg" x="155">Width</text>
+<text y="1636" font-size="11" class="tg" x="199.9">Sheets</text>
+<text y="1652" font-size="11" x="28">input</text>
+<text y="1652" font-size="11" x="85.4">clk</text>
+<text y="1652" font-size="11" x="155">1</text>
+<text y="1652" font-size="11" x="199.9">all registers</text>
+<path class="h" d="M22 1656L1259.9 1656"/>
+<text y="1668" font-size="11" x="28">input</text>
+<text y="1668" font-size="11" x="85.4">rst</text>
+<text y="1668" font-size="11" x="155">1</text>
+<text y="1668" font-size="11" x="199.9">all registers</text>
+<path class="h" d="M22 1672L1259.9 1672"/>
+<text y="1684" font-size="11" x="28">input</text>
+<text y="1684" font-size="11" x="85.4">flush</text>
+<text y="1684" font-size="11" x="155">1</text>
+<text y="1684" font-size="11" x="199.9">1, 2, 19, 20, 21</text>
+<path class="h" d="M22 1688L1259.9 1688"/>
+<text y="1700" font-size="11" x="28">input</text>
+<text y="1700" font-size="11" x="85.4">res</text>
+<text y="1700" font-size="11" x="155">211</text>
+<text y="1700" font-size="11" x="199.9">1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21</text>
+<path class="h" d="M22 1704L1259.9 1704"/>
+<text y="1716" font-size="11" x="28">input</text>
+<text y="1716" font-size="11" x="85.4">rollback</text>
+<text y="1716" font-size="11" x="155">1</text>
+<text y="1716" font-size="11" x="199.9">2, 19</text>
+<path class="h" d="M22 1720L1259.9 1720"/>
+<text y="1732" font-size="11" x="28">output</text>
+<text y="1732" font-size="11" x="85.4">tail</text>
+<text y="1732" font-size="11" x="155">5</text>
+<text y="1732" font-size="11" x="199.9">1</text>
+<path class="h" d="M22 1736L1259.9 1736"/>
+<text y="1748" font-size="11" x="28">output</text>
+<text y="1748" font-size="11" x="85.4">free_cnt</text>
+<text y="1748" font-size="11" x="155">5</text>
+<text y="1748" font-size="11" x="199.9">1</text>
+<path class="h" d="M22 1752L1259.9 1752"/>
+<text y="1764" font-size="11" x="28">output</text>
+<text y="1764" font-size="11" x="85.4">empty</text>
+<text y="1764" font-size="11" x="155">1</text>
+<text y="1764" font-size="11" x="199.9">1</text>
+<path class="h" d="M22 1768L1259.9 1768"/>
+<text y="1780" font-size="11" x="28">input</text>
+<text y="1780" font-size="11" x="85.4">alloc_n</text>
+<text y="1780" font-size="11" x="155">2</text>
+<text y="1780" font-size="11" x="199.9">1</text>
+<path class="h" d="M22 1784L1259.9 1784"/>
+<text y="1796" font-size="11" x="28">input</text>
+<text y="1796" font-size="11" x="85.4">wr</text>
+<text y="1796" font-size="11" x="155">3</text>
+<text y="1796" font-size="11" x="199.9">3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 77, 78, 79, 80, 81, 82, 83, 84, 85</text>
+<path class="h" d="M22 1800L1259.9 1800"/>
+<text y="1812" font-size="11" x="28">input</text>
+<text y="1812" font-size="11" x="85.4">wr_idx</text>
+<text y="1812" font-size="11" x="155">3×4</text>
+<text y="1812" font-size="11" x="199.9">3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 77, 78, 79, 80, 81, 82, 83, 84, 85</text>
+<path class="h" d="M22 1816L1259.9 1816"/>
+<text y="1828" font-size="11" x="28">input</text>
+<text y="1828" font-size="11" x="85.4">wr_bmask</text>
+<text y="1828" font-size="11" x="155">3×8</text>
+<text y="1828" font-size="11" x="199.9">3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20</text>
+<path class="h" d="M22 1832L1259.9 1832"/>
+<text y="1844" font-size="11" x="28">input</text>
+<text y="1844" font-size="11" x="85.4">aw</text>
+<text y="1844" font-size="11" x="155">2</text>
+<text y="1844" font-size="11" x="199.9">22, 23, 24, 25, 26, 27, 28, 29, 38, 39, 40, 41, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71</text>
+<path class="h" d="M22 1848L1259.9 1848"/>
+<text y="1860" font-size="11" x="28">input</text>
+<text y="1860" font-size="11" x="85.4">aw_idx</text>
+<text y="1860" font-size="11" x="155">2×4</text>
+<text y="1860" font-size="11" x="199.9">22, 23, 24, 25, 26, 27, 28, 29, 38, 39, 40, 41, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71</text>
+<path class="h" d="M22 1864L1259.9 1864"/>
+<text y="1876" font-size="11" x="28">input</text>
+<text y="1876" font-size="11" x="85.4">aw_addr</text>
+<text y="1876" font-size="11" x="155">2×32</text>
+<text y="1876" font-size="11" x="199.9">60, 61, 62, 63, 64, 65</text>
+<path class="h" d="M22 1880L1259.9 1880"/>
+<text y="1892" font-size="11" x="28">input</text>
+<text y="1892" font-size="11" x="85.4">aw_be</text>
+<text y="1892" font-size="11" x="155">2×4</text>
+<text y="1892" font-size="11" x="199.9">66, 67, 68, 69, 70, 71</text>
+<path class="h" d="M22 1896L1259.9 1896"/>
+<text y="1908" font-size="11" x="28">input</text>
+<text y="1908" font-size="11" x="85.4">aw_exc</text>
+<text y="1908" font-size="11" x="155">2×2</text>
+<text y="1908" font-size="11" x="199.9">45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60</text>
+<path class="h" d="M22 1912L1259.9 1912"/>
+<text y="1924" font-size="11" x="28">input</text>
+<text y="1924" font-size="11" x="85.4">dw</text>
+<text y="1924" font-size="11" x="155">2</text>
+<text y="1924" font-size="11" x="199.9">30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 43, 44, 71, 72, 73, 74, 75, 76</text>
+<path class="h" d="M22 1928L1259.9 1928"/>
+<text y="1940" font-size="11" x="28">input</text>
+<text y="1940" font-size="11" x="85.4">dw_idx</text>
+<text y="1940" font-size="11" x="155">2×4</text>
+<text y="1940" font-size="11" x="199.9">30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 43, 44, 71, 72, 73, 74, 75, 76</text>
+<path class="h" d="M22 1944L1259.9 1944"/>
+<text y="1956" font-size="11" x="28">input</text>
+<text y="1956" font-size="11" x="85.4">dw_data</text>
+<text y="1956" font-size="11" x="155">2×32</text>
+<text y="1956" font-size="11" x="199.9">71, 72, 73, 74, 75, 76</text>
+<path class="h" d="M22 1960L1259.9 1960"/>
+<text y="1972" font-size="11" x="28">input</text>
+<text y="1972" font-size="11" x="85.4">ck</text>
+<text y="1972" font-size="11" x="155">2</text>
+<text y="1972" font-size="11" x="199.9">77, 78, 79, 80, 81, 82, 83, 84</text>
+<path class="h" d="M22 1976L1259.9 1976"/>
+<text y="1988" font-size="11" x="28">input</text>
+<text y="1988" font-size="11" x="85.4">ck_idx</text>
+<text y="1988" font-size="11" x="155">2×4</text>
+<text y="1988" font-size="11" x="199.9">77, 78, 79, 80, 81, 82, 83, 84, 85</text>
+<path class="h" d="M22 1992L1259.9 1992"/>
+<text y="2004" font-size="11" x="28">input</text>
+<text y="2004" font-size="11" x="85.4">ck_line</text>
+<text y="2004" font-size="11" x="155">2</text>
+<text y="2004" font-size="11" x="199.9">85</text>
+<path class="h" d="M22 2008L1259.9 2008"/>
+<text y="2020" font-size="11" x="28">output</text>
+<text y="2020" font-size="11" x="85.4">rp_valid</text>
+<text y="2020" font-size="11" x="155">1</text>
+<text y="2020" font-size="11" x="199.9">87</text>
+<path class="h" d="M22 2024L1259.9 2024"/>
+<text y="2036" font-size="11" x="28">output</text>
+<text y="2036" font-size="11" x="85.4">rp_sel</text>
+<text y="2036" font-size="11" x="155">1</text>
+<text y="2036" font-size="11" x="199.9">87</text>
+<path class="h" d="M22 2040L1259.9 2040"/>
+<rect class="" x="1271.9" y="1624" width="1237.9" height="16" fill="#eceff3"/>
+<text y="1636" font-size="11" class="tg" x="1277.9">Direction</text>
+<text y="1636" font-size="11" class="tg" x="1335.2">Name</text>
+<text y="1636" font-size="11" class="tg" x="1404.9">Width</text>
+<text y="1636" font-size="11" class="tg" x="1449.8">Sheets</text>
+<text y="1652" font-size="11" x="1277.9">output</text>
+<text y="1652" font-size="11" x="1335.2">rp_line</text>
+<text y="1652" font-size="11" x="1404.9">28</text>
+<text y="1652" font-size="11" x="1449.8">87</text>
+<path class="h" d="M1271.9 1656L2509.7 1656"/>
+<text y="1668" font-size="11" x="1277.9">input</text>
+<text y="1668" font-size="11" x="1335.2">rp_take</text>
+<text y="1668" font-size="11" x="1404.9">1</text>
+<text y="1668" font-size="11" x="1449.8">85, 87</text>
+<path class="h" d="M1271.9 1672L2509.7 1672"/>
+<text y="1684" font-size="11" x="1277.9">input</text>
+<text y="1684" font-size="11" x="1335.2">rp_ok</text>
+<text y="1684" font-size="11" x="1404.9">1</text>
+<text y="1684" font-size="11" x="1449.8">85</text>
+<path class="h" d="M1271.9 1688L2509.7 1688"/>
+<text y="1700" font-size="11" x="1277.9">input</text>
+<text y="1700" font-size="11" x="1335.2">mshr_room</text>
+<text y="1700" font-size="11" x="1404.9">2</text>
+<text y="1700" font-size="11" x="1449.8">87</text>
+<path class="h" d="M1271.9 1704L2509.7 1704"/>
+<text y="1716" font-size="11" x="1277.9">input</text>
+<text y="1716" font-size="11" x="1335.2">cm</text>
+<text y="1716" font-size="11" x="1404.9">3</text>
+<text y="1716" font-size="11" x="1449.8">1, 21</text>
+<path class="h" d="M1271.9 1720L2509.7 1720"/>
+<text y="1732" font-size="11" x="1277.9">input</text>
+<text y="1732" font-size="11" x="1335.2">cm_idx</text>
+<text y="1732" font-size="11" x="1404.9">3×4</text>
+<text y="1732" font-size="11" x="1449.8">21</text>
+<path class="h" d="M1271.9 1736L2509.7 1736"/>
+<text y="1748" font-size="11" x="1277.9">output</text>
+<text y="1748" font-size="11" x="1335.2">s_req</text>
+<text y="1748" font-size="11" x="1404.9">1</text>
+<text y="1748" font-size="11" x="1449.8">86</text>
+<path class="h" d="M1271.9 1752L2509.7 1752"/>
+<text y="1764" font-size="11" x="1277.9">output</text>
+<text y="1764" font-size="11" x="1335.2">s_addr</text>
+<text y="1764" font-size="11" x="1404.9">30</text>
+<text y="1764" font-size="11" x="1449.8">86</text>
+<path class="h" d="M1271.9 1768L2509.7 1768"/>
+<text y="1780" font-size="11" x="1277.9">output</text>
+<text y="1780" font-size="11" x="1335.2">s_data</text>
+<text y="1780" font-size="11" x="1404.9">32</text>
+<text y="1780" font-size="11" x="1449.8">86</text>
+<path class="h" d="M1271.9 1784L2509.7 1784"/>
+<text y="1796" font-size="11" x="1277.9">output</text>
+<text y="1796" font-size="11" x="1335.2">s_be</text>
+<text y="1796" font-size="11" x="1404.9">4</text>
+<text y="1796" font-size="11" x="1449.8">86</text>
+<path class="h" d="M1271.9 1800L2509.7 1800"/>
+<text y="1812" font-size="11" x="1277.9">input</text>
+<text y="1812" font-size="11" x="1335.2">s_done</text>
+<text y="1812" font-size="11" x="1404.9">1</text>
+<text y="1812" font-size="11" x="1449.8">1</text>
+<path class="h" d="M1271.9 1816L2509.7 1816"/>
+<text y="1828" font-size="11" x="1277.9">output</text>
+<text y="1828" font-size="11" x="1335.2">head</text>
+<text y="1828" font-size="11" x="1404.9">4</text>
+<text y="1828" font-size="11" x="1449.8">1, 3, 21, 86, 87</text>
+<path class="h" d="M1271.9 1832L2509.7 1832"/>
+<text y="1844" font-size="11" x="1277.9">output</text>
+<text y="1844" font-size="11" x="1335.2">live</text>
+<text y="1844" font-size="11" x="1404.9">16</text>
+<text y="1844" font-size="11" x="1449.8">3, 87</text>
+<path class="h" d="M1271.9 1848L2509.7 1848"/>
+<text y="1860" font-size="11" x="1277.9">output</text>
+<text y="1860" font-size="11" x="1335.2">gone</text>
+<text y="1860" font-size="11" x="1404.9">16</text>
+<text y="1860" font-size="11" x="1449.8">3, 19</text>
+<path class="h" d="M1271.9 1864L2509.7 1864"/>
+<text y="1876" font-size="11" x="1277.9">output</text>
+<text y="1876" font-size="11" x="1335.2">av</text>
+<text y="1876" font-size="11" x="1404.9">16</text>
+<text y="1876" font-size="11" x="1449.8">22, 23, 24, 25, 26, 27, 28, 29, 38, 39, 40, 41, 44, 87</text>
+<path class="h" d="M1271.9 1880L2509.7 1880"/>
+<text y="1892" font-size="11" x="1277.9">output</text>
+<text y="1892" font-size="11" x="1335.2">dv</text>
+<text y="1892" font-size="11" x="1404.9">16</text>
+<text y="1892" font-size="11" x="1449.8">30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 43, 44</text>
+<path class="h" d="M1271.9 1896L2509.7 1896"/>
+<text y="1908" font-size="11" x="1277.9">output</text>
+<text y="1908" font-size="11" x="1335.2">av_n</text>
+<text y="1908" font-size="11" x="1404.9">16</text>
+<text y="1908" font-size="11" x="1449.8">38, 39, 40, 41</text>
+<path class="h" d="M1271.9 1912L2509.7 1912"/>
+<text y="1924" font-size="11" x="1277.9">output</text>
+<text y="1924" font-size="11" x="1335.2">dv_n</text>
+<text y="1924" font-size="11" x="1404.9">16</text>
+<text y="1924" font-size="11" x="1449.8">41, 42, 43, 44</text>
+<path class="h" d="M1271.9 1928L2509.7 1928"/>
+<text y="1940" font-size="11" x="1277.9">output</text>
+<text y="1940" font-size="11" x="1335.2">ready</text>
+<text y="1940" font-size="11" x="1404.9">16</text>
+<text y="1940" font-size="11" x="1449.8">44</text>
+<path class="h" d="M1271.9 1944L2509.7 1944"/>
+<text y="1956" font-size="11" x="1277.9">output</text>
+<text y="1956" font-size="11" x="1335.2">exc</text>
+<text y="1956" font-size="11" x="1404.9">16×2</text>
+<text y="1956" font-size="11" x="1449.8">45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 87</text>
+<path class="h" d="M1271.9 1960L2509.7 1960"/>
+<text y="1972" font-size="11" x="1277.9">output</text>
+<text y="1972" font-size="11" x="1335.2">bmask</text>
+<text y="1972" font-size="11" x="1404.9">16×8</text>
+<text y="1972" font-size="11" x="1449.8">3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21</text>
+<path class="h" d="M1271.9 1976L2509.7 1976"/>
+<text y="1988" font-size="11" x="1277.9">output</text>
+<text y="1988" font-size="11" x="1335.2">addr</text>
+<text y="1988" font-size="11" x="1404.9">16×32</text>
+<text y="1988" font-size="11" x="1449.8">60, 61, 62, 63, 64, 65, 86, 87</text>
+<path class="h" d="M1271.9 1992L2509.7 1992"/>
+<text y="2004" font-size="11" x="1277.9">output</text>
+<text y="2004" font-size="11" x="1335.2">be</text>
+<text y="2004" font-size="11" x="1404.9">16×4</text>
+<text y="2004" font-size="11" x="1449.8">66, 67, 68, 69, 70, 71, 86</text>
+<path class="h" d="M1271.9 2008L2509.7 2008"/>
+<text y="2020" font-size="11" x="1277.9">output</text>
+<text y="2020" font-size="11" x="1335.2">data</text>
+<text y="2020" font-size="11" x="1404.9">16×32</text>
+<text y="2020" font-size="11" x="1449.8">71, 72, 73, 74, 75, 76, 86</text>
+<path class="h" d="M1271.9 2024L2509.7 2024"/>
+<path class="f" d="M22 2054L2509.7 2054"/>
+<path class="w" d="M22 2067L46 2067"/>
+<path class="w b" d="M22 2074L46 2074"/>
+<text y="2074" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+</svg>

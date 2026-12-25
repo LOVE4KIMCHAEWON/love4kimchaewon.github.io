@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1492" height="1441" viewBox="0 0 1492 1441"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1492" height="1441" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">commit_unit</text>
+<text y="40" font-size="14" x="156.9">Retire a consecutive prefix of up to N entries and update the committed map. The head serializes traps, ordering violations and machine returns.</text>
+<text y="34.7" font-size="13" class="B" x="1470.1" text-anchor="end">Detailed datapath · sheet index</text>
+<a href="commit_unit_overview.svg"><text y="52.3" font-size="12" class="tl" x="1265.4">Overview</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/commit_unit_structure.svg"><text y="52.3" font-size="12" class="tl" x="1329.4">Circuit</text></a>
+<a href="../L4_subsystems/retirement_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1377.4">Parent retirement</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with CW=2 at the actual configuration: N=3, PRF_SZ=96, LQ_SZ=16, SQ_SZ=16</text>
+<path class="w" d="M22 75L1470.1 75"/>
+<rect class="s" x="22" y="91" width="292.7" height="233" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p01.svg"><text y="110.7" font-size="13" class="B" x="168.4" text-anchor="middle">Sheet 1  Head validity and age selection (1/2)</text></a>
+<text y="127" font-size="11" class="tg" x="168.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 147L48 147"/>
+<text y="151" font-size="11" x="55">pop_n  2 bits</text>
+<path class="w b" d="M32 165L48 165"/>
+<text y="169" font-size="11" x="55">lq_pop_n  2 bits</text>
+<path class="w b" d="M32 183L48 183"/>
+<text y="187" font-size="11" x="55">retire  3 bits</text>
+<path class="w b" d="M32 201L48 201"/>
+<text y="205" font-size="11" x="55">retire_n  2 bits</text>
+<path class="w b" d="M32 219L48 219"/>
+<text y="223" font-size="11" x="55">st_commit  3 bits</text>
+<path class="w b" d="M32 237L48 237"/>
+<text y="241" font-size="11" x="55">st_idx  3×4 bits</text>
+<path class="w b" d="M32 255L48 255"/>
+<text y="259" font-size="11" x="55">fin  3 bits</text>
+<path class="w b" d="M32 273L48 273"/>
+<text y="277" font-size="11" x="55">odd  3 bits</text>
+<path class="w b" d="M32 291L48 291"/>
+<text y="295" font-size="11" x="55">pop  3 bits</text>
+<path class="w b" d="M32 309L48 309"/>
+<text y="313" font-size="11" x="55">lxc  3 bits</text>
+<rect class="s" x="340.7" y="91" width="292.7" height="125" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p02.svg"><text y="110.7" font-size="13" class="B" x="487.1" text-anchor="middle">Sheet 2  Head validity and age selection (2/2)</text></a>
+<text y="127" font-size="11" class="tg" x="487.1" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M350.7 147L366.7 147"/>
+<text y="151" font-size="11" x="373.7">sxc  3 bits</text>
+<path class="w b" d="M350.7 165L366.7 165"/>
+<text y="169" font-size="11" x="373.7">vio  3 bits</text>
+<path class="w b" d="M350.7 183L366.7 183"/>
+<text y="187" font-size="11" x="373.7">rv  3 bits</text>
+<path class="w b" d="M350.7 201L366.7 201"/>
+<text y="205" font-size="11" x="373.7">sp  1 bit</text>
+<rect class="s" x="659.4" y="91" width="335.3" height="161" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p03.svg"><text y="110.7" font-size="13" class="B" x="827.1" text-anchor="middle">Sheet 3  Retirement map and old destinations (1/27)</text></a>
+<text y="127" font-size="11" class="tg" x="827.1" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="669.4" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M669.4 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11" x="692.4">rel_valid  3 bits</text>
+<rect class="i" x="669.4" y="158" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M669.4 166l4 2.5l-4 2.5"/>
+<text y="169" font-size="11" x="692.4">rel  3×7 bits</text>
+<path class="w b" d="M669.4 183L685.4 183"/>
+<text y="187" font-size="11" x="692.4">arch_map  224 bits</text>
+<rect class="i" x="669.4" y="194" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M669.4 202l4 2.5l-4 2.5"/>
+<text y="205" font-size="11" x="692.4">arch_busy  96 bits</text>
+<path class="w b" d="M669.4 219L685.4 219"/>
+<text y="223" font-size="11" x="692.4">old  3×7 bits</text>
+<rect class="i" x="669.4" y="230" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M669.4 238l4 2.5l-4 2.5"/>
+<text y="241" font-size="11" x="692.4">npd  3×7 bits</text>
+<rect class="s" x="1020.7" y="91" width="335.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p04.svg"><text y="110.7" font-size="13" class="B" x="1188.4" text-anchor="middle">Sheet 4  Retirement map and old destinations (2/27)</text></a>
+<text y="127" font-size="11" class="tg" x="1188.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1030.7 147L1046.7 147"/>
+<text y="151" font-size="11" x="1053.7">wr_any  31 bits</text>
+<rect class="s" x="1020.7" y="188" width="335.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p05.svg"><text y="207.7" font-size="13" class="B" x="1188.4" text-anchor="middle">Sheet 5  Retirement map and old destinations (3/27)</text></a>
+<text y="224" font-size="11" class="tg" x="1188.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1030.7 244L1046.7 244"/>
+<text y="248" font-size="11" x="1053.7">wr_any  31 bits</text>
+<rect class="s" x="340.7" y="278" width="335.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p06.svg"><text y="297.7" font-size="13" class="B" x="508.4" text-anchor="middle">Sheet 6  Retirement map and old destinations (4/27)</text></a>
+<text y="314" font-size="11" class="tg" x="508.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M350.7 334L366.7 334"/>
+<text y="338" font-size="11" x="373.7">wr_any  31 bits</text>
+<rect class="s" x="702" y="285" width="335.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p07.svg"><text y="304.7" font-size="13" class="B" x="869.7" text-anchor="middle">Sheet 7  Retirement map and old destinations (5/27)</text></a>
+<text y="321" font-size="11" class="tg" x="869.7" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M712 341L728 341"/>
+<text y="345" font-size="11" x="735">wr_any  31 bits</text>
+<rect class="s" x="1063.3" y="285" width="335.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p08.svg"><text y="304.7" font-size="13" class="B" x="1231" text-anchor="middle">Sheet 8  Retirement map and old destinations (6/27)</text></a>
+<text y="321" font-size="11" class="tg" x="1231" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1073.3 341L1089.3 341"/>
+<text y="345" font-size="11" x="1096.3">wr_any  31 bits</text>
+<rect class="s" x="22" y="375" width="335.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p09.svg"><text y="394.7" font-size="13" class="B" x="189.7" text-anchor="middle">Sheet 9  Retirement map and old destinations (7/27)</text></a>
+<text y="411" font-size="11" class="tg" x="189.7" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 431L48 431"/>
+<text y="435" font-size="11" x="55">wr_any  31 bits</text>
+<rect class="s" x="383.3" y="382" width="342.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p10.svg"><text y="401.7" font-size="13" class="B" x="554.6" text-anchor="middle">Sheet 10  Retirement map and old destinations (8/27)</text></a>
+<text y="418" font-size="11" class="tg" x="554.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M393.3 438L409.3 438"/>
+<text y="442" font-size="11" x="416.3">wr_any  31 bits</text>
+<rect class="s" x="751.8" y="382" width="342.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p11.svg"><text y="401.7" font-size="13" class="B" x="923.1" text-anchor="middle">Sheet 11  Retirement map and old destinations (9/27)</text></a>
+<text y="418" font-size="11" class="tg" x="923.1" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M761.8 438L777.8 438"/>
+<text y="442" font-size="11" x="784.8">wr_any  31 bits</text>
+<rect class="s" x="1120.4" y="382" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p12.svg"><text y="401.7" font-size="13" class="B" x="1295.3" text-anchor="middle">Sheet 12  Retirement map and old destinations (10/27)</text></a>
+<text y="418" font-size="11" class="tg" x="1295.3" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1130.4 438L1146.4 438"/>
+<text y="442" font-size="11" x="1153.4">wr_any  31 bits</text>
+<rect class="s" x="22" y="472" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p13.svg"><text y="491.7" font-size="13" class="B" x="196.9" text-anchor="middle">Sheet 13  Retirement map and old destinations (11/27)</text></a>
+<text y="508" font-size="11" class="tg" x="196.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 528L48 528"/>
+<text y="532" font-size="11" x="55">wr_any  31 bits</text>
+<rect class="s" x="397.8" y="479" width="349.8" height="143" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p14.svg"><text y="498.7" font-size="13" class="B" x="572.6" text-anchor="middle">Sheet 14  Retirement map and old destinations (12/27)</text></a>
+<text y="515" font-size="11" class="tg" x="572.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M407.8 535L423.8 535"/>
+<text y="539" font-size="11" x="430.8">wr_any  31 bits</text>
+<rect class="i" x="407.8" y="546" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M407.8 554l4 2.5l-4 2.5"/>
+<text y="557" font-size="11" x="430.8">map  31×7 bits</text>
+<path class="w b" d="M407.8 571L423.8 571"/>
+<text y="575" font-size="11" x="430.8">set  96 bits</text>
+<path class="w b" d="M407.8 589L423.8 589"/>
+<text y="593" font-size="11" x="430.8">clr  96 bits</text>
+<path class="w b" d="M407.8 607L423.8 607"/>
+<text y="611" font-size="11" x="430.8">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="773.5" y="479" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p15.svg"><text y="498.7" font-size="13" class="B" x="948.4" text-anchor="middle">Sheet 15  Retirement map and old destinations (13/27)</text></a>
+<text y="515" font-size="11" class="tg" x="948.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M783.5 535L799.5 535"/>
+<text y="539" font-size="11" x="806.5">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="22" y="569" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p16.svg"><text y="588.7" font-size="13" class="B" x="196.9" text-anchor="middle">Sheet 16  Retirement map and old destinations (14/27)</text></a>
+<text y="605" font-size="11" class="tg" x="196.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 625L48 625"/>
+<text y="629" font-size="11" x="55">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="773.5" y="576" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p17.svg"><text y="595.7" font-size="13" class="B" x="948.4" text-anchor="middle">Sheet 17  Retirement map and old destinations (15/27)</text></a>
+<text y="612" font-size="11" class="tg" x="948.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M783.5 632L799.5 632"/>
+<text y="636" font-size="11" x="806.5">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="397.8" y="648" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p18.svg"><text y="667.7" font-size="13" class="B" x="572.6" text-anchor="middle">Sheet 18  Retirement map and old destinations (16/27)</text></a>
+<text y="684" font-size="11" class="tg" x="572.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M407.8 704L423.8 704"/>
+<text y="708" font-size="11" x="430.8">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="22" y="666" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p19.svg"><text y="685.7" font-size="13" class="B" x="196.9" text-anchor="middle">Sheet 19  Retirement map and old destinations (17/27)</text></a>
+<text y="702" font-size="11" class="tg" x="196.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 722L48 722"/>
+<text y="726" font-size="11" x="55">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="773.5" y="673" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p20.svg"><text y="692.7" font-size="13" class="B" x="948.4" text-anchor="middle">Sheet 20  Retirement map and old destinations (18/27)</text></a>
+<text y="709" font-size="11" class="tg" x="948.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M783.5 729L799.5 729"/>
+<text y="733" font-size="11" x="806.5">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="397.8" y="745" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p21.svg"><text y="764.7" font-size="13" class="B" x="572.6" text-anchor="middle">Sheet 21  Retirement map and old destinations (19/27)</text></a>
+<text y="781" font-size="11" class="tg" x="572.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M407.8 801L423.8 801"/>
+<text y="805" font-size="11" x="430.8">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="22" y="763" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p22.svg"><text y="782.7" font-size="13" class="B" x="196.9" text-anchor="middle">Sheet 22  Retirement map and old destinations (20/27)</text></a>
+<text y="799" font-size="11" class="tg" x="196.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 819L48 819"/>
+<text y="823" font-size="11" x="55">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="773.5" y="770" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p23.svg"><text y="789.7" font-size="13" class="B" x="948.4" text-anchor="middle">Sheet 23  Retirement map and old destinations (21/27)</text></a>
+<text y="806" font-size="11" class="tg" x="948.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M783.5 826L799.5 826"/>
+<text y="830" font-size="11" x="806.5">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="397.8" y="842" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p24.svg"><text y="861.7" font-size="13" class="B" x="572.6" text-anchor="middle">Sheet 24  Retirement map and old destinations (22/27)</text></a>
+<text y="878" font-size="11" class="tg" x="572.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M407.8 898L423.8 898"/>
+<text y="902" font-size="11" x="430.8">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="22" y="860" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p25.svg"><text y="879.7" font-size="13" class="B" x="196.9" text-anchor="middle">Sheet 25  Retirement map and old destinations (23/27)</text></a>
+<text y="896" font-size="11" class="tg" x="196.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 916L48 916"/>
+<text y="920" font-size="11" x="55">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="773.5" y="867" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p26.svg"><text y="886.7" font-size="13" class="B" x="948.4" text-anchor="middle">Sheet 26  Retirement map and old destinations (24/27)</text></a>
+<text y="903" font-size="11" class="tg" x="948.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M783.5 923L799.5 923"/>
+<text y="927" font-size="11" x="806.5">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="397.8" y="939" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p27.svg"><text y="958.7" font-size="13" class="B" x="572.6" text-anchor="middle">Sheet 27  Retirement map and old destinations (25/27)</text></a>
+<text y="975" font-size="11" class="tg" x="572.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M407.8 995L423.8 995"/>
+<text y="999" font-size="11" x="430.8">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="22" y="957" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p28.svg"><text y="976.7" font-size="13" class="B" x="196.9" text-anchor="middle">Sheet 28  Retirement map and old destinations (26/27)</text></a>
+<text y="993" font-size="11" class="tg" x="196.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M32 1013L48 1013"/>
+<text y="1017" font-size="11" x="55">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="773.5" y="964" width="349.8" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p29.svg"><text y="983.7" font-size="13" class="B" x="948.4" text-anchor="middle">Sheet 29  Retirement map and old destinations (27/27)</text></a>
+<text y="1000" font-size="11" class="tg" x="948.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M783.5 1020L799.5 1020"/>
+<text y="1024" font-size="11" x="806.5">g_map[*].nxt  31×7 bits</text>
+<rect class="s" x="1149.3" y="479" width="244.3" height="269" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p30.svg"><text y="498.7" font-size="13" class="B" x="1271.4" text-anchor="middle">Sheet 30  Trap and flush control (1/2)</text></a>
+<text y="515" font-size="11" class="tg" x="1271.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1159.3" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1159.3 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11" x="1182.3">flush  1 bit</text>
+<path class="w b" d="M1159.3 553L1175.3 553"/>
+<text y="557" font-size="11" x="1182.3">flush_pc  30 bits</text>
+<path class="w b" d="M1159.3 571L1175.3 571"/>
+<text y="575" font-size="11" x="1182.3">trap  1 bit</text>
+<path class="w b" d="M1159.3 589L1175.3 589"/>
+<text y="593" font-size="11" x="1182.3">mret  1 bit</text>
+<path class="w b" d="M1159.3 607L1175.3 607"/>
+<text y="611" font-size="11" x="1182.3">viol  1 bit</text>
+<rect class="i" x="1159.3" y="618" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1159.3 626l4 2.5l-4 2.5"/>
+<text y="629" font-size="11" x="1182.3">cause  4 bits</text>
+<path class="w b" d="M1159.3 643L1175.3 643"/>
+<text y="647" font-size="11" x="1182.3">trap_pc  32 bits</text>
+<rect class="i" x="1159.3" y="654" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1159.3 662l4 2.5l-4 2.5"/>
+<text y="665" font-size="11" x="1182.3">tval  32 bits</text>
+<path class="w b" d="M1159.3 679L1175.3 679"/>
+<text y="683" font-size="11" x="1182.3">ma  32 bits</text>
+<path class="w b" d="M1159.3 697L1175.3 697"/>
+<text y="701" font-size="11" x="1182.3">mx  2 bits</text>
+<rect class="i" x="1159.3" y="708" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1159.3 716l4 2.5l-4 2.5"/>
+<text y="719" font-size="11" x="1182.3">to_mtvec  1 bit</text>
+<rect class="i" x="1159.3" y="726" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1159.3 734l4 2.5l-4 2.5"/>
+<text y="737" font-size="11" x="1182.3">to_mepc  1 bit</text>
+<rect class="s" x="1149.3" y="774" width="244.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p31.svg"><text y="793.7" font-size="13" class="B" x="1271.4" text-anchor="middle">Sheet 31  Trap and flush control (2/2)</text></a>
+<text y="810" font-size="11" class="tg" x="1271.4" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="1159.3" y="823" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1159.3 831l4 2.5l-4 2.5"/>
+<text y="834" font-size="11" x="1182.3">pc_q  30 bits</text>
+<text y="1073.3" font-size="12" class="B" x="22">Ports</text>
+<rect class="" x="22" y="1081" width="688.7" height="16" fill="#eceff3"/>
+<text y="1093" font-size="11" class="tg" x="28">Direction</text>
+<text y="1093" font-size="11" class="tg" x="85.4">Name</text>
+<text y="1093" font-size="11" class="tg" x="150.1">Width</text>
+<text y="1093" font-size="11" class="tg" x="195">Sheets</text>
+<text y="1109" font-size="11" x="28">input</text>
+<text y="1109" font-size="11" x="85.4">clk</text>
+<text y="1109" font-size="11" x="150.1">1</text>
+<text y="1109" font-size="11" x="195">all registers</text>
+<path class="h" d="M22 1113L710.7 1113"/>
+<text y="1125" font-size="11" x="28">input</text>
+<text y="1125" font-size="11" x="85.4">rst</text>
+<text y="1125" font-size="11" x="150.1">1</text>
+<text y="1125" font-size="11" x="195">all registers</text>
+<path class="h" d="M22 1129L710.7 1129"/>
+<text y="1141" font-size="11" x="28">input</text>
+<text y="1141" font-size="11" x="85.4">hd_valid</text>
+<text y="1141" font-size="11" x="150.1">3</text>
+<text y="1141" font-size="11" x="195">1</text>
+<path class="h" d="M22 1145L710.7 1145"/>
+<text y="1157" font-size="11" x="28">input</text>
+<text y="1157" font-size="11" x="85.4">hd_done</text>
+<text y="1157" font-size="11" x="150.1">3</text>
+<text y="1157" font-size="11" x="195">1</text>
+<path class="h" d="M22 1161L710.7 1161"/>
+<text y="1173" font-size="11" x="28">input</text>
+<text y="1173" font-size="11" x="85.4">hd_dead</text>
+<text y="1173" font-size="11" x="150.1">3</text>
+<text y="1173" font-size="11" x="195">1, 2, 3</text>
+<path class="h" d="M22 1177L710.7 1177"/>
+<text y="1189" font-size="11" x="28">input</text>
+<text y="1189" font-size="11" x="85.4">hd</text>
+<text y="1189" font-size="11" x="150.1">3×60</text>
+<text y="1189" font-size="11" x="195">1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31</text>
+<path class="h" d="M22 1193L710.7 1193"/>
+<text y="1205" font-size="11" x="28">input</text>
+<text y="1205" font-size="11" x="85.4">sq_ready</text>
+<text y="1205" font-size="11" x="150.1">16</text>
+<text y="1205" font-size="11" x="195">1</text>
+<path class="h" d="M22 1209L710.7 1209"/>
+<text y="1221" font-size="11" x="28">input</text>
+<text y="1221" font-size="11" x="85.4">sq_exc</text>
+<text y="1221" font-size="11" x="150.1">16×2</text>
+<text y="1221" font-size="11" x="195">2, 30</text>
+<path class="h" d="M22 1225L710.7 1225"/>
+<text y="1237" font-size="11" x="28">input</text>
+<text y="1237" font-size="11" x="85.4">sq_addr</text>
+<text y="1237" font-size="11" x="150.1">16×32</text>
+<text y="1237" font-size="11" x="195">30</text>
+<path class="h" d="M22 1241L710.7 1241"/>
+<text y="1253" font-size="11" x="28">input</text>
+<text y="1253" font-size="11" x="85.4">lq_viol</text>
+<text y="1253" font-size="11" x="150.1">16</text>
+<text y="1253" font-size="11" x="195">2</text>
+<path class="h" d="M22 1257L710.7 1257"/>
+<text y="1269" font-size="11" x="28">input</text>
+<text y="1269" font-size="11" x="85.4">lq_exc</text>
+<text y="1269" font-size="11" x="150.1">16×2</text>
+<text y="1269" font-size="11" x="195">1, 30</text>
+<path class="h" d="M22 1273L710.7 1273"/>
+<text y="1285" font-size="11" x="28">input</text>
+<text y="1285" font-size="11" x="85.4">lq_addr</text>
+<text y="1285" font-size="11" x="150.1">16×32</text>
+<text y="1285" font-size="11" x="195">30</text>
+<path class="h" d="M22 1289L710.7 1289"/>
+<text y="1301" font-size="11" x="28">input</text>
+<text y="1301" font-size="11" x="85.4">serial_tval</text>
+<text y="1301" font-size="11" x="150.1">32</text>
+<text y="1301" font-size="11" x="195">30</text>
+<path class="h" d="M22 1305L710.7 1305"/>
+<text y="1317" font-size="11" x="28">input</text>
+<text y="1317" font-size="11" x="85.4">bad_valid</text>
+<text y="1317" font-size="11" x="150.1">1</text>
+<text y="1317" font-size="11" x="195">30</text>
+<path class="h" d="M22 1321L710.7 1321"/>
+<text y="1333" font-size="11" x="28">input</text>
+<text y="1333" font-size="11" x="85.4">bad_tval</text>
+<text y="1333" font-size="11" x="150.1">32</text>
+<text y="1333" font-size="11" x="195">30</text>
+<path class="h" d="M22 1337L710.7 1337"/>
+<text y="1349" font-size="11" x="28">input</text>
+<text y="1349" font-size="11" x="85.4">mtvec</text>
+<text y="1349" font-size="11" x="150.1">32</text>
+<text y="1349" font-size="11" x="195">30</text>
+<path class="h" d="M22 1353L710.7 1353"/>
+<text y="1365" font-size="11" x="28">input</text>
+<text y="1365" font-size="11" x="85.4">mepc</text>
+<text y="1365" font-size="11" x="150.1">32</text>
+<text y="1365" font-size="11" x="195">30</text>
+<path class="h" d="M22 1369L710.7 1369"/>
+<text y="1381" font-size="11" x="28">output</text>
+<text y="1381" font-size="11" x="85.4">pop_n</text>
+<text y="1381" font-size="11" x="150.1">2</text>
+<text y="1381" font-size="11" x="195">1</text>
+<path class="h" d="M22 1385L710.7 1385"/>
+<rect class="" x="722.7" y="1081" width="688.7" height="16" fill="#eceff3"/>
+<text y="1093" font-size="11" class="tg" x="728.7">Direction</text>
+<text y="1093" font-size="11" class="tg" x="786">Name</text>
+<text y="1093" font-size="11" class="tg" x="850.8">Width</text>
+<text y="1093" font-size="11" class="tg" x="895.7">Sheets</text>
+<text y="1109" font-size="11" x="728.7">output</text>
+<text y="1109" font-size="11" x="786">lq_pop_n</text>
+<text y="1109" font-size="11" x="850.8">2</text>
+<text y="1109" font-size="11" x="895.7">1</text>
+<path class="h" d="M722.7 1113L1411.3 1113"/>
+<text y="1125" font-size="11" x="728.7">output</text>
+<text y="1125" font-size="11" x="786">retire</text>
+<text y="1125" font-size="11" x="850.8">3</text>
+<text y="1125" font-size="11" x="895.7">1</text>
+<path class="h" d="M722.7 1129L1411.3 1129"/>
+<text y="1141" font-size="11" x="728.7">output</text>
+<text y="1141" font-size="11" x="786">retire_n</text>
+<text y="1141" font-size="11" x="850.8">2</text>
+<text y="1141" font-size="11" x="895.7">1</text>
+<path class="h" d="M722.7 1145L1411.3 1145"/>
+<text y="1157" font-size="11" x="728.7">output</text>
+<text y="1157" font-size="11" x="786">st_commit</text>
+<text y="1157" font-size="11" x="850.8">3</text>
+<text y="1157" font-size="11" x="895.7">1</text>
+<path class="h" d="M722.7 1161L1411.3 1161"/>
+<text y="1173" font-size="11" x="728.7">output</text>
+<text y="1173" font-size="11" x="786">st_idx</text>
+<text y="1173" font-size="11" x="850.8">3×4</text>
+<text y="1173" font-size="11" x="895.7">1</text>
+<path class="h" d="M722.7 1177L1411.3 1177"/>
+<text y="1189" font-size="11" x="728.7">output</text>
+<text y="1189" font-size="11" x="786">rel_valid</text>
+<text y="1189" font-size="11" x="850.8">3</text>
+<text y="1189" font-size="11" x="895.7">3, 14</text>
+<path class="h" d="M722.7 1193L1411.3 1193"/>
+<text y="1205" font-size="11" x="728.7">output</text>
+<text y="1205" font-size="11" x="786">rel</text>
+<text y="1205" font-size="11" x="850.8">3×7</text>
+<text y="1205" font-size="11" x="895.7">3, 14</text>
+<path class="h" d="M722.7 1209L1411.3 1209"/>
+<text y="1221" font-size="11" x="728.7">output</text>
+<text y="1221" font-size="11" x="786">arch_map</text>
+<text y="1221" font-size="11" x="850.8">32×7</text>
+<text y="1221" font-size="11" x="895.7">3</text>
+<path class="h" d="M722.7 1225L1411.3 1225"/>
+<text y="1237" font-size="11" x="728.7">output</text>
+<text y="1237" font-size="11" x="786">arch_busy</text>
+<text y="1237" font-size="11" x="850.8">96</text>
+<text y="1237" font-size="11" x="895.7">3</text>
+<path class="h" d="M722.7 1241L1411.3 1241"/>
+<text y="1253" font-size="11" x="728.7">output</text>
+<text y="1253" font-size="11" x="786">flush</text>
+<text y="1253" font-size="11" x="850.8">1</text>
+<text y="1253" font-size="11" x="895.7">1, 2, 30</text>
+<path class="h" d="M722.7 1257L1411.3 1257"/>
+<text y="1269" font-size="11" x="728.7">output</text>
+<text y="1269" font-size="11" x="786">flush_pc</text>
+<text y="1269" font-size="11" x="850.8">30</text>
+<text y="1269" font-size="11" x="895.7">30</text>
+<path class="h" d="M722.7 1273L1411.3 1273"/>
+<text y="1285" font-size="11" x="728.7">output</text>
+<text y="1285" font-size="11" x="786">trap</text>
+<text y="1285" font-size="11" x="850.8">1</text>
+<text y="1285" font-size="11" x="895.7">30</text>
+<path class="h" d="M722.7 1289L1411.3 1289"/>
+<text y="1301" font-size="11" x="728.7">output</text>
+<text y="1301" font-size="11" x="786">mret</text>
+<text y="1301" font-size="11" x="850.8">1</text>
+<text y="1301" font-size="11" x="895.7">30</text>
+<path class="h" d="M722.7 1305L1411.3 1305"/>
+<text y="1317" font-size="11" x="728.7">output</text>
+<text y="1317" font-size="11" x="786">viol</text>
+<text y="1317" font-size="11" x="850.8">1</text>
+<text y="1317" font-size="11" x="895.7">30</text>
+<path class="h" d="M722.7 1321L1411.3 1321"/>
+<text y="1333" font-size="11" x="728.7">output</text>
+<text y="1333" font-size="11" x="786">cause</text>
+<text y="1333" font-size="11" x="850.8">4</text>
+<text y="1333" font-size="11" x="895.7">30</text>
+<path class="h" d="M722.7 1337L1411.3 1337"/>
+<text y="1349" font-size="11" x="728.7">output</text>
+<text y="1349" font-size="11" x="786">trap_pc</text>
+<text y="1349" font-size="11" x="850.8">32</text>
+<text y="1349" font-size="11" x="895.7">30</text>
+<path class="h" d="M722.7 1353L1411.3 1353"/>
+<text y="1365" font-size="11" x="728.7">output</text>
+<text y="1365" font-size="11" x="786">tval</text>
+<text y="1365" font-size="11" x="850.8">32</text>
+<text y="1365" font-size="11" x="895.7">30</text>
+<path class="h" d="M722.7 1369L1411.3 1369"/>
+<path class="f" d="M22 1399L1470.1 1399"/>
+<path class="w" d="M22 1412L46 1412"/>
+<path class="w b" d="M22 1419L46 1419"/>
+<text y="1419" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+</svg>

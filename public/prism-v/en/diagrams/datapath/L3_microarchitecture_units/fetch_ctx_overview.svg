@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1797" height="457" viewBox="0 0 1797 457"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1797" height="457" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">fetch_ctx</text>
+<text y="40" font-size="14" x="125.8">A path has its own PC, history, return stack and fetch queues. Separate state lets a speculative alternative advance without replacing the first path.</text>
+<text y="34.7" font-size="13" class="B" x="1775.1" text-anchor="end">Overview datapath</text>
+<a href="fetch_ctx_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1536.3">Detailed datapath</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/fetch_ctx_structure.svg"><text y="52.3" font-size="12" class="tl" x="1644.4">Circuit</text></a>
+<a href="../L4_subsystems/frontend_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1692.4">Parent frontend</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with BOOT=536870912, TW=2 at the actual configuration: N=3, GHR_W=7</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1775.1 109"/>
+<path class="w u" d="M400.1 211L422.1 211"/>
+<path class="w u" d="M899.5 223L921.5 223"/>
+<path class="w u" d="M1254 226L1276 226"/>
+<path class="w u c" d="M1254 244L1264 244L1264 248L1425.8 248L1425.8 208L1437.8 208"/>
+<path class="w u" d="M1415.8 226L1437.8 226"/>
+<path class="w u" d="M400.1 369L475.9 369"/>
+<path class="w u" d="M899.5 241L909.5 241L909.5 345L921.5 345"/>
+<path class="w u" d="M400.1 387L410.1 387L410.1 403L909.5 403L909.5 363L921.5 363"/>
+<path class="w u" d="M845.7 381L921.5 381"/>
+<path class="s" fill="#ffffff" d="M83 182L165.8 182L173.8 190L165.8 198L83 198Z"/>
+<text y="194.3" font-size="12" x="165.8" text-anchor="end">redir, fp_go +4</text>
+<path class="w u" d="M173.8 190L179.8 190"/>
+<text y="212.3" font-size="12" x="169.8" text-anchor="end">fp_ready, if_valid +4: n_end</text>
+<path class="w u" d="M173.8 208L179.8 208"/>
+<rect class="s" x="179.8" y="131" width="94" height="93" rx="4" fill="#dbeafe"/>
+<a href="ftq_detailed.svg"><text y="150.7" font-size="13" class="B" x="226.8" text-anchor="middle">ftq</text></a>
+<text y="167" font-size="11" class="tg" x="226.8" text-anchor="middle">u_ftq</text>
+<path class="w u" d="M273.8 187L279.8 187"/>
+<path class="s" fill="#ffffff" d="M279.8 179L388.1 179L396.1 187L388.1 195L279.8 195Z"/>
+<text y="191.3" font-size="12" x="284.8">pf_valid, pf_line +1</text>
+<path class="w u" d="M273.8 211L400.1 211"/>
+<path class="s" fill="#ffffff" d="M426.1 185L516.9 185L524.9 193L516.9 201L426.1 201Z"/>
+<text y="197.3" font-size="12" x="516.9" text-anchor="end">fp_go, fp_blk +2</text>
+<path class="w u" d="M524.9 193L530.9 193"/>
+<path class="w u" d="M422.1 211L530.9 211"/>
+<text y="233.3" font-size="12" x="520.9" text-anchor="end">u_dq: rn_ins</text>
+<path class="w u" d="M524.9 229L530.9 229"/>
+<rect class="s" x="530.9" y="125" width="208.9" height="129" rx="4" fill="#f1f5f9"/>
+<text y="144.7" font-size="13" class="B" x="635.3" text-anchor="middle">Wiring and combinational logic</text>
+<text y="161" font-size="11" class="tg" x="635.3" text-anchor="middle">fp_ready, if_valid +4</text>
+<text y="215" font-size="11" x="535.9">full, q_valid +3</text>
+<path class="w u" d="M739.7 181L745.7 181"/>
+<path class="s" fill="#ffffff" d="M745.7 173L861.5 173L869.5 181L861.5 189L745.7 189Z"/>
+<text y="185.3" font-size="12" x="750.7">fp_ready, if_valid +1</text>
+<path class="w u" d="M739.7 205L899.5 205"/>
+<text y="200.3" font-size="12" x="745.7">fp_ready, if_valid +4: n_end</text>
+<path class="w u" d="M739.7 223L899.5 223"/>
+<path class="w u" d="M739.7 241L899.5 241"/>
+<path class="s" fill="#ffffff" d="M925.5 197L1017.5 197L1025.5 205L1017.5 213L925.5 213Z"/>
+<text y="209.3" font-size="12" x="1017.5" text-anchor="end">redir, if_done +2</text>
+<path class="w u" d="M1025.5 205L1031.5 205"/>
+<path class="w u" d="M921.5 223L1031.5 223"/>
+<text y="245.3" font-size="12" class="tc" x="1021.5" text-anchor="end">u_dq: ib_take</text>
+<path class="w u c" d="M1025.5 241L1031.5 241"/>
+<rect class="s" x="1031.5" y="146" width="156.5" height="111" rx="4" fill="#dbeafe"/>
+<a href="instr_buffer_detailed.svg"><text y="165.7" font-size="13" class="B" x="1109.8" text-anchor="middle">instr_buffer</text></a>
+<text y="182" font-size="11" class="tg" x="1109.8" text-anchor="middle">u_ibuf</text>
+<text y="227" font-size="11" x="1036.5">if_blk, if_idx</text>
+<path class="w u" d="M1188 202L1194 202"/>
+<path class="s" fill="#ffffff" d="M1194 194L1242 194L1250 202L1242 210L1194 210Z"/>
+<text y="206.3" font-size="12" x="1199">if_room</text>
+<path class="w u" d="M1188 226L1254 226"/>
+<path class="w u c" d="M1188 244L1254 244"/>
+<path class="w u" d="M1276 226L1282 226"/>
+<rect class="s" x="1282" y="170" width="127.7" height="69" rx="4" fill="#dbeafe"/>
+<a href="decode_slot_detailed.svg"><text y="189.7" font-size="13" class="B" x="1345.9" text-anchor="middle">decode_slot</text></a>
+<text y="206" font-size="11" class="tg" x="1345.9" text-anchor="middle">g_dec[i].u_dec</text>
+<text y="230" font-size="11" x="1287">ib_ins</text>
+<path class="w u" d="M1409.8 226L1415.8 226"/>
+<path class="s" fill="#ffffff" d="M1441.8 182L1517.4 182L1525.4 190L1517.4 198L1441.8 198Z"/>
+<text y="194.3" font-size="12" x="1517.4" text-anchor="end">redir, rn_take</text>
+<path class="w u" d="M1525.4 190L1531.4 190"/>
+<path class="w u c" d="M1437.8 208L1531.4 208"/>
+<path class="w u" d="M1437.8 226L1531.4 226"/>
+<rect class="s" x="1531.4" y="131" width="136.3" height="111" rx="4" fill="#dbeafe"/>
+<a href="decode_queue_detailed.svg"><text y="150.7" font-size="13" class="B" x="1599.6" text-anchor="middle">decode_queue</text></a>
+<text y="167" font-size="11" class="tg" x="1599.6" text-anchor="middle">u_dq</text>
+<text y="212" font-size="11" x="1536.4">ib_valid</text>
+<text y="230" font-size="11" x="1536.4">ib_dec</text>
+<path class="w u" d="M1667.7 187L1673.7 187"/>
+<path class="s" fill="#ffffff" d="M1673.7 179L1763.1 179L1771.1 187L1763.1 195L1673.7 195Z"/>
+<text y="191.3" font-size="12" x="1678.7">rn_valid, rn_ins</text>
+<path class="w u" d="M1667.7 211L1745.8 211"/>
+<text y="206.3" font-size="12" x="1673.7">u_dq: rn_ins</text>
+<path class="w u c" d="M1667.7 229L1751.8 229"/>
+<text y="224.3" font-size="12" class="tc" x="1673.7">u_dq: ib_take</text>
+<text y="382.3" font-size="12" x="290.1" text-anchor="end">fp_pc, fp_ghr: fp_pc</text>
+<path class="w u" d="M294.1 378L300.1 378"/>
+<rect class="s" x="300.1" y="313" width="94" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/prefix_adder_detailed.svg"><text y="332.7" font-size="13" class="B" x="347.1" text-anchor="middle">prefix_adder</text></a>
+<text y="349" font-size="11" class="tg" x="347.1" text-anchor="middle">u_inc</text>
+<path class="w u" d="M394.1 369L400.1 369"/>
+<path class="w u" d="M394.1 387L400.1 387"/>
+<path class="s" fill="#ffffff" d="M479.9 343L570.6 343L578.6 351L570.6 359L479.9 359Z"/>
+<text y="355.3" font-size="12" x="570.6" text-anchor="end">fp_blk, fp_go +2</text>
+<path class="w u" d="M578.6 351L584.6 351"/>
+<path class="w u" d="M475.9 369L584.6 369"/>
+<rect class="s" x="584.6" y="283" width="143" height="111" rx="4" fill="#f1f5f9"/>
+<text y="302.7" font-size="13" class="B" x="656.2" text-anchor="middle">State storage</text>
+<text y="319" font-size="11" class="tg" x="656.2" text-anchor="middle">fp_pc, fp_ghr</text>
+<text y="373" font-size="11" x="589.6">next_line</text>
+<path class="w u" d="M727.7 339L733.7 339"/>
+<path class="s" fill="#ffffff" d="M733.7 331L811.7 331L819.7 339L811.7 347L733.7 347Z"/>
+<text y="343.3" font-size="12" x="738.7">fp_pc, fp_ghr</text>
+<path class="w u" d="M727.7 363L845.7 363"/>
+<text y="358.3" font-size="12" x="733.7">fp_pc, fp_ghr: fp_pc</text>
+<path class="w u" d="M727.7 381L845.7 381"/>
+<path class="s" fill="#ffffff" d="M925.5 319L1024.9 319L1032.9 327L1024.9 335L925.5 335Z"/>
+<text y="331.3" font-size="12" x="1024.9" text-anchor="end">fp_kind, fp_blk +1</text>
+<path class="w u" d="M1032.9 327L1038.9 327"/>
+<path class="w u" d="M921.5 345L1038.9 345"/>
+<path class="w u" d="M921.5 363L1038.9 363"/>
+<path class="w u" d="M921.5 381L1038.9 381"/>
+<rect class="s" x="1038.9" y="271" width="143" height="123" rx="4" fill="#dbeafe"/>
+<a href="ras_detailed.svg"><text y="290.7" font-size="13" class="B" x="1110.4" text-anchor="middle">ras</text></a>
+<text y="307" font-size="11" class="tg" x="1110.4" text-anchor="middle">u_ras</text>
+<text y="349" font-size="11" x="1043.9">jump</text>
+<text y="367" font-size="11" x="1043.9">next_line</text>
+<text y="385" font-size="11" x="1043.9">fp_pc</text>
+<path class="w u" d="M1181.9 354L1187.9 354"/>
+<path class="s" fill="#ffffff" d="M1187.9 346L1229.3 346L1237.3 354L1229.3 362L1187.9 362Z"/>
+<text y="358.3" font-size="12" x="1192.9">fp_ras</text>
+<path class="f" d="M22 415L1775.1 415"/>
+<path class="w" d="M22 428L46 428"/>
+<path class="w b" d="M22 435L46 435"/>
+<text y="435" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 431L313.8 431"/>
+<text y="435" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 424L526.6 424L533.6 431L526.6 438L510.6 438Z"/>
+<text y="435" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

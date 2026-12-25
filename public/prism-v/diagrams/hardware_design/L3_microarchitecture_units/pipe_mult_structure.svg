@@ -1,0 +1,525 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4850" height="469" viewBox="0 0 4850 469"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="4850" height="469" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">pipe_mult</text>
+<text y="40" font-size="14"><tspan x="132.5" class="z">参数化流水乘法器：</tspan><tspan x="258.5">W x W → 2W </tspan><tspan x="346.4" class="z">位，</tspan><tspan x="374.4">STAGES </tspan><tspan x="435" class="z">级，每周期可接受一个新操作</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="4725.4" class="z">硬件设计</tspan><tspan x="4777.4"> · </tspan><tspan x="4789" class="z">结构图</tspan></text>
+<a href="../../datapath/L3_microarchitecture_units/pipe_mult_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4567.3" class="z">概览</tspan></text></a>
+<a href="../../datapath/L3_microarchitecture_units/pipe_mult_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4605.3" class="z">详细数据通路</tspan></text></a>
+<a href="isqrt_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4691.3" class="z">上级</tspan><tspan x="4715.3"> isqrt</tspan></text></a>
+<a href="mul_unit_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4755.3" class="z">上级</tspan><tspan x="4779.3"> mul_unit</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> W=64</tspan><tspan x="69" class="z">、</tspan><tspan x="81">STAGES=8 </tspan><tspan x="146.7" class="z">画出</tspan></text>
+<text y="81.3" font-size="12" class="tg"><tspan x="22" class="z">电路数量按</tspan><tspan x="82"> RTL </tspan><tspan x="111.3" class="z">运算符统计，综合时还会优化；</tspan><tspan x="279.3">clk</tspan><tspan x="294" class="z">、</tspan><tspan x="306">rst </tspan><tspan x="322.7" class="z">接到每个寄存器，不单独画出</tspan></text>
+<path class="w" d="M22 92L4828 92"/>
+<path class="w u" d="M531.3 315L553.3 315"/>
+<path class="w u" d="M1035.4 315L1057.4 315"/>
+<path class="w u" d="M1558.1 306L1580.1 306"/>
+<path class="w u" d="M2080.8 297L2102.8 297"/>
+<path class="w u" d="M2603.6 288L2625.6 288"/>
+<path class="w u" d="M3126.3 279L3148.3 279"/>
+<path class="w u" d="M3642.9 270L3664.9 270"/>
+<path class="w b" d="M4014.5 261L4033.5 261L4033.5 334L4043.5 334"/>
+<path class="w b" d="M4014.5 279L4024.5 279L4024.5 352L4043.5 352"/>
+<path class="w" d="M4014.5 225L4433.8 225"/>
+<path class="w b" d="M4411.8 343L4421.8 343L4421.8 243L4433.8 243"/>
+<path class="w u" d="M383.2 315L405.2 315"/>
+<path class="w u" d="M910.5 315L932.5 315"/>
+<path class="w u" d="M1433.2 306L1455.2 306"/>
+<path class="w u" d="M1956 297L1978 297"/>
+<path class="w u" d="M2478.7 288L2500.7 288"/>
+<path class="w u" d="M3001.4 279L3023.4 279"/>
+<path class="w u" d="M3518 270L3540 270"/>
+<path class="w" d="M107.8 191L113.8 181"/>
+<text y="182" font-size="11" class="tg" x="115.8">8</text>
+<text y="190.3" font-size="12" x="100.8" text-anchor="end">r</text>
+<path class="w b" d="M104.8 186L131 186"/>
+<path class="s" fill="#ffffff" d="M45 196L90.7 196L98.7 204L90.7 212L45 212Z"/>
+<text y="208.3" font-size="12" x="90.7" text-anchor="end">in_valid</text>
+<path class="w" d="M98.7 204L131 204"/>
+<path class="s" fill="#ffffff" d="M37 214L90.7 214L98.7 222L90.7 230L37 230Z"/>
+<text y="226.3" font-size="12" x="90.7" text-anchor="end">a_signed</text>
+<path class="w" d="M98.7 222L131 222"/>
+<path class="w" d="M101.7 245L107.7 235"/>
+<text y="236" font-size="11" class="tg" x="109.7">64</text>
+<path class="s" fill="#ffffff" d="M79 232L90.7 232L98.7 240L90.7 248L79 248Z"/>
+<text y="244.3" font-size="12" x="90.7" text-anchor="end">a</text>
+<path class="w b" d="M98.7 240L131 240"/>
+<path class="w" d="M101.7 263L107.7 253"/>
+<text y="254" font-size="11" class="tg" x="109.7">64</text>
+<path class="s" fill="#ffffff" d="M79 250L90.7 250L98.7 258L90.7 266L79 266Z"/>
+<text y="262.3" font-size="12" x="90.7" text-anchor="end">b</text>
+<path class="w b" d="M98.7 258L131 258"/>
+<path class="w" d="M101.7 281L107.7 271"/>
+<text y="272" font-size="11" class="tg" x="109.7">57</text>
+<text y="280.3" font-size="12" x="94.7" text-anchor="end">g_stage[0].bo</text>
+<path class="w b" d="M98.7 276L131 276"/>
+<path class="w" d="M101.7 299L107.7 289"/>
+<text y="290" font-size="11" class="tg" x="109.7">47</text>
+<text y="298.3" font-size="12" x="94.7" text-anchor="end">g_stage[1].bo</text>
+<path class="w b" d="M98.7 294L131 294"/>
+<path class="w" d="M101.7 317L107.7 307"/>
+<text y="308" font-size="11" class="tg" x="109.7">37</text>
+<text y="316.3" font-size="12" x="94.7" text-anchor="end">g_stage[2].bo</text>
+<path class="w b" d="M98.7 312L131 312"/>
+<path class="w" d="M101.7 335L107.7 325"/>
+<text y="326" font-size="11" class="tg" x="109.7">27</text>
+<text y="334.3" font-size="12" x="94.7" text-anchor="end">g_stage[3].bo</text>
+<path class="w b" d="M98.7 330L131 330"/>
+<path class="w" d="M101.7 353L107.7 343"/>
+<text y="344" font-size="11" class="tg" x="109.7">17</text>
+<text y="352.3" font-size="12" x="94.7" text-anchor="end">g_stage[4].bo</text>
+<path class="w b" d="M98.7 348L131 348"/>
+<path class="w" d="M107.8 371L113.8 361"/>
+<text y="362" font-size="11" class="tg" x="115.8">7</text>
+<text y="370.3" font-size="12" x="100.8" text-anchor="end">g_stage[5].bo</text>
+<path class="w b" d="M104.8 366L131 366"/>
+<text y="388.3" font-size="12" x="94.7" text-anchor="end">g_stage[6].bo</text>
+<path class="w" d="M98.7 384L131 384"/>
+<path class="s" fill="#ffffff" d="M37 394L90.7 394L98.7 402L90.7 410L37 410Z"/>
+<text y="406.3" font-size="12" x="90.7" text-anchor="end">b_signed</text>
+<path class="w" d="M98.7 402L131 402"/>
+<rect class="s" x="131" y="116" width="180.3" height="299" rx="4" fill="#fbfcfd"/>
+<text y="135.7" font-size="13" class="B"><tspan x="175.6" class="z">连接与组合逻辑</tspan></text>
+<text y="152" font-size="11" class="tg"><tspan x="138">in_ready</tspan><tspan x="180.1" class="z">，</tspan><tspan x="191.1">v</tspan><tspan x="196.6" class="z">，</tspan><tspan x="207.6">neg</tspan><tspan x="226" class="z">，</tspan><tspan x="237">sa</tspan><tspan x="248.6" class="z">，</tspan><tspan x="259.6">sb</tspan><tspan x="271.2" class="z">，</tspan><tspan x="282.2">ss</tspan><tspan x="293.2" class="z">，</tspan></text>
+<text y="166" font-size="11" class="tg"><tspan x="196.6">sc</tspan><tspan x="207.6" class="z">，</tspan><tspan x="218.6">b_ext</tspan></text>
+<path class="i" fill="#ffffff" d="M142 180h6a6 6 0 0 1 0 12h-6z"/>
+<text y="190" font-size="11"><tspan x="164" class="z">与门</tspan><tspan x="186"> ×2</tspan></text>
+<path class="w" d="M311.2 273L317.2 273"/>
+<path class="s" fill="#ffffff" d="M317.2 265L371.2 265L379.2 273L371.2 281L317.2 281Z"/>
+<text y="277.3" font-size="12" x="322.2">in_ready</text>
+<path class="w b" d="M311.2 297L374.7 297"/>
+<path class="w" d="M316.2 302L322.2 292"/>
+<text y="293" font-size="11" class="tg" x="324.2">8×67</text>
+<text y="292.3" font-size="12" x="356">sb</text>
+<path class="w u" d="M311.2 315L383.2 315"/>
+<path class="s" fill="#ffffff" d="M557.3 271L587.6 271L595.6 279L587.6 287L557.3 287Z"/>
+<text y="283.3" font-size="12" x="587.6" text-anchor="end">flush</text>
+<path class="w" d="M595.6 279L621.8 279"/>
+<path class="w" d="M598.6 302L604.6 292"/>
+<text y="293" font-size="11" class="tg" x="606.6">8</text>
+<text y="301.3" font-size="12" x="591.6" text-anchor="end">r</text>
+<path class="w b" d="M595.6 297L621.8 297"/>
+<path class="w u" d="M553.3 315L621.8 315"/>
+<rect class="s" x="621.8" y="162" width="177.8" height="185" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="181.7" font-size="13" class="B" x="710.7" text-anchor="middle">mult_stage</text></a>
+<text y="198" font-size="11" class="tg" x="710.7" text-anchor="middle">g_stage[0].u_stage</text>
+<text y="212" font-size="11" class="tg"><tspan x="628.8" class="z">流水乘法器的一级：处理</tspan><tspan x="749.8"> NPP </tspan><tspan x="778.5" class="z">个</tspan><tspan x="789.5"> </tspan></text>
+<text y="226" font-size="11" class="tg"><tspan x="628.8">Booth </tspan><tspan x="660.6" class="z">数字，把它们累加进进位保</tspan></text>
+<text y="240" font-size="11" class="tg"><tspan x="672.2" class="z">留形式的部分和</tspan></text>
+<rect class="i" x="631.8" y="254" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="264" font-size="11" x="654.8">booth_row ×5</text>
+<rect class="i" x="631.8" y="272" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="282" font-size="11" x="654.8">csa_tree</text>
+<rect class="i" x="631.8" y="290" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="300" font-size="11" x="654.8">pipe_reg</text>
+<rect class="i" x="631.8" y="307" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M635.8 311l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="318" font-size="11"><tspan x="654.8" class="z">移位器</tspan><tspan x="687.8"> 196 </tspan><tspan x="712.2" class="z">位</tspan><tspan x="723.2"> ×8</tspan></text>
+<path class="i" fill="#ffffff" d="M632.8 326h6a6 6 0 0 1 0 12h-6z"/>
+<text y="336" font-size="11"><tspan x="654.8" class="z">或门</tspan><tspan x="676.8"> ×784</tspan></text>
+<path class="w" d="M799.6 279L828.9 279"/>
+<text y="274.3" font-size="12" x="805.6">r[0]</text>
+<path class="w b" d="M799.6 297L910.5 297"/>
+<path class="w" d="M804.6 302L810.6 292"/>
+<text y="293" font-size="11" class="tg" x="812.6">57</text>
+<text y="292.3" font-size="12" x="831.8">g_stage[0].bo</text>
+<path class="w u" d="M799.6 315L910.5 315"/>
+<path class="s" fill="#ffffff" d="M1061.4 253L1091.7 253L1099.7 261L1091.7 269L1061.4 269Z"/>
+<text y="265.3" font-size="12" x="1091.7" text-anchor="end">flush</text>
+<path class="w" d="M1099.7 261L1144.5 261"/>
+<path class="w" d="M1102.7 284L1108.7 274"/>
+<text y="275" font-size="11" class="tg" x="1110.7">8×67</text>
+<text y="283.3" font-size="12" x="1095.7" text-anchor="end">sb</text>
+<path class="w b" d="M1099.7 279L1144.5 279"/>
+<path class="w" d="M1121.4 302L1127.4 292"/>
+<text y="293" font-size="11" class="tg" x="1129.4">8</text>
+<text y="301.3" font-size="12" x="1114.4" text-anchor="end">r</text>
+<path class="w b" d="M1118.4 297L1144.5 297"/>
+<path class="w u" d="M1057.4 315L1144.5 315"/>
+<rect class="s" x="1144.5" y="153" width="177.8" height="185" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="172.7" font-size="13" class="B" x="1233.4" text-anchor="middle">mult_stage</text></a>
+<text y="189" font-size="11" class="tg" x="1233.4" text-anchor="middle">g_stage[1].u_stage</text>
+<text y="203" font-size="11" class="tg"><tspan x="1151.5" class="z">流水乘法器的一级：处理</tspan><tspan x="1272.5"> NPP </tspan><tspan x="1301.2" class="z">个</tspan><tspan x="1312.2"> </tspan></text>
+<text y="217" font-size="11" class="tg"><tspan x="1151.5">Booth </tspan><tspan x="1183.3" class="z">数字，把它们累加进进位保</tspan></text>
+<text y="231" font-size="11" class="tg"><tspan x="1194.9" class="z">留形式的部分和</tspan></text>
+<rect class="i" x="1154.5" y="245" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="255" font-size="11" x="1177.5">booth_row ×5</text>
+<rect class="i" x="1154.5" y="263" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="273" font-size="11" x="1177.5">csa_tree</text>
+<rect class="i" x="1154.5" y="281" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="291" font-size="11" x="1177.5">pipe_reg</text>
+<rect class="i" x="1154.5" y="298" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M1158.5 302l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="309" font-size="11"><tspan x="1177.5" class="z">移位器</tspan><tspan x="1210.5"> 196 </tspan><tspan x="1234.9" class="z">位</tspan><tspan x="1245.9"> ×10</tspan></text>
+<path class="i" fill="#ffffff" d="M1155.5 317h6a6 6 0 0 1 0 12h-6z"/>
+<text y="327" font-size="11"><tspan x="1177.5" class="z">或门</tspan><tspan x="1199.5"> ×980</tspan></text>
+<path class="w" d="M1322.3 270L1351.6 270"/>
+<text y="265.3" font-size="12" x="1328.3">r[1]</text>
+<path class="w b" d="M1322.3 288L1433.2 288"/>
+<path class="w" d="M1327.3 293L1333.3 283"/>
+<text y="284" font-size="11" class="tg" x="1335.3">47</text>
+<text y="283.3" font-size="12" x="1354.5">g_stage[1].bo</text>
+<path class="w u" d="M1322.3 306L1433.2 306"/>
+<path class="s" fill="#ffffff" d="M1584.1 244L1614.4 244L1622.4 252L1614.4 260L1584.1 260Z"/>
+<text y="256.3" font-size="12" x="1614.4" text-anchor="end">flush</text>
+<path class="w" d="M1622.4 252L1667.2 252"/>
+<path class="w" d="M1625.4 275L1631.4 265"/>
+<text y="266" font-size="11" class="tg" x="1633.4">8×67</text>
+<text y="274.3" font-size="12" x="1618.4" text-anchor="end">sb</text>
+<path class="w b" d="M1622.4 270L1667.2 270"/>
+<path class="w" d="M1644.1 293L1650.1 283"/>
+<text y="284" font-size="11" class="tg" x="1652.1">8</text>
+<text y="292.3" font-size="12" x="1637.1" text-anchor="end">r</text>
+<path class="w b" d="M1641.1 288L1667.2 288"/>
+<path class="w u" d="M1580.1 306L1667.2 306"/>
+<rect class="s" x="1667.2" y="144" width="177.8" height="185" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="163.7" font-size="13" class="B" x="1756.1" text-anchor="middle">mult_stage</text></a>
+<text y="180" font-size="11" class="tg" x="1756.1" text-anchor="middle">g_stage[2].u_stage</text>
+<text y="194" font-size="11" class="tg"><tspan x="1674.2" class="z">流水乘法器的一级：处理</tspan><tspan x="1795.2"> NPP </tspan><tspan x="1823.9" class="z">个</tspan><tspan x="1834.9"> </tspan></text>
+<text y="208" font-size="11" class="tg"><tspan x="1674.2">Booth </tspan><tspan x="1706" class="z">数字，把它们累加进进位保</tspan></text>
+<text y="222" font-size="11" class="tg"><tspan x="1717.6" class="z">留形式的部分和</tspan></text>
+<rect class="i" x="1677.2" y="236" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="246" font-size="11" x="1700.2">booth_row ×5</text>
+<rect class="i" x="1677.2" y="254" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="264" font-size="11" x="1700.2">csa_tree</text>
+<rect class="i" x="1677.2" y="272" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="282" font-size="11" x="1700.2">pipe_reg</text>
+<rect class="i" x="1677.2" y="289" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M1681.2 293l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="300" font-size="11"><tspan x="1700.2" class="z">移位器</tspan><tspan x="1733.2"> 196 </tspan><tspan x="1757.7" class="z">位</tspan><tspan x="1768.7"> ×10</tspan></text>
+<path class="i" fill="#ffffff" d="M1678.2 308h6a6 6 0 0 1 0 12h-6z"/>
+<text y="318" font-size="11"><tspan x="1700.2" class="z">或门</tspan><tspan x="1722.2"> ×980</tspan></text>
+<path class="w" d="M1845 261L1874.4 261"/>
+<text y="256.3" font-size="12" x="1851">r[2]</text>
+<path class="w b" d="M1845 279L1956 279"/>
+<path class="w" d="M1850 284L1856 274"/>
+<text y="275" font-size="11" class="tg" x="1858">37</text>
+<text y="274.3" font-size="12" x="1877.2">g_stage[2].bo</text>
+<path class="w u" d="M1845 297L1956 297"/>
+<path class="s" fill="#ffffff" d="M2106.8 235L2137.2 235L2145.2 243L2137.2 251L2106.8 251Z"/>
+<text y="247.3" font-size="12" x="2137.2" text-anchor="end">flush</text>
+<path class="w" d="M2145.2 243L2189.9 243"/>
+<path class="w" d="M2148.2 266L2154.2 256"/>
+<text y="257" font-size="11" class="tg" x="2156.2">8×67</text>
+<text y="265.3" font-size="12" x="2141.2" text-anchor="end">sb</text>
+<path class="w b" d="M2145.2 261L2189.9 261"/>
+<path class="w" d="M2166.8 284L2172.8 274"/>
+<text y="275" font-size="11" class="tg" x="2174.8">8</text>
+<text y="283.3" font-size="12" x="2159.8" text-anchor="end">r</text>
+<path class="w b" d="M2163.8 279L2189.9 279"/>
+<path class="w u" d="M2102.8 297L2189.9 297"/>
+<rect class="s" x="2189.9" y="135" width="177.8" height="185" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="154.7" font-size="13" class="B" x="2278.8" text-anchor="middle">mult_stage</text></a>
+<text y="171" font-size="11" class="tg" x="2278.8" text-anchor="middle">g_stage[3].u_stage</text>
+<text y="185" font-size="11" class="tg"><tspan x="2196.9" class="z">流水乘法器的一级：处理</tspan><tspan x="2317.9"> NPP </tspan><tspan x="2346.7" class="z">个</tspan><tspan x="2357.7"> </tspan></text>
+<text y="199" font-size="11" class="tg"><tspan x="2196.9">Booth </tspan><tspan x="2228.7" class="z">数字，把它们累加进进位保</tspan></text>
+<text y="213" font-size="11" class="tg"><tspan x="2240.3" class="z">留形式的部分和</tspan></text>
+<rect class="i" x="2199.9" y="227" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="237" font-size="11" x="2222.9">booth_row ×5</text>
+<rect class="i" x="2199.9" y="245" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="255" font-size="11" x="2222.9">csa_tree</text>
+<rect class="i" x="2199.9" y="263" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="273" font-size="11" x="2222.9">pipe_reg</text>
+<rect class="i" x="2199.9" y="280" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M2203.9 284l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="291" font-size="11"><tspan x="2222.9" class="z">移位器</tspan><tspan x="2255.9"> 196 </tspan><tspan x="2280.4" class="z">位</tspan><tspan x="2291.4"> ×10</tspan></text>
+<path class="i" fill="#ffffff" d="M2200.9 299h6a6 6 0 0 1 0 12h-6z"/>
+<text y="309" font-size="11"><tspan x="2222.9" class="z">或门</tspan><tspan x="2244.9"> ×980</tspan></text>
+<path class="w" d="M2367.7 252L2397.1 252"/>
+<text y="247.3" font-size="12" x="2373.7">r[3]</text>
+<path class="w b" d="M2367.7 270L2478.7 270"/>
+<path class="w" d="M2372.7 275L2378.7 265"/>
+<text y="266" font-size="11" class="tg" x="2380.7">27</text>
+<text y="265.3" font-size="12" x="2400">g_stage[3].bo</text>
+<path class="w u" d="M2367.7 288L2478.7 288"/>
+<path class="s" fill="#ffffff" d="M2629.6 226L2659.9 226L2667.9 234L2659.9 242L2629.6 242Z"/>
+<text y="238.3" font-size="12" x="2659.9" text-anchor="end">flush</text>
+<path class="w" d="M2667.9 234L2712.7 234"/>
+<path class="w" d="M2670.9 257L2676.9 247"/>
+<text y="248" font-size="11" class="tg" x="2678.9">8×67</text>
+<text y="256.3" font-size="12" x="2663.9" text-anchor="end">sb</text>
+<path class="w b" d="M2667.9 252L2712.7 252"/>
+<path class="w" d="M2689.6 275L2695.6 265"/>
+<text y="266" font-size="11" class="tg" x="2697.6">8</text>
+<text y="274.3" font-size="12" x="2682.6" text-anchor="end">r</text>
+<path class="w b" d="M2686.6 270L2712.7 270"/>
+<path class="w u" d="M2625.6 288L2712.7 288"/>
+<rect class="s" x="2712.7" y="126" width="177.8" height="185" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="145.7" font-size="13" class="B" x="2801.6" text-anchor="middle">mult_stage</text></a>
+<text y="162" font-size="11" class="tg" x="2801.6" text-anchor="middle">g_stage[4].u_stage</text>
+<text y="176" font-size="11" class="tg"><tspan x="2719.7" class="z">流水乘法器的一级：处理</tspan><tspan x="2840.7"> NPP </tspan><tspan x="2869.4" class="z">个</tspan><tspan x="2880.4"> </tspan></text>
+<text y="190" font-size="11" class="tg"><tspan x="2719.7">Booth </tspan><tspan x="2751.5" class="z">数字，把它们累加进进位保</tspan></text>
+<text y="204" font-size="11" class="tg"><tspan x="2763.1" class="z">留形式的部分和</tspan></text>
+<rect class="i" x="2722.7" y="218" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="228" font-size="11" x="2745.7">booth_row ×5</text>
+<rect class="i" x="2722.7" y="236" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="246" font-size="11" x="2745.7">csa_tree</text>
+<rect class="i" x="2722.7" y="254" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="264" font-size="11" x="2745.7">pipe_reg</text>
+<rect class="i" x="2722.7" y="271" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M2726.7 275l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="282" font-size="11"><tspan x="2745.7" class="z">移位器</tspan><tspan x="2778.7"> 196 </tspan><tspan x="2803.1" class="z">位</tspan><tspan x="2814.1"> ×10</tspan></text>
+<path class="i" fill="#ffffff" d="M2723.7 290h6a6 6 0 0 1 0 12h-6z"/>
+<text y="300" font-size="11"><tspan x="2745.7" class="z">或门</tspan><tspan x="2767.7"> ×980</tspan></text>
+<path class="w" d="M2890.5 243L2919.8 243"/>
+<text y="238.3" font-size="12" x="2896.5">r[4]</text>
+<path class="w b" d="M2890.5 261L3001.4 261"/>
+<path class="w" d="M2895.5 266L2901.5 256"/>
+<text y="257" font-size="11" class="tg" x="2903.5">17</text>
+<text y="256.3" font-size="12" x="2922.7">g_stage[4].bo</text>
+<path class="w u" d="M2890.5 279L3001.4 279"/>
+<path class="s" fill="#ffffff" d="M3152.3 217L3182.6 217L3190.6 225L3182.6 233L3152.3 233Z"/>
+<text y="229.3" font-size="12" x="3182.6" text-anchor="end">flush</text>
+<path class="w" d="M3190.6 225L3235.4 225"/>
+<path class="w" d="M3193.6 248L3199.6 238"/>
+<text y="239" font-size="11" class="tg" x="3201.6">8×67</text>
+<text y="247.3" font-size="12" x="3186.6" text-anchor="end">sb</text>
+<path class="w b" d="M3190.6 243L3235.4 243"/>
+<path class="w" d="M3212.3 266L3218.3 256"/>
+<text y="257" font-size="11" class="tg" x="3220.3">8</text>
+<text y="265.3" font-size="12" x="3205.3" text-anchor="end">r</text>
+<path class="w b" d="M3209.3 261L3235.4 261"/>
+<path class="w u" d="M3148.3 279L3235.4 279"/>
+<rect class="s" x="3235.4" y="117" width="177.8" height="185" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="136.7" font-size="13" class="B" x="3324.3" text-anchor="middle">mult_stage</text></a>
+<text y="153" font-size="11" class="tg" x="3324.3" text-anchor="middle">g_stage[5].u_stage</text>
+<text y="167" font-size="11" class="tg"><tspan x="3242.4" class="z">流水乘法器的一级：处理</tspan><tspan x="3363.4"> NPP </tspan><tspan x="3392.1" class="z">个</tspan><tspan x="3403.1"> </tspan></text>
+<text y="181" font-size="11" class="tg"><tspan x="3242.4">Booth </tspan><tspan x="3274.2" class="z">数字，把它们累加进进位保</tspan></text>
+<text y="195" font-size="11" class="tg"><tspan x="3285.8" class="z">留形式的部分和</tspan></text>
+<rect class="i" x="3245.4" y="209" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="219" font-size="11" x="3268.4">booth_row ×5</text>
+<rect class="i" x="3245.4" y="227" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="237" font-size="11" x="3268.4">csa_tree</text>
+<rect class="i" x="3245.4" y="245" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="255" font-size="11" x="3268.4">pipe_reg</text>
+<rect class="i" x="3245.4" y="262" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M3249.4 266l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="273" font-size="11"><tspan x="3268.4" class="z">移位器</tspan><tspan x="3301.4"> 196 </tspan><tspan x="3325.9" class="z">位</tspan><tspan x="3336.9"> ×10</tspan></text>
+<path class="i" fill="#ffffff" d="M3246.4 281h6a6 6 0 0 1 0 12h-6z"/>
+<text y="291" font-size="11"><tspan x="3268.4" class="z">或门</tspan><tspan x="3290.4"> ×980</tspan></text>
+<path class="w" d="M3413.2 234L3442.5 234"/>
+<text y="229.3" font-size="12" x="3419.2">r[5]</text>
+<path class="w b" d="M3413.2 252L3518 252"/>
+<path class="w" d="M3418.2 257L3424.2 247"/>
+<text y="248" font-size="11" class="tg" x="3426.2">7</text>
+<text y="247.3" font-size="12" x="3439.3">g_stage[5].bo</text>
+<path class="w u" d="M3413.2 270L3518 270"/>
+<path class="s" fill="#ffffff" d="M3668.9 208L3699.2 208L3707.2 216L3699.2 224L3668.9 224Z"/>
+<text y="220.3" font-size="12" x="3699.2" text-anchor="end">flush</text>
+<path class="w" d="M3707.2 216L3752 216"/>
+<path class="w" d="M3710.2 239L3716.2 229"/>
+<text y="230" font-size="11" class="tg" x="3718.2">8×67</text>
+<text y="238.3" font-size="12" x="3703.2" text-anchor="end">sb</text>
+<path class="w b" d="M3707.2 234L3752 234"/>
+<path class="w" d="M3728.9 257L3734.9 247"/>
+<text y="248" font-size="11" class="tg" x="3736.9">8</text>
+<text y="256.3" font-size="12" x="3721.9" text-anchor="end">r</text>
+<path class="w b" d="M3725.9 252L3752 252"/>
+<path class="w u" d="M3664.9 270L3752 270"/>
+<rect class="s" x="3752" y="108" width="177.8" height="185" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="127.7" font-size="13" class="B" x="3840.9" text-anchor="middle">mult_stage</text></a>
+<text y="144" font-size="11" class="tg" x="3840.9" text-anchor="middle">g_stage[6].u_stage</text>
+<text y="158" font-size="11" class="tg"><tspan x="3759" class="z">流水乘法器的一级：处理</tspan><tspan x="3880"> NPP </tspan><tspan x="3908.7" class="z">个</tspan><tspan x="3919.7"> </tspan></text>
+<text y="172" font-size="11" class="tg"><tspan x="3759">Booth </tspan><tspan x="3790.8" class="z">数字，把它们累加进进位保</tspan></text>
+<text y="186" font-size="11" class="tg"><tspan x="3802.4" class="z">留形式的部分和</tspan></text>
+<rect class="i" x="3762" y="200" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="210" font-size="11" x="3785">booth_row ×3</text>
+<rect class="i" x="3762" y="218" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="228" font-size="11" x="3785">csa_tree</text>
+<rect class="i" x="3762" y="236" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="246" font-size="11" x="3785">pipe_reg</text>
+<rect class="i" x="3762" y="253" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M3766 257l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="264" font-size="11"><tspan x="3785" class="z">移位器</tspan><tspan x="3818"> 196 </tspan><tspan x="3842.5" class="z">位</tspan><tspan x="3853.5"> ×6</tspan></text>
+<path class="i" fill="#ffffff" d="M3763 272h6a6 6 0 0 1 0 12h-6z"/>
+<text y="282" font-size="11"><tspan x="3785" class="z">或门</tspan><tspan x="3807"> ×588</tspan></text>
+<path class="w" d="M3929.8 207L3959.1 207"/>
+<text y="202.3" font-size="12" x="3935.8">r[6]</text>
+<path class="w" d="M3929.8 225L4014.5 225"/>
+<text y="220.3" font-size="12" x="3935.8">v[7]</text>
+<path class="w" d="M3929.8 243L4014.5 243"/>
+<text y="238.3" font-size="12" x="3935.8">g_stage[6].bo</text>
+<path class="w b" d="M3929.8 261L4014.5 261"/>
+<path class="w" d="M3934.8 266L3940.8 256"/>
+<text y="257" font-size="11" class="tg" x="3942.8">128</text>
+<text y="256.3" font-size="12" x="3968.2">ss[7]</text>
+<path class="w b" d="M3929.8 279L4014.5 279"/>
+<path class="w" d="M3934.8 284L3940.8 274"/>
+<text y="275" font-size="11" class="tg" x="3942.8">128</text>
+<text y="274.3" font-size="12" x="3968.2">sc[7]</text>
+<path class="w" d="M4046.5 339L4052.5 329"/>
+<text y="330" font-size="11" class="tg" x="4054.5">128</text>
+<path class="w b" d="M4043.5 334L4081.9 334"/>
+<path class="w" d="M4046.5 357L4052.5 347"/>
+<text y="348" font-size="11" class="tg" x="4054.5">128</text>
+<path class="w b" d="M4043.5 352L4081.9 352"/>
+<rect class="s" x="4081.9" y="235" width="263" height="131" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/prefix_adder_schematic.svg"><text y="254.7" font-size="13" class="B" x="4213.4" text-anchor="middle">prefix_adder</text></a>
+<text y="271" font-size="11" class="tg" x="4213.4" text-anchor="middle">u_cpa</text>
+<text y="285" font-size="11" class="tg"><tspan x="4129.6">W </tspan><tspan x="4143.1" class="z">位并行前缀加法器（综合优化实</tspan></text>
+<text y="299" font-size="11" class="tg"><tspan x="4124.2" class="z">现）；</tspan><tspan x="4157.2">KOGGE=1 </tspan><tspan x="4213.2" class="z">为</tspan><tspan x="4224.2"> Kogge-Stone</tspan><tspan x="4291.5" class="z">，</tspan></text>
+<text y="313" font-size="11" class="tg"><tspan x="4156.3">KOGGE=0 </tspan><tspan x="4212.3" class="z">为</tspan><tspan x="4223.3"> Sklansky</tspan></text>
+<rect class="i" x="4120.1" y="326" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M4124.1 330l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="337" font-size="11"><tspan x="4143.1" class="z">移位器</tspan><tspan x="4176.1"> 129 </tspan><tspan x="4200.6" class="z">位</tspan><tspan x="4211.6"> ×16</tspan></text>
+<path class="i" fill="#ffffff" d="M4121.1 345h6a6 6 0 0 1 0 12h-6z"/>
+<text y="355" font-size="11"><tspan x="4143.1" class="z">异或门</tspan><tspan x="4176.1"> ×256</tspan><tspan x="4203.9" class="z">，与门</tspan><tspan x="4236.9"> ×2192</tspan><tspan x="4270.9" class="z">，或门</tspan><tspan x="4303.9"> ×1032</tspan></text>
+<text y="338" font-size="11" x="4086.9">ss[7]</text>
+<text y="356" font-size="11" x="4086.9">sc[7]</text>
+<path class="w b" d="M4344.8 343L4411.8 343"/>
+<path class="w" d="M4349.8 348L4355.8 338"/>
+<text y="339" font-size="11" class="tg" x="4357.8">128</text>
+<text y="338.3" font-size="12" x="4383.2">sum</text>
+<path class="s" fill="#ffffff" d="M4465.9 199L4496.2 199L4504.2 207L4496.2 215L4465.9 215Z"/>
+<text y="211.3" font-size="12" x="4496.2" text-anchor="end">flush</text>
+<path class="w" d="M4504.2 207L4542.6 207"/>
+<path class="w" d="M4433.8 225L4542.6 225"/>
+<path class="w" d="M4507.2 248L4513.2 238"/>
+<text y="239" font-size="11" class="tg" x="4515.2">128</text>
+<path class="w b" d="M4433.8 243L4542.6 243"/>
+<path class="s" fill="#ffffff" d="M4437.8 253L4496.2 253L4504.2 261L4496.2 269L4437.8 269Z"/>
+<text y="265.3" font-size="12" x="4496.2" text-anchor="end">out_ready</text>
+<path class="w" d="M4504.2 261L4542.6 261"/>
+<rect class="s" x="4542.6" y="123" width="179" height="151" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/pipe_reg_schematic.svg"><text y="142.7" font-size="13" class="B" x="4632.1" text-anchor="middle">pipe_reg</text></a>
+<text y="159" font-size="11" class="tg" x="4632.1" text-anchor="middle">u_out</text>
+<text y="173" font-size="11" class="tg"><tspan x="4549.6" class="z">带</tspan><tspan x="4560.6"> Valid-Ready </tspan><tspan x="4626.6" class="z">握手的弹性流水线</tspan></text>
+<text y="187" font-size="11" class="tg"><tspan x="4593.6" class="z">寄存器（单项）</tspan></text>
+<rect class="i" x="4578.3" y="200" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M4578.3 208l4 2.5l-4 2.5"/>
+<text y="211" font-size="11"><tspan x="4601.3" class="z">寄存器</tspan><tspan x="4634.3"> 1 </tspan><tspan x="4646.6" class="z">位</tspan></text>
+<rect class="i" x="4578.3" y="218" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M4578.3 226l4 2.5l-4 2.5"/>
+<text y="229" font-size="11"><tspan x="4601.3" class="z">寄存器</tspan><tspan x="4634.3"> 128 </tspan><tspan x="4658.8" class="z">位</tspan></text>
+<path class="i" fill="#ffffff" d="M4579.3 237h6a6 6 0 0 1 0 12h-6z"/>
+<text y="247" font-size="11"><tspan x="4601.3" class="z">或门</tspan><tspan x="4623.3"> ×2</tspan><tspan x="4638.9" class="z">，与门</tspan><tspan x="4671.9"> ×1</tspan></text>
+<text y="229" font-size="11" x="4547.6">v[7]</text>
+<text y="247" font-size="11" x="4547.6">sum</text>
+<path class="w" d="M4721.6 216L4750.9 216"/>
+<text y="211.3" font-size="12" x="4727.6">r[7]</text>
+<path class="w" d="M4721.6 234L4759.9 234"/>
+<path class="s" fill="#ffffff" d="M4759.9 226L4816 226L4824 234L4816 242L4759.9 242Z"/>
+<text y="238.3" font-size="12" x="4764.9">out_valid</text>
+<path class="w b" d="M4721.6 252L4759.9 252"/>
+<path class="w" d="M4726.6 257L4732.6 247"/>
+<text y="248" font-size="11" class="tg" x="4734.6">128</text>
+<path class="s" fill="#ffffff" d="M4759.9 244L4774.6 244L4782.6 252L4774.6 260L4759.9 260Z"/>
+<text y="256.3" font-size="12" x="4764.9">p</text>
+<path class="w u" d="M405.2 315L411.2 315"/>
+<rect class="i" x="411.2" y="263" width="114.1" height="104" rx="3" fill="#ffffff"/>
+<text y="276" font-size="11" class="tg"><tspan x="417.2" class="z">来自</tspan><tspan x="439.2"> </tspan><tspan x="442.3" class="z">连接与组合逻辑</tspan></text>
+<path class="f" d="M411.2 280L525.3 280"/>
+<text y="292" font-size="11" x="416.2">v[0]</text>
+<text y="292" font-size="11" class="tg" x="520.3" text-anchor="end">1</text>
+<text y="306" font-size="11" x="416.2">sa[0]</text>
+<text y="306" font-size="11" class="tg" x="520.3" text-anchor="end">65</text>
+<text y="320" font-size="11" x="416.2">sb</text>
+<text y="320" font-size="11" class="tg" x="520.3" text-anchor="end">8×67</text>
+<text y="334" font-size="11" x="416.2">neg[0]</text>
+<text y="334" font-size="11" class="tg" x="520.3" text-anchor="end">1</text>
+<text y="348" font-size="11" x="416.2">ss[0]</text>
+<text y="348" font-size="11" class="tg" x="520.3" text-anchor="end">128</text>
+<text y="362" font-size="11" x="416.2">sc[0]</text>
+<text y="362" font-size="11" class="tg" x="520.3" text-anchor="end">128</text>
+<path class="w u" d="M525.3 315L531.3 315"/>
+<path class="w u" d="M932.5 315L938.5 315"/>
+<rect class="i" x="938.5" y="270" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="283" font-size="11" class="tg"><tspan x="944.5" class="z">来自</tspan><tspan x="966.5"> mult_stage</tspan></text>
+<path class="f" d="M938.5 287L1029.4 287"/>
+<text y="299" font-size="11" x="943.5">v[1]</text>
+<text y="299" font-size="11" class="tg" x="1024.4" text-anchor="end">1</text>
+<text y="313" font-size="11" x="943.5">sa[1]</text>
+<text y="313" font-size="11" class="tg" x="1024.4" text-anchor="end">65</text>
+<text y="327" font-size="11" x="943.5">neg[1]</text>
+<text y="327" font-size="11" class="tg" x="1024.4" text-anchor="end">1</text>
+<text y="341" font-size="11" x="943.5">ss[1]</text>
+<text y="341" font-size="11" class="tg" x="1024.4" text-anchor="end">128</text>
+<text y="355" font-size="11" x="943.5">sc[1]</text>
+<text y="355" font-size="11" class="tg" x="1024.4" text-anchor="end">128</text>
+<path class="w u" d="M1029.4 315L1035.4 315"/>
+<path class="w u" d="M1455.2 306L1461.2 306"/>
+<rect class="i" x="1461.2" y="261" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="274" font-size="11" class="tg"><tspan x="1467.2" class="z">来自</tspan><tspan x="1489.2"> mult_stage</tspan></text>
+<path class="f" d="M1461.2 278L1552.1 278"/>
+<text y="290" font-size="11" x="1466.2">v[2]</text>
+<text y="290" font-size="11" class="tg" x="1547.1" text-anchor="end">1</text>
+<text y="304" font-size="11" x="1466.2">sa[2]</text>
+<text y="304" font-size="11" class="tg" x="1547.1" text-anchor="end">65</text>
+<text y="318" font-size="11" x="1466.2">neg[2]</text>
+<text y="318" font-size="11" class="tg" x="1547.1" text-anchor="end">1</text>
+<text y="332" font-size="11" x="1466.2">ss[2]</text>
+<text y="332" font-size="11" class="tg" x="1547.1" text-anchor="end">128</text>
+<text y="346" font-size="11" x="1466.2">sc[2]</text>
+<text y="346" font-size="11" class="tg" x="1547.1" text-anchor="end">128</text>
+<path class="w u" d="M1552.1 306L1558.1 306"/>
+<path class="w u" d="M1978 297L1984 297"/>
+<rect class="i" x="1984" y="252" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="265" font-size="11" class="tg"><tspan x="1990" class="z">来自</tspan><tspan x="2012"> mult_stage</tspan></text>
+<path class="f" d="M1984 269L2074.8 269"/>
+<text y="281" font-size="11" x="1989">v[3]</text>
+<text y="281" font-size="11" class="tg" x="2069.8" text-anchor="end">1</text>
+<text y="295" font-size="11" x="1989">sa[3]</text>
+<text y="295" font-size="11" class="tg" x="2069.8" text-anchor="end">65</text>
+<text y="309" font-size="11" x="1989">neg[3]</text>
+<text y="309" font-size="11" class="tg" x="2069.8" text-anchor="end">1</text>
+<text y="323" font-size="11" x="1989">ss[3]</text>
+<text y="323" font-size="11" class="tg" x="2069.8" text-anchor="end">128</text>
+<text y="337" font-size="11" x="1989">sc[3]</text>
+<text y="337" font-size="11" class="tg" x="2069.8" text-anchor="end">128</text>
+<path class="w u" d="M2074.8 297L2080.8 297"/>
+<path class="w u" d="M2500.7 288L2506.7 288"/>
+<rect class="i" x="2506.7" y="243" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="256" font-size="11" class="tg"><tspan x="2512.7" class="z">来自</tspan><tspan x="2534.7"> mult_stage</tspan></text>
+<path class="f" d="M2506.7 260L2597.6 260"/>
+<text y="272" font-size="11" x="2511.7">v[4]</text>
+<text y="272" font-size="11" class="tg" x="2592.6" text-anchor="end">1</text>
+<text y="286" font-size="11" x="2511.7">sa[4]</text>
+<text y="286" font-size="11" class="tg" x="2592.6" text-anchor="end">65</text>
+<text y="300" font-size="11" x="2511.7">neg[4]</text>
+<text y="300" font-size="11" class="tg" x="2592.6" text-anchor="end">1</text>
+<text y="314" font-size="11" x="2511.7">ss[4]</text>
+<text y="314" font-size="11" class="tg" x="2592.6" text-anchor="end">128</text>
+<text y="328" font-size="11" x="2511.7">sc[4]</text>
+<text y="328" font-size="11" class="tg" x="2592.6" text-anchor="end">128</text>
+<path class="w u" d="M2597.6 288L2603.6 288"/>
+<path class="w u" d="M3023.4 279L3029.4 279"/>
+<rect class="i" x="3029.4" y="234" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="247" font-size="11" class="tg"><tspan x="3035.4" class="z">来自</tspan><tspan x="3057.4"> mult_stage</tspan></text>
+<path class="f" d="M3029.4 251L3120.3 251"/>
+<text y="263" font-size="11" x="3034.4">v[5]</text>
+<text y="263" font-size="11" class="tg" x="3115.3" text-anchor="end">1</text>
+<text y="277" font-size="11" x="3034.4">sa[5]</text>
+<text y="277" font-size="11" class="tg" x="3115.3" text-anchor="end">65</text>
+<text y="291" font-size="11" x="3034.4">neg[5]</text>
+<text y="291" font-size="11" class="tg" x="3115.3" text-anchor="end">1</text>
+<text y="305" font-size="11" x="3034.4">ss[5]</text>
+<text y="305" font-size="11" class="tg" x="3115.3" text-anchor="end">128</text>
+<text y="319" font-size="11" x="3034.4">sc[5]</text>
+<text y="319" font-size="11" class="tg" x="3115.3" text-anchor="end">128</text>
+<path class="w u" d="M3120.3 279L3126.3 279"/>
+<path class="w u" d="M3540 270L3546 270"/>
+<rect class="i" x="3546" y="225" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="238" font-size="11" class="tg"><tspan x="3552" class="z">来自</tspan><tspan x="3574"> mult_stage</tspan></text>
+<path class="f" d="M3546 242L3636.9 242"/>
+<text y="254" font-size="11" x="3551">v[6]</text>
+<text y="254" font-size="11" class="tg" x="3631.9" text-anchor="end">1</text>
+<text y="268" font-size="11" x="3551">sa[6]</text>
+<text y="268" font-size="11" class="tg" x="3631.9" text-anchor="end">65</text>
+<text y="282" font-size="11" x="3551">neg[6]</text>
+<text y="282" font-size="11" class="tg" x="3631.9" text-anchor="end">1</text>
+<text y="296" font-size="11" x="3551">ss[6]</text>
+<text y="296" font-size="11" class="tg" x="3631.9" text-anchor="end">128</text>
+<text y="310" font-size="11" x="3551">sc[6]</text>
+<text y="310" font-size="11" class="tg" x="3631.9" text-anchor="end">128</text>
+<path class="w u" d="M3636.9 270L3642.9 270"/>
+<path class="f" d="M22 427L4828 427"/>
+<path class="w" d="M22 440L46 440"/>
+<path class="w b" d="M22 447L46 447"/>
+<text y="447" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="s" fill="#ffffff" d="M262.2 436L278.2 436L285.2 443L278.2 450L262.2 450Z"/>
+<text y="447" font-size="11" class="tg"><tspan x="291.2" class="z">模块端口</tspan></text>
+<path class="w u" d="M357.2 443L381.2 443"/>
+<text y="447" font-size="11" class="tg"><tspan x="387.2" class="z">线束：方框列出其中的信号</tspan></text>
+</svg>

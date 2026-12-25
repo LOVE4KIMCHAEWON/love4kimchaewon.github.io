@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3353" height="759" viewBox="0 0 3353 759"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="3353" height="759" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">dcache_bank</text>
+<text y="40" font-size="14" x="164.7">One nonblocking bank combines a set-associative array, victim lines, outstanding fills and dirty writeback buffering.</text>
+<text y="34.7" font-size="13" class="B" x="3331.2" text-anchor="end">Overview datapath</text>
+<a href="dcache_bank_detailed.svg"><text y="52.3" font-size="12" class="tl" x="3097.7">Detailed datapath</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/dcache_bank_structure.svg"><text y="52.3" font-size="12" class="tl" x="3205.8">Circuit</text></a>
+<a href="dcache_detailed.svg"><text y="52.3" font-size="12" class="tl" x="3253.8">Parent dcache</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn at the actual configuration: DC_BANKS=2, DC_SETS=2, DC_WAYS=3, MSHRS=4</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L3331.2 109"/>
+<path class="w u" d="M446.3 524L474.3 524L474.3 502L484.3 502"/>
+<path class="w u" d="M899.4 466L936.4 466L936.4 331L955.4 331"/>
+<path class="w u" d="M446.3 542L465.3 542L465.3 382L945.4 382L945.4 410L1519.7 410"/>
+<path class="w u" d="M899.4 484L1491.7 484L1491.7 428L1519.7 428"/>
+<path class="w u" d="M1481.7 352L1509.7 352L1509.7 446L1519.7 446"/>
+<path class="w u" d="M446.3 560L456.3 560L456.3 191L1085.7 191"/>
+<path class="w u" d="M899.4 502L927.4 502L927.4 209L1085.7 209"/>
+<path class="w u c" d="M446.3 578L456.3 578L456.3 606L955.4 606"/>
+<path class="w u" d="M899.4 520L945.4 520L945.4 624L955.4 624"/>
+<path class="w u" d="M446.3 596L936.4 596L936.4 540L2090.1 540L2090.1 537L2133.1 537"/>
+<path class="w u" d="M899.4 538L927.4 538L927.4 646L2090.1 646L2090.1 555L2133.1 555"/>
+<path class="w u" d="M2071.1 446L2108.1 446L2108.1 573L2133.1 573"/>
+<path class="w u" d="M446.3 614L456.3 614L456.3 656L2118.1 656"/>
+<path class="w u" d="M899.4 556L909.4 556L909.4 666L2090.1 666L2090.1 674L2118.1 674"/>
+<path class="w u" d="M2071.1 464L2081.1 464L2081.1 692L2118.1 692"/>
+<path class="w u" d="M1481.7 370L1500.7 370L1500.7 326L2099.1 326L2099.1 400L2332.5 400"/>
+<path class="w u" d="M2071.1 482L2099.1 482L2099.1 418L2332.5 418"/>
+<path class="w u" d="M2265.5 555L2320.5 555L2320.5 436L2332.5 436"/>
+<path class="w u" d="M899.4 574L918.4 574L918.4 125L2803.5 125L2803.5 270L2815.5 270"/>
+<path class="w u" d="M1481.7 388L1491.7 388L1491.7 288L2815.5 288"/>
+<path class="w u" d="M2071.1 500L2090.1 500L2090.1 306L2815.5 306"/>
+<path class="w u" d="M1221.1 200L1500.7 200L1500.7 316L2803.5 316L2803.5 324L2815.5 324"/>
+<path class="w u" d="M2793.5 427L2803.5 427L2803.5 342L2815.5 342"/>
+<path class="s" fill="#ffffff" d="M86 534L182.8 534L190.8 542L182.8 550L86 550Z"/>
+<text y="546.3" font-size="12" x="182.8" text-anchor="end">l_load, l_store +5</text>
+<path class="w u" d="M190.8 542L196.8 542"/>
+<text y="564.3" font-size="12" x="186.8" text-anchor="end">ls, ss +8: sw, lw +3</text>
+<path class="w u" d="M190.8 560L196.8 560"/>
+<text y="582.3" font-size="12" x="186.8" text-anchor="end">fill, alloc +4: ahead, f_line +1</text>
+<path class="w u" d="M190.8 578L196.8 578"/>
+<text y="600.3" font-size="12" x="186.8" text-anchor="end">vic, o_line[5:4] +10: vic, sbe +1</text>
+<path class="w u" d="M190.8 596L196.8 596"/>
+<rect class="s" x="196.8" y="468" width="243.6" height="159" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/lru_matrix_detailed.svg"><text y="487.7" font-size="13" class="B" x="318.5" text-anchor="middle">Set-associative data, tags and status</text></a>
+<text y="504" font-size="11" class="tg" x="318.5" text-anchor="middle">valid[s][w], dirty[s][w] +23</text>
+<path class="w u" d="M440.3 524L446.3 524"/>
+<path class="w u" d="M440.3 542L446.3 542"/>
+<path class="w u" d="M440.3 560L446.3 560"/>
+<path class="w u c" d="M440.3 578L446.3 578"/>
+<path class="w u" d="M440.3 596L446.3 596"/>
+<path class="w u" d="M440.3 614L446.3 614"/>
+<path class="s" fill="#ffffff" d="M499 476L575.4 476L583.4 484L575.4 492L499 492Z"/>
+<text y="488.3" font-size="12" x="575.4" text-anchor="end">l_line, s_addr</text>
+<path class="w u" d="M583.4 484L589.4 484"/>
+<path class="w u" d="M484.3 502L589.4 502"/>
+<text y="524.3" font-size="12" x="579.4" text-anchor="end">fill, alloc +4: f_line</text>
+<path class="w u" d="M583.4 520L589.4 520"/>
+<text y="542.3" font-size="12" x="579.4" text-anchor="end">g_vc.u_vc: vc_s</text>
+<path class="w u" d="M583.4 538L589.4 538"/>
+<rect class="s" x="589.4" y="392" width="197.3" height="195" rx="4" fill="#f1f5f9"/>
+<text y="411.7" font-size="13" class="B" x="688" text-anchor="middle">Hit comparison and selection</text>
+<text y="428" font-size="11" class="tg" x="688" text-anchor="middle">ls, ss +8</text>
+<text y="506" font-size="11" x="594.4">valid, tag</text>
+<path class="w u" d="M786.7 448L899.4 448"/>
+<text y="443.3" font-size="12" x="792.7">ls, ss +8: sw, lw +3</text>
+<path class="w u" d="M786.7 466L899.4 466"/>
+<path class="w u" d="M786.7 484L899.4 484"/>
+<path class="w u" d="M786.7 502L899.4 502"/>
+<path class="w u" d="M786.7 520L899.4 520"/>
+<path class="w u" d="M786.7 538L899.4 538"/>
+<path class="w u" d="M786.7 556L899.4 556"/>
+<path class="w u" d="M786.7 574L899.4 574"/>
+<path class="s" fill="#ffffff" d="M1044.8 305L1138.8 305L1146.8 313L1138.8 321L1044.8 321Z"/>
+<text y="317.3" font-size="12" x="1138.8" text-anchor="end">r_valid, s_req +6</text>
+<path class="w u" d="M1146.8 313L1152.8 313"/>
+<path class="w u" d="M955.4 331L1152.8 331"/>
+<text y="353.3" font-size="12" x="1142.8" text-anchor="end">vic, o_line[5:4] +10: wm, pick_wb</text>
+<path class="w u" d="M1146.8 349L1152.8 349"/>
+<text y="371.3" font-size="12" x="1142.8" text-anchor="end">l_hit, l_data +12: r_ready, l_new +1</text>
+<path class="w u" d="M1146.8 367L1152.8 367"/>
+<rect class="s" x="1152.8" y="236" width="164.8" height="165" rx="4" fill="#d1fae5"/>
+<a href="mshr_file_detailed.svg"><text y="255.7" font-size="13" class="B" x="1235.3" text-anchor="middle">MSHR requests and fills</text></a>
+<text y="272" font-size="11" class="tg" x="1235.3" text-anchor="middle">fill, alloc +4</text>
+<text y="335" font-size="11" x="1157.8">s_hit</text>
+<path class="w u" d="M1317.7 292L1323.7 292"/>
+<path class="s" fill="#ffffff" d="M1323.7 284L1357 284L1365 292L1357 300L1323.7 300Z"/>
+<text y="296.3" font-size="12" x="1328.7">busy</text>
+<path class="w u" d="M1317.7 316L1481.7 316"/>
+<text y="311.3" font-size="12" x="1323.7">fill, alloc +4: ahead, f_line +1</text>
+<path class="w u" d="M1317.7 334L1424.7 334"/>
+<text y="329.3" font-size="12" x="1323.7">fill, alloc +4: f_line</text>
+<path class="w u" d="M1317.7 352L1481.7 352"/>
+<path class="w u" d="M1317.7 370L1481.7 370"/>
+<path class="w u" d="M1317.7 388L1481.7 388"/>
+<path class="s" fill="#ffffff" d="M1590.8 384L1682.2 384L1690.2 392L1682.2 400L1590.8 400Z"/>
+<text y="396.3" font-size="12" x="1682.2" text-anchor="end">s_addr, s_be +3</text>
+<path class="w u" d="M1690.2 392L1696.2 392"/>
+<path class="w u" d="M1519.7 410L1696.2 410"/>
+<path class="w u" d="M1519.7 428L1696.2 428"/>
+<path class="w u" d="M1519.7 446L1696.2 446"/>
+<text y="468.3" font-size="12" x="1686.2" text-anchor="end">u_inv: any_inv, inv</text>
+<path class="w u" d="M1690.2 464L1696.2 464"/>
+<text y="486.3" font-size="12" x="1686.2" text-anchor="end">u_ot: o_tag</text>
+<path class="w u" d="M1690.2 482L1696.2 482"/>
+<text y="504.3" font-size="12" x="1686.2" text-anchor="end">g_vc.u_vc: sp_valid, sp_line +1</text>
+<path class="w u" d="M1690.2 500L1696.2 500"/>
+<text y="522.3" font-size="12" class="tc" x="1686.2" text-anchor="end">l_hit, l_data +12: m_valid</text>
+<path class="w u c" d="M1690.2 518L1696.2 518"/>
+<rect class="s" x="1696.2" y="336" width="187.2" height="195" rx="4" fill="#d1fae5"/>
+<a href="wb_buffer_detailed.svg"><text y="355.7" font-size="13" class="B" x="1789.8" text-anchor="middle">Replacement and writeback</text></a>
+<text y="372" font-size="11" class="tg" x="1789.8" text-anchor="middle">vic, o_line[5:4] +10</text>
+<text y="414" font-size="11" x="1701.2">lru, dirty</text>
+<text y="432" font-size="11" x="1701.2">fs, s_hit</text>
+<text y="450" font-size="11" x="1701.2">f_line, fill +1</text>
+<path class="w u" d="M1883.4 410L2060.1 410"/>
+<text y="405.3" font-size="12" x="1889.4">vic, o_line[5:4] +10: vic, sbe +1</text>
+<path class="w u" d="M1883.4 428L2071.1 428"/>
+<text y="423.3" font-size="12" x="1889.4">vic, o_line[5:4] +10: wm, pick_wb</text>
+<path class="w u" d="M1883.4 446L2071.1 446"/>
+<path class="w u" d="M1883.4 464L2071.1 464"/>
+<path class="w u" d="M1883.4 482L2071.1 482"/>
+<path class="w u" d="M1883.4 500L2071.1 500"/>
+<path class="w u" d="M1085.7 191L1091.7 191"/>
+<path class="w u" d="M1085.7 209L1091.7 209"/>
+<rect class="s" x="1091.7" y="135" width="123.4" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="154.7" font-size="13" class="B" x="1153.4" text-anchor="middle">mux_onehot</text></a>
+<text y="171" font-size="11" class="tg" x="1153.4" text-anchor="middle">u_ld</text>
+<text y="195" font-size="11" x="1096.7">data</text>
+<text y="213" font-size="11" x="1096.7">ls, lw</text>
+<path class="w u" d="M1215.1 200L1221.1 200"/>
+<path class="w u c" d="M955.4 606L961.4 606"/>
+<path class="w u" d="M955.4 624L961.4 624"/>
+<rect class="s" x="961.4" y="550" width="121.6" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/ps_n_detailed.svg"><text y="569.7" font-size="13" class="B" x="1022.2" text-anchor="middle">ps_n</text></a>
+<text y="586" font-size="11" class="tg" x="1022.2" text-anchor="middle">u_inv</text>
+<text y="610" font-size="11" x="966.4">valid</text>
+<text y="628" font-size="11" x="966.4">fs</text>
+<path class="w u" d="M1083 615L1193.7 615"/>
+<text y="610.3" font-size="12" x="1089">u_inv: any_inv, inv</text>
+<path class="w u" d="M2133.1 537L2139.1 537"/>
+<path class="w u" d="M2133.1 555L2139.1 555"/>
+<path class="w u" d="M2133.1 573L2139.1 573"/>
+<rect class="s" x="2139.1" y="481" width="120.4" height="105" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="500.7" font-size="13" class="B" x="2199.3" text-anchor="middle">mux_onehot</text></a>
+<text y="517" font-size="11" class="tg" x="2199.3" text-anchor="middle">u_od</text>
+<text y="541" font-size="11" x="2144.1">data</text>
+<text y="559" font-size="11" x="2144.1">fs</text>
+<text y="577" font-size="11" x="2144.1">vic</text>
+<path class="w u" d="M2259.5 555L2265.5 555"/>
+<path class="w u" d="M2118.1 656L2124.1 656"/>
+<path class="w u" d="M2118.1 674L2124.1 674"/>
+<path class="w u" d="M2118.1 692L2124.1 692"/>
+<rect class="s" x="2124.1" y="600" width="114.3" height="105" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="619.7" font-size="13" class="B" x="2181.3" text-anchor="middle">mux_onehot</text></a>
+<text y="636" font-size="11" class="tg" x="2181.3" text-anchor="middle">u_ot</text>
+<text y="660" font-size="11" x="2129.1">tag</text>
+<text y="678" font-size="11" x="2129.1">fs</text>
+<text y="696" font-size="11" x="2129.1">vic</text>
+<path class="w u" d="M2238.4 674L2310.5 674"/>
+<text y="669.3" font-size="12" x="2244.4">u_ot: o_tag</text>
+<path class="s" fill="#ffffff" d="M2336.5 374L2419.8 374L2427.8 382L2419.8 390L2336.5 390Z"/>
+<text y="386.3" font-size="12" x="2419.8" text-anchor="end">l_line, l_req +2</text>
+<path class="w u" d="M2427.8 382L2433.8 382"/>
+<path class="w u" d="M2332.5 400L2433.8 400"/>
+<path class="w u" d="M2332.5 418L2433.8 418"/>
+<path class="w u" d="M2332.5 436L2433.8 436"/>
+<rect class="s" x="2433.8" y="326" width="181.2" height="123" rx="4" fill="#d1fae5"/>
+<a href="victim_cache_detailed.svg"><text y="345.7" font-size="13" class="B" x="2524.5" text-anchor="middle">victim_cache</text></a>
+<text y="362" font-size="11" class="tg" x="2524.5" text-anchor="middle">g_vc.u_vc</text>
+<text y="404" font-size="11" x="2438.8">fill</text>
+<text y="422" font-size="11" x="2438.8">o_valid, s_we +3</text>
+<text y="440" font-size="11" x="2438.8">o_data</text>
+<path class="w u" d="M2615.1 391L2712.4 391"/>
+<text y="386.3" font-size="12" x="2621.1">g_vc.u_vc: vc_s</text>
+<path class="w u" d="M2615.1 409L2793.5 409"/>
+<text y="404.3" font-size="12" x="2621.1">g_vc.u_vc: sp_valid, sp_line +1</text>
+<path class="w u" d="M2615.1 427L2793.5 427"/>
+<path class="s" fill="#ffffff" d="M2819.5 244L2908.9 244L2916.9 252L2908.9 260L2819.5 260Z"/>
+<text y="256.3" font-size="12" x="2908.9" text-anchor="end">l_req, l_alloc +1</text>
+<path class="w u" d="M2916.9 252L2922.9 252"/>
+<path class="w u" d="M2815.5 270L2922.9 270"/>
+<path class="w u" d="M2815.5 288L2922.9 288"/>
+<path class="w u" d="M2815.5 306L2922.9 306"/>
+<path class="w u" d="M2815.5 324L2922.9 324"/>
+<path class="w u" d="M2815.5 342L2922.9 342"/>
+<rect class="s" x="2922.9" y="196" width="208.9" height="159" rx="4" fill="#f1f5f9"/>
+<text y="215.7" font-size="13" class="B" x="3027.3" text-anchor="middle">Wiring and combinational logic</text>
+<text y="232" font-size="11" class="tg" x="3027.3" text-anchor="middle">l_hit, l_data +12</text>
+<text y="274" font-size="11" x="2927.9">lw</text>
+<text y="292" font-size="11" x="2927.9">mm, free_id +7</text>
+<text y="310" font-size="11" x="2927.9">wm, s_we +5</text>
+<text y="328" font-size="11" x="2927.9">main_d</text>
+<text y="346" font-size="11" x="2927.9">vc_l, vc_d</text>
+<path class="w u" d="M3131.7 276L3137.7 276"/>
+<path class="s" fill="#ffffff" d="M3137.7 268L3230.8 268L3238.8 276L3230.8 284L3137.7 284Z"/>
+<text y="280.3" font-size="12" x="3142.7">l_hit, l_data +12</text>
+<path class="w u" d="M3131.7 300L3331.2 300"/>
+<text y="295.3" font-size="12" x="3137.7">l_hit, l_data +12: r_ready, l_new +1</text>
+<path class="w u c" d="M3131.7 318L3276.8 318"/>
+<text y="313.3" font-size="12" class="tc" x="3137.7">l_hit, l_data +12: m_valid</text>
+<path class="f" d="M22 717L3331.2 717"/>
+<path class="w" d="M22 730L46 730"/>
+<path class="w b" d="M22 737L46 737"/>
+<text y="737" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 733L313.8 733"/>
+<text y="737" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 726L526.6 726L533.6 733L526.6 740L510.6 740Z"/>
+<text y="737" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

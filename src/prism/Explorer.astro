@@ -1,0 +1,59 @@
+---
+import {levels,levelName,asset,hardware,link,systems,copy} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+const lang=langOf(Astro.params),url=link(lang),L=copy(lang);
+const index=hardware.map(({level,name,parents,children,circuit,overview,details,ports})=>({level,name,parents,children,circuit,overview,details,nets:ports.map(p=>p.name).join(' ')}));
+---
+<p>{L('电路图显示逻辑和存储如何连接。数据通路显示操作数、地址和控制信号的流向。点击图中链接或下方模块名逐层查看。','Circuit drawings show how logic and storage connect. Datapaths trace operands, addresses and control. Follow a drawing link or a module below to move through the hierarchy.')}</p>
+<a href={url('explorer/index')}>{L('查看全部 881 张图纸','Index of all 881 drawings')} →</a>
+<div id="drawing"  data-root={asset(lang==='en'?'en/':'')} data-book={url('manual')} data-modules={JSON.stringify(index)} data-systems={JSON.stringify(systems)}>
+  <div class="row tabs">
+    <div role="group" aria-label={L('图纸类型','Drawing family')}>
+      <button class="button" data-view="circuit">{L('电路设计','Circuit design')}</button>
+      <button class="button" data-view="flow">{L('数据通路','Datapath')}</button>
+    </div>
+    <div role="group" aria-label={L('层级','Level')}>
+      <button class="button" data-lv="">{L('所有层级','All levels')}</button>
+      {levels.map((_,i)=><button class="button" data-lv={'L'+i} title={levelName('L'+i,lang)}>{'L'+i}</button>)}
+    </div>
+  </div>
+  <div class="controls">
+    <label hidden>{L('视图','View')}<select id="perspective"><option value="circuit">{L('电路设计','Circuit design')}</option><option value="flow">{L('数据通路','Datapath')}</option></select></label>
+    <label hidden>{L('层级','Level')}<select id="level"><option value="">{L('全部层级','All levels')}</option>{levels.map((_,i)=><option value={'L'+i}>{'L'+i+' · '+levelName('L'+i,lang)}</option>)}</select></label>
+    <label>{L('子系统','Subsystem')}<select id="system"><option value="">{L('全部子系统','All subsystems')}</option>{systems.map(s=><option>{s.name}</option>)}</select></label>
+    <label>{L('查找模块或信号','Module or signal')}<input id="find-net" type="search" placeholder="ooo, clk…"/></label>
+    <label>{L('模块','Module')}<select id="module"></select></label>
+    <label>{L('图页','Sheet')}<select id="sheet"></select></label>
+  </div>
+  <div class="row"><b id="trail"></b><a id="reference">{L('打开手册','Read manual')}</a><a id="original" target="_blank" rel="noopener">{L('原图','Original SVG')} ↗</a></div>
+  <div id="workbench">
+    <div class="row">
+      <button class="button" id="prev">{L('上一页','Previous')}</button><button class="button" id="next">{L('下一页','Next')}</button>
+      <button class="button" id="minus" aria-label={L('缩小','Zoom out')}>−</button>
+      <button class="button" id="fit">{L('适应','Fit')}</button>
+      <button class="button" id="plus" aria-label={L('放大','Zoom in')}>+</button>
+      <button class="button" id="full">{L('全屏','Fullscreen')}</button>
+      <span id="load" role="status"></span>
+    </div>
+    <div id="viewport" role="region" tabindex="0" aria-label={L('拖动或使用方向键平移','Pan with arrow keys or drag')}><div id="drawing-host"></div></div>
+  </div>
+  <small>{L('拖动或使用方向键平移，按 + / − 缩放。更改图页后可复制地址分享。','Drag or use arrow keys to pan. Use + / − to zoom. Copy the current URL to share this sheet.')}</small>
+  <h3>{L('上级模块','Parents')}</h3><div class="tokens" id="up"></div>
+  <h3>{L('下级模块','Children')}</h3><div class="tokens" id="down"></div>
+</div>
+<noscript>{L('请开启 JavaScript，或查阅','Enable JavaScript or browse the ')}<a href={url('manual')}>{L('硬件手册','hardware manual')}</a></noscript>
+<style>
+.tabs div{display:flex;gap:4px;flex-wrap:wrap}
+.tabs .button{padding-inline:11px}
+.tabs [aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#workbench{background:var(--bg);display:flex;flex-direction:column}
+#workbench .row{gap:6px;margin:8px 0}
+#workbench:fullscreen,#workbench.expanded{padding:12px;position:fixed;inset:0;z-index:60}
+#viewport{height:clamp(320px,60vh,880px);overflow:hidden;background:white;touch-action:none;cursor:grab;border:1px solid var(--line);border-radius:var(--radius)}
+#workbench:is(:fullscreen,.expanded) #viewport{flex:1}
+#viewport:active{cursor:grabbing}
+#drawing-host{height:100%;width:100%;transform-origin:center;user-select:none}
+</style>
+<script>
+  import './viewer.ts';
+</script>

@@ -1,0 +1,50 @@
+---
+import {asset,copy,link} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+import points from './points.json';
+import synthesis from './synthesis.json';
+const lang=langOf(Astro.params), L=copy(lang),url=link(lang);
+const charts=[['speedup','逐程序加速比','Per-program speedup'],['cores','核心对比','Core comparison'],['ablation','消融实验','Ablation results'],['dse','设计空间','Design space']] as const;
+---
+<p>{L('三发射核在 33 个程序上取得 2.787× 的执行时间几何平均加速比。更宽的四发射核达到 2.781×。选择单个程序可以看到工作负载之间的差异。','The three-wide core reaches 2.787× geometric mean speedup across 33 workloads. The wider core reaches 2.781×. Select one program to inspect the spread hidden by these averages.')}</p>
+<div id="dashboard" data-path={asset('data/')} data-points={JSON.stringify(points)}>
+  <div class="controls">
+    <label>{L('实验','Experiment')}<select id="group">{[['cores',L('核心对比','Cores')],['micro',L('微基准','Microbenchmarks')],['ablation',L('消融','Ablations')],['dse',L('设计空间','Design space')],['p3',L('单周期存储器','P3 shared port')]].map(([v,t])=><option value={v}>{t}</option>)}</select></label>
+    <label>{L('程序','Program')}<select id="program"></select></label>
+    <label>{L('图表指标','Chart metric')}<select id="measure">
+      <option value="speed">{L('加速比','Speedup')} ×</option><option value="time">{L('时间','Time')} µs</option><option value="ipc">IPC</option><option value="cycles">{L('周期数','Cycles')}</option><option value="area">{L('面积','Area')} mm²</option><option value="clock">{L('时钟','Period')} ns</option><option value="power">{L('估计功耗','Est. power')} W</option>
+    </select></label>
+    <label>{L('配置或参数','Name or parameter')}<input type="search" id="parameter" placeholder="ROB_SZ=16"/></label>
+    <label>{L('参考配置','Reference')}<select id="baseline"></select></label>
+    <label>{L('详细配置','Inspect')}<select id="point"></select></label>
+  </div>
+  <p role="status" id="status">{L('加载实验记录…','Loading measurements…')}</p>
+  <div class="scroll"><table><thead><tr><th>{L('配置','Point')}</th><th id="metric"></th><th>IPC</th><th>{L('时间','Time')} µs</th><th>×</th><th>ns</th><th>mm²</th><th>W</th></tr></thead><tbody id="results"></tbody></table></div>
+  <section class="panel">
+    <h3 id="selected"></h3><p id="config" class="mono"></p>
+    <div id="counters" class="tokens"></div>
+  </section>
+</div>
+<noscript>{L('交互对比需要 JavaScript。下方提供静态图表。','Enable JavaScript for comparisons. Static plots follow below.')}</noscript>
+<h2>{L('如何阅读数据','Reading the data')}</h2>
+<p>{L('时间 = 周期数 × 各自综合周期。IPC = 退休数 / 周期数。加速比 = 参考时间 / 当前时间。汇总行按程序等权取几何平均。选择单个程序查看原始计数器，横条相对筛选后最大值。','Time is cycles × mapped period. IPC is retired instructions per cycle. Speedup divides reference time by current time. Aggregate values use equal-weight geometric means over programs. Bars scale to the largest visible value. Pick a workload for raw counters.')}</p>
+<p>{L('相同 ELF，主存 100 ns 按周期向上取整，行宽 16 B。五级顺序基线使用阻塞缓存、静态不跳转、无预取。对标预算为指令缓存 256 B、数据缓存 192 B 加 64 B 牺牲缓存。收益也包含预测和存储层次变化。P3 的单周期共享字端口单独列出。','Each core runs the same ELF. Main memory takes 100 ns rounded up to whole cycles with 16 B lines. The five-stage in-order baseline uses blocking caches, static not-taken prediction and no prefetch. The comparison budget is 256 B for instructions and 192 B plus a 64 B victim store for data. Gains include prediction and memory changes. P3 uses a separate single-cycle shared word port.')}</p>
+<p>{L('CoreMark 和 Embench 仅运行一次迭代，无官方分数。独立算术微基准的理想 IPC 是 W3 2.927、W4 3.872，与应用程序加速比含义不同。','CoreMark and Embench run for one iteration, without an official score. The independent ALU microbenchmark measures ideal throughput of 2.927 IPC for W3 and 3.872 for W4. Application speedups include stalls and clock differences.')}</p>
+<h2>{L('设计代价','Design trade-offs')}</h2>
+<p>{L('相对 W3，禁用提前标签使时间增加 33.7%，禁用指令预取增加 44.6%，启用双路径增加 11.8%。全部关闭仅为顺序基线的 0.93×。仅用 Bimodal 快 1.2%，差异很小。','Against W3, removing early tags adds 33.7% to time, removing instruction prefetch adds 44.6% and enabling dual paths adds 11.8%. Disabling all advanced features leaves 0.93× speedup over in-order. Bimodal alone is marginally faster by 1.2%.')}</p>
+<p>{L('ROB 从 64 减至 16 项节约 7.8% 面积，时间增加 20.5%。单条访存管线节约 8.0%，时间仅增加 0.6%。扩展缓存超出对标预算。I/D 主阵列从各 1024 B 增至各 4096 B（另加 64 B 牺牲缓存）只再缩短约 1.6% 时间，面积增加 87.7%。','Cutting the ROB from 64 to 16 entries saves 7.8% area at a 20.5% time penalty. One memory pipe saves 8.0% for a 0.6% penalty. Extended caches exceed the comparison budget. Increasing both main arrays from 1024 to 4096 B each, plus a 64 B victim store, saves only another 1.6% in time for 87.7% more area.')}</p>
+<div class="grid">{charts.map(([id,z,e])=><figure><a href={asset('figures/'+id+'.svg')}><img loading="lazy" src={asset('figures/'+id+'.svg')} alt={L(z,e)}/></a><figcaption>{L(z,e)} ↗</figcaption></figure>)}</div>
+<h2 id="mapping">{L('综合、时序与功耗','Synthesis, timing and power')}</h2>
+<p>{L('Yosys 映射到 sky130_fd_sc_hd，OpenSTA 典型角 25°C、1.80 V。布局布线前，忽略线负载，存储使用触发器阵列。表列通过周期和更紧的失败约束。三发射的关键路径从空闲列表到忙表。','Yosys maps to sky130_fd_sc_hd. OpenSTA uses the typical corner at 25°C and 1.80 V. Pre-layout estimates omit wire loads and use flip-flop arrays for storage. The table shows passing and tighter failing constraints. The W3 critical path runs from free list to busy table.')}</p>
+<p>{L('默认活动率传播在部分网表上失败。仅六个核心按统一活动率 0.1、占空比 0.5 估计功耗，空白表示无可比数据。没有实测硅片或按工作负载采样的功耗。','Default activity propagation failed on some netlists. Only six designs have comparable estimates at activity 0.1 and duty 0.5. A dash means unavailable. These estimates have no workload-specific switching or silicon measurements.')}</p>
+<div class="scroll"><table><thead><tr>{['118 ×','Top','ns','Slack (ns)','Fail (ns)','Slack (ns)','MHz','µm²','Cells','Seq','Path','Config'].map(h=><th>{h}</th>)}</tr></thead>
+<tbody>{Object.entries(synthesis).map(([key,s])=><tr><td>{key}</td><td><a href={url('manual/'+s.top)}>{s.top}</a></td><td>{s.min_period_ns}</td><td>{s.slack}</td><td>{s.failing_period_ns}</td><td>{s.failing_slack_ns}</td><td>{s.fmax_mhz}</td><td>{s.area_um2}</td><td>{s.cells}</td><td>{s.seq_cells}</td><td>{s.critical_path.startpoint} → {s.critical_path.endpoint}</td><td>{[s.mode,...s.params,...s.defines].join(' ')}</td></tr>)}</tbody></table></div>
+<a href={url('tools/experiments')}>{L('复现实验','Reproduce the experiments')} →</a>
+<script>
+  import './dashboard.ts';
+</script>
+<style is:global>
+.pv #results button{border:0;background:transparent;padding:0;text-align:left;color:var(--accent);font-family:var(--mono);max-width:22ch;overflow-wrap:anywhere}
+.pv #results button:hover{text-decoration:underline}
+.pv #results td:nth-child(2){min-width:160px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 19%,transparent) var(--share),transparent var(--share))}
+</style>

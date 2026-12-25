@@ -1,0 +1,25 @@
+---
+import {copy,link,asset} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+const lang=langOf(Astro.params),L=copy(lang),url=link(lang);
+const examples=[
+ ['mispredict','br_mispred','分支误预测','Branch misprediction','按 M 观察 PC 重定向，再前进一拍查看检查点恢复。','Press M to find a redirect. Advance one cycle to inspect checkpoint recovery.','recovery_ctrl'],
+ ['store_forward','st_fwd','存储到加载转发','Store-to-load forwarding','检查重叠字节的来源，按 F 定位顺序违例后的清空。','Inspect overlapping bytes and use F to locate a memory ordering flush.','sq_forward'],
+ ['dual_path','multipath','双路径推测','Dual-path speculation','EN_MULTIPATH=1。对照两个上下文的分支掩码，追踪错误路径上的指令。','With EN_MULTIPATH=1, compare branch masks in the two contexts and track discarded work.','path_ctrl']
+] as const;
+---
+<p>{L('三个三发射示例均由真实 RTL 仿真记录。完整调试器在新标签页运行，使用浏览器全屏可获得更大视野。界面与内置帮助为中文。','Three real W3 simulation captures open in a dedicated tab. Use browser fullscreen for more space. The original application and built-in help are in Chinese.')}</p>
+<div class="grid">{examples.map(([id,program,z,e,zh,en,ref])=><section class="panel" id={id}>
+  <span class="eyebrow">W3 · micro/{program}</span><h3>{L(z,e)}</h3>
+  <a href={asset('lab/'+id+'.html')} target="_blank" rel="noopener"><img class="preview" src={asset('lab/'+id+'.png')} alt={L(z,e)+' · '+L('调试器预览','debugger preview')}/></a>
+  <p>{L(zh,en)}</p><div class="row"><a class="button primary" href={asset('lab/'+id+'.html')} target="_blank" rel="noopener">{L('全窗口启动','Open full window')} ↗</a><a href={url('manual/'+ref)}>{ref}</a></div>
+</section>)}</div>
+<h2>{L('查看真实流水线','Read a pipeline capture')}</h2>
+<p>{L('暂停后选择一条指令，从时间线追到 ROB、发射队列和访存队列。检查物理寄存器与缓存状态。黄底表示本周期发生变化。悬停查看层次名和数值，按住 Shift 点击信号加入波形。点击面板标题放大，? 打开帮助。','Pause and select an instruction. Follow it through the timeline, ROB, issue and memory queues. Inspect physical registers and cache state. Yellow marks changes. Hover for names and values, Shift-click fields to add waveforms, click a panel heading to maximize and press ? for help.')}</p>
+<div class="scroll"><table><tbody>{[
+ ['← → / Shift + ← →',L('前后 1 或 10 周期','Step 1 or 10 cycles')],['Space',L('播放或暂停','Run or pause')],['N / Shift + N',L('后一个或前一个所选事件','Next or previous selected event')],['M · F · C · R · S',L('误预测、清空、提交、加载重试、重命名停顿。按 Shift 反向。','Mispredict, flush, commit, load retry, rename stall. Hold Shift to reverse.')],['G · P',L('指定周期或下一次取到指定 PC','Go to a cycle or next fetch at a PC')],['+ / −',L('缩放时间线','Zoom timeline')]
+].map(([keys,action])=><tr><td>{keys}</td><td>{action}</td></tr>)}</tbody></table></div>
+<h2 id="import">{L('导入本地轨迹','Local trace import')}</h2>
+<p>{L('选择“打开…”或拖入文件。浏览器本地解析项目专用的 pipetrace 1 文本、gzip 压缩轨迹或包含该轨迹的独立调试器 HTML。仅支持已记录的信号和周期。VCD 和 FST 不能直接导入。','Choose 打开… or drop a file. The browser reads project-specific pipetrace 1 text, gzip-compressed traces or standalone debugger HTML containing one. Only captured signals and cycles are available. VCD and FST cannot be imported.')}</p>
+<p>{L('P 定义参数，T 和 E 描述结构和枚举，S 定义信号编号及位宽。@ 引出周期，首周期保存全部信号，此后只保存变化。数据是时钟沿之前的十六进制值。M 和 D 可附加运行信息与反汇编。','P sets parameters, T and E describe types and enums, S defines signal IDs and widths. An @ marker starts a cycle. The first snapshot is complete, followed by changes in hex sampled before the edge. Optional M and D records supply metadata and disassembly.')}</p>
+<a href={url('tools/capture')}>{L('记录窗口和生成方法','Capture windows and recording workflow')} →</a>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1211" height="296" viewBox="0 0 1211 296"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1211" height="296" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">isqrt</text>
+<text y="40" font-size="14" x="81.3">The controller tries root bits from high to low. Each squared trial either keeps or clears the candidate bit, yielding the floor of a 64-bit unsigned input.</text>
+<text y="34.7" font-size="13" class="B" x="1189.4" text-anchor="end">Overview datapath</text>
+<a href="isqrt_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1047.3">Detailed datapath</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/isqrt_structure.svg"><text y="52.3" font-size="12" class="tl" x="1155.4">Circuit</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with MUL_STAGES=8</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1189.4 109"/>
+<path class="w u" d="M274.8 202L296.8 202"/>
+<path class="w u" d="M274.8 220L284.8 220L284.8 242L640.7 242L640.7 193L652.7 193"/>
+<path class="w u" d="M630.7 211L652.7 211"/>
+<path class="s" fill="#ffffff" d="M89.4 185L156.4 185L164.4 193L156.4 201L89.4 201Z"/>
+<text y="197.3" font-size="12" x="156.4" text-anchor="end">reset, value</text>
+<path class="w u" d="M164.4 193L170.4 193"/>
+<text y="215.3" font-size="12" class="tc" x="160.4" text-anchor="end">u_mul: sq_valid</text>
+<path class="w u c" d="M164.4 211L170.4 211"/>
+<text y="233.3" font-size="12" x="160.4" text-anchor="end">result, done +2: keep, trial</text>
+<path class="w u" d="M164.4 229L170.4 229"/>
+<rect class="s" x="170.4" y="137" width="98.4" height="105" rx="4" fill="#f1f5f9"/>
+<text y="156.7" font-size="13" class="B" x="219.6" text-anchor="middle">State storage</text>
+<text y="173" font-size="11" class="tg" x="219.6" text-anchor="middle">state, val_q +2</text>
+<path class="w u" d="M268.8 202L274.8 202"/>
+<path class="w u" d="M268.8 220L274.8 220"/>
+<path class="s" fill="#ffffff" d="M332.8 176L398.5 176L406.5 184L398.5 192L332.8 192Z"/>
+<text y="188.3" font-size="12" x="398.5" text-anchor="end">clock, reset</text>
+<path class="w u" d="M406.5 184L412.5 184"/>
+<path class="w u" d="M296.8 202L412.5 202"/>
+<text y="224.3" font-size="12" x="402.5" text-anchor="end">result, done +2: trial</text>
+<path class="w u" d="M406.5 220L412.5 220"/>
+<rect class="s" x="412.5" y="128" width="122.8" height="105" rx="4" fill="#fed7aa"/>
+<a href="pipe_mult_detailed.svg"><text y="147.7" font-size="13" class="B" x="473.9" text-anchor="middle">pipe_mult</text></a>
+<text y="164" font-size="11" class="tg" x="473.9" text-anchor="middle">u_mul</text>
+<text y="206" font-size="11" x="417.5">state</text>
+<path class="w u c" d="M535.3 193L630.7 193"/>
+<text y="188.3" font-size="12" class="tc" x="541.3">u_mul: sq_valid</text>
+<path class="w u" d="M535.3 211L630.7 211"/>
+<path class="w u" d="M652.7 193L658.7 193"/>
+<path class="w u" d="M652.7 211L658.7 211"/>
+<rect class="s" x="658.7" y="125" width="208.9" height="111" rx="4" fill="#f1f5f9"/>
+<text y="144.7" font-size="13" class="B" x="763.1" text-anchor="middle">Wiring and combinational logic</text>
+<text y="161" font-size="11" class="tg" x="763.1" text-anchor="middle">result, done +2</text>
+<text y="197" font-size="11" x="663.7">root, state +2</text>
+<text y="215" font-size="11" x="663.7">square</text>
+<path class="w u" d="M867.6 181L873.6 181"/>
+<path class="s" fill="#ffffff" d="M873.6 173L944.3 173L952.3 181L944.3 189L873.6 189Z"/>
+<text y="185.3" font-size="12" x="878.6">result, done</text>
+<path class="w u" d="M867.6 205L1018 205"/>
+<text y="200.3" font-size="12" x="873.6">result, done +2: keep, trial</text>
+<path class="w u" d="M867.6 223L985.3 223"/>
+<text y="218.3" font-size="12" x="873.6">result, done +2: trial</text>
+<path class="f" d="M22 254L1189.4 254"/>
+<path class="w" d="M22 267L46 267"/>
+<path class="w b" d="M22 274L46 274"/>
+<text y="274" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 270L313.8 270"/>
+<text y="274" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 263L526.6 263L533.6 270L526.6 277L510.6 277Z"/>
+<text y="274" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

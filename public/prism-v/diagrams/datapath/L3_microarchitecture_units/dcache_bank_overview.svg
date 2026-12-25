@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3132" height="742" viewBox="0 0 3132 742"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="3132" height="742" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">dcache_bank</text>
+<text y="40" font-size="14"><tspan x="164.7" class="z">数据</tspan><tspan x="192.7"> Cache </tspan><tspan x="241" class="z">的一个</tspan><tspan x="283"> Bank</tspan><tspan x="318.8" class="z">：组相联主阵列</tspan><tspan x="416.8"> + Victim Cache + MSHR + </tspan><tspan x="588.3" class="z">写回缓冲，非阻塞、写回、写分配</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="3032.3" class="z">概览数据通路</tspan></text>
+<a href="dcache_bank_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="2908.3" class="z">详细数据通路</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/dcache_bank_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="2994.3" class="z">硬件图</tspan></text></a>
+<a href="dcache_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="3044.3" class="z">上级</tspan><tspan x="3068.3"> dcache</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按实际配置画出：</tspan><tspan x="118">DC_BANKS=2</tspan><tspan x="196.4" class="z">、</tspan><tspan x="208.4">DC_SETS=2</tspan><tspan x="277.4" class="z">、</tspan><tspan x="289.4">DC_WAYS=3</tspan><tspan x="362.4" class="z">、</tspan><tspan x="374.4">MSHRS=4</tspan></text>
+<text y="81.3" font-size="12" class="tg"><tspan x="22" class="z">蓝：取指</tspan><tspan x="70">/</tspan><tspan x="73.3" class="z">译码；紫：重命名；黄：调度；橙：执行；绿：存储；粉：退休；灰：恢复</tspan><tspan x="469.3">/</tspan><tspan x="472.7" class="z">其他。线束为代表信号；回馈用同名标签，蓝色线及标签为控制。全部信号及位宽见详细图。</tspan></text>
+<path class="w" d="M22 92L3110.3 92"/>
+<path class="w u" d="M387.8 507L415.8 507L415.8 485L425.8 485"/>
+<path class="w u" d="M786.5 449L823.5 449L823.5 314L842.5 314"/>
+<path class="w u" d="M387.8 525L406.8 525L406.8 365L832.5 365L832.5 393L1364.9 393"/>
+<path class="w u" d="M786.5 467L1336.9 467L1336.9 411L1364.9 411"/>
+<path class="w u" d="M1326.9 335L1354.9 335L1354.9 429L1364.9 429"/>
+<path class="w u" d="M387.8 543L397.8 543L397.8 174L958.9 174"/>
+<path class="w u" d="M786.5 485L814.5 485L814.5 192L958.9 192"/>
+<path class="w u c" d="M387.8 561L397.8 561L397.8 589L842.5 589"/>
+<path class="w u" d="M786.5 503L832.5 503L832.5 607L842.5 607"/>
+<path class="w u" d="M387.8 579L823.5 579L823.5 523L1905.5 523L1905.5 520L1948.5 520"/>
+<path class="w u" d="M786.5 521L814.5 521L814.5 629L1905.5 629L1905.5 538L1948.5 538"/>
+<path class="w u" d="M1886.5 429L1923.5 429L1923.5 556L1948.5 556"/>
+<path class="w u" d="M387.8 597L397.8 597L397.8 639L1933.5 639"/>
+<path class="w u" d="M786.5 539L796.5 539L796.5 649L1905.5 649L1905.5 657L1933.5 657"/>
+<path class="w u" d="M1886.5 447L1896.5 447L1896.5 675L1933.5 675"/>
+<path class="w u" d="M1326.9 353L1345.9 353L1345.9 309L1914.5 309L1914.5 383L2147.8 383"/>
+<path class="w u" d="M1886.5 465L1914.5 465L1914.5 401L2147.8 401"/>
+<path class="w u" d="M2080.9 538L2135.8 538L2135.8 419L2147.8 419"/>
+<path class="w u" d="M786.5 557L805.5 557L805.5 108L2618.8 108L2618.8 253L2630.8 253"/>
+<path class="w u" d="M1326.9 371L1336.9 371L1336.9 271L2630.8 271"/>
+<path class="w u" d="M1886.5 483L1905.5 483L1905.5 289L2630.8 289"/>
+<path class="w u" d="M1094.3 183L1345.9 183L1345.9 299L2618.8 299L2618.8 307L2630.8 307"/>
+<path class="w u" d="M2608.8 410L2618.8 410L2618.8 325L2630.8 325"/>
+<path class="s" fill="#ffffff" d="M86 517L182.8 517L190.8 525L182.8 533L86 533Z"/>
+<text y="529.3" font-size="12" x="182.8" text-anchor="end">l_load, l_store +5</text>
+<path class="w u" d="M190.8 525L196.8 525"/>
+<text y="547.3" font-size="12" x="186.8" text-anchor="end">ls, ss +8: sw, lw +3</text>
+<path class="w u" d="M190.8 543L196.8 543"/>
+<text y="565.3" font-size="12" x="186.8" text-anchor="end">fill, alloc +4: ahead, f_line +1</text>
+<path class="w u" d="M190.8 561L196.8 561"/>
+<text y="583.3" font-size="12" x="186.8" text-anchor="end">vic, o_line[5:4] +10: vic, sbe +1</text>
+<path class="w u" d="M190.8 579L196.8 579"/>
+<rect class="s" x="196.8" y="451" width="185" height="159" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/lru_matrix_detailed.svg"><text y="470.7" font-size="13" class="B"><tspan x="204.8" class="z">组相联数据、标签及状态存储</tspan></text></a>
+<text y="487" font-size="11" class="tg" x="289.3" text-anchor="middle">valid[s][w], dirty[s][w] +23</text>
+<path class="w u" d="M381.8 507L387.8 507"/>
+<path class="w u" d="M381.8 525L387.8 525"/>
+<path class="w u" d="M381.8 543L387.8 543"/>
+<path class="w u c" d="M381.8 561L387.8 561"/>
+<path class="w u" d="M381.8 579L387.8 579"/>
+<path class="w u" d="M381.8 597L387.8 597"/>
+<path class="s" fill="#ffffff" d="M440.4 459L516.8 459L524.8 467L516.8 475L440.4 475Z"/>
+<text y="471.3" font-size="12" x="516.8" text-anchor="end">l_line, s_addr</text>
+<path class="w u" d="M524.8 467L530.8 467"/>
+<path class="w u" d="M425.8 485L530.8 485"/>
+<text y="507.3" font-size="12" x="520.8" text-anchor="end">fill, alloc +4: f_line</text>
+<path class="w u" d="M524.8 503L530.8 503"/>
+<text y="525.3" font-size="12" x="520.8" text-anchor="end">g_vc.u_vc: vc_s</text>
+<path class="w u" d="M524.8 521L530.8 521"/>
+<rect class="s" x="530.8" y="375" width="143" height="195" rx="4" fill="#f1f5f9"/>
+<text y="394.7" font-size="13" class="B"><tspan x="556.8" class="z">命中比较与选择</tspan></text>
+<text y="411" font-size="11" class="tg" x="602.3" text-anchor="middle">ls, ss +8</text>
+<text y="489" font-size="11" x="535.8">valid, tag</text>
+<path class="w u" d="M673.8 431L786.5 431"/>
+<text y="426.3" font-size="12" x="679.8">ls, ss +8: sw, lw +3</text>
+<path class="w u" d="M673.8 449L786.5 449"/>
+<path class="w u" d="M673.8 467L786.5 467"/>
+<path class="w u" d="M673.8 485L786.5 485"/>
+<path class="w u" d="M673.8 503L786.5 503"/>
+<path class="w u" d="M673.8 521L786.5 521"/>
+<path class="w u" d="M673.8 539L786.5 539"/>
+<path class="w u" d="M673.8 557L786.5 557"/>
+<path class="s" fill="#ffffff" d="M931.9 288L1026 288L1034 296L1026 304L931.9 304Z"/>
+<text y="300.3" font-size="12" x="1026" text-anchor="end">r_valid, s_req +6</text>
+<path class="w u" d="M1034 296L1040 296"/>
+<path class="w u" d="M842.5 314L1040 314"/>
+<text y="336.3" font-size="12" x="1030" text-anchor="end">vic, o_line[5:4] +10: wm, pick_wb</text>
+<path class="w u" d="M1034 332L1040 332"/>
+<text y="354.3" font-size="12" x="1030" text-anchor="end">l_hit, l_data +12: r_ready, l_new +1</text>
+<path class="w u" d="M1034 350L1040 350"/>
+<rect class="s" x="1040" y="219" width="122.9" height="165" rx="4" fill="#d1fae5"/>
+<a href="mshr_file_detailed.svg"><text y="238.7" font-size="13" class="B"><tspan x="1048">MSHR </tspan><tspan x="1089.9" class="z">请求与填充</tspan></text></a>
+<text y="255" font-size="11" class="tg" x="1101.4" text-anchor="middle">fill, alloc +4</text>
+<text y="318" font-size="11" x="1045">s_hit</text>
+<path class="w u" d="M1162.9 275L1168.9 275"/>
+<path class="s" fill="#ffffff" d="M1168.9 267L1202.2 267L1210.2 275L1202.2 283L1168.9 283Z"/>
+<text y="279.3" font-size="12" x="1173.9">busy</text>
+<path class="w u" d="M1162.9 299L1326.9 299"/>
+<text y="294.3" font-size="12" x="1168.9">fill, alloc +4: ahead, f_line +1</text>
+<path class="w u" d="M1162.9 317L1269.9 317"/>
+<text y="312.3" font-size="12" x="1168.9">fill, alloc +4: f_line</text>
+<path class="w u" d="M1162.9 335L1326.9 335"/>
+<path class="w u" d="M1162.9 353L1326.9 353"/>
+<path class="w u" d="M1162.9 371L1326.9 371"/>
+<path class="s" fill="#ffffff" d="M1436 367L1527.4 367L1535.4 375L1527.4 383L1436 383Z"/>
+<text y="379.3" font-size="12" x="1527.4" text-anchor="end">s_addr, s_be +3</text>
+<path class="w u" d="M1535.4 375L1541.4 375"/>
+<path class="w u" d="M1364.9 393L1541.4 393"/>
+<path class="w u" d="M1364.9 411L1541.4 411"/>
+<path class="w u" d="M1364.9 429L1541.4 429"/>
+<text y="451.3" font-size="12" x="1531.4" text-anchor="end">u_inv: any_inv, inv</text>
+<path class="w u" d="M1535.4 447L1541.4 447"/>
+<text y="469.3" font-size="12" x="1531.4" text-anchor="end">u_ot: o_tag</text>
+<path class="w u" d="M1535.4 465L1541.4 465"/>
+<text y="487.3" font-size="12" x="1531.4" text-anchor="end">g_vc.u_vc: sp_valid, sp_line +1</text>
+<path class="w u" d="M1535.4 483L1541.4 483"/>
+<text y="505.3" font-size="12" class="tc" x="1531.4" text-anchor="end">l_hit, l_data +12: m_valid</text>
+<path class="w u c" d="M1535.4 501L1541.4 501"/>
+<rect class="s" x="1541.4" y="319" width="157.4" height="195" rx="4" fill="#d1fae5"/>
+<a href="wb_buffer_detailed.svg"><text y="338.7" font-size="13" class="B"><tspan x="1587.5" class="z">替换与写回</tspan></text></a>
+<text y="355" font-size="11" class="tg" x="1620" text-anchor="middle">vic, o_line[5:4] +10</text>
+<text y="397" font-size="11" x="1546.4">lru, dirty</text>
+<text y="415" font-size="11" x="1546.4">fs, s_hit</text>
+<text y="433" font-size="11" x="1546.4">f_line, fill +1</text>
+<path class="w u" d="M1698.7 393L1875.5 393"/>
+<text y="388.3" font-size="12" x="1704.7">vic, o_line[5:4] +10: vic, sbe +1</text>
+<path class="w u" d="M1698.7 411L1886.5 411"/>
+<text y="406.3" font-size="12" x="1704.7">vic, o_line[5:4] +10: wm, pick_wb</text>
+<path class="w u" d="M1698.7 429L1886.5 429"/>
+<path class="w u" d="M1698.7 447L1886.5 447"/>
+<path class="w u" d="M1698.7 465L1886.5 465"/>
+<path class="w u" d="M1698.7 483L1886.5 483"/>
+<path class="w u" d="M958.9 174L964.9 174"/>
+<path class="w u" d="M958.9 192L964.9 192"/>
+<rect class="s" x="964.9" y="118" width="123.4" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="137.7" font-size="13" class="B" x="1026.6" text-anchor="middle">mux_onehot</text></a>
+<text y="154" font-size="11" class="tg" x="1026.6" text-anchor="middle">u_ld</text>
+<text y="178" font-size="11" x="969.9">data</text>
+<text y="196" font-size="11" x="969.9">ls, lw</text>
+<path class="w u" d="M1088.3 183L1094.3 183"/>
+<path class="w u c" d="M842.5 589L848.5 589"/>
+<path class="w u" d="M842.5 607L848.5 607"/>
+<rect class="s" x="848.5" y="533" width="121.6" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/ps_n_detailed.svg"><text y="552.7" font-size="13" class="B" x="909.3" text-anchor="middle">ps_n</text></a>
+<text y="569" font-size="11" class="tg" x="909.3" text-anchor="middle">u_inv</text>
+<text y="593" font-size="11" x="853.5">valid</text>
+<text y="611" font-size="11" x="853.5">fs</text>
+<path class="w u" d="M970.1 598L1080.9 598"/>
+<text y="593.3" font-size="12" x="976.1">u_inv: any_inv, inv</text>
+<path class="w u" d="M1948.5 520L1954.5 520"/>
+<path class="w u" d="M1948.5 538L1954.5 538"/>
+<path class="w u" d="M1948.5 556L1954.5 556"/>
+<rect class="s" x="1954.5" y="464" width="120.4" height="105" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="483.7" font-size="13" class="B" x="2014.7" text-anchor="middle">mux_onehot</text></a>
+<text y="500" font-size="11" class="tg" x="2014.7" text-anchor="middle">u_od</text>
+<text y="524" font-size="11" x="1959.5">data</text>
+<text y="542" font-size="11" x="1959.5">fs</text>
+<text y="560" font-size="11" x="1959.5">vic</text>
+<path class="w u" d="M2074.9 538L2080.9 538"/>
+<path class="w u" d="M1933.5 639L1939.5 639"/>
+<path class="w u" d="M1933.5 657L1939.5 657"/>
+<path class="w u" d="M1933.5 675L1939.5 675"/>
+<rect class="s" x="1939.5" y="583" width="114.3" height="105" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="602.7" font-size="13" class="B" x="1996.6" text-anchor="middle">mux_onehot</text></a>
+<text y="619" font-size="11" class="tg" x="1996.6" text-anchor="middle">u_ot</text>
+<text y="643" font-size="11" x="1944.5">tag</text>
+<text y="661" font-size="11" x="1944.5">fs</text>
+<text y="679" font-size="11" x="1944.5">vic</text>
+<path class="w u" d="M2053.8 657L2125.8 657"/>
+<text y="652.3" font-size="12" x="2059.8">u_ot: o_tag</text>
+<path class="s" fill="#ffffff" d="M2151.8 357L2235.2 357L2243.2 365L2235.2 373L2151.8 373Z"/>
+<text y="369.3" font-size="12" x="2235.2" text-anchor="end">l_line, l_req +2</text>
+<path class="w u" d="M2243.2 365L2249.2 365"/>
+<path class="w u" d="M2147.8 383L2249.2 383"/>
+<path class="w u" d="M2147.8 401L2249.2 401"/>
+<path class="w u" d="M2147.8 419L2249.2 419"/>
+<rect class="s" x="2249.2" y="309" width="181.2" height="123" rx="4" fill="#d1fae5"/>
+<a href="victim_cache_detailed.svg"><text y="328.7" font-size="13" class="B" x="2339.8" text-anchor="middle">victim_cache</text></a>
+<text y="345" font-size="11" class="tg" x="2339.8" text-anchor="middle">g_vc.u_vc</text>
+<text y="387" font-size="11" x="2254.2">fill</text>
+<text y="405" font-size="11" x="2254.2">o_valid, s_we +3</text>
+<text y="423" font-size="11" x="2254.2">o_data</text>
+<path class="w u" d="M2430.4 374L2527.8 374"/>
+<text y="369.3" font-size="12" x="2436.4">g_vc.u_vc: vc_s</text>
+<path class="w u" d="M2430.4 392L2608.8 392"/>
+<text y="387.3" font-size="12" x="2436.4">g_vc.u_vc: sp_valid, sp_line +1</text>
+<path class="w u" d="M2430.4 410L2608.8 410"/>
+<path class="s" fill="#ffffff" d="M2634.8 227L2724.2 227L2732.2 235L2724.2 243L2634.8 243Z"/>
+<text y="239.3" font-size="12" x="2724.2" text-anchor="end">l_req, l_alloc +1</text>
+<path class="w u" d="M2732.2 235L2738.2 235"/>
+<path class="w u" d="M2630.8 253L2738.2 253"/>
+<path class="w u" d="M2630.8 271L2738.2 271"/>
+<path class="w u" d="M2630.8 289L2738.2 289"/>
+<path class="w u" d="M2630.8 307L2738.2 307"/>
+<path class="w u" d="M2630.8 325L2738.2 325"/>
+<rect class="s" x="2738.2" y="179" width="172.7" height="159" rx="4" fill="#f1f5f9"/>
+<text y="198.7" font-size="13" class="B"><tspan x="2779.1" class="z">连接与组合逻辑</tspan></text>
+<text y="215" font-size="11" class="tg" x="2824.6" text-anchor="middle">l_hit, l_data +12</text>
+<text y="257" font-size="11" x="2743.2">lw</text>
+<text y="275" font-size="11" x="2743.2">mm, free_id +7</text>
+<text y="293" font-size="11" x="2743.2">wm, s_we +5</text>
+<text y="311" font-size="11" x="2743.2">main_d</text>
+<text y="329" font-size="11" x="2743.2">vc_l, vc_d</text>
+<path class="w u" d="M2910.9 259L2916.9 259"/>
+<path class="s" fill="#ffffff" d="M2916.9 251L3009.9 251L3017.9 259L3009.9 267L2916.9 267Z"/>
+<text y="263.3" font-size="12" x="2921.9">l_hit, l_data +12</text>
+<path class="w u" d="M2910.9 283L3110.3 283"/>
+<text y="278.3" font-size="12" x="2916.9">l_hit, l_data +12: r_ready, l_new +1</text>
+<path class="w u c" d="M2910.9 301L3056 301"/>
+<text y="296.3" font-size="12" class="tc" x="2916.9">l_hit, l_data +12: m_valid</text>
+<path class="f" d="M22 700L3110.3 700"/>
+<path class="w" d="M22 713L46 713"/>
+<path class="w b" d="M22 720L46 720"/>
+<text y="720" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 716L286.2 716"/>
+<text y="720" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 709L484.2 709L491.2 716L484.2 723L468.2 723Z"/>
+<text y="720" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+</svg>

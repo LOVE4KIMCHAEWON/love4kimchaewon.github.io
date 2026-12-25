@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2393" height="599" viewBox="0 0 2393 599"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2393" height="599" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">rename_dispatch</text>
+<text y="40" font-size="14" x="202.5">Alias maps, the free list and branch checkpoints reserve resources before dispatch writes any queue. This prevents partial allocation.</text>
+<text y="34.7" font-size="13" class="B" x="2371.4" text-anchor="end">Overview datapath</text>
+<a href="rename_dispatch_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2126.6">Detailed datapath</text></a>
+<a href="../../hardware_design/L4_subsystems/rename_dispatch_structure.svg"><text y="52.3" font-size="12" class="tl" x="2234.7">Circuit</text></a>
+<a href="../L5_processor/ooo_core_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2282.7">Parent ooo_core</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with CW=2 at the actual configuration: N=3, PRF_SZ=96, SQ_SZ=16, BR_TAGS=8, MEMP=2</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L2371.4 109"/>
+<path class="w u" d="M366.5 394L376.5 394L376.5 235L395.5 235"/>
+<path class="w u c" d="M366.5 412L385.5 412L385.5 378L831.6 378"/>
+<path class="w u" d="M802.6 229L821.6 229L821.6 396L831.6 396"/>
+<path class="w u c" d="M1226 390L1236 390L1236 307L1387.4 307"/>
+<path class="w u c" d="M366.5 430L1245 430L1245 408L1255 408"/>
+<path class="w u c" d="M1226 408L1236 408L1236 426L1255 426"/>
+<path class="w u" d="M802.6 247L812.6 247L812.6 199L1681.2 199"/>
+<path class="w u" d="M1652.2 408L1662.2 408L1662.2 217L1681.2 217"/>
+<path class="w u" d="M366.5 448L1671.2 448L1671.2 408L1713.3 408"/>
+<path class="w u" d="M1652.2 426L1713.3 426"/>
+<path class="w u c" d="M366.5 466L2105.5 466L2105.5 390L2124.5 390"/>
+<path class="w u" d="M1519.8 307L2114.5 307L2114.5 408L2124.5 408"/>
+<path class="w u" d="M2031.3 426L2124.5 426"/>
+<path class="w u" d="M802.6 265L831.6 265"/>
+<path class="w u" d="M366.5 484L376.5 484L376.5 532L395.5 532"/>
+<path class="s" fill="#ffffff" d="M71.4 392L148.7 392L156.7 400L148.7 408L71.4 408Z"/>
+<text y="404.3" font-size="12" x="148.7" text-anchor="end">flush, res +17</text>
+<path class="w u" d="M156.7 400L162.7 400"/>
+<text y="422.3" font-size="12" class="tc" x="152.7" text-anchor="end">u_bt: tag_ok, tag0 +1</text>
+<path class="w u c" d="M156.7 418L162.7 418"/>
+<text y="440.3" font-size="12" x="152.7" text-anchor="end">u_free: cand_valid, cand</text>
+<path class="w u" d="M156.7 436L162.7 436"/>
+<text y="458.3" font-size="12" x="152.7" text-anchor="end">u_rat: rmap</text>
+<path class="w u" d="M156.7 454L162.7 454"/>
+<rect class="s" x="162.7" y="314" width="94" height="183" rx="4" fill="#e9d5ff"/>
+<a href="../L3_microarchitecture_units/rename_unit_detailed.svg"><text y="333.7" font-size="13" class="B" x="209.7" text-anchor="middle">rename_unit</text></a>
+<text y="350" font-size="11" class="tg" x="209.7" text-anchor="middle">u_rn</text>
+<path class="w u" d="M256.7 370L262.7 370"/>
+<path class="s" fill="#ffffff" d="M262.7 362L354.5 362L362.5 370L354.5 378L262.7 378Z"/>
+<text y="374.3" font-size="12" x="267.7">take, blk_idx +4</text>
+<path class="w u" d="M256.7 394L366.5 394"/>
+<path class="w u c" d="M256.7 412L366.5 412"/>
+<path class="w u c" d="M256.7 430L366.5 430"/>
+<path class="w u" d="M256.7 448L366.5 448"/>
+<path class="w u c" d="M256.7 466L366.5 466"/>
+<path class="w u" d="M256.7 484L366.5 484"/>
+<path class="s" fill="#ffffff" d="M438.1 209L520.8 209L528.8 217L520.8 225L438.1 225Z"/>
+<text y="221.3" font-size="12" x="520.8" text-anchor="end">res, sq_live +2</text>
+<path class="w u" d="M528.8 217L534.8 217"/>
+<path class="w u" d="M395.5 235L534.8 235"/>
+<text y="257.3" font-size="12" x="524.8" text-anchor="end">u_busy: src_rdy, src_ldv</text>
+<path class="w u" d="M528.8 253L534.8 253"/>
+<rect class="s" x="534.8" y="149" width="139.4" height="129" rx="4" fill="#e9d5ff"/>
+<a href="../L3_microarchitecture_units/dispatch_unit_detailed.svg"><text y="168.7" font-size="13" class="B" x="604.5" text-anchor="middle">dispatch_unit</text></a>
+<text y="185" font-size="11" class="tg" x="604.5" text-anchor="middle">u_dp</text>
+<text y="239" font-size="11" x="539.8">uop, brn</text>
+<path class="w u" d="M674.2 205L680.2 205"/>
+<path class="s" fill="#ffffff" d="M680.2 197L790.6 197L798.6 205L790.6 213L680.2 213Z"/>
+<text y="209.3" font-size="12" x="685.2">rob_wr, rob_wi +28</text>
+<path class="w u" d="M674.2 229L802.6 229"/>
+<path class="w u" d="M674.2 247L802.6 247"/>
+<path class="w u" d="M674.2 265L802.6 265"/>
+<path class="s" fill="#ffffff" d="M835.6 352L906.3 352L914.3 360L906.3 368L835.6 368Z"/>
+<text y="364.3" font-size="12" x="906.3" text-anchor="end">flush, res +2</text>
+<path class="w u" d="M914.3 360L920.3 360"/>
+<path class="w u c" d="M831.6 378L920.3 378"/>
+<path class="w u" d="M831.6 396L920.3 396"/>
+<rect class="s" x="920.3" y="292" width="180.6" height="129" rx="4" fill="#e2e8f0"/>
+<a href="../L3_microarchitecture_units/branch_table_detailed.svg"><text y="311.7" font-size="13" class="B" x="1010.6" text-anchor="middle">branch_table</text></a>
+<text y="328" font-size="11" class="tg" x="1010.6" text-anchor="middle">u_bt</text>
+<text y="382" font-size="11" x="925.3">tag_take</text>
+<text y="400" font-size="11" x="925.3">bt_wr, wr_tag +4</text>
+<path class="w u" d="M1100.9 348L1106.9 348"/>
+<path class="s" fill="#ffffff" d="M1106.9 340L1185.3 340L1193.3 348L1185.3 356L1106.9 356Z"/>
+<text y="352.3" font-size="12" x="1111.9">tag0, tag1 +2</text>
+<path class="w u c" d="M1100.9 372L1226 372"/>
+<text y="367.3" font-size="12" class="tc" x="1106.9">u_bt: tag_ok, tag0 +1</text>
+<path class="w u c" d="M1100.9 390L1226 390"/>
+<path class="w u c" d="M1100.9 408L1226 408"/>
+<path class="w u c" d="M1387.4 307L1393.4 307"/>
+<rect class="s" x="1393.4" y="251" width="120.4" height="69" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/onehot_to_bin_detailed.svg"><text y="270.7" font-size="13" class="B" x="1453.6" text-anchor="middle">onehot_to_bin</text></a>
+<text y="287" font-size="11" class="tg" x="1453.6" text-anchor="middle">u_t0</text>
+<text y="311" font-size="11" x="1398.4">tag0</text>
+<path class="w u" d="M1513.8 307L1519.8 307"/>
+<path class="s" fill="#ffffff" d="M1259 382L1345.7 382L1353.7 390L1345.7 398L1259 398Z"/>
+<text y="394.3" font-size="12" x="1345.7" text-anchor="end">rel_valid, rel +2</text>
+<path class="w u" d="M1353.7 390L1359.7 390"/>
+<path class="w u c" d="M1255 408L1359.7 408"/>
+<path class="w u c" d="M1255 426L1359.7 426"/>
+<rect class="s" x="1359.7" y="334" width="149.8" height="105" rx="4" fill="#e9d5ff"/>
+<a href="../L3_microarchitecture_units/free_list_detailed.svg"><text y="353.7" font-size="13" class="B" x="1434.5" text-anchor="middle">free_list</text></a>
+<text y="370" font-size="11" class="tg" x="1434.5" text-anchor="middle">u_free</text>
+<text y="412" font-size="11" x="1364.7">cand_take</text>
+<text y="430" font-size="11" x="1364.7">kill_free</text>
+<path class="w u" d="M1509.4 390L1652.2 390"/>
+<text y="385.3" font-size="12" x="1515.4">u_free: cand_valid, cand</text>
+<path class="w u" d="M1509.4 408L1652.2 408"/>
+<path class="w u" d="M1509.4 426L1652.2 426"/>
+<path class="s" fill="#ffffff" d="M1685.2 173L1767.2 173L1775.2 181L1767.2 189L1685.2 189Z"/>
+<text y="185.3" font-size="12" x="1767.2" text-anchor="end">flush, wake +1</text>
+<path class="w u" d="M1775.2 181L1781.2 181"/>
+<path class="w u" d="M1681.2 199L1781.2 199"/>
+<path class="w u" d="M1681.2 217L1781.2 217"/>
+<rect class="s" x="1781.2" y="125" width="173" height="105" rx="4" fill="#e9d5ff"/>
+<a href="../L3_microarchitecture_units/busy_table_detailed.svg"><text y="144.7" font-size="13" class="B" x="1867.7" text-anchor="middle">busy_table</text></a>
+<text y="161" font-size="11" class="tg" x="1867.7" text-anchor="middle">u_busy</text>
+<text y="203" font-size="11" x="1786.2">src</text>
+<text y="221" font-size="11" x="1786.2">pick_valid, pick</text>
+<path class="w u" d="M1954.2 199L2095.5 199"/>
+<text y="194.3" font-size="12" x="1960.2">u_busy: src_rdy, src_ldv</text>
+<path class="s" fill="#ffffff" d="M1717.3 382L1800 382L1808 390L1800 398L1717.3 398Z"/>
+<text y="394.3" font-size="12" x="1800" text-anchor="end">restore, res +2</text>
+<path class="w u" d="M1808 390L1814 390"/>
+<path class="w u" d="M1713.3 408L1814 408"/>
+<path class="w u" d="M1713.3 426L1814 426"/>
+<text y="448.3" font-size="12" x="1804" text-anchor="end">u_ckpt: ck</text>
+<path class="w u" d="M1808 444L1814 444"/>
+<rect class="s" x="1814" y="334" width="143.9" height="123" rx="4" fill="#e9d5ff"/>
+<a href="../L3_microarchitecture_units/rat_detailed.svg"><text y="353.7" font-size="13" class="B" x="1885.9" text-anchor="middle">rat</text></a>
+<text y="370" font-size="11" class="tg" x="1885.9" text-anchor="middle">u_rat</text>
+<text y="412" font-size="11" x="1819">ctx, rs +4</text>
+<text y="430" font-size="11" x="1819">cand</text>
+<path class="w u" d="M1957.9 408L2031.3 408"/>
+<text y="403.3" font-size="12" x="1963.9">u_rat: rmap</text>
+<path class="w u" d="M1957.9 426L2031.3 426"/>
+<path class="s" fill="#ffffff" d="M2128.5 364L2150.2 364L2158.2 372L2150.2 380L2128.5 380Z"/>
+<text y="376.3" font-size="12" x="2150.2" text-anchor="end">res</text>
+<path class="w u" d="M2158.2 372L2164.2 372"/>
+<path class="w u c" d="M2124.5 390L2164.2 390"/>
+<path class="w u" d="M2124.5 408L2164.2 408"/>
+<path class="w u" d="M2124.5 426L2164.2 426"/>
+<rect class="s" x="2164.2" y="316" width="141.2" height="123" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/ram_1r1w_detailed.svg"><text y="335.7" font-size="13" class="B" x="2234.8" text-anchor="middle">ram_1r1w</text></a>
+<text y="352" font-size="11" class="tg" x="2234.8" text-anchor="middle">u_ckpt</text>
+<text y="394" font-size="11" x="2169.2">tag_take</text>
+<text y="412" font-size="11" x="2169.2">t0b</text>
+<text y="430" font-size="11" x="2169.2">snap</text>
+<path class="w u" d="M2305.4 399L2371.4 399"/>
+<text y="394.3" font-size="12" x="2311.4">u_ckpt: ck</text>
+<path class="w u" d="M831.6 265L837.6 265"/>
+<rect class="s" x="837.6" y="209" width="157.1" height="69" rx="4" fill="#f1f5f9"/>
+<text y="228.7" font-size="13" class="B" x="916.1" text-anchor="middle">State storage</text>
+<text y="245" font-size="11" class="tg" x="916.1" text-anchor="middle">serial_tval</text>
+<text y="269" font-size="11" x="842.6">tval, tval_wr</text>
+<path class="w u" d="M994.6 265L1000.6 265"/>
+<path class="s" fill="#ffffff" d="M1000.6 257L1062.6 257L1070.6 265L1062.6 273L1000.6 273Z"/>
+<text y="269.3" font-size="12" x="1005.6">serial_tval</text>
+<path class="w u" d="M395.5 532L401.5 532"/>
+<rect class="s" x="401.5" y="476" width="208.9" height="69" rx="4" fill="#f1f5f9"/>
+<text y="495.7" font-size="13" class="B" x="505.9" text-anchor="middle">Wiring and combinational logic</text>
+<text y="512" font-size="11" class="tg" x="505.9" text-anchor="middle">tag_new, tag_ctx</text>
+<text y="536" font-size="11" x="406.5">tag_take, ctx</text>
+<path class="w u" d="M610.3 532L616.3 532"/>
+<path class="s" fill="#ffffff" d="M616.3 524L715 524L723 532L715 540L616.3 540Z"/>
+<text y="536.3" font-size="12" x="621.3">tag_new, tag_ctx</text>
+<path class="f" d="M22 557L2371.4 557"/>
+<path class="w" d="M22 570L46 570"/>
+<path class="w b" d="M22 577L46 577"/>
+<text y="577" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 573L313.8 573"/>
+<text y="577" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 566L526.6 566L533.6 573L526.6 580L510.6 580Z"/>
+<text y="577" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

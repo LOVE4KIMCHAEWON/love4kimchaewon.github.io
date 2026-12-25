@@ -1,0 +1,63 @@
+---
+import {tools,copy,link,asset} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+import evidence from './evidence.json';
+interface Props {id?:string}
+const {id}=Astro.props,lang=langOf(Astro.params),L=copy(lang),url=link(lang);
+const t=tools.find(x=>x.slug===id);
+const steps=[
+ ['在 Linux 用户目录中安装固定版本，完成后核对环境表。','Use a Linux user environment. Check the version table after installation.','verification#repeat'],
+ ['加载环境，逐项比较工具版本。版本变化后重新生成相关产物。','Load the environment, compare each tool version and regenerate affected outputs after changes.','verification#repeat'],
+ ['选择工作负载组，构建 ELF，随后检查反汇编。','Choose workload groups and build the ELFs. Check disassembly before simulation.','performance'],
+ ['构建程序后检查指令清单，区分基础与扩展测试。','Build programs first. Review instruction counts separately for base and extended cases.','verification#differential'],
+ ['记录种子，生成程序后使用相同种子复现，回归采用 1001–1040。','Keep the seed with the generated program. Replay with the same seed. The matrix uses 1001–1040.','verification#differential'],
+ ['展开顶层，处理告警后再运行单元与整机仿真。','Elaborate the tops and resolve diagnostics before running unit and core tests.','manual/ooo_top'],
+ ['选择种子 1、2 或 3，检查 116 个结果，再定位失败子模块。','Run seeds 1, 2 and 3 separately. Check all 116 results per seed, then isolate any failing unit.','verification#unit'],
+ ['先确认原始测试通过，再逐项注入故障并区分无效变体和漏检。','Verify the clean baseline first. Inject one change per run and separate invalid builds from missed faults.','verification#unit'],
+ ['按性质选择验证环境。检查假设、深度与引擎，失败时检查反例。','Select a harness by property. Check assumptions, depth and engine. Inspect the counterexample on failure.','verification#formal'],
+ ['选择核心、程序和延迟。先对齐退休流，首个分歧处再查波形。','Choose a core, program and latency. Align retirements first, then inspect the waveform around the first difference.','verification#differential'],
+ ['使用 AXI 方案，检查反压时稳定性、读写 ID 与响应顺序。','Run the AXI plan. Check stability under pressure, read and write IDs and response ordering.','manual/axi4_master_adapter'],
+ ['构建程序，以同一组种子遍历所有配置。任何失败都要定位首条不匹配的指令。','Build the workloads. Reuse the seed interval across designs and locate the first mismatching instruction for any failure.','verification#differential'],
+ ['在固定 22 周期延迟下比较事件计数和提交结果。','Compare event counts and retirement behavior at a fixed latency of 22 cycles.','verification#features'],
+ ['用 -p 指定程序，--from 和 --to 选择窗口。-P 可覆盖参数。输出 .html 可独立打开，.pipe.gz 可导入。','Use -p for the program, --from and --to for the window, and -P for overrides. Open .html directly or import .pipe.gz.','debugger#import'],
+ ['选择示例，暂停后按 M 或 F 查找事件，在时间线中反查原因。','Launch a capture, pause and use M or F to find an event. Work backwards in the timeline.','debugger'],
+ ['在不同宽度上检查采样值、事件和 Trace 与 FST 的对应。','Check captured values and events across widths, then compare trace samples with FST timing.','debugger#import'],
+ ['生成三个示例后运行浏览器测试，检查操作和截图。','Generate the three examples before running interaction tests. Review the screenshots alongside the verdicts.','debugger'],
+ ['选择已记录窗口，按时钟沿之前的值检查图中信号。','Read the sampled window and compare plotted signals at the stable point before each edge.','guide#retirement'],
+ ['设置顶层与参数。搜索时钟周期，并比较通过和失败的余量。','Set the top and parameters. Search clock periods and compare passing and failing slack.','performance#mapping'],
+ ['先运行 make synth，再核对 118 个点的输入指纹与时序边界。','Run make synth first. Audit all 118 input fingerprints and timing brackets.','performance#mapping'],
+ ['从映射结果找出起点和终点，逐级分析扇出与延迟。','Find start and end points in the mapped result. Inspect fan-out and delay along the path.','performance#mapping'],
+ ['按各自通过周期读取六个核心的估计值。仅比较相同活动率。','Use each passing period. Compare the six estimates only at matching activity.','performance#mapping'],
+ ['先构建程序并核对综合点，再运行五组实验。使用相同程序计算比值。','Build programs and audit mapping before running the five groups. Pair identical programs when computing ratios.','performance'],
+ ['读入完整测量组，先检查时钟与单位，再比较图表。','Read complete groups. Check clock periods and units before comparing plots.','performance'],
+ ['对照固定延迟基准，分别检查均值和最差程序。','Compare fixed-latency runs with the saved baseline. Inspect both the mean and the worst program.','performance'],
+ ['分别生成电路与数据通路。先核查索引，再检查折叠结构。','Generate the circuit and datapath sets separately. Inspect the index and then the folded structures.','explorer'],
+ ['运行全部结构与连通性检查。按模块名查看有差异的图页。','Run the structural and connectivity checks. Locate any discrepant sheets by module.','manual'],
+ ['按层级整理展开后的模块、信号和实例，然后核对父子链接。','Group elaborated ports and instances by level. Verify the resulting parent and child links.','manual'],
+ ['先生成测量结果，再用检查模式定位陈旧表格。','Produce the measurements, then use check mode to flag stale tables.','performance'],
+ ['对照展开结果检查位宽、参数和文档链接。','Compare documented widths, parameters and links with elaborated interfaces.','manual/ooo_top'],
+ ['检查 72 条需求的关联记录，再独立查看各项测试结果。','Inspect links for 72 requirements, then review each underlying test independently.','verification#repeat'],
+ ['从目标列表选择步骤。先准备环境与程序，再验证、综合与测量。','Choose a target. Prepare the environment and workloads before verification, synthesis and measurement.','verification#repeat']
+] as const;
+const group=[0,5,13,18,22,25,32];
+const titles=[L('环境与程序','Setup and workloads'),L('验证','Verification'),L('轨迹与波形','Traces and waveforms'),L('综合与分析','Synthesis and analysis'),L('性能','Performance'),L('图纸与文档','Drawings and documentation')];
+const step=steps[tools.findIndex(x=>x.slug===id)];
+const demo=step?.[2].split('#')??[];
+---
+{t&&step?<article>
+  <span class="eyebrow">PRISM-V · {t.slug}</span><h1>{L(t.zh,t.title)}</h1>
+  <p>{L(t.purposeZh,t.purpose)}</p>
+  <h2>{L('使用步骤','Workflow')}</h2>
+  {id!=='debugger'&&<p>{L('需要获得工程源码访问权限。在 Linux 工程根目录中运行。安装完成后先加载环境。','Requires access to the engineering project. Run from its root on Linux. Once setup is complete, load the environment with')} <code>source scripts/env.sh</code></p>}
+  <p>{L(step[0],step[1])}</p>
+  <div class="panel"><code>{t.example}</code></div>
+  <h2>{L('输入与结果','Inputs and outputs')}</h2>
+  <p>{L(t.ioZh,t.io)}</p><p class="panel"><b>{L('项目实例','Project example')}</b> · {t.sample}</p><p><b>{L('依赖','Dependencies')}</b> · {t.deps}</p>
+  <p><b>{L('限制','Limits')}</b> · {L(t.limitsZh,t.limits)}</p>
+  {id==='environment'||id==='setup'?<div class="tokens">{Object.entries(evidence.tools).map(([name,v])=><span>{name} {v}</span>)}</div>:null}
+  {demo[0]==='debugger'&&<img class="preview" loading="lazy" src={asset('lab/store_forward.png')} alt={L('转发调试示例','Forwarding capture')}/>}
+  <div class="row"><a class="button primary" href={url(demo[0])+(demo[1]?'#'+demo[1]:'')}>{L('查看实例与结果','View example and results')} →</a><a href={url('verification')}>{L('验证证据','Verification evidence')}</a><a href={url('tools')}>{L('全部工具','All tools')}</a></div>
+</article>:<>
+  <p>{L('32 项工作流程。调试器可直接打开。命令行示例供已有工程访问权限的读者使用，网页不执行硬件仿真。','Explore 32 workflows. The debugger runs in your browser. Command examples require engineering project access. The site does not run hardware simulations.')}</p>
+  {titles.map((title,i)=><section><h2>{title}</h2><div class="grid">{tools.slice(group[i],group[i+1]).map(item=><a href={url('tools/'+item.slug)}><strong>{L(item.zh,item.title)} →</strong><small>{L(item.purposeZh,item.purpose)}</small></a>)}</div></section>)}
+</>}

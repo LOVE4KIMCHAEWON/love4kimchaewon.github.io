@@ -1,0 +1,33 @@
+---
+import {copy,link} from './index.ts';
+import {getContent} from '../lib/content.ts';
+import {langOf} from '../lib/ui.ts';
+const lang=langOf(Astro.params),L=copy(lang),url=link(lang);
+const terms=[
+ ['AXI4','axi4_master_adapter','分离地址、数据和响应的总线协议。','Bus protocol with separate address, data and response channels.'],
+ ['BTB','btb','按取指地址预测分支目标。','Branch target buffer. Predicts destinations by fetch address.'],
+ ['CDB','int_cluster','将结果及标签送给等待者的公共数据总线。','Common data bus. Delivers values with their destination tags.'],
+ ['CPI / IPC','retirement','平均每条指令的周期数和平均每周期退休指令数，互为倒数。','Cycles per instruction and its reciprocal, instructions retired per cycle.'],
+ ['CSR','csr_file','保存异常和处理器控制状态的寄存器。','Control and status register for traps and machine state.'],
+ ['DSE','ooo_top','改变队列、预测器等参数，测量时间与面积。','Design space exploration measures how parameter choices change area and time.'],
+ ['FTQ','ftq','在预测与取指之间暂存取指目标。','Fetch target queue between prediction and instruction delivery.'],
+ ['IQ','issue_queue','等待操作数和执行端口的指令队列。','Issue queue. Holds operations awaiting operands or a port.'],
+ ['LSU','lsu','访存单元，处理地址、转发、相关与缓存访问。','Load/store unit. Handles addresses, forwarding, ordering and cache access.'],
+ ['MSHR','mshr_file','保存未完成缺失的地址和事务状态。','Miss status holding register. Tracks an outstanding cache fill.'],
+ ['PRF','regfile_mp','物理寄存器堆，可同时保存架构寄存器的多个版本。','Physical register file. Keeps several versions of an architectural register.'],
+ ['RAS','ras','按调用顺序的逆序预测返回地址。','Return address stack. Predicts returns in reverse call order.'],
+ ['RAT','rat','从架构寄存器名到物理标签的映射。','Register alias table. Maps architectural names to physical tags.'],
+ ['ROB','rob','按程序序跟踪未退休指令。','Reorder buffer. Tracks unretired work in program order.'],
+ ['SQ','store_queue','在写入缓存前保留存储地址和数据。','Store queue. Holds store addresses and bytes until they can drain.'],
+ ['STA','ooo_top','根据单元库与路径约束检查静态时序。','Static timing analysis. Checks path delays against timing constraints.']
+] as const;
+---
+{terms.map(([t,m,z,e])=><p><a href={url('manual/'+m)}>{t}</a> · {L(z,e)}</p>)}
+<h2>{L('技术参考','Technical references')}</h2>
+<div class="row">{[
+ ['RISC-V ISA','https://docs.riscv.org/'],['Spike','https://github.com/riscv-software-src/riscv-isa-sim'],['Verilator','https://verilator.org/'],['Yosys','https://yosyshq.readthedocs.io/projects/yosys/en/latest/'],['SymbiYosys','https://yosyshq.readthedocs.io/projects/sby/en/latest/'],['OpenSTA','https://github.com/The-OpenROAD-Project/OpenSTA'],['SkyWater PDK','https://skywater-pdk.readthedocs.io/'],['CoreMark','https://github.com/eembc/coremark'],['Embench','https://github.com/embench/embench-iot']
+].map(([t,u])=><a href={u}>{t} ↗</a>)}</div>
+<h2 id="rights">{L('来源与使用范围','Attribution and access')}</h2>
+<p>Independent implementation based on the public technical specifications of University of Michigan EECS 470 Projects 1–4.</p>
+<p>{L('项目与课程机构无隶属或背书关系。所有成绩均来自本项目的独立测试。第三方标准、工具和基准程序归各自权利人所有，按原项目的许可证与版权声明使用。此处只展示项目结果，未分发第三方基准源码。','This project has no institutional endorsement. Results come from independent testing. Third-party standards, tools and benchmarks belong to their respective owners and retain their upstream copyright notices and licenses. Only results are shown here. Benchmark sources are excluded.')}</p>
+<p>{L('完整工程源代码未公开发布。网页调试器在客户端运行，浏览器可以读取其代码。','The complete engineering source is private. The viewer runs in the browser and its client code is visible.')} For source code access, please contact me directly. <a href={getContent().site.github}>GitHub ↗</a></p>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="415" viewBox="0 0 1370 415"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1370" height="415" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">rob</text>
+<text y="40" font-size="14" x="70.2">The circular buffer reserves positions during rename. Dispatch writes the records, out-of-order completions set flags and only the head can retire.</text>
+<text y="34.7" font-size="13" class="B" x="1347.5" text-anchor="end">Overview datapath</text>
+<a href="rob_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1098.8">Detailed datapath</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/rob_structure.svg"><text y="52.3" font-size="12" class="tl" x="1206.9">Circuit</text></a>
+<a href="../L4_subsystems/retirement_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1254.8">Parent retirement</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with CW=2 at the actual configuration: N=3, ROB_SZ=64</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1347.5 109"/>
+<path class="s" fill="#ffffff" d="M73.1 173L157.1 173L165.1 181L157.1 189L73.1 189Z"/>
+<text y="185.3" font-size="12" x="157.1" text-anchor="end">kill, rollback +4</text>
+<path class="w u" d="M165.1 181L171.1 181"/>
+<text y="203.3" font-size="12" x="161.1" text-anchor="end">younger[e], hit[e] +3: span</text>
+<path class="w u" d="M165.1 199L171.1 199"/>
+<rect class="s" x="171.1" y="125" width="177.1" height="87" rx="4" fill="#f1f5f9"/>
+<text y="144.7" font-size="13" class="B" x="259.6" text-anchor="middle">Allocation and occupancy</text>
+<text y="161" font-size="11" class="tg" x="259.6" text-anchor="middle">alloc_idx[i], room[i] +3</text>
+<path class="w u" d="M348.2 190L354.2 190"/>
+<path class="s" fill="#ffffff" d="M354.2 182L459.9 182L467.9 190L459.9 198L354.2 198Z"/>
+<text y="194.3" font-size="12" x="359.2">alloc_idx, room +2</text>
+<path class="w u" d="M473.2 321L495.2 321"/>
+<path class="w u" d="M473.2 339L483.2 339L483.2 361L898.4 361L898.4 312L910.4 312"/>
+<path class="w u" d="M888.4 330L910.4 330"/>
+<path class="s" fill="#ffffff" d="M104.4 301L174.7 301L182.7 309L174.7 317L104.4 317Z"/>
+<text y="313.3" font-size="12" x="174.7" text-anchor="end">flush, pop_n</text>
+<path class="w u" d="M182.7 309L188.7 309"/>
+<text y="331.3" font-size="12" x="178.7" text-anchor="end">mem, valid +3: valid, done +3</text>
+<path class="w u" d="M182.7 327L188.7 327"/>
+<rect class="s" x="188.7" y="241" width="163.4" height="111" rx="4" fill="#f1f5f9"/>
+<text y="260.7" font-size="13" class="B" x="270.4" text-anchor="middle">Head index and readout</text>
+<text y="277" font-size="11" class="tg" x="270.4" text-anchor="middle">head, hd_valid[i] +6</text>
+<path class="w u" d="M352.1 297L358.1 297"/>
+<path class="s" fill="#ffffff" d="M358.1 289L461.2 289L469.2 297L461.2 305L358.1 305Z"/>
+<text y="301.3" font-size="12" x="363.1">head, hd_valid +4</text>
+<path class="w u" d="M352.1 321L473.2 321"/>
+<path class="w u" d="M352.1 339L473.2 339"/>
+<path class="s" fill="#ffffff" d="M499.2 295L599.9 295L607.9 303L599.9 311L499.2 311Z"/>
+<text y="307.3" font-size="12" x="599.9" text-anchor="end">kill_idx, kill_ctx +1</text>
+<path class="w u" d="M607.9 303L613.9 303"/>
+<path class="w u" d="M495.2 321L613.9 321"/>
+<text y="343.3" font-size="12" x="603.9" text-anchor="end">mem, valid +3: mem</text>
+<path class="w u" d="M607.9 339L613.9 339"/>
+<rect class="s" x="613.9" y="247" width="123.5" height="105" rx="4" fill="#f1f5f9"/>
+<text y="266.7" font-size="13" class="B" x="675.6" text-anchor="middle">Branch recovery</text>
+<text y="283" font-size="11" class="tg" x="675.6" text-anchor="middle">younger[e], hit[e] +3</text>
+<text y="325" font-size="11" x="618.9">head</text>
+<path class="w u" d="M737.3 312L888.4 312"/>
+<text y="307.3" font-size="12" x="743.3">younger[e], hit[e] +3: span</text>
+<path class="w u" d="M737.3 330L888.4 330"/>
+<path class="s" fill="#ffffff" d="M914.4 286L997.1 286L1005.1 294L997.1 302L914.4 302Z"/>
+<text y="298.3" font-size="12" x="997.1" text-anchor="end">wr, wr_idx +13</text>
+<path class="w u" d="M1005.1 294L1011.1 294"/>
+<path class="w u" d="M910.4 312L1011.1 312"/>
+<path class="w u" d="M910.4 330L1011.1 330"/>
+<rect class="s" x="1011.1" y="238" width="167.7" height="105" rx="4" fill="#d1fae5"/>
+<text y="257.7" font-size="13" class="B" x="1095" text-anchor="middle">Entry state and contents</text>
+<text y="274" font-size="11" class="tg" x="1095" text-anchor="middle">mem, valid +3</text>
+<text y="316" font-size="11" x="1016.1">hd_idx</text>
+<text y="334" font-size="11" x="1016.1">younger, hit</text>
+<path class="w u" d="M1178.8 303L1347.5 303"/>
+<text y="298.3" font-size="12" x="1184.8">mem, valid +3: valid, done +3</text>
+<path class="w u" d="M1178.8 321L1299.2 321"/>
+<text y="316.3" font-size="12" x="1184.8">mem, valid +3: mem</text>
+<path class="f" d="M22 373L1347.5 373"/>
+<path class="w" d="M22 386L46 386"/>
+<path class="w b" d="M22 393L46 393"/>
+<text y="393" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 382L305.8 382L312.8 389L305.8 396L289.8 396Z"/>
+<text y="393" font-size="11" class="tg" x="318.8">module port</text>
+</svg>

@@ -1,0 +1,871 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3065" height="1672" viewBox="0 0 3065 1672"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="3065" height="1672" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">store_queue</text>
+<text y="40" font-size="14"><tspan x="156.9">Store </tspan><tspan x="194.3" class="z">队列：重命名时按程序序占位，地址与数据分别到达，退休后按序写入</tspan><tspan x="628.3"> D$</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="2927.7" class="z">详细数据通路</tspan><tspan x="3005.7"> · </tspan><tspan x="3017.2" class="z">目录</tspan></text>
+<a href="store_queue_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="2912.6" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/store_queue_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="2950.6" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/lsu_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="3000.6" class="z">上级</tspan><tspan x="3024.6"> lsu</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> CW=2 </tspan><tspan x="74.3" class="z">画出；按实际配置画出：</tspan><tspan x="206.3">N=3</tspan><tspan x="228.7" class="z">、</tspan><tspan x="240.7">SQ_SZ=16</tspan><tspan x="300.4" class="z">、</tspan><tspan x="312.4">MEMP=2</tspan><tspan x="362.1" class="z">、</tspan><tspan x="374.1">DC_BANKS=2</tspan></text>
+<path class="w" d="M22 75L3043.2 75"/>
+<rect class="s" x="22" y="91" width="211" height="269" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p01.svg"><text y="110.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 1 </tspan><tspan x="57.5" class="z">页</tspan><tspan x="70.5">  </tspan><tspan x="77.7" class="z">环形队列指针与提交</tspan><tspan x="194.7"> (1/2)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="89" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M32 147L48 147"/>
+<text y="151" font-size="11"><tspan x="55">tail  5 </tspan><tspan x="84.3" class="z">位</tspan></text>
+<path class="w b" d="M32 165L48 165"/>
+<text y="169" font-size="11"><tspan x="55">free_cnt  5 </tspan><tspan x="110" class="z">位</tspan></text>
+<path class="w b" d="M32 183L48 183"/>
+<text y="187" font-size="11"><tspan x="55">empty  1 </tspan><tspan x="100.2" class="z">位</tspan></text>
+<path class="w b" d="M32 201L48 201"/>
+<text y="205" font-size="11"><tspan x="55">head  4 </tspan><tspan x="94.8" class="z">位</tspan></text>
+<rect class="i" x="32" y="212" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 220l4 2.5l-4 2.5"/>
+<text y="223" font-size="11"><tspan x="55">hp  5 </tspan><tspan x="82.5" class="z">位</tspan></text>
+<rect class="i" x="32" y="230" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 238l4 2.5l-4 2.5"/>
+<text y="241" font-size="11"><tspan x="55">tp  5 </tspan><tspan x="79.5" class="z">位</tspan></text>
+<rect class="i" x="32" y="248" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 256l4 2.5l-4 2.5"/>
+<text y="259" font-size="11"><tspan x="55">cp  5 </tspan><tspan x="81.9" class="z">位</tspan></text>
+<path class="w b" d="M32 273L48 273"/>
+<text y="277" font-size="11"><tspan x="55">cp_n  5 </tspan><tspan x="94.1" class="z">位</tspan></text>
+<path class="w b" d="M32 291L48 291"/>
+<text y="295" font-size="11"><tspan x="55">want  5 </tspan><tspan x="93.5" class="z">位</tspan></text>
+<path class="w b" d="M32 309L48 309"/>
+<text y="313" font-size="11"><tspan x="55">span  5 </tspan><tspan x="94.1" class="z">位</tspan></text>
+<rect class="i" x="32" y="320" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 328l4 2.5l-4 2.5"/>
+<text y="331" font-size="11"><tspan x="55">room_q  5 </tspan><tspan x="107.6" class="z">位</tspan></text>
+<path class="w b" d="M32 345L48 345"/>
+<text y="349" font-size="11"><tspan x="55">pop  1 </tspan><tspan x="88.6" class="z">位</tspan></text>
+<rect class="s" x="259" y="91" width="211" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p02.svg"><text y="110.7" font-size="13" class="B"><tspan x="267" class="z">第</tspan><tspan x="280"> 2 </tspan><tspan x="294.5" class="z">页</tspan><tspan x="307.5">  </tspan><tspan x="314.7" class="z">环形队列指针与提交</tspan><tspan x="431.7"> (2/2)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="326" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M269 147L285 147"/>
+<text y="151" font-size="11"><tspan x="292">back  1 </tspan><tspan x="330.5" class="z">位</tspan></text>
+<rect class="s" x="496.1" y="91" width="218.3" height="107" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p03.svg"><text y="110.7" font-size="13" class="B"><tspan x="504.1" class="z">第</tspan><tspan x="517.1"> 3 </tspan><tspan x="531.5" class="z">页</tspan><tspan x="544.5">  </tspan><tspan x="551.7" class="z">占用、死亡与提交位</tspan><tspan x="668.7"> (1/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="566.7" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M506.1 147L522.1 147"/>
+<text y="151" font-size="11"><tspan x="529.1">live  16 </tspan><tspan x="567" class="z">位</tspan></text>
+<path class="w b" d="M506.1 165L522.1 165"/>
+<text y="169" font-size="11"><tspan x="529.1">gone  16 </tspan><tspan x="574.9" class="z">位</tspan></text>
+<rect class="i" x="506.1" y="176" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M506.1 184l4 2.5l-4 2.5"/>
+<text y="187" font-size="11"><tspan x="529.1">bmask  16×8 </tspan><tspan x="595.4" class="z">位</tspan></text>
+<rect class="s" x="740.3" y="91" width="218.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p04.svg"><text y="110.7" font-size="13" class="B"><tspan x="748.3" class="z">第</tspan><tspan x="761.3"> 4 </tspan><tspan x="775.8" class="z">页</tspan><tspan x="788.8">  </tspan><tspan x="796" class="z">占用、死亡与提交位</tspan><tspan x="913"> (2/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="810.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="750.3" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M750.3 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="773.3">bmask  16×8 </tspan><tspan x="839.6" class="z">位</tspan></text>
+<rect class="s" x="984.6" y="91" width="218.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p05.svg"><text y="110.7" font-size="13" class="B"><tspan x="992.6" class="z">第</tspan><tspan x="1005.6"> 5 </tspan><tspan x="1020" class="z">页</tspan><tspan x="1033">  </tspan><tspan x="1040.2" class="z">占用、死亡与提交位</tspan><tspan x="1157.2"> (3/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="1055.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="994.6" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M994.6 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="1017.6">bmask  16×8 </tspan><tspan x="1083.9" class="z">位</tspan></text>
+<rect class="s" x="1228.8" y="91" width="218.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p06.svg"><text y="110.7" font-size="13" class="B"><tspan x="1236.8" class="z">第</tspan><tspan x="1249.8"> 6 </tspan><tspan x="1264.3" class="z">页</tspan><tspan x="1277.3">  </tspan><tspan x="1284.5" class="z">占用、死亡与提交位</tspan><tspan x="1401.5"> (4/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="1299.4" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1238.8" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1238.8 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="1261.8">bmask  16×8 </tspan><tspan x="1328.2" class="z">位</tspan></text>
+<rect class="s" x="1473.1" y="91" width="218.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p07.svg"><text y="110.7" font-size="13" class="B"><tspan x="1481.1" class="z">第</tspan><tspan x="1494.1"> 7 </tspan><tspan x="1508.5" class="z">页</tspan><tspan x="1521.5">  </tspan><tspan x="1528.8" class="z">占用、死亡与提交位</tspan><tspan x="1645.8"> (5/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="1543.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1483.1" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1483.1 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="1506.1">bmask  16×8 </tspan><tspan x="1572.4" class="z">位</tspan></text>
+<rect class="s" x="1717.3" y="91" width="218.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p08.svg"><text y="110.7" font-size="13" class="B"><tspan x="1725.3" class="z">第</tspan><tspan x="1738.3"> 8 </tspan><tspan x="1752.8" class="z">页</tspan><tspan x="1765.8">  </tspan><tspan x="1773" class="z">占用、死亡与提交位</tspan><tspan x="1890"> (6/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="1787.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1727.3" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1727.3 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="1750.3">bmask  16×8 </tspan><tspan x="1816.7" class="z">位</tspan></text>
+<rect class="s" x="1961.6" y="91" width="218.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p09.svg"><text y="110.7" font-size="13" class="B"><tspan x="1969.6" class="z">第</tspan><tspan x="1982.6"> 9 </tspan><tspan x="1997" class="z">页</tspan><tspan x="2010">  </tspan><tspan x="2017.3" class="z">占用、死亡与提交位</tspan><tspan x="2134.3"> (7/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="2032.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1971.6" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1971.6 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="1994.6">bmask  16×8 </tspan><tspan x="2060.9" class="z">位</tspan></text>
+<rect class="s" x="2205.8" y="91" width="225.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p10.svg"><text y="110.7" font-size="13" class="B"><tspan x="2213.8" class="z">第</tspan><tspan x="2226.8"> 10 </tspan><tspan x="2248.5" class="z">页</tspan><tspan x="2261.5">  </tspan><tspan x="2268.7" class="z">占用、死亡与提交位</tspan><tspan x="2385.7"> (8/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="2280.1" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2215.8" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2215.8 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="2238.8">bmask  16×8 </tspan><tspan x="2305.2" class="z">位</tspan></text>
+<rect class="s" x="2457.3" y="91" width="225.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p11.svg"><text y="110.7" font-size="13" class="B"><tspan x="2465.3" class="z">第</tspan><tspan x="2478.3"> 11 </tspan><tspan x="2500" class="z">页</tspan><tspan x="2513">  </tspan><tspan x="2520.2" class="z">占用、死亡与提交位</tspan><tspan x="2637.2"> (9/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="2531.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2467.3" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2467.3 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="2490.3">bmask  16×8 </tspan><tspan x="2556.7" class="z">位</tspan></text>
+<rect class="s" x="2708.8" y="91" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p12.svg"><text y="110.7" font-size="13" class="B"><tspan x="2716.8" class="z">第</tspan><tspan x="2729.8"> 12 </tspan><tspan x="2751.5" class="z">页</tspan><tspan x="2764.5">  </tspan><tspan x="2771.7" class="z">占用、死亡与提交位</tspan><tspan x="2888.7"> (10/19)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="2786.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2718.8" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2718.8 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="2741.8">bmask  16×8 </tspan><tspan x="2808.1" class="z">位</tspan></text>
+<rect class="s" x="259" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p13.svg"><text y="207.7" font-size="13" class="B"><tspan x="267" class="z">第</tspan><tspan x="280"> 13 </tspan><tspan x="301.7" class="z">页</tspan><tspan x="314.7">  </tspan><tspan x="321.9" class="z">占用、死亡与提交位</tspan><tspan x="438.9"> (11/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="336.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="269" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M269 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="292">bmask  16×8 </tspan><tspan x="358.4" class="z">位</tspan></text>
+<rect class="s" x="740.3" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p14.svg"><text y="207.7" font-size="13" class="B"><tspan x="748.3" class="z">第</tspan><tspan x="761.3"> 14 </tspan><tspan x="783" class="z">页</tspan><tspan x="796">  </tspan><tspan x="803.2" class="z">占用、死亡与提交位</tspan><tspan x="920.2"> (12/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="818.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="750.3" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M750.3 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="773.3">bmask  16×8 </tspan><tspan x="839.6" class="z">位</tspan></text>
+<rect class="s" x="999" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p15.svg"><text y="207.7" font-size="13" class="B"><tspan x="1007" class="z">第</tspan><tspan x="1020"> 15 </tspan><tspan x="1041.7" class="z">页</tspan><tspan x="1054.7">  </tspan><tspan x="1061.9" class="z">占用、死亡与提交位</tspan><tspan x="1178.9"> (13/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="1076.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1009" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1009 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="1032">bmask  16×8 </tspan><tspan x="1098.4" class="z">位</tspan></text>
+<rect class="s" x="1257.7" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p16.svg"><text y="207.7" font-size="13" class="B"><tspan x="1265.7" class="z">第</tspan><tspan x="1278.7"> 16 </tspan><tspan x="1300.4" class="z">页</tspan><tspan x="1313.4">  </tspan><tspan x="1320.6" class="z">占用、死亡与提交位</tspan><tspan x="1437.6"> (14/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="1335.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1267.7" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1267.7 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="1290.7">bmask  16×8 </tspan><tspan x="1357.1" class="z">位</tspan></text>
+<rect class="s" x="1516.4" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p17.svg"><text y="207.7" font-size="13" class="B"><tspan x="1524.4" class="z">第</tspan><tspan x="1537.4"> 17 </tspan><tspan x="1559.1" class="z">页</tspan><tspan x="1572.1">  </tspan><tspan x="1579.3" class="z">占用、死亡与提交位</tspan><tspan x="1696.3"> (15/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="1594.3" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1526.4" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1526.4 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="1549.4">bmask  16×8 </tspan><tspan x="1615.8" class="z">位</tspan></text>
+<rect class="s" x="1775.1" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p18.svg"><text y="207.7" font-size="13" class="B"><tspan x="1783.1" class="z">第</tspan><tspan x="1796.1"> 18 </tspan><tspan x="1817.8" class="z">页</tspan><tspan x="1830.8">  </tspan><tspan x="1838.1" class="z">占用、死亡与提交位</tspan><tspan x="1955.1"> (16/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="1853" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1785.1" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1785.1 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="1808.1">bmask  16×8 </tspan><tspan x="1874.5" class="z">位</tspan></text>
+<rect class="s" x="2033.9" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p19.svg"><text y="207.7" font-size="13" class="B"><tspan x="2041.9" class="z">第</tspan><tspan x="2054.9"> 19 </tspan><tspan x="2076.5" class="z">页</tspan><tspan x="2089.5">  </tspan><tspan x="2096.8" class="z">占用、死亡与提交位</tspan><tspan x="2213.8"> (17/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="2111.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2043.9" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2043.9 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="2066.9">valid  16 </tspan><tspan x="2110.9" class="z">位</tspan></text>
+<rect class="s" x="2292.6" y="188" width="232.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p20.svg"><text y="207.7" font-size="13" class="B"><tspan x="2300.6" class="z">第</tspan><tspan x="2313.6"> 20 </tspan><tspan x="2335.3" class="z">页</tspan><tspan x="2348.3">  </tspan><tspan x="2355.5" class="z">占用、死亡与提交位</tspan><tspan x="2472.5"> (18/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="2370.4" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2302.6" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2302.6 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="2325.6">dead  16 </tspan><tspan x="2371.4" class="z">位</tspan></text>
+<rect class="s" x="2551.3" y="188" width="232.7" height="125" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p21.svg"><text y="207.7" font-size="13" class="B"><tspan x="2559.3" class="z">第</tspan><tspan x="2572.3"> 21 </tspan><tspan x="2594" class="z">页</tspan><tspan x="2607">  </tspan><tspan x="2614.2" class="z">占用、死亡与提交位</tspan><tspan x="2731.2"> (19/19)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="2629.1" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2561.3" y="237" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2561.3 245l4 2.5l-4 2.5"/>
+<text y="248" font-size="11"><tspan x="2584.3">cmt  16 </tspan><tspan x="2623.4" class="z">位</tspan></text>
+<path class="w b" d="M2561.3 262L2577.3 262"/>
+<text y="266" font-size="11"><tspan x="2584.3">hitk  16 </tspan><tspan x="2622.8" class="z">位</tspan></text>
+<path class="w b" d="M2561.3 280L2577.3 280"/>
+<text y="284" font-size="11"><tspan x="2584.3">stay  16 </tspan><tspan x="2625.9" class="z">位</tspan></text>
+<path class="w b" d="M2561.3 298L2577.3 298"/>
+<text y="302" font-size="11"><tspan x="2584.3">g_ent[*].rank  16×4 </tspan><tspan x="2680.6" class="z">位</tspan></text>
+<rect class="s" x="259" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p22.svg"><text y="304.7" font-size="13" class="B"><tspan x="267" class="z">第</tspan><tspan x="280"> 22 </tspan><tspan x="301.7" class="z">页</tspan><tspan x="314.7">  </tspan><tspan x="321.9" class="z">地址、数据与检查状态</tspan><tspan x="451.9"> (1/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="339.8" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="269" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M269 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="292">av  16 </tspan><tspan x="325" class="z">位</tspan></text>
+<rect class="s" x="523.5" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p23.svg"><text y="304.7" font-size="13" class="B"><tspan x="531.5" class="z">第</tspan><tspan x="544.5"> 23 </tspan><tspan x="566.2" class="z">页</tspan><tspan x="579.2">  </tspan><tspan x="586.4" class="z">地址、数据与检查状态</tspan><tspan x="716.4"> (2/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="604.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="533.5" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M533.5 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="556.5">av  16 </tspan><tspan x="589.5" class="z">位</tspan></text>
+<rect class="s" x="788" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p24.svg"><text y="304.7" font-size="13" class="B"><tspan x="796" class="z">第</tspan><tspan x="809"> 24 </tspan><tspan x="830.7" class="z">页</tspan><tspan x="843.7">  </tspan><tspan x="850.9" class="z">地址、数据与检查状态</tspan><tspan x="980.9"> (3/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="868.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="798" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M798 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="821">av  16 </tspan><tspan x="854" class="z">位</tspan></text>
+<rect class="s" x="1052.5" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p25.svg"><text y="304.7" font-size="13" class="B"><tspan x="1060.5" class="z">第</tspan><tspan x="1073.5"> 25 </tspan><tspan x="1095.2" class="z">页</tspan><tspan x="1108.2">  </tspan><tspan x="1115.4" class="z">地址、数据与检查状态</tspan><tspan x="1245.4"> (4/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="1133.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1062.5" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1062.5 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="1085.5">av  16 </tspan><tspan x="1118.5" class="z">位</tspan></text>
+<rect class="s" x="1317" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p26.svg"><text y="304.7" font-size="13" class="B"><tspan x="1325" class="z">第</tspan><tspan x="1338"> 26 </tspan><tspan x="1359.6" class="z">页</tspan><tspan x="1372.6">  </tspan><tspan x="1379.9" class="z">地址、数据与检查状态</tspan><tspan x="1509.9"> (5/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="1397.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1327" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1327 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="1350">av  16 </tspan><tspan x="1383" class="z">位</tspan></text>
+<rect class="s" x="1581.4" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p27.svg"><text y="304.7" font-size="13" class="B"><tspan x="1589.4" class="z">第</tspan><tspan x="1602.4"> 27 </tspan><tspan x="1624.1" class="z">页</tspan><tspan x="1637.1">  </tspan><tspan x="1644.3" class="z">地址、数据与检查状态</tspan><tspan x="1774.3"> (6/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="1662.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1591.4" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1591.4 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="1614.4">av  16 </tspan><tspan x="1647.5" class="z">位</tspan></text>
+<rect class="s" x="1845.9" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p28.svg"><text y="304.7" font-size="13" class="B"><tspan x="1853.9" class="z">第</tspan><tspan x="1866.9"> 28 </tspan><tspan x="1888.6" class="z">页</tspan><tspan x="1901.6">  </tspan><tspan x="1908.8" class="z">地址、数据与检查状态</tspan><tspan x="2038.8"> (7/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="1926.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1855.9" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1855.9 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="1878.9">av  16 </tspan><tspan x="1911.9" class="z">位</tspan></text>
+<rect class="s" x="2110.4" y="285" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p29.svg"><text y="304.7" font-size="13" class="B"><tspan x="2118.4" class="z">第</tspan><tspan x="2131.4"> 29 </tspan><tspan x="2153.1" class="z">页</tspan><tspan x="2166.1">  </tspan><tspan x="2173.3" class="z">地址、数据与检查状态</tspan><tspan x="2303.3"> (8/64)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="2191.1" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2120.4" y="334" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2120.4 342l4 2.5l-4 2.5"/>
+<text y="345" font-size="11"><tspan x="2143.4">av  16 </tspan><tspan x="2176.4" class="z">位</tspan></text>
+<rect class="s" x="2374.9" y="339" width="238.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p30.svg"><text y="358.7" font-size="13" class="B"><tspan x="2382.9" class="z">第</tspan><tspan x="2395.9"> 30 </tspan><tspan x="2417.6" class="z">页</tspan><tspan x="2430.6">  </tspan><tspan x="2437.8" class="z">地址、数据与检查状态</tspan><tspan x="2567.8"> (9/64)</tspan></text></a>
+<text y="375" font-size="11" class="tg"><tspan x="2455.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2384.9" y="388" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2384.9 396l4 2.5l-4 2.5"/>
+<text y="399" font-size="11"><tspan x="2407.9">dv  16 </tspan><tspan x="2440.9" class="z">位</tspan></text>
+<rect class="s" x="2639.4" y="339" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p31.svg"><text y="358.7" font-size="13" class="B"><tspan x="2647.4" class="z">第</tspan><tspan x="2660.4"> 31 </tspan><tspan x="2682" class="z">页</tspan><tspan x="2695">  </tspan><tspan x="2702.3" class="z">地址、数据与检查状态</tspan><tspan x="2832.3"> (10/64)</tspan></text></a>
+<text y="375" font-size="11" class="tg"><tspan x="2723.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2649.4" y="388" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2649.4 396l4 2.5l-4 2.5"/>
+<text y="399" font-size="11"><tspan x="2672.4">dv  16 </tspan><tspan x="2705.4" class="z">位</tspan></text>
+<rect class="s" x="259" y="382" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p32.svg"><text y="401.7" font-size="13" class="B"><tspan x="267" class="z">第</tspan><tspan x="280"> 32 </tspan><tspan x="301.7" class="z">页</tspan><tspan x="314.7">  </tspan><tspan x="321.9" class="z">地址、数据与检查状态</tspan><tspan x="451.9"> (11/64)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="343.4" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="269" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M269 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11"><tspan x="292">dv  16 </tspan><tspan x="325" class="z">位</tspan></text>
+<rect class="s" x="530.7" y="382" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p33.svg"><text y="401.7" font-size="13" class="B"><tspan x="538.7" class="z">第</tspan><tspan x="551.7"> 33 </tspan><tspan x="573.4" class="z">页</tspan><tspan x="586.4">  </tspan><tspan x="593.6" class="z">地址、数据与检查状态</tspan><tspan x="723.6"> (12/64)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="615.1" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="540.7" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M540.7 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11"><tspan x="563.7">dv  16 </tspan><tspan x="596.8" class="z">位</tspan></text>
+<rect class="s" x="802.4" y="382" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p34.svg"><text y="401.7" font-size="13" class="B"><tspan x="810.4" class="z">第</tspan><tspan x="823.4"> 34 </tspan><tspan x="845.1" class="z">页</tspan><tspan x="858.1">  </tspan><tspan x="865.4" class="z">地址、数据与检查状态</tspan><tspan x="995.4"> (13/64)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="886.8" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="812.4" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M812.4 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11"><tspan x="835.4">dv  16 </tspan><tspan x="868.5" class="z">位</tspan></text>
+<rect class="s" x="1074.2" y="382" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p35.svg"><text y="401.7" font-size="13" class="B"><tspan x="1082.2" class="z">第</tspan><tspan x="1095.2"> 35 </tspan><tspan x="1116.8" class="z">页</tspan><tspan x="1129.8">  </tspan><tspan x="1137.1" class="z">地址、数据与检查状态</tspan><tspan x="1267.1"> (14/64)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="1158.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1084.2" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1084.2 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11"><tspan x="1107.2">dv  16 </tspan><tspan x="1140.2" class="z">位</tspan></text>
+<rect class="s" x="1345.9" y="382" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p36.svg"><text y="401.7" font-size="13" class="B"><tspan x="1353.9" class="z">第</tspan><tspan x="1366.9"> 36 </tspan><tspan x="1388.5" class="z">页</tspan><tspan x="1401.5">  </tspan><tspan x="1408.8" class="z">地址、数据与检查状态</tspan><tspan x="1538.8"> (15/64)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="1430.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1355.9" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1355.9 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11"><tspan x="1378.9">dv  16 </tspan><tspan x="1411.9" class="z">位</tspan></text>
+<rect class="s" x="1617.6" y="382" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p37.svg"><text y="401.7" font-size="13" class="B"><tspan x="1625.6" class="z">第</tspan><tspan x="1638.6"> 37 </tspan><tspan x="1660.3" class="z">页</tspan><tspan x="1673.3">  </tspan><tspan x="1680.5" class="z">地址、数据与检查状态</tspan><tspan x="1810.5"> (16/64)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="1701.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1627.6" y="431" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1627.6 439l4 2.5l-4 2.5"/>
+<text y="442" font-size="11"><tspan x="1650.6">dv  16 </tspan><tspan x="1683.6" class="z">位</tspan></text>
+<rect class="s" x="1889.3" y="382" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p38.svg"><text y="401.7" font-size="13" class="B"><tspan x="1897.3" class="z">第</tspan><tspan x="1910.3"> 38 </tspan><tspan x="1932" class="z">页</tspan><tspan x="1945">  </tspan><tspan x="1952.2" class="z">地址、数据与检查状态</tspan><tspan x="2082.2"> (17/64)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="1973.6" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1899.3 438L1915.3 438"/>
+<text y="442" font-size="11"><tspan x="1922.3">av_n  16 </tspan><tspan x="1967.5" class="z">位</tspan></text>
+<rect class="s" x="2161" y="436" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p39.svg"><text y="455.7" font-size="13" class="B"><tspan x="2169" class="z">第</tspan><tspan x="2182"> 39 </tspan><tspan x="2203.7" class="z">页</tspan><tspan x="2216.7">  </tspan><tspan x="2223.9" class="z">地址、数据与检查状态</tspan><tspan x="2353.9"> (18/64)</tspan></text></a>
+<text y="472" font-size="11" class="tg"><tspan x="2245.4" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M2171 492L2187 492"/>
+<text y="496" font-size="11"><tspan x="2194">av_n  16 </tspan><tspan x="2239.2" class="z">位</tspan></text>
+<rect class="s" x="2432.7" y="436" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p40.svg"><text y="455.7" font-size="13" class="B"><tspan x="2440.7" class="z">第</tspan><tspan x="2453.7"> 40 </tspan><tspan x="2475.4" class="z">页</tspan><tspan x="2488.4">  </tspan><tspan x="2495.6" class="z">地址、数据与检查状态</tspan><tspan x="2625.6"> (19/64)</tspan></text></a>
+<text y="472" font-size="11" class="tg"><tspan x="2517.1" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M2442.7 492L2458.7 492"/>
+<text y="496" font-size="11"><tspan x="2465.7">av_n  16 </tspan><tspan x="2511" class="z">位</tspan></text>
+<rect class="s" x="2704.4" y="436" width="245.7" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p41.svg"><text y="455.7" font-size="13" class="B"><tspan x="2712.4" class="z">第</tspan><tspan x="2725.4"> 41 </tspan><tspan x="2747.1" class="z">页</tspan><tspan x="2760.1">  </tspan><tspan x="2767.3" class="z">地址、数据与检查状态</tspan><tspan x="2897.3"> (20/64)</tspan></text></a>
+<text y="472" font-size="11" class="tg"><tspan x="2788.8" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M2714.4 492L2730.4 492"/>
+<text y="496" font-size="11"><tspan x="2737.4">av_n  16 </tspan><tspan x="2782.7" class="z">位</tspan></text>
+<path class="w b" d="M2714.4 510L2730.4 510"/>
+<text y="514" font-size="11"><tspan x="2737.4">dv_n  16 </tspan><tspan x="2782.7" class="z">位</tspan></text>
+<rect class="s" x="22" y="479" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p42.svg"><text y="498.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 42 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">地址、数据与检查状态</tspan><tspan x="214.9"> (21/64)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="106.4" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M32 535L48 535"/>
+<text y="539" font-size="11"><tspan x="55">dv_n  16 </tspan><tspan x="100.3" class="z">位</tspan></text>
+<rect class="s" x="293.7" y="479" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p43.svg"><text y="498.7" font-size="13" class="B"><tspan x="301.7" class="z">第</tspan><tspan x="314.7"> 43 </tspan><tspan x="336.4" class="z">页</tspan><tspan x="349.4">  </tspan><tspan x="356.6" class="z">地址、数据与检查状态</tspan><tspan x="486.6"> (22/64)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="378.1" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M303.7 535L319.7 535"/>
+<text y="539" font-size="11"><tspan x="326.7">dv_n  16 </tspan><tspan x="372" class="z">位</tspan></text>
+<rect class="s" x="565.4" y="479" width="245.7" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p44.svg"><text y="498.7" font-size="13" class="B"><tspan x="573.4" class="z">第</tspan><tspan x="586.4"> 44 </tspan><tspan x="608.1" class="z">页</tspan><tspan x="621.1">  </tspan><tspan x="628.3" class="z">地址、数据与检查状态</tspan><tspan x="758.3"> (23/64)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="649.8" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M575.4 535L591.4 535"/>
+<text y="539" font-size="11"><tspan x="598.4">dv_n  16 </tspan><tspan x="643.7" class="z">位</tspan></text>
+<path class="w b" d="M575.4 553L591.4 553"/>
+<text y="557" font-size="11"><tspan x="598.4">ready  16 </tspan><tspan x="647.3" class="z">位</tspan></text>
+<rect class="s" x="837.1" y="479" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p45.svg"><text y="498.7" font-size="13" class="B"><tspan x="845.1" class="z">第</tspan><tspan x="858.1"> 45 </tspan><tspan x="879.8" class="z">页</tspan><tspan x="892.8">  </tspan><tspan x="900" class="z">地址、数据与检查状态</tspan><tspan x="1030"> (24/64)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="921.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="847.1" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M847.1 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11"><tspan x="870.1">exc  16×2 </tspan><tspan x="921.2" class="z">位</tspan></text>
+<rect class="s" x="1108.8" y="479" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p46.svg"><text y="498.7" font-size="13" class="B"><tspan x="1116.8" class="z">第</tspan><tspan x="1129.8"> 46 </tspan><tspan x="1151.5" class="z">页</tspan><tspan x="1164.5">  </tspan><tspan x="1171.8" class="z">地址、数据与检查状态</tspan><tspan x="1301.8"> (25/64)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="1193.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1118.8" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1118.8 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11"><tspan x="1141.8">exc  16×2 </tspan><tspan x="1192.9" class="z">位</tspan></text>
+<rect class="s" x="1380.6" y="479" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p47.svg"><text y="498.7" font-size="13" class="B"><tspan x="1388.6" class="z">第</tspan><tspan x="1401.6"> 47 </tspan><tspan x="1423.2" class="z">页</tspan><tspan x="1436.2">  </tspan><tspan x="1443.5" class="z">地址、数据与检查状态</tspan><tspan x="1573.5"> (26/64)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="1464.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1390.6" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1390.6 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11"><tspan x="1413.6">exc  16×2 </tspan><tspan x="1464.6" class="z">位</tspan></text>
+<rect class="s" x="1652.3" y="479" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p48.svg"><text y="498.7" font-size="13" class="B"><tspan x="1660.3" class="z">第</tspan><tspan x="1673.3"> 48 </tspan><tspan x="1694.9" class="z">页</tspan><tspan x="1707.9">  </tspan><tspan x="1715.2" class="z">地址、数据与检查状态</tspan><tspan x="1845.2"> (27/64)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="1736.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1662.3" y="528" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1662.3 536l4 2.5l-4 2.5"/>
+<text y="539" font-size="11"><tspan x="1685.3">exc  16×2 </tspan><tspan x="1736.3" class="z">位</tspan></text>
+<rect class="s" x="1924" y="533" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p49.svg"><text y="552.7" font-size="13" class="B"><tspan x="1932" class="z">第</tspan><tspan x="1945"> 49 </tspan><tspan x="1966.7" class="z">页</tspan><tspan x="1979.7">  </tspan><tspan x="1986.9" class="z">地址、数据与检查状态</tspan><tspan x="2116.9"> (28/64)</tspan></text></a>
+<text y="569" font-size="11" class="tg"><tspan x="2008.3" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1934" y="582" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1934 590l4 2.5l-4 2.5"/>
+<text y="593" font-size="11"><tspan x="1957">exc  16×2 </tspan><tspan x="2008" class="z">位</tspan></text>
+<rect class="s" x="2195.7" y="533" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p50.svg"><text y="552.7" font-size="13" class="B"><tspan x="2203.7" class="z">第</tspan><tspan x="2216.7"> 50 </tspan><tspan x="2238.4" class="z">页</tspan><tspan x="2251.4">  </tspan><tspan x="2258.6" class="z">地址、数据与检查状态</tspan><tspan x="2388.6"> (29/64)</tspan></text></a>
+<text y="569" font-size="11" class="tg"><tspan x="2280" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2205.7" y="582" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2205.7 590l4 2.5l-4 2.5"/>
+<text y="593" font-size="11"><tspan x="2228.7">exc  16×2 </tspan><tspan x="2279.7" class="z">位</tspan></text>
+<rect class="s" x="2467.4" y="551" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p51.svg"><text y="570.7" font-size="13" class="B"><tspan x="2475.4" class="z">第</tspan><tspan x="2488.4"> 51 </tspan><tspan x="2510.1" class="z">页</tspan><tspan x="2523.1">  </tspan><tspan x="2530.3" class="z">地址、数据与检查状态</tspan><tspan x="2660.3"> (30/64)</tspan></text></a>
+<text y="587" font-size="11" class="tg"><tspan x="2551.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2477.4" y="600" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2477.4 608l4 2.5l-4 2.5"/>
+<text y="611" font-size="11"><tspan x="2500.4">exc  16×2 </tspan><tspan x="2551.5" class="z">位</tspan></text>
+<rect class="s" x="2739.1" y="551" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p52.svg"><text y="570.7" font-size="13" class="B"><tspan x="2747.1" class="z">第</tspan><tspan x="2760.1"> 52 </tspan><tspan x="2781.8" class="z">页</tspan><tspan x="2794.8">  </tspan><tspan x="2802" class="z">地址、数据与检查状态</tspan><tspan x="2932"> (31/64)</tspan></text></a>
+<text y="587" font-size="11" class="tg"><tspan x="2823.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2749.1" y="600" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2749.1 608l4 2.5l-4 2.5"/>
+<text y="611" font-size="11"><tspan x="2772.1">exc  16×2 </tspan><tspan x="2823.2" class="z">位</tspan></text>
+<rect class="s" x="22" y="576" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p53.svg"><text y="595.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 53 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">地址、数据与检查状态</tspan><tspan x="214.9"> (32/64)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="106.4" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="32" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11"><tspan x="55">exc  16×2 </tspan><tspan x="106.1" class="z">位</tspan></text>
+<rect class="s" x="293.7" y="576" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p54.svg"><text y="595.7" font-size="13" class="B"><tspan x="301.7" class="z">第</tspan><tspan x="314.7"> 54 </tspan><tspan x="336.4" class="z">页</tspan><tspan x="349.4">  </tspan><tspan x="356.6" class="z">地址、数据与检查状态</tspan><tspan x="486.6"> (33/64)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="378.1" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="303.7" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M303.7 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11"><tspan x="326.7">exc  16×2 </tspan><tspan x="377.8" class="z">位</tspan></text>
+<rect class="s" x="837.1" y="576" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p55.svg"><text y="595.7" font-size="13" class="B"><tspan x="845.1" class="z">第</tspan><tspan x="858.1"> 55 </tspan><tspan x="879.8" class="z">页</tspan><tspan x="892.8">  </tspan><tspan x="900" class="z">地址、数据与检查状态</tspan><tspan x="1030"> (34/64)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="921.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="847.1" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M847.1 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11"><tspan x="870.1">exc  16×2 </tspan><tspan x="921.2" class="z">位</tspan></text>
+<rect class="s" x="1108.8" y="576" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p56.svg"><text y="595.7" font-size="13" class="B"><tspan x="1116.8" class="z">第</tspan><tspan x="1129.8"> 56 </tspan><tspan x="1151.5" class="z">页</tspan><tspan x="1164.5">  </tspan><tspan x="1171.8" class="z">地址、数据与检查状态</tspan><tspan x="1301.8"> (35/64)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="1193.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1118.8" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1118.8 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11"><tspan x="1141.8">exc  16×2 </tspan><tspan x="1192.9" class="z">位</tspan></text>
+<rect class="s" x="1380.6" y="576" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p57.svg"><text y="595.7" font-size="13" class="B"><tspan x="1388.6" class="z">第</tspan><tspan x="1401.6"> 57 </tspan><tspan x="1423.2" class="z">页</tspan><tspan x="1436.2">  </tspan><tspan x="1443.5" class="z">地址、数据与检查状态</tspan><tspan x="1573.5"> (36/64)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="1464.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1390.6" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1390.6 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11"><tspan x="1413.6">exc  16×2 </tspan><tspan x="1464.6" class="z">位</tspan></text>
+<rect class="s" x="1652.3" y="576" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p58.svg"><text y="595.7" font-size="13" class="B"><tspan x="1660.3" class="z">第</tspan><tspan x="1673.3"> 58 </tspan><tspan x="1694.9" class="z">页</tspan><tspan x="1707.9">  </tspan><tspan x="1715.2" class="z">地址、数据与检查状态</tspan><tspan x="1845.2"> (37/64)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="1736.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1662.3" y="625" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1662.3 633l4 2.5l-4 2.5"/>
+<text y="636" font-size="11"><tspan x="1685.3">exc  16×2 </tspan><tspan x="1736.3" class="z">位</tspan></text>
+<rect class="s" x="565.4" y="594" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p59.svg"><text y="613.7" font-size="13" class="B"><tspan x="573.4" class="z">第</tspan><tspan x="586.4"> 59 </tspan><tspan x="608.1" class="z">页</tspan><tspan x="621.1">  </tspan><tspan x="628.3" class="z">地址、数据与检查状态</tspan><tspan x="758.3"> (38/64)</tspan></text></a>
+<text y="630" font-size="11" class="tg"><tspan x="649.8" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="575.4" y="643" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M575.4 651l4 2.5l-4 2.5"/>
+<text y="654" font-size="11"><tspan x="598.4">exc  16×2 </tspan><tspan x="649.5" class="z">位</tspan></text>
+<rect class="s" x="1924" y="630" width="245.7" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p60.svg"><text y="649.7" font-size="13" class="B"><tspan x="1932" class="z">第</tspan><tspan x="1945"> 60 </tspan><tspan x="1966.7" class="z">页</tspan><tspan x="1979.7">  </tspan><tspan x="1986.9" class="z">地址、数据与检查状态</tspan><tspan x="2116.9"> (39/64)</tspan></text></a>
+<text y="666" font-size="11" class="tg"><tspan x="2008.3" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1934" y="679" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1934 687l4 2.5l-4 2.5"/>
+<text y="690" font-size="11"><tspan x="1957">exc  16×2 </tspan><tspan x="2008" class="z">位</tspan></text>
+<rect class="i" x="1934" y="697" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1934 705l4 2.5l-4 2.5"/>
+<text y="708" font-size="11"><tspan x="1957">addr  16×32 </tspan><tspan x="2019" class="z">位</tspan></text>
+<rect class="s" x="2195.7" y="630" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p61.svg"><text y="649.7" font-size="13" class="B"><tspan x="2203.7" class="z">第</tspan><tspan x="2216.7"> 61 </tspan><tspan x="2238.4" class="z">页</tspan><tspan x="2251.4">  </tspan><tspan x="2258.6" class="z">地址、数据与检查状态</tspan><tspan x="2388.6"> (40/64)</tspan></text></a>
+<text y="666" font-size="11" class="tg"><tspan x="2280" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2205.7" y="679" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2205.7 687l4 2.5l-4 2.5"/>
+<text y="690" font-size="11"><tspan x="2228.7">addr  16×32 </tspan><tspan x="2290.8" class="z">位</tspan></text>
+<rect class="s" x="2467.4" y="648" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p62.svg"><text y="667.7" font-size="13" class="B"><tspan x="2475.4" class="z">第</tspan><tspan x="2488.4"> 62 </tspan><tspan x="2510.1" class="z">页</tspan><tspan x="2523.1">  </tspan><tspan x="2530.3" class="z">地址、数据与检查状态</tspan><tspan x="2660.3"> (41/64)</tspan></text></a>
+<text y="684" font-size="11" class="tg"><tspan x="2551.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2477.4" y="697" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2477.4 705l4 2.5l-4 2.5"/>
+<text y="708" font-size="11"><tspan x="2500.4">addr  16×32 </tspan><tspan x="2562.5" class="z">位</tspan></text>
+<rect class="s" x="2739.1" y="648" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p63.svg"><text y="667.7" font-size="13" class="B"><tspan x="2747.1" class="z">第</tspan><tspan x="2760.1"> 63 </tspan><tspan x="2781.8" class="z">页</tspan><tspan x="2794.8">  </tspan><tspan x="2802" class="z">地址、数据与检查状态</tspan><tspan x="2932"> (42/64)</tspan></text></a>
+<text y="684" font-size="11" class="tg"><tspan x="2823.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2749.1" y="697" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2749.1 705l4 2.5l-4 2.5"/>
+<text y="708" font-size="11"><tspan x="2772.1">addr  16×32 </tspan><tspan x="2834.2" class="z">位</tspan></text>
+<rect class="s" x="22" y="673" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p64.svg"><text y="692.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 64 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">地址、数据与检查状态</tspan><tspan x="214.9"> (43/64)</tspan></text></a>
+<text y="709" font-size="11" class="tg"><tspan x="106.4" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="32" y="722" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 730l4 2.5l-4 2.5"/>
+<text y="733" font-size="11"><tspan x="55">addr  16×32 </tspan><tspan x="117.1" class="z">位</tspan></text>
+<rect class="s" x="293.7" y="673" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p65.svg"><text y="692.7" font-size="13" class="B"><tspan x="301.7" class="z">第</tspan><tspan x="314.7"> 65 </tspan><tspan x="336.4" class="z">页</tspan><tspan x="349.4">  </tspan><tspan x="356.6" class="z">地址、数据与检查状态</tspan><tspan x="486.6"> (44/64)</tspan></text></a>
+<text y="709" font-size="11" class="tg"><tspan x="378.1" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="303.7" y="722" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M303.7 730l4 2.5l-4 2.5"/>
+<text y="733" font-size="11"><tspan x="326.7">addr  16×32 </tspan><tspan x="388.8" class="z">位</tspan></text>
+<rect class="s" x="837.1" y="673" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p66.svg"><text y="692.7" font-size="13" class="B"><tspan x="845.1" class="z">第</tspan><tspan x="858.1"> 66 </tspan><tspan x="879.8" class="z">页</tspan><tspan x="892.8">  </tspan><tspan x="900" class="z">地址、数据与检查状态</tspan><tspan x="1030"> (45/64)</tspan></text></a>
+<text y="709" font-size="11" class="tg"><tspan x="921.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="847.1" y="722" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M847.1 730l4 2.5l-4 2.5"/>
+<text y="733" font-size="11"><tspan x="870.1">be  16×4 </tspan><tspan x="916.3" class="z">位</tspan></text>
+<rect class="s" x="1108.8" y="673" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p67.svg"><text y="692.7" font-size="13" class="B"><tspan x="1116.8" class="z">第</tspan><tspan x="1129.8"> 67 </tspan><tspan x="1151.5" class="z">页</tspan><tspan x="1164.5">  </tspan><tspan x="1171.8" class="z">地址、数据与检查状态</tspan><tspan x="1301.8"> (46/64)</tspan></text></a>
+<text y="709" font-size="11" class="tg"><tspan x="1193.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1118.8" y="722" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1118.8 730l4 2.5l-4 2.5"/>
+<text y="733" font-size="11"><tspan x="1141.8">be  16×4 </tspan><tspan x="1188" class="z">位</tspan></text>
+<rect class="s" x="1380.6" y="673" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p68.svg"><text y="692.7" font-size="13" class="B"><tspan x="1388.6" class="z">第</tspan><tspan x="1401.6"> 68 </tspan><tspan x="1423.2" class="z">页</tspan><tspan x="1436.2">  </tspan><tspan x="1443.5" class="z">地址、数据与检查状态</tspan><tspan x="1573.5"> (47/64)</tspan></text></a>
+<text y="709" font-size="11" class="tg"><tspan x="1464.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1390.6" y="722" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1390.6 730l4 2.5l-4 2.5"/>
+<text y="733" font-size="11"><tspan x="1413.6">be  16×4 </tspan><tspan x="1459.7" class="z">位</tspan></text>
+<rect class="s" x="1652.3" y="673" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p69.svg"><text y="692.7" font-size="13" class="B"><tspan x="1660.3" class="z">第</tspan><tspan x="1673.3"> 69 </tspan><tspan x="1694.9" class="z">页</tspan><tspan x="1707.9">  </tspan><tspan x="1715.2" class="z">地址、数据与检查状态</tspan><tspan x="1845.2"> (48/64)</tspan></text></a>
+<text y="709" font-size="11" class="tg"><tspan x="1736.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1662.3" y="722" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1662.3 730l4 2.5l-4 2.5"/>
+<text y="733" font-size="11"><tspan x="1685.3">be  16×4 </tspan><tspan x="1731.4" class="z">位</tspan></text>
+<rect class="s" x="565.4" y="691" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p70.svg"><text y="710.7" font-size="13" class="B"><tspan x="573.4" class="z">第</tspan><tspan x="586.4"> 70 </tspan><tspan x="608.1" class="z">页</tspan><tspan x="621.1">  </tspan><tspan x="628.3" class="z">地址、数据与检查状态</tspan><tspan x="758.3"> (49/64)</tspan></text></a>
+<text y="727" font-size="11" class="tg"><tspan x="649.8" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="575.4" y="740" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M575.4 748l4 2.5l-4 2.5"/>
+<text y="751" font-size="11"><tspan x="598.4">be  16×4 </tspan><tspan x="644.6" class="z">位</tspan></text>
+<rect class="s" x="2195.7" y="727" width="245.7" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p71.svg"><text y="746.7" font-size="13" class="B"><tspan x="2203.7" class="z">第</tspan><tspan x="2216.7"> 71 </tspan><tspan x="2238.4" class="z">页</tspan><tspan x="2251.4">  </tspan><tspan x="2258.6" class="z">地址、数据与检查状态</tspan><tspan x="2388.6"> (50/64)</tspan></text></a>
+<text y="763" font-size="11" class="tg"><tspan x="2280" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2205.7" y="776" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2205.7 784l4 2.5l-4 2.5"/>
+<text y="787" font-size="11"><tspan x="2228.7">be  16×4 </tspan><tspan x="2274.9" class="z">位</tspan></text>
+<rect class="i" x="2205.7" y="794" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2205.7 802l4 2.5l-4 2.5"/>
+<text y="805" font-size="11"><tspan x="2228.7">data  16×32 </tspan><tspan x="2290.1" class="z">位</tspan></text>
+<rect class="s" x="1924" y="745" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p72.svg"><text y="764.7" font-size="13" class="B"><tspan x="1932" class="z">第</tspan><tspan x="1945"> 72 </tspan><tspan x="1966.7" class="z">页</tspan><tspan x="1979.7">  </tspan><tspan x="1986.9" class="z">地址、数据与检查状态</tspan><tspan x="2116.9"> (51/64)</tspan></text></a>
+<text y="781" font-size="11" class="tg"><tspan x="2008.3" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1934" y="794" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1934 802l4 2.5l-4 2.5"/>
+<text y="805" font-size="11"><tspan x="1957">data  16×32 </tspan><tspan x="2018.4" class="z">位</tspan></text>
+<rect class="s" x="2467.4" y="745" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p73.svg"><text y="764.7" font-size="13" class="B"><tspan x="2475.4" class="z">第</tspan><tspan x="2488.4"> 73 </tspan><tspan x="2510.1" class="z">页</tspan><tspan x="2523.1">  </tspan><tspan x="2530.3" class="z">地址、数据与检查状态</tspan><tspan x="2660.3"> (52/64)</tspan></text></a>
+<text y="781" font-size="11" class="tg"><tspan x="2551.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2477.4" y="794" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2477.4 802l4 2.5l-4 2.5"/>
+<text y="805" font-size="11"><tspan x="2500.4">data  16×32 </tspan><tspan x="2561.9" class="z">位</tspan></text>
+<rect class="s" x="2739.1" y="745" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p74.svg"><text y="764.7" font-size="13" class="B"><tspan x="2747.1" class="z">第</tspan><tspan x="2760.1"> 74 </tspan><tspan x="2781.8" class="z">页</tspan><tspan x="2794.8">  </tspan><tspan x="2802" class="z">地址、数据与检查状态</tspan><tspan x="2932"> (53/64)</tspan></text></a>
+<text y="781" font-size="11" class="tg"><tspan x="2823.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2749.1" y="794" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2749.1 802l4 2.5l-4 2.5"/>
+<text y="805" font-size="11"><tspan x="2772.1">data  16×32 </tspan><tspan x="2833.6" class="z">位</tspan></text>
+<rect class="s" x="22" y="770" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p75.svg"><text y="789.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 75 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">地址、数据与检查状态</tspan><tspan x="214.9"> (54/64)</tspan></text></a>
+<text y="806" font-size="11" class="tg"><tspan x="106.4" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="32" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11"><tspan x="55">data  16×32 </tspan><tspan x="116.5" class="z">位</tspan></text>
+<rect class="s" x="293.7" y="770" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p76.svg"><text y="789.7" font-size="13" class="B"><tspan x="301.7" class="z">第</tspan><tspan x="314.7"> 76 </tspan><tspan x="336.4" class="z">页</tspan><tspan x="349.4">  </tspan><tspan x="356.6" class="z">地址、数据与检查状态</tspan><tspan x="486.6"> (55/64)</tspan></text></a>
+<text y="806" font-size="11" class="tg"><tspan x="378.1" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="303.7" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M303.7 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11"><tspan x="326.7">data  16×32 </tspan><tspan x="388.2" class="z">位</tspan></text>
+<rect class="s" x="837.1" y="770" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p77.svg"><text y="789.7" font-size="13" class="B"><tspan x="845.1" class="z">第</tspan><tspan x="858.1"> 77 </tspan><tspan x="879.8" class="z">页</tspan><tspan x="892.8">  </tspan><tspan x="900" class="z">地址、数据与检查状态</tspan><tspan x="1030"> (56/64)</tspan></text></a>
+<text y="806" font-size="11" class="tg"><tspan x="921.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="847.1" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M847.1 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11"><tspan x="870.1">chk  16 </tspan><tspan x="908.7" class="z">位</tspan></text>
+<rect class="s" x="1108.8" y="770" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p78.svg"><text y="789.7" font-size="13" class="B"><tspan x="1116.8" class="z">第</tspan><tspan x="1129.8"> 78 </tspan><tspan x="1151.5" class="z">页</tspan><tspan x="1164.5">  </tspan><tspan x="1171.8" class="z">地址、数据与检查状态</tspan><tspan x="1301.8"> (57/64)</tspan></text></a>
+<text y="806" font-size="11" class="tg"><tspan x="1193.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1118.8" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1118.8 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11"><tspan x="1141.8">chk  16 </tspan><tspan x="1180.4" class="z">位</tspan></text>
+<rect class="s" x="1380.6" y="770" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p79.svg"><text y="789.7" font-size="13" class="B"><tspan x="1388.6" class="z">第</tspan><tspan x="1401.6"> 79 </tspan><tspan x="1423.2" class="z">页</tspan><tspan x="1436.2">  </tspan><tspan x="1443.5" class="z">地址、数据与检查状态</tspan><tspan x="1573.5"> (58/64)</tspan></text></a>
+<text y="806" font-size="11" class="tg"><tspan x="1464.9" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1390.6" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1390.6 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11"><tspan x="1413.6">chk  16 </tspan><tspan x="1452.1" class="z">位</tspan></text>
+<rect class="s" x="1652.3" y="770" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p80.svg"><text y="789.7" font-size="13" class="B"><tspan x="1660.3" class="z">第</tspan><tspan x="1673.3"> 80 </tspan><tspan x="1694.9" class="z">页</tspan><tspan x="1707.9">  </tspan><tspan x="1715.2" class="z">地址、数据与检查状态</tspan><tspan x="1845.2"> (59/64)</tspan></text></a>
+<text y="806" font-size="11" class="tg"><tspan x="1736.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1662.3" y="819" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1662.3 827l4 2.5l-4 2.5"/>
+<text y="830" font-size="11"><tspan x="1685.3">chk  16 </tspan><tspan x="1723.8" class="z">位</tspan></text>
+<rect class="s" x="565.4" y="788" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p81.svg"><text y="807.7" font-size="13" class="B"><tspan x="573.4" class="z">第</tspan><tspan x="586.4"> 81 </tspan><tspan x="608.1" class="z">页</tspan><tspan x="621.1">  </tspan><tspan x="628.3" class="z">地址、数据与检查状态</tspan><tspan x="758.3"> (60/64)</tspan></text></a>
+<text y="824" font-size="11" class="tg"><tspan x="649.8" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="575.4" y="837" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M575.4 845l4 2.5l-4 2.5"/>
+<text y="848" font-size="11"><tspan x="598.4">chk  16 </tspan><tspan x="636.9" class="z">位</tspan></text>
+<rect class="s" x="1924" y="842" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p82.svg"><text y="861.7" font-size="13" class="B"><tspan x="1932" class="z">第</tspan><tspan x="1945"> 82 </tspan><tspan x="1966.7" class="z">页</tspan><tspan x="1979.7">  </tspan><tspan x="1986.9" class="z">地址、数据与检查状态</tspan><tspan x="2116.9"> (61/64)</tspan></text></a>
+<text y="878" font-size="11" class="tg"><tspan x="2008.3" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1934" y="891" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1934 899l4 2.5l-4 2.5"/>
+<text y="902" font-size="11"><tspan x="1957">chk  16 </tspan><tspan x="1995.5" class="z">位</tspan></text>
+<rect class="s" x="2195.7" y="842" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p83.svg"><text y="861.7" font-size="13" class="B"><tspan x="2203.7" class="z">第</tspan><tspan x="2216.7"> 83 </tspan><tspan x="2238.4" class="z">页</tspan><tspan x="2251.4">  </tspan><tspan x="2258.6" class="z">地址、数据与检查状态</tspan><tspan x="2388.6"> (62/64)</tspan></text></a>
+<text y="878" font-size="11" class="tg"><tspan x="2280" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2205.7" y="891" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2205.7 899l4 2.5l-4 2.5"/>
+<text y="902" font-size="11"><tspan x="2228.7">chk  16 </tspan><tspan x="2267.2" class="z">位</tspan></text>
+<rect class="s" x="2467.4" y="842" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p84.svg"><text y="861.7" font-size="13" class="B"><tspan x="2475.4" class="z">第</tspan><tspan x="2488.4"> 84 </tspan><tspan x="2510.1" class="z">页</tspan><tspan x="2523.1">  </tspan><tspan x="2530.3" class="z">地址、数据与检查状态</tspan><tspan x="2660.3"> (63/64)</tspan></text></a>
+<text y="878" font-size="11" class="tg"><tspan x="2551.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2477.4" y="891" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2477.4 899l4 2.5l-4 2.5"/>
+<text y="902" font-size="11"><tspan x="2500.4">chk  16 </tspan><tspan x="2538.9" class="z">位</tspan></text>
+<rect class="s" x="2739.1" y="842" width="245.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p85.svg"><text y="861.7" font-size="13" class="B"><tspan x="2747.1" class="z">第</tspan><tspan x="2760.1"> 85 </tspan><tspan x="2781.8" class="z">页</tspan><tspan x="2794.8">  </tspan><tspan x="2802" class="z">地址、数据与检查状态</tspan><tspan x="2932"> (64/64)</tspan></text></a>
+<text y="878" font-size="11" class="tg"><tspan x="2823.5" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="2749.1" y="891" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2749.1 899l4 2.5l-4 2.5"/>
+<text y="902" font-size="11"><tspan x="2772.1">have  16 </tspan><tspan x="2817.4" class="z">位</tspan></text>
+<rect class="s" x="22" y="867" width="176.4" height="125" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p86.svg"><text y="886.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 86 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">已提交</tspan><tspan x="123.9"> Store </tspan><tspan x="164.4" class="z">写端</tspan></text></a>
+<text y="903" font-size="11" class="tg"><tspan x="71.7" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M32 923L48 923"/>
+<text y="927" font-size="11"><tspan x="55">s_req  1 </tspan><tspan x="97.8" class="z">位</tspan></text>
+<path class="w b" d="M32 941L48 941"/>
+<text y="945" font-size="11"><tspan x="55">s_addr  30 </tspan><tspan x="110" class="z">位</tspan></text>
+<path class="w b" d="M32 959L48 959"/>
+<text y="963" font-size="11"><tspan x="55">s_data  32 </tspan><tspan x="109.4" class="z">位</tspan></text>
+<path class="w b" d="M32 977L48 977"/>
+<text y="981" font-size="11"><tspan x="55">s_be  4 </tspan><tspan x="94.1" class="z">位</tspan></text>
+<rect class="s" x="224.4" y="867" width="218.3" height="287" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p87.svg"><text y="886.7" font-size="13" class="B"><tspan x="232.4" class="z">第</tspan><tspan x="245.4"> 87 </tspan><tspan x="267.1" class="z">页</tspan><tspan x="280.1">  </tspan><tspan x="287.3" class="z">预取请求选择与重查</tspan><tspan x="404.3"> (1/2)</tspan></text></a>
+<text y="903" font-size="11" class="tg"><tspan x="295" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M234.4 923L250.4 923"/>
+<text y="927" font-size="11"><tspan x="257.4">rp_valid  1 </tspan><tspan x="311.2" class="z">位</tspan></text>
+<path class="w b" d="M234.4 941L250.4 941"/>
+<text y="945" font-size="11"><tspan x="257.4">rp_sel  1 </tspan><tspan x="302.6" class="z">位</tspan></text>
+<rect class="i" x="234.4" y="952" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M234.4 960l4 2.5l-4 2.5"/>
+<text y="963" font-size="11"><tspan x="257.4">rp_line  28 </tspan><tspan x="311.8" class="z">位</tspan></text>
+<path class="w b" d="M234.4 977L250.4 977"/>
+<text y="981" font-size="11"><tspan x="257.4">lack  16 </tspan><tspan x="298.3" class="z">位</tspan></text>
+<path class="w b" d="M234.4 995L250.4 995"/>
+<text y="999" font-size="11"><tspan x="257.4">cand  16 </tspan><tspan x="302.6" class="z">位</tspan></text>
+<path class="w b" d="M234.4 1013L250.4 1013"/>
+<text y="1017" font-size="11"><tspan x="257.4">wrapped  16 </tspan><tspan x="321" class="z">位</tspan></text>
+<path class="w b" d="M234.4 1031L250.4 1031"/>
+<text y="1035" font-size="11"><tspan x="257.4">pick  16 </tspan><tspan x="298.3" class="z">位</tspan></text>
+<rect class="i" x="234.4" y="1042" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M234.4 1050l4 2.5l-4 2.5"/>
+<text y="1053" font-size="11"><tspan x="257.4">rq_v  1 </tspan><tspan x="294.1" class="z">位</tspan></text>
+<path class="w b" d="M234.4 1067L250.4 1067"/>
+<text y="1071" font-size="11"><tspan x="257.4">still  1 </tspan><tspan x="288.5" class="z">位</tspan></text>
+<rect class="i" x="234.4" y="1078" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M234.4 1086l4 2.5l-4 2.5"/>
+<text y="1089" font-size="11"><tspan x="257.4">rq_idx  4 </tspan><tspan x="302.6" class="z">位</tspan></text>
+<path class="w b" d="M234.4 1103L250.4 1103"/>
+<text y="1107" font-size="11"><tspan x="257.4">lines  16×28 </tspan><tspan x="320" class="z">位</tspan></text>
+<rect class="i" x="234.4" y="1115" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="1125" font-size="11" x="257.4">ps_n  u_hi</text>
+<rect class="i" x="234.4" y="1133" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="1143" font-size="11" x="257.4">ps_n  u_lo</text>
+<rect class="s" x="837.1" y="867" width="218.3" height="89" rx="4" fill="#fbfcfd"/>
+<a href="store_queue_detailed_p88.svg"><text y="886.7" font-size="13" class="B"><tspan x="845.1" class="z">第</tspan><tspan x="858.1"> 88 </tspan><tspan x="879.8" class="z">页</tspan><tspan x="892.8">  </tspan><tspan x="900" class="z">预取请求选择与重查</tspan><tspan x="1017"> (2/2)</tspan></text></a>
+<text y="903" font-size="11" class="tg"><tspan x="907.8" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="847.1" y="917" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="927" font-size="11" x="870.1">onehot_to_bin  u_pick</text>
+<rect class="i" x="847.1" y="935" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="945" font-size="11" x="870.1">mux_onehot  u_line</text>
+<text y="1192.3" font-size="12" class="B"><tspan x="22" class="z">端口</tspan></text>
+<rect class="" x="22" y="1200" width="1504.6" height="16" fill="#eceff3"/>
+<text y="1212" font-size="11" class="tg"><tspan x="28" class="z">方向</tspan></text>
+<text y="1212" font-size="11" class="tg"><tspan x="64" class="z">名称</tspan></text>
+<text y="1212" font-size="11" class="tg"><tspan x="133.6" class="z">位宽</tspan></text>
+<text y="1212" font-size="11" class="tg"><tspan x="178.5" class="z">所在页</tspan></text>
+<text y="1228" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1228" font-size="11" x="64">clk</text>
+<text y="1228" font-size="11" x="133.6">1</text>
+<text y="1228" font-size="11"><tspan x="178.5" class="z">全部寄存器</tspan></text>
+<path class="h" d="M22 1232L1526.6 1232"/>
+<text y="1244" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1244" font-size="11" x="64">rst</text>
+<text y="1244" font-size="11" x="133.6">1</text>
+<text y="1244" font-size="11"><tspan x="178.5" class="z">全部寄存器</tspan></text>
+<path class="h" d="M22 1248L1526.6 1248"/>
+<text y="1260" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1260" font-size="11" x="64">flush</text>
+<text y="1260" font-size="11" x="133.6">1</text>
+<text y="1260" font-size="11"><tspan x="178.5">1</tspan><tspan x="184.6" class="z">、</tspan><tspan x="195.6">2</tspan><tspan x="201.7" class="z">、</tspan><tspan x="212.7">19</tspan><tspan x="225" class="z">、</tspan><tspan x="236">20</tspan><tspan x="248.2" class="z">、</tspan><tspan x="259.2">21</tspan></text>
+<path class="h" d="M22 1264L1526.6 1264"/>
+<text y="1276" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1276" font-size="11" x="64">res</text>
+<text y="1276" font-size="11" x="133.6">211</text>
+<text y="1276" font-size="11"><tspan x="178.5">1</tspan><tspan x="184.6" class="z">、</tspan><tspan x="195.6">2</tspan><tspan x="201.7" class="z">、</tspan><tspan x="212.7">3</tspan><tspan x="218.9" class="z">、</tspan><tspan x="229.9">4</tspan><tspan x="236" class="z">、</tspan><tspan x="247">5</tspan><tspan x="253.1" class="z">、</tspan><tspan x="264.1">6</tspan><tspan x="270.2" class="z">、</tspan><tspan x="281.2">7</tspan><tspan x="287.3" class="z">、</tspan><tspan x="298.3">8</tspan><tspan x="304.4" class="z">、</tspan><tspan x="315.4">9</tspan><tspan x="321.5" class="z">、</tspan><tspan x="332.5">10</tspan><tspan x="344.8" class="z">、</tspan><tspan x="355.8">11</tspan><tspan x="368" class="z">、</tspan><tspan x="379">12</tspan><tspan x="391.2" class="z">、</tspan><tspan x="402.2">13</tspan><tspan x="414.5" class="z">、</tspan><tspan x="425.5">14</tspan><tspan x="437.7" class="z">、</tspan><tspan x="448.7">15</tspan><tspan x="460.9" class="z">、</tspan><tspan x="471.9">16</tspan><tspan x="484.2" class="z">、</tspan><tspan x="495.2">17</tspan><tspan x="507.4" class="z">、</tspan><tspan x="518.4">18</tspan><tspan x="530.6" class="z">、</tspan><tspan x="541.6">19</tspan><tspan x="553.9" class="z">、</tspan><tspan x="564.9">20</tspan><tspan x="577.1" class="z">、</tspan><tspan x="588.1">21</tspan></text>
+<path class="h" d="M22 1280L1526.6 1280"/>
+<text y="1292" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1292" font-size="11" x="64">rollback</text>
+<text y="1292" font-size="11" x="133.6">1</text>
+<text y="1292" font-size="11"><tspan x="178.5">2</tspan><tspan x="184.6" class="z">、</tspan><tspan x="195.6">19</tspan></text>
+<path class="h" d="M22 1296L1526.6 1296"/>
+<text y="1308" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="1308" font-size="11" x="64">tail</text>
+<text y="1308" font-size="11" x="133.6">5</text>
+<text y="1308" font-size="11" x="178.5">1</text>
+<path class="h" d="M22 1312L1526.6 1312"/>
+<text y="1324" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="1324" font-size="11" x="64">free_cnt</text>
+<text y="1324" font-size="11" x="133.6">5</text>
+<text y="1324" font-size="11" x="178.5">1</text>
+<path class="h" d="M22 1328L1526.6 1328"/>
+<text y="1340" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="1340" font-size="11" x="64">empty</text>
+<text y="1340" font-size="11" x="133.6">1</text>
+<text y="1340" font-size="11" x="178.5">1</text>
+<path class="h" d="M22 1344L1526.6 1344"/>
+<text y="1356" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1356" font-size="11" x="64">alloc_n</text>
+<text y="1356" font-size="11" x="133.6">2</text>
+<text y="1356" font-size="11" x="178.5">1</text>
+<path class="h" d="M22 1360L1526.6 1360"/>
+<text y="1372" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1372" font-size="11" x="64">wr</text>
+<text y="1372" font-size="11" x="133.6">3</text>
+<text y="1372" font-size="11"><tspan x="178.5">3</tspan><tspan x="184.6" class="z">、</tspan><tspan x="195.6">4</tspan><tspan x="201.7" class="z">、</tspan><tspan x="212.7">5</tspan><tspan x="218.9" class="z">、</tspan><tspan x="229.9">6</tspan><tspan x="236" class="z">、</tspan><tspan x="247">7</tspan><tspan x="253.1" class="z">、</tspan><tspan x="264.1">8</tspan><tspan x="270.2" class="z">、</tspan><tspan x="281.2">9</tspan><tspan x="287.3" class="z">、</tspan><tspan x="298.3">10</tspan><tspan x="310.5" class="z">、</tspan><tspan x="321.5">11</tspan><tspan x="333.8" class="z">、</tspan><tspan x="344.8">12</tspan><tspan x="357" class="z">、</tspan><tspan x="368">13</tspan><tspan x="380.2" class="z">、</tspan><tspan x="391.2">14</tspan><tspan x="403.5" class="z">、</tspan><tspan x="414.5">15</tspan><tspan x="426.7" class="z">、</tspan><tspan x="437.7">16</tspan><tspan x="449.9" class="z">、</tspan><tspan x="460.9">17</tspan><tspan x="473.2" class="z">、</tspan><tspan x="484.2">18</tspan><tspan x="496.4" class="z">、</tspan><tspan x="507.4">19</tspan><tspan x="519.6" class="z">、</tspan><tspan x="530.6">20</tspan><tspan x="542.9" class="z">、</tspan><tspan x="553.9">21</tspan><tspan x="566.1" class="z">、</tspan><tspan x="577.1">22</tspan><tspan x="589.3" class="z">、</tspan><tspan x="600.3">23</tspan><tspan x="612.6" class="z">、</tspan><tspan x="623.6">24</tspan><tspan x="635.8" class="z">、</tspan><tspan x="646.8">25</tspan><tspan x="659" class="z">、</tspan><tspan x="670">26</tspan><tspan x="682.3" class="z">、</tspan><tspan x="693.3">27</tspan><tspan x="705.5" class="z">、</tspan><tspan x="716.5">28</tspan><tspan x="728.7" class="z">、</tspan><tspan x="739.7">29</tspan><tspan x="752" class="z">、</tspan><tspan x="763">30</tspan><tspan x="775.2" class="z">、</tspan><tspan x="786.2">31</tspan><tspan x="798.4" class="z">、</tspan><tspan x="809.4">32</tspan><tspan x="821.7" class="z">、</tspan><tspan x="832.7">33</tspan><tspan x="844.9" class="z">、</tspan><tspan x="855.9">34</tspan><tspan x="868.1" class="z">、</tspan><tspan x="879.1">35</tspan><tspan x="891.3" class="z">、</tspan><tspan x="902.3">36</tspan><tspan x="914.6" class="z">、</tspan><tspan x="925.6">37</tspan><tspan x="937.8" class="z">、</tspan><tspan x="948.8">45</tspan><tspan x="961" class="z">、</tspan><tspan x="972">46</tspan><tspan x="984.3" class="z">、</tspan><tspan x="995.3">47</tspan><tspan x="1007.5" class="z">、</tspan><tspan x="1018.5">48</tspan><tspan x="1030.7" class="z">、</tspan><tspan x="1041.7">49</tspan><tspan x="1054" class="z">、</tspan><tspan x="1065">50</tspan><tspan x="1077.2" class="z">、</tspan><tspan x="1088.2">51</tspan><tspan x="1100.4" class="z">、</tspan><tspan x="1111.4">52</tspan><tspan x="1123.7" class="z">、</tspan><tspan x="1134.7">53</tspan><tspan x="1146.9" class="z">、</tspan><tspan x="1157.9">54</tspan><tspan x="1170.1" class="z">、</tspan><tspan x="1181.1">55</tspan><tspan x="1193.4" class="z">、</tspan><tspan x="1204.4">56</tspan><tspan x="1216.6" class="z">、</tspan><tspan x="1227.6">57</tspan><tspan x="1239.8" class="z">、</tspan><tspan x="1250.8">58</tspan><tspan x="1263.1" class="z">、</tspan><tspan x="1274.1">59</tspan><tspan x="1286.3" class="z">、</tspan><tspan x="1297.3">60</tspan><tspan x="1309.5" class="z">、</tspan><tspan x="1320.5">77</tspan><tspan x="1332.8" class="z">、</tspan><tspan x="1343.8">78</tspan><tspan x="1356" class="z">、</tspan><tspan x="1367">79</tspan><tspan x="1379.2" class="z">、</tspan><tspan x="1390.2">80</tspan><tspan x="1402.5" class="z">、</tspan><tspan x="1413.5">81</tspan><tspan x="1425.7" class="z">、</tspan><tspan x="1436.7">82</tspan><tspan x="1448.9" class="z">、</tspan><tspan x="1459.9">83</tspan><tspan x="1472.1" class="z">、</tspan><tspan x="1483.1">84</tspan><tspan x="1495.4" class="z">、</tspan><tspan x="1506.4">85</tspan></text>
+<path class="h" d="M22 1376L1526.6 1376"/>
+<text y="1388" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1388" font-size="11" x="64">wr_idx</text>
+<text y="1388" font-size="11" x="133.6">3×4</text>
+<text y="1388" font-size="11"><tspan x="178.5">3</tspan><tspan x="184.6" class="z">、</tspan><tspan x="195.6">4</tspan><tspan x="201.7" class="z">、</tspan><tspan x="212.7">5</tspan><tspan x="218.9" class="z">、</tspan><tspan x="229.9">6</tspan><tspan x="236" class="z">、</tspan><tspan x="247">7</tspan><tspan x="253.1" class="z">、</tspan><tspan x="264.1">8</tspan><tspan x="270.2" class="z">、</tspan><tspan x="281.2">9</tspan><tspan x="287.3" class="z">、</tspan><tspan x="298.3">10</tspan><tspan x="310.5" class="z">、</tspan><tspan x="321.5">11</tspan><tspan x="333.8" class="z">、</tspan><tspan x="344.8">12</tspan><tspan x="357" class="z">、</tspan><tspan x="368">13</tspan><tspan x="380.2" class="z">、</tspan><tspan x="391.2">14</tspan><tspan x="403.5" class="z">、</tspan><tspan x="414.5">15</tspan><tspan x="426.7" class="z">、</tspan><tspan x="437.7">16</tspan><tspan x="449.9" class="z">、</tspan><tspan x="460.9">17</tspan><tspan x="473.2" class="z">、</tspan><tspan x="484.2">18</tspan><tspan x="496.4" class="z">、</tspan><tspan x="507.4">19</tspan><tspan x="519.6" class="z">、</tspan><tspan x="530.6">20</tspan><tspan x="542.9" class="z">、</tspan><tspan x="553.9">21</tspan><tspan x="566.1" class="z">、</tspan><tspan x="577.1">22</tspan><tspan x="589.3" class="z">、</tspan><tspan x="600.3">23</tspan><tspan x="612.6" class="z">、</tspan><tspan x="623.6">24</tspan><tspan x="635.8" class="z">、</tspan><tspan x="646.8">25</tspan><tspan x="659" class="z">、</tspan><tspan x="670">26</tspan><tspan x="682.3" class="z">、</tspan><tspan x="693.3">27</tspan><tspan x="705.5" class="z">、</tspan><tspan x="716.5">28</tspan><tspan x="728.7" class="z">、</tspan><tspan x="739.7">29</tspan><tspan x="752" class="z">、</tspan><tspan x="763">30</tspan><tspan x="775.2" class="z">、</tspan><tspan x="786.2">31</tspan><tspan x="798.4" class="z">、</tspan><tspan x="809.4">32</tspan><tspan x="821.7" class="z">、</tspan><tspan x="832.7">33</tspan><tspan x="844.9" class="z">、</tspan><tspan x="855.9">34</tspan><tspan x="868.1" class="z">、</tspan><tspan x="879.1">35</tspan><tspan x="891.3" class="z">、</tspan><tspan x="902.3">36</tspan><tspan x="914.6" class="z">、</tspan><tspan x="925.6">37</tspan><tspan x="937.8" class="z">、</tspan><tspan x="948.8">45</tspan><tspan x="961" class="z">、</tspan><tspan x="972">46</tspan><tspan x="984.3" class="z">、</tspan><tspan x="995.3">47</tspan><tspan x="1007.5" class="z">、</tspan><tspan x="1018.5">48</tspan><tspan x="1030.7" class="z">、</tspan><tspan x="1041.7">49</tspan><tspan x="1054" class="z">、</tspan><tspan x="1065">50</tspan><tspan x="1077.2" class="z">、</tspan><tspan x="1088.2">51</tspan><tspan x="1100.4" class="z">、</tspan><tspan x="1111.4">52</tspan><tspan x="1123.7" class="z">、</tspan><tspan x="1134.7">53</tspan><tspan x="1146.9" class="z">、</tspan><tspan x="1157.9">54</tspan><tspan x="1170.1" class="z">、</tspan><tspan x="1181.1">55</tspan><tspan x="1193.4" class="z">、</tspan><tspan x="1204.4">56</tspan><tspan x="1216.6" class="z">、</tspan><tspan x="1227.6">57</tspan><tspan x="1239.8" class="z">、</tspan><tspan x="1250.8">58</tspan><tspan x="1263.1" class="z">、</tspan><tspan x="1274.1">59</tspan><tspan x="1286.3" class="z">、</tspan><tspan x="1297.3">60</tspan><tspan x="1309.5" class="z">、</tspan><tspan x="1320.5">77</tspan><tspan x="1332.8" class="z">、</tspan><tspan x="1343.8">78</tspan><tspan x="1356" class="z">、</tspan><tspan x="1367">79</tspan><tspan x="1379.2" class="z">、</tspan><tspan x="1390.2">80</tspan><tspan x="1402.5" class="z">、</tspan><tspan x="1413.5">81</tspan><tspan x="1425.7" class="z">、</tspan><tspan x="1436.7">82</tspan><tspan x="1448.9" class="z">、</tspan><tspan x="1459.9">83</tspan><tspan x="1472.1" class="z">、</tspan><tspan x="1483.1">84</tspan><tspan x="1495.4" class="z">、</tspan><tspan x="1506.4">85</tspan></text>
+<path class="h" d="M22 1392L1526.6 1392"/>
+<text y="1404" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1404" font-size="11" x="64">wr_bmask</text>
+<text y="1404" font-size="11" x="133.6">3×8</text>
+<text y="1404" font-size="11"><tspan x="178.5">3</tspan><tspan x="184.6" class="z">、</tspan><tspan x="195.6">4</tspan><tspan x="201.7" class="z">、</tspan><tspan x="212.7">5</tspan><tspan x="218.9" class="z">、</tspan><tspan x="229.9">6</tspan><tspan x="236" class="z">、</tspan><tspan x="247">7</tspan><tspan x="253.1" class="z">、</tspan><tspan x="264.1">8</tspan><tspan x="270.2" class="z">、</tspan><tspan x="281.2">9</tspan><tspan x="287.3" class="z">、</tspan><tspan x="298.3">10</tspan><tspan x="310.5" class="z">、</tspan><tspan x="321.5">11</tspan><tspan x="333.8" class="z">、</tspan><tspan x="344.8">12</tspan><tspan x="357" class="z">、</tspan><tspan x="368">13</tspan><tspan x="380.2" class="z">、</tspan><tspan x="391.2">14</tspan><tspan x="403.5" class="z">、</tspan><tspan x="414.5">15</tspan><tspan x="426.7" class="z">、</tspan><tspan x="437.7">16</tspan><tspan x="449.9" class="z">、</tspan><tspan x="460.9">17</tspan><tspan x="473.2" class="z">、</tspan><tspan x="484.2">18</tspan><tspan x="496.4" class="z">、</tspan><tspan x="507.4">19</tspan><tspan x="519.6" class="z">、</tspan><tspan x="530.6">20</tspan></text>
+<path class="h" d="M22 1408L1526.6 1408"/>
+<text y="1420" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1420" font-size="11" x="64">aw</text>
+<text y="1420" font-size="11" x="133.6">2</text>
+<text y="1420" font-size="11"><tspan x="178.5">22</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">23</tspan><tspan x="214" class="z">、</tspan><tspan x="225">24</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">25</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">26</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">27</tspan><tspan x="306.9" class="z">、</tspan><tspan x="317.9">28</tspan><tspan x="330.1" class="z">、</tspan><tspan x="341.1">29</tspan><tspan x="353.4" class="z">、</tspan><tspan x="364.4">38</tspan><tspan x="376.6" class="z">、</tspan><tspan x="387.6">39</tspan><tspan x="399.8" class="z">、</tspan><tspan x="410.8">40</tspan><tspan x="423.1" class="z">、</tspan><tspan x="434.1">41</tspan><tspan x="446.3" class="z">、</tspan><tspan x="457.3">45</tspan><tspan x="469.5" class="z">、</tspan><tspan x="480.5">46</tspan><tspan x="492.8" class="z">、</tspan><tspan x="503.8">47</tspan><tspan x="516" class="z">、</tspan><tspan x="527">48</tspan><tspan x="539.2" class="z">、</tspan><tspan x="550.2">49</tspan><tspan x="562.4" class="z">、</tspan><tspan x="573.4">50</tspan><tspan x="585.7" class="z">、</tspan><tspan x="596.7">51</tspan><tspan x="608.9" class="z">、</tspan><tspan x="619.9">52</tspan><tspan x="632.1" class="z">、</tspan><tspan x="643.1">53</tspan><tspan x="655.4" class="z">、</tspan><tspan x="666.4">54</tspan><tspan x="678.6" class="z">、</tspan><tspan x="689.6">55</tspan><tspan x="701.8" class="z">、</tspan><tspan x="712.8">56</tspan><tspan x="725.1" class="z">、</tspan><tspan x="736.1">57</tspan><tspan x="748.3" class="z">、</tspan><tspan x="759.3">58</tspan><tspan x="771.5" class="z">、</tspan><tspan x="782.5">59</tspan><tspan x="794.8" class="z">、</tspan><tspan x="805.8">60</tspan><tspan x="818" class="z">、</tspan><tspan x="829">61</tspan><tspan x="841.2" class="z">、</tspan><tspan x="852.2">62</tspan><tspan x="864.5" class="z">、</tspan><tspan x="875.5">63</tspan><tspan x="887.7" class="z">、</tspan><tspan x="898.7">64</tspan><tspan x="910.9" class="z">、</tspan><tspan x="921.9">65</tspan><tspan x="934.2" class="z">、</tspan><tspan x="945.2">66</tspan><tspan x="957.4" class="z">、</tspan><tspan x="968.4">67</tspan><tspan x="980.6" class="z">、</tspan><tspan x="991.6">68</tspan><tspan x="1003.9" class="z">、</tspan><tspan x="1014.9">69</tspan><tspan x="1027.1" class="z">、</tspan><tspan x="1038.1">70</tspan><tspan x="1050.3" class="z">、</tspan><tspan x="1061.3">71</tspan></text>
+<path class="h" d="M22 1424L1526.6 1424"/>
+<text y="1436" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1436" font-size="11" x="64">aw_idx</text>
+<text y="1436" font-size="11" x="133.6">2×4</text>
+<text y="1436" font-size="11"><tspan x="178.5">22</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">23</tspan><tspan x="214" class="z">、</tspan><tspan x="225">24</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">25</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">26</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">27</tspan><tspan x="306.9" class="z">、</tspan><tspan x="317.9">28</tspan><tspan x="330.1" class="z">、</tspan><tspan x="341.1">29</tspan><tspan x="353.4" class="z">、</tspan><tspan x="364.4">38</tspan><tspan x="376.6" class="z">、</tspan><tspan x="387.6">39</tspan><tspan x="399.8" class="z">、</tspan><tspan x="410.8">40</tspan><tspan x="423.1" class="z">、</tspan><tspan x="434.1">41</tspan><tspan x="446.3" class="z">、</tspan><tspan x="457.3">45</tspan><tspan x="469.5" class="z">、</tspan><tspan x="480.5">46</tspan><tspan x="492.8" class="z">、</tspan><tspan x="503.8">47</tspan><tspan x="516" class="z">、</tspan><tspan x="527">48</tspan><tspan x="539.2" class="z">、</tspan><tspan x="550.2">49</tspan><tspan x="562.4" class="z">、</tspan><tspan x="573.4">50</tspan><tspan x="585.7" class="z">、</tspan><tspan x="596.7">51</tspan><tspan x="608.9" class="z">、</tspan><tspan x="619.9">52</tspan><tspan x="632.1" class="z">、</tspan><tspan x="643.1">53</tspan><tspan x="655.4" class="z">、</tspan><tspan x="666.4">54</tspan><tspan x="678.6" class="z">、</tspan><tspan x="689.6">55</tspan><tspan x="701.8" class="z">、</tspan><tspan x="712.8">56</tspan><tspan x="725.1" class="z">、</tspan><tspan x="736.1">57</tspan><tspan x="748.3" class="z">、</tspan><tspan x="759.3">58</tspan><tspan x="771.5" class="z">、</tspan><tspan x="782.5">59</tspan><tspan x="794.8" class="z">、</tspan><tspan x="805.8">60</tspan><tspan x="818" class="z">、</tspan><tspan x="829">61</tspan><tspan x="841.2" class="z">、</tspan><tspan x="852.2">62</tspan><tspan x="864.5" class="z">、</tspan><tspan x="875.5">63</tspan><tspan x="887.7" class="z">、</tspan><tspan x="898.7">64</tspan><tspan x="910.9" class="z">、</tspan><tspan x="921.9">65</tspan><tspan x="934.2" class="z">、</tspan><tspan x="945.2">66</tspan><tspan x="957.4" class="z">、</tspan><tspan x="968.4">67</tspan><tspan x="980.6" class="z">、</tspan><tspan x="991.6">68</tspan><tspan x="1003.9" class="z">、</tspan><tspan x="1014.9">69</tspan><tspan x="1027.1" class="z">、</tspan><tspan x="1038.1">70</tspan><tspan x="1050.3" class="z">、</tspan><tspan x="1061.3">71</tspan></text>
+<path class="h" d="M22 1440L1526.6 1440"/>
+<text y="1452" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1452" font-size="11" x="64">aw_addr</text>
+<text y="1452" font-size="11" x="133.6">2×32</text>
+<text y="1452" font-size="11"><tspan x="178.5">60</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">61</tspan><tspan x="214" class="z">、</tspan><tspan x="225">62</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">63</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">64</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">65</tspan></text>
+<path class="h" d="M22 1456L1526.6 1456"/>
+<text y="1468" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1468" font-size="11" x="64">aw_be</text>
+<text y="1468" font-size="11" x="133.6">2×4</text>
+<text y="1468" font-size="11"><tspan x="178.5">66</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">67</tspan><tspan x="214" class="z">、</tspan><tspan x="225">68</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">69</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">70</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">71</tspan></text>
+<path class="h" d="M22 1472L1526.6 1472"/>
+<text y="1484" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1484" font-size="11" x="64">aw_exc</text>
+<text y="1484" font-size="11" x="133.6">2×2</text>
+<text y="1484" font-size="11"><tspan x="178.5">45</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">46</tspan><tspan x="214" class="z">、</tspan><tspan x="225">47</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">48</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">49</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">50</tspan><tspan x="306.9" class="z">、</tspan><tspan x="317.9">51</tspan><tspan x="330.1" class="z">、</tspan><tspan x="341.1">52</tspan><tspan x="353.4" class="z">、</tspan><tspan x="364.4">53</tspan><tspan x="376.6" class="z">、</tspan><tspan x="387.6">54</tspan><tspan x="399.8" class="z">、</tspan><tspan x="410.8">55</tspan><tspan x="423.1" class="z">、</tspan><tspan x="434.1">56</tspan><tspan x="446.3" class="z">、</tspan><tspan x="457.3">57</tspan><tspan x="469.5" class="z">、</tspan><tspan x="480.5">58</tspan><tspan x="492.8" class="z">、</tspan><tspan x="503.8">59</tspan><tspan x="516" class="z">、</tspan><tspan x="527">60</tspan></text>
+<path class="h" d="M22 1488L1526.6 1488"/>
+<text y="1500" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1500" font-size="11" x="64">dw</text>
+<text y="1500" font-size="11" x="133.6">2</text>
+<text y="1500" font-size="11"><tspan x="178.5">30</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">31</tspan><tspan x="214" class="z">、</tspan><tspan x="225">32</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">33</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">34</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">35</tspan><tspan x="306.9" class="z">、</tspan><tspan x="317.9">36</tspan><tspan x="330.1" class="z">、</tspan><tspan x="341.1">37</tspan><tspan x="353.4" class="z">、</tspan><tspan x="364.4">41</tspan><tspan x="376.6" class="z">、</tspan><tspan x="387.6">42</tspan><tspan x="399.8" class="z">、</tspan><tspan x="410.8">43</tspan><tspan x="423.1" class="z">、</tspan><tspan x="434.1">44</tspan><tspan x="446.3" class="z">、</tspan><tspan x="457.3">71</tspan><tspan x="469.5" class="z">、</tspan><tspan x="480.5">72</tspan><tspan x="492.8" class="z">、</tspan><tspan x="503.8">73</tspan><tspan x="516" class="z">、</tspan><tspan x="527">74</tspan><tspan x="539.2" class="z">、</tspan><tspan x="550.2">75</tspan><tspan x="562.4" class="z">、</tspan><tspan x="573.4">76</tspan></text>
+<path class="h" d="M22 1504L1526.6 1504"/>
+<text y="1516" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1516" font-size="11" x="64">dw_idx</text>
+<text y="1516" font-size="11" x="133.6">2×4</text>
+<text y="1516" font-size="11"><tspan x="178.5">30</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">31</tspan><tspan x="214" class="z">、</tspan><tspan x="225">32</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">33</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">34</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">35</tspan><tspan x="306.9" class="z">、</tspan><tspan x="317.9">36</tspan><tspan x="330.1" class="z">、</tspan><tspan x="341.1">37</tspan><tspan x="353.4" class="z">、</tspan><tspan x="364.4">41</tspan><tspan x="376.6" class="z">、</tspan><tspan x="387.6">42</tspan><tspan x="399.8" class="z">、</tspan><tspan x="410.8">43</tspan><tspan x="423.1" class="z">、</tspan><tspan x="434.1">44</tspan><tspan x="446.3" class="z">、</tspan><tspan x="457.3">71</tspan><tspan x="469.5" class="z">、</tspan><tspan x="480.5">72</tspan><tspan x="492.8" class="z">、</tspan><tspan x="503.8">73</tspan><tspan x="516" class="z">、</tspan><tspan x="527">74</tspan><tspan x="539.2" class="z">、</tspan><tspan x="550.2">75</tspan><tspan x="562.4" class="z">、</tspan><tspan x="573.4">76</tspan></text>
+<path class="h" d="M22 1520L1526.6 1520"/>
+<text y="1532" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1532" font-size="11" x="64">dw_data</text>
+<text y="1532" font-size="11" x="133.6">2×32</text>
+<text y="1532" font-size="11"><tspan x="178.5">71</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">72</tspan><tspan x="214" class="z">、</tspan><tspan x="225">73</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">74</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">75</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">76</tspan></text>
+<path class="h" d="M22 1536L1526.6 1536"/>
+<text y="1548" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1548" font-size="11" x="64">ck</text>
+<text y="1548" font-size="11" x="133.6">2</text>
+<text y="1548" font-size="11"><tspan x="178.5">77</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">78</tspan><tspan x="214" class="z">、</tspan><tspan x="225">79</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">80</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">81</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">82</tspan><tspan x="306.9" class="z">、</tspan><tspan x="317.9">83</tspan><tspan x="330.1" class="z">、</tspan><tspan x="341.1">84</tspan></text>
+<path class="h" d="M22 1552L1526.6 1552"/>
+<text y="1564" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1564" font-size="11" x="64">ck_idx</text>
+<text y="1564" font-size="11" x="133.6">2×4</text>
+<text y="1564" font-size="11"><tspan x="178.5">77</tspan><tspan x="190.7" class="z">、</tspan><tspan x="201.7">78</tspan><tspan x="214" class="z">、</tspan><tspan x="225">79</tspan><tspan x="237.2" class="z">、</tspan><tspan x="248.2">80</tspan><tspan x="260.4" class="z">、</tspan><tspan x="271.4">81</tspan><tspan x="283.7" class="z">、</tspan><tspan x="294.7">82</tspan><tspan x="306.9" class="z">、</tspan><tspan x="317.9">83</tspan><tspan x="330.1" class="z">、</tspan><tspan x="341.1">84</tspan><tspan x="353.4" class="z">、</tspan><tspan x="364.4">85</tspan></text>
+<path class="h" d="M22 1568L1526.6 1568"/>
+<text y="1580" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1580" font-size="11" x="64">ck_line</text>
+<text y="1580" font-size="11" x="133.6">2</text>
+<text y="1580" font-size="11" x="178.5">85</text>
+<path class="h" d="M22 1584L1526.6 1584"/>
+<text y="1596" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="1596" font-size="11" x="64">rp_valid</text>
+<text y="1596" font-size="11" x="133.6">1</text>
+<text y="1596" font-size="11" x="178.5">87</text>
+<path class="h" d="M22 1600L1526.6 1600"/>
+<text y="1612" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="1612" font-size="11" x="64">rp_sel</text>
+<text y="1612" font-size="11" x="133.6">1</text>
+<text y="1612" font-size="11" x="178.5">87</text>
+<path class="h" d="M22 1616L1526.6 1616"/>
+<rect class="" x="1538.6" y="1200" width="1504.6" height="16" fill="#eceff3"/>
+<text y="1212" font-size="11" class="tg"><tspan x="1544.6" class="z">方向</tspan></text>
+<text y="1212" font-size="11" class="tg"><tspan x="1580.6" class="z">名称</tspan></text>
+<text y="1212" font-size="11" class="tg"><tspan x="1650.2" class="z">位宽</tspan></text>
+<text y="1212" font-size="11" class="tg"><tspan x="1695.1" class="z">所在页</tspan></text>
+<text y="1228" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1228" font-size="11" x="1580.6">rp_line</text>
+<text y="1228" font-size="11" x="1650.2">28</text>
+<text y="1228" font-size="11" x="1695.1">87</text>
+<path class="h" d="M1538.6 1232L3043.2 1232"/>
+<text y="1244" font-size="11"><tspan x="1544.6" class="z">输入</tspan></text>
+<text y="1244" font-size="11" x="1580.6">rp_take</text>
+<text y="1244" font-size="11" x="1650.2">1</text>
+<text y="1244" font-size="11"><tspan x="1695.1">85</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">87</tspan></text>
+<path class="h" d="M1538.6 1248L3043.2 1248"/>
+<text y="1260" font-size="11"><tspan x="1544.6" class="z">输入</tspan></text>
+<text y="1260" font-size="11" x="1580.6">rp_ok</text>
+<text y="1260" font-size="11" x="1650.2">1</text>
+<text y="1260" font-size="11" x="1695.1">85</text>
+<path class="h" d="M1538.6 1264L3043.2 1264"/>
+<text y="1276" font-size="11"><tspan x="1544.6" class="z">输入</tspan></text>
+<text y="1276" font-size="11" x="1580.6">mshr_room</text>
+<text y="1276" font-size="11" x="1650.2">2</text>
+<text y="1276" font-size="11" x="1695.1">87</text>
+<path class="h" d="M1538.6 1280L3043.2 1280"/>
+<text y="1292" font-size="11"><tspan x="1544.6" class="z">输入</tspan></text>
+<text y="1292" font-size="11" x="1580.6">cm</text>
+<text y="1292" font-size="11" x="1650.2">3</text>
+<text y="1292" font-size="11"><tspan x="1695.1">1</tspan><tspan x="1701.2" class="z">、</tspan><tspan x="1712.2">21</tspan></text>
+<path class="h" d="M1538.6 1296L3043.2 1296"/>
+<text y="1308" font-size="11"><tspan x="1544.6" class="z">输入</tspan></text>
+<text y="1308" font-size="11" x="1580.6">cm_idx</text>
+<text y="1308" font-size="11" x="1650.2">3×4</text>
+<text y="1308" font-size="11" x="1695.1">21</text>
+<path class="h" d="M1538.6 1312L3043.2 1312"/>
+<text y="1324" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1324" font-size="11" x="1580.6">s_req</text>
+<text y="1324" font-size="11" x="1650.2">1</text>
+<text y="1324" font-size="11" x="1695.1">86</text>
+<path class="h" d="M1538.6 1328L3043.2 1328"/>
+<text y="1340" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1340" font-size="11" x="1580.6">s_addr</text>
+<text y="1340" font-size="11" x="1650.2">30</text>
+<text y="1340" font-size="11" x="1695.1">86</text>
+<path class="h" d="M1538.6 1344L3043.2 1344"/>
+<text y="1356" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1356" font-size="11" x="1580.6">s_data</text>
+<text y="1356" font-size="11" x="1650.2">32</text>
+<text y="1356" font-size="11" x="1695.1">86</text>
+<path class="h" d="M1538.6 1360L3043.2 1360"/>
+<text y="1372" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1372" font-size="11" x="1580.6">s_be</text>
+<text y="1372" font-size="11" x="1650.2">4</text>
+<text y="1372" font-size="11" x="1695.1">86</text>
+<path class="h" d="M1538.6 1376L3043.2 1376"/>
+<text y="1388" font-size="11"><tspan x="1544.6" class="z">输入</tspan></text>
+<text y="1388" font-size="11" x="1580.6">s_done</text>
+<text y="1388" font-size="11" x="1650.2">1</text>
+<text y="1388" font-size="11" x="1695.1">1</text>
+<path class="h" d="M1538.6 1392L3043.2 1392"/>
+<text y="1404" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1404" font-size="11" x="1580.6">head</text>
+<text y="1404" font-size="11" x="1650.2">4</text>
+<text y="1404" font-size="11"><tspan x="1695.1">1</tspan><tspan x="1701.2" class="z">、</tspan><tspan x="1712.2">3</tspan><tspan x="1718.3" class="z">、</tspan><tspan x="1729.3">21</tspan><tspan x="1741.6" class="z">、</tspan><tspan x="1752.6">86</tspan><tspan x="1764.8" class="z">、</tspan><tspan x="1775.8">87</tspan></text>
+<path class="h" d="M1538.6 1408L3043.2 1408"/>
+<text y="1420" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1420" font-size="11" x="1580.6">live</text>
+<text y="1420" font-size="11" x="1650.2">16</text>
+<text y="1420" font-size="11"><tspan x="1695.1">3</tspan><tspan x="1701.2" class="z">、</tspan><tspan x="1712.2">87</tspan></text>
+<path class="h" d="M1538.6 1424L3043.2 1424"/>
+<text y="1436" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1436" font-size="11" x="1580.6">gone</text>
+<text y="1436" font-size="11" x="1650.2">16</text>
+<text y="1436" font-size="11"><tspan x="1695.1">3</tspan><tspan x="1701.2" class="z">、</tspan><tspan x="1712.2">19</tspan></text>
+<path class="h" d="M1538.6 1440L3043.2 1440"/>
+<text y="1452" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1452" font-size="11" x="1580.6">av</text>
+<text y="1452" font-size="11" x="1650.2">16</text>
+<text y="1452" font-size="11"><tspan x="1695.1">22</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">23</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">24</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">25</tspan><tspan x="1777" class="z">、</tspan><tspan x="1788">26</tspan><tspan x="1800.3" class="z">、</tspan><tspan x="1811.3">27</tspan><tspan x="1823.5" class="z">、</tspan><tspan x="1834.5">28</tspan><tspan x="1846.7" class="z">、</tspan><tspan x="1857.7">29</tspan><tspan x="1870" class="z">、</tspan><tspan x="1881">38</tspan><tspan x="1893.2" class="z">、</tspan><tspan x="1904.2">39</tspan><tspan x="1916.4" class="z">、</tspan><tspan x="1927.4">40</tspan><tspan x="1939.7" class="z">、</tspan><tspan x="1950.7">41</tspan><tspan x="1962.9" class="z">、</tspan><tspan x="1973.9">44</tspan><tspan x="1986.1" class="z">、</tspan><tspan x="1997.1">87</tspan></text>
+<path class="h" d="M1538.6 1456L3043.2 1456"/>
+<text y="1468" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1468" font-size="11" x="1580.6">dv</text>
+<text y="1468" font-size="11" x="1650.2">16</text>
+<text y="1468" font-size="11"><tspan x="1695.1">30</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">31</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">32</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">33</tspan><tspan x="1777" class="z">、</tspan><tspan x="1788">34</tspan><tspan x="1800.3" class="z">、</tspan><tspan x="1811.3">35</tspan><tspan x="1823.5" class="z">、</tspan><tspan x="1834.5">36</tspan><tspan x="1846.7" class="z">、</tspan><tspan x="1857.7">37</tspan><tspan x="1870" class="z">、</tspan><tspan x="1881">41</tspan><tspan x="1893.2" class="z">、</tspan><tspan x="1904.2">42</tspan><tspan x="1916.4" class="z">、</tspan><tspan x="1927.4">43</tspan><tspan x="1939.7" class="z">、</tspan><tspan x="1950.7">44</tspan></text>
+<path class="h" d="M1538.6 1472L3043.2 1472"/>
+<text y="1484" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1484" font-size="11" x="1580.6">av_n</text>
+<text y="1484" font-size="11" x="1650.2">16</text>
+<text y="1484" font-size="11"><tspan x="1695.1">38</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">39</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">40</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">41</tspan></text>
+<path class="h" d="M1538.6 1488L3043.2 1488"/>
+<text y="1500" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1500" font-size="11" x="1580.6">dv_n</text>
+<text y="1500" font-size="11" x="1650.2">16</text>
+<text y="1500" font-size="11"><tspan x="1695.1">41</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">42</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">43</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">44</tspan></text>
+<path class="h" d="M1538.6 1504L3043.2 1504"/>
+<text y="1516" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1516" font-size="11" x="1580.6">ready</text>
+<text y="1516" font-size="11" x="1650.2">16</text>
+<text y="1516" font-size="11" x="1695.1">44</text>
+<path class="h" d="M1538.6 1520L3043.2 1520"/>
+<text y="1532" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1532" font-size="11" x="1580.6">exc</text>
+<text y="1532" font-size="11" x="1650.2">16×2</text>
+<text y="1532" font-size="11"><tspan x="1695.1">45</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">46</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">47</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">48</tspan><tspan x="1777" class="z">、</tspan><tspan x="1788">49</tspan><tspan x="1800.3" class="z">、</tspan><tspan x="1811.3">50</tspan><tspan x="1823.5" class="z">、</tspan><tspan x="1834.5">51</tspan><tspan x="1846.7" class="z">、</tspan><tspan x="1857.7">52</tspan><tspan x="1870" class="z">、</tspan><tspan x="1881">53</tspan><tspan x="1893.2" class="z">、</tspan><tspan x="1904.2">54</tspan><tspan x="1916.4" class="z">、</tspan><tspan x="1927.4">55</tspan><tspan x="1939.7" class="z">、</tspan><tspan x="1950.7">56</tspan><tspan x="1962.9" class="z">、</tspan><tspan x="1973.9">57</tspan><tspan x="1986.1" class="z">、</tspan><tspan x="1997.1">58</tspan><tspan x="2009.4" class="z">、</tspan><tspan x="2020.4">59</tspan><tspan x="2032.6" class="z">、</tspan><tspan x="2043.6">60</tspan><tspan x="2055.8" class="z">、</tspan><tspan x="2066.8">87</tspan></text>
+<path class="h" d="M1538.6 1536L3043.2 1536"/>
+<text y="1548" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1548" font-size="11" x="1580.6">bmask</text>
+<text y="1548" font-size="11" x="1650.2">16×8</text>
+<text y="1548" font-size="11"><tspan x="1695.1">3</tspan><tspan x="1701.2" class="z">、</tspan><tspan x="1712.2">4</tspan><tspan x="1718.3" class="z">、</tspan><tspan x="1729.3">5</tspan><tspan x="1735.5" class="z">、</tspan><tspan x="1746.5">6</tspan><tspan x="1752.6" class="z">、</tspan><tspan x="1763.6">7</tspan><tspan x="1769.7" class="z">、</tspan><tspan x="1780.7">8</tspan><tspan x="1786.8" class="z">、</tspan><tspan x="1797.8">9</tspan><tspan x="1803.9" class="z">、</tspan><tspan x="1814.9">10</tspan><tspan x="1827.2" class="z">、</tspan><tspan x="1838.2">11</tspan><tspan x="1850.4" class="z">、</tspan><tspan x="1861.4">12</tspan><tspan x="1873.6" class="z">、</tspan><tspan x="1884.6">13</tspan><tspan x="1896.9" class="z">、</tspan><tspan x="1907.9">14</tspan><tspan x="1920.1" class="z">、</tspan><tspan x="1931.1">15</tspan><tspan x="1943.3" class="z">、</tspan><tspan x="1954.3">16</tspan><tspan x="1966.6" class="z">、</tspan><tspan x="1977.6">17</tspan><tspan x="1989.8" class="z">、</tspan><tspan x="2000.8">18</tspan><tspan x="2013" class="z">、</tspan><tspan x="2024">21</tspan></text>
+<path class="h" d="M1538.6 1552L3043.2 1552"/>
+<text y="1564" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1564" font-size="11" x="1580.6">addr</text>
+<text y="1564" font-size="11" x="1650.2">16×32</text>
+<text y="1564" font-size="11"><tspan x="1695.1">60</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">61</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">62</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">63</tspan><tspan x="1777" class="z">、</tspan><tspan x="1788">64</tspan><tspan x="1800.3" class="z">、</tspan><tspan x="1811.3">65</tspan><tspan x="1823.5" class="z">、</tspan><tspan x="1834.5">86</tspan><tspan x="1846.7" class="z">、</tspan><tspan x="1857.7">87</tspan></text>
+<path class="h" d="M1538.6 1568L3043.2 1568"/>
+<text y="1580" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1580" font-size="11" x="1580.6">be</text>
+<text y="1580" font-size="11" x="1650.2">16×4</text>
+<text y="1580" font-size="11"><tspan x="1695.1">66</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">67</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">68</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">69</tspan><tspan x="1777" class="z">、</tspan><tspan x="1788">70</tspan><tspan x="1800.3" class="z">、</tspan><tspan x="1811.3">71</tspan><tspan x="1823.5" class="z">、</tspan><tspan x="1834.5">86</tspan></text>
+<path class="h" d="M1538.6 1584L3043.2 1584"/>
+<text y="1596" font-size="11"><tspan x="1544.6" class="z">输出</tspan></text>
+<text y="1596" font-size="11" x="1580.6">data</text>
+<text y="1596" font-size="11" x="1650.2">16×32</text>
+<text y="1596" font-size="11"><tspan x="1695.1">71</tspan><tspan x="1707.3" class="z">、</tspan><tspan x="1718.3">72</tspan><tspan x="1730.6" class="z">、</tspan><tspan x="1741.6">73</tspan><tspan x="1753.8" class="z">、</tspan><tspan x="1764.8">74</tspan><tspan x="1777" class="z">、</tspan><tspan x="1788">75</tspan><tspan x="1800.3" class="z">、</tspan><tspan x="1811.3">76</tspan><tspan x="1823.5" class="z">、</tspan><tspan x="1834.5">86</tspan></text>
+<path class="h" d="M1538.6 1600L3043.2 1600"/>
+<path class="f" d="M22 1630L3043.2 1630"/>
+<path class="w" d="M22 1643L46 1643"/>
+<path class="w b" d="M22 1650L46 1650"/>
+<text y="1650" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+</svg>

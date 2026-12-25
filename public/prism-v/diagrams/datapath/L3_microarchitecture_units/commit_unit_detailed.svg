@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1684" height="1143" viewBox="0 0 1684 1143"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1684" height="1143" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">commit_unit</text>
+<text y="40" font-size="14"><tspan x="156.9" class="z">提交单元：每周期按序退休最多</tspan><tspan x="352.9"> N </tspan><tspan x="370.8" class="z">条，维护</tspan><tspan x="426.8"> Retirement RAT</tspan><tspan x="531" class="z">，在队头处理异常、存储顺序违例和</tspan><tspan x="755"> MRET</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="1546" class="z">详细数据通路</tspan><tspan x="1624"> · </tspan><tspan x="1635.6" class="z">目录</tspan></text>
+<a href="commit_unit_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1492.2" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/commit_unit_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1530.2" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/retirement_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1580.2" class="z">上级</tspan><tspan x="1604.2"> retirement</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> CW=2 </tspan><tspan x="74.3" class="z">画出；按实际配置画出：</tspan><tspan x="206.3">N=3</tspan><tspan x="228.7" class="z">、</tspan><tspan x="240.7">PRF_SZ=96</tspan><tspan x="307" class="z">、</tspan><tspan x="319">LQ_SZ=16</tspan><tspan x="377.4" class="z">、</tspan><tspan x="389.4">SQ_SZ=16</tspan></text>
+<path class="w" d="M22 75L1661.6 75"/>
+<rect class="s" x="22" y="91" width="224" height="233" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p01.svg"><text y="110.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 1 </tspan><tspan x="57.5" class="z">页</tspan><tspan x="70.5">  </tspan><tspan x="77.7" class="z">队头合法性及顺序选择</tspan><tspan x="207.7"> (1/2)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="95.5" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M32 147L48 147"/>
+<text y="151" font-size="11"><tspan x="55">pop_n  2 </tspan><tspan x="100.9" class="z">位</tspan></text>
+<path class="w b" d="M32 165L48 165"/>
+<text y="169" font-size="11"><tspan x="55">lq_pop_n  2 </tspan><tspan x="115.5" class="z">位</tspan></text>
+<path class="w b" d="M32 183L48 183"/>
+<text y="187" font-size="11"><tspan x="55">retire  3 </tspan><tspan x="95.3" class="z">位</tspan></text>
+<path class="w b" d="M32 201L48 201"/>
+<text y="205" font-size="11"><tspan x="55">retire_n  2 </tspan><tspan x="107.6" class="z">位</tspan></text>
+<path class="w b" d="M32 219L48 219"/>
+<text y="223" font-size="11"><tspan x="55">st_commit  3 </tspan><tspan x="120.4" class="z">位</tspan></text>
+<path class="w b" d="M32 237L48 237"/>
+<text y="241" font-size="11"><tspan x="55">st_idx  3×4 </tspan><tspan x="111.6" class="z">位</tspan></text>
+<path class="w b" d="M32 255L48 255"/>
+<text y="259" font-size="11"><tspan x="55">fin  3 </tspan><tspan x="81.9" class="z">位</tspan></text>
+<path class="w b" d="M32 273L48 273"/>
+<text y="277" font-size="11"><tspan x="55">odd  3 </tspan><tspan x="88.6" class="z">位</tspan></text>
+<path class="w b" d="M32 291L48 291"/>
+<text y="295" font-size="11"><tspan x="55">pop  3 </tspan><tspan x="88.6" class="z">位</tspan></text>
+<path class="w b" d="M32 309L48 309"/>
+<text y="313" font-size="11"><tspan x="55">lxc  3 </tspan><tspan x="83.7" class="z">位</tspan></text>
+<rect class="s" x="272" y="91" width="224" height="125" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p02.svg"><text y="110.7" font-size="13" class="B"><tspan x="280" class="z">第</tspan><tspan x="293"> 2 </tspan><tspan x="307.5" class="z">页</tspan><tspan x="320.5">  </tspan><tspan x="327.7" class="z">队头合法性及顺序选择</tspan><tspan x="457.7"> (2/2)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="345.5" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M282 147L298 147"/>
+<text y="151" font-size="11"><tspan x="305">sxc  3 </tspan><tspan x="336.8" class="z">位</tspan></text>
+<path class="w b" d="M282 165L298 165"/>
+<text y="169" font-size="11"><tspan x="305">vio  3 </tspan><tspan x="334.4" class="z">位</tspan></text>
+<path class="w b" d="M282 183L298 183"/>
+<text y="187" font-size="11"><tspan x="305">rv  3 </tspan><tspan x="329.5" class="z">位</tspan></text>
+<path class="w b" d="M282 201L298 201"/>
+<text y="205" font-size="11"><tspan x="305">sp  1 </tspan><tspan x="331.9" class="z">位</tspan></text>
+<rect class="s" x="522.1" y="91" width="244.3" height="161" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p03.svg"><text y="110.7" font-size="13" class="B"><tspan x="530.1" class="z">第</tspan><tspan x="543.1"> 3 </tspan><tspan x="557.5" class="z">页</tspan><tspan x="570.5">  </tspan><tspan x="577.7" class="z">退休映射与旧物理寄存器</tspan><tspan x="720.7"> (1/27)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="605.7" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="532.1" y="140" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M532.1 148l4 2.5l-4 2.5"/>
+<text y="151" font-size="11"><tspan x="555.1">rel_valid  3 </tspan><tspan x="611.3" class="z">位</tspan></text>
+<rect class="i" x="532.1" y="158" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M532.1 166l4 2.5l-4 2.5"/>
+<text y="169" font-size="11"><tspan x="555.1">rel  3×7 </tspan><tspan x="595.1" class="z">位</tspan></text>
+<path class="w b" d="M532.1 183L548.1 183"/>
+<text y="187" font-size="11"><tspan x="555.1">arch_map  224 </tspan><tspan x="631.5" class="z">位</tspan></text>
+<rect class="i" x="532.1" y="194" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M532.1 202l4 2.5l-4 2.5"/>
+<text y="205" font-size="11"><tspan x="555.1">arch_busy  96 </tspan><tspan x="627.2" class="z">位</tspan></text>
+<path class="w b" d="M532.1 219L548.1 219"/>
+<text y="223" font-size="11"><tspan x="555.1">old  3×7 </tspan><tspan x="597.6" class="z">位</tspan></text>
+<rect class="i" x="532.1" y="230" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M532.1 238l4 2.5l-4 2.5"/>
+<text y="241" font-size="11"><tspan x="555.1">npd  3×7 </tspan><tspan x="601.2" class="z">位</tspan></text>
+<rect class="s" x="792.3" y="91" width="244.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p04.svg"><text y="110.7" font-size="13" class="B"><tspan x="800.3" class="z">第</tspan><tspan x="813.3"> 4 </tspan><tspan x="827.8" class="z">页</tspan><tspan x="840.8">  </tspan><tspan x="848" class="z">退休映射与旧物理寄存器</tspan><tspan x="991"> (2/27)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="875.9" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M802.3 147L818.3 147"/>
+<text y="151" font-size="11"><tspan x="825.3">wr_any  31 </tspan><tspan x="882.2" class="z">位</tspan></text>
+<rect class="s" x="1062.6" y="91" width="244.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p05.svg"><text y="110.7" font-size="13" class="B"><tspan x="1070.6" class="z">第</tspan><tspan x="1083.6"> 5 </tspan><tspan x="1098" class="z">页</tspan><tspan x="1111">  </tspan><tspan x="1118.2" class="z">退休映射与旧物理寄存器</tspan><tspan x="1261.2"> (3/27)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="1146.2" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1072.6 147L1088.6 147"/>
+<text y="151" font-size="11"><tspan x="1095.6">wr_any  31 </tspan><tspan x="1152.4" class="z">位</tspan></text>
+<rect class="s" x="1332.8" y="91" width="244.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p06.svg"><text y="110.7" font-size="13" class="B"><tspan x="1340.8" class="z">第</tspan><tspan x="1353.8"> 6 </tspan><tspan x="1368.3" class="z">页</tspan><tspan x="1381.3">  </tspan><tspan x="1388.5" class="z">退休映射与旧物理寄存器</tspan><tspan x="1531.5"> (4/27)</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="1416.4" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1342.8 147L1358.8 147"/>
+<text y="151" font-size="11"><tspan x="1365.8">wr_any  31 </tspan><tspan x="1422.7" class="z">位</tspan></text>
+<rect class="s" x="792.3" y="188" width="244.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p07.svg"><text y="207.7" font-size="13" class="B"><tspan x="800.3" class="z">第</tspan><tspan x="813.3"> 7 </tspan><tspan x="827.8" class="z">页</tspan><tspan x="840.8">  </tspan><tspan x="848" class="z">退休映射与旧物理寄存器</tspan><tspan x="991"> (5/27)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="875.9" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M802.3 244L818.3 244"/>
+<text y="248" font-size="11"><tspan x="825.3">wr_any  31 </tspan><tspan x="882.2" class="z">位</tspan></text>
+<rect class="s" x="1062.6" y="188" width="244.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p08.svg"><text y="207.7" font-size="13" class="B"><tspan x="1070.6" class="z">第</tspan><tspan x="1083.6"> 8 </tspan><tspan x="1098" class="z">页</tspan><tspan x="1111">  </tspan><tspan x="1118.2" class="z">退休映射与旧物理寄存器</tspan><tspan x="1261.2"> (6/27)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="1146.2" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1072.6 244L1088.6 244"/>
+<text y="248" font-size="11"><tspan x="1095.6">wr_any  31 </tspan><tspan x="1152.4" class="z">位</tspan></text>
+<rect class="s" x="1332.8" y="188" width="244.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p09.svg"><text y="207.7" font-size="13" class="B"><tspan x="1340.8" class="z">第</tspan><tspan x="1353.8"> 9 </tspan><tspan x="1368.3" class="z">页</tspan><tspan x="1381.3">  </tspan><tspan x="1388.5" class="z">退休映射与旧物理寄存器</tspan><tspan x="1531.5"> (7/27)</tspan></text></a>
+<text y="224" font-size="11" class="tg"><tspan x="1416.4" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1342.8 244L1358.8 244"/>
+<text y="248" font-size="11"><tspan x="1365.8">wr_any  31 </tspan><tspan x="1422.7" class="z">位</tspan></text>
+<rect class="s" x="272" y="278" width="251.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p10.svg"><text y="297.7" font-size="13" class="B"><tspan x="280" class="z">第</tspan><tspan x="293"> 10 </tspan><tspan x="314.7" class="z">页</tspan><tspan x="327.7">  </tspan><tspan x="334.9" class="z">退休映射与旧物理寄存器</tspan><tspan x="477.9"> (8/27)</tspan></text></a>
+<text y="314" font-size="11" class="tg"><tspan x="359.3" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M282 334L298 334"/>
+<text y="338" font-size="11"><tspan x="305">wr_any  31 </tspan><tspan x="361.9" class="z">位</tspan></text>
+<rect class="s" x="549.5" y="285" width="251.5" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p11.svg"><text y="304.7" font-size="13" class="B"><tspan x="557.5" class="z">第</tspan><tspan x="570.5"> 11 </tspan><tspan x="592.2" class="z">页</tspan><tspan x="605.2">  </tspan><tspan x="612.4" class="z">退休映射与旧物理寄存器</tspan><tspan x="755.4"> (9/27)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="636.7" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M559.5 341L575.5 341"/>
+<text y="345" font-size="11"><tspan x="582.5">wr_any  31 </tspan><tspan x="639.4" class="z">位</tspan></text>
+<rect class="s" x="827" y="285" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p12.svg"><text y="304.7" font-size="13" class="B"><tspan x="835" class="z">第</tspan><tspan x="848"> 12 </tspan><tspan x="869.7" class="z">页</tspan><tspan x="882.7">  </tspan><tspan x="889.9" class="z">退休映射与旧物理寄存器</tspan><tspan x="1032.9"> (10/27)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="917.8" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M837 341L853 341"/>
+<text y="345" font-size="11"><tspan x="860">wr_any  31 </tspan><tspan x="916.8" class="z">位</tspan></text>
+<rect class="s" x="1111.7" y="285" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p13.svg"><text y="304.7" font-size="13" class="B"><tspan x="1119.7" class="z">第</tspan><tspan x="1132.7"> 13 </tspan><tspan x="1154.4" class="z">页</tspan><tspan x="1167.4">  </tspan><tspan x="1174.6" class="z">退休映射与旧物理寄存器</tspan><tspan x="1317.6"> (11/27)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="1202.6" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1121.7 341L1137.7 341"/>
+<text y="345" font-size="11"><tspan x="1144.7">wr_any  31 </tspan><tspan x="1201.6" class="z">位</tspan></text>
+<rect class="s" x="1396.4" y="285" width="258.7" height="143" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p14.svg"><text y="304.7" font-size="13" class="B"><tspan x="1404.4" class="z">第</tspan><tspan x="1417.4"> 14 </tspan><tspan x="1439.1" class="z">页</tspan><tspan x="1452.1">  </tspan><tspan x="1459.3" class="z">退休映射与旧物理寄存器</tspan><tspan x="1602.3"> (12/27)</tspan></text></a>
+<text y="321" font-size="11" class="tg"><tspan x="1487.3" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1406.4 341L1422.4 341"/>
+<text y="345" font-size="11"><tspan x="1429.4">wr_any  31 </tspan><tspan x="1486.3" class="z">位</tspan></text>
+<rect class="i" x="1406.4" y="352" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1406.4 360l4 2.5l-4 2.5"/>
+<text y="363" font-size="11"><tspan x="1429.4">map  31×7 </tspan><tspan x="1484.8" class="z">位</tspan></text>
+<path class="w b" d="M1406.4 377L1422.4 377"/>
+<text y="381" font-size="11"><tspan x="1429.4">set  96 </tspan><tspan x="1465.5" class="z">位</tspan></text>
+<path class="w b" d="M1406.4 395L1422.4 395"/>
+<text y="399" font-size="11"><tspan x="1429.4">clr  96 </tspan><tspan x="1462.4" class="z">位</tspan></text>
+<path class="w b" d="M1406.4 413L1422.4 413"/>
+<text y="417" font-size="11"><tspan x="1429.4">g_map[*].nxt  31×7 </tspan><tspan x="1525.1" class="z">位</tspan></text>
+<rect class="s" x="22" y="375" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p15.svg"><text y="394.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 15 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">退休映射与旧物理寄存器</tspan><tspan x="227.9"> (13/27)</tspan></text></a>
+<text y="411" font-size="11" class="tg"><tspan x="112.9" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M32 431L48 431"/>
+<text y="435" font-size="11"><tspan x="55">g_map[*].nxt  31×7 </tspan><tspan x="150.7" class="z">位</tspan></text>
+<rect class="s" x="306.7" y="382" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p16.svg"><text y="401.7" font-size="13" class="B"><tspan x="314.7" class="z">第</tspan><tspan x="327.7"> 16 </tspan><tspan x="349.4" class="z">页</tspan><tspan x="362.4">  </tspan><tspan x="369.6" class="z">退休映射与旧物理寄存器</tspan><tspan x="512.6"> (14/27)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="397.6" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M316.7 438L332.7 438"/>
+<text y="442" font-size="11"><tspan x="339.7">g_map[*].nxt  31×7 </tspan><tspan x="435.4" class="z">位</tspan></text>
+<rect class="s" x="591.4" y="382" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p17.svg"><text y="401.7" font-size="13" class="B"><tspan x="599.4" class="z">第</tspan><tspan x="612.4"> 17 </tspan><tspan x="634.1" class="z">页</tspan><tspan x="647.1">  </tspan><tspan x="654.3" class="z">退休映射与旧物理寄存器</tspan><tspan x="797.3"> (15/27)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="682.3" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M601.4 438L617.4 438"/>
+<text y="442" font-size="11"><tspan x="624.4">g_map[*].nxt  31×7 </tspan><tspan x="720.1" class="z">位</tspan></text>
+<rect class="s" x="876.1" y="382" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p18.svg"><text y="401.7" font-size="13" class="B"><tspan x="884.1" class="z">第</tspan><tspan x="897.1"> 18 </tspan><tspan x="918.8" class="z">页</tspan><tspan x="931.8">  </tspan><tspan x="939" class="z">退休映射与旧物理寄存器</tspan><tspan x="1082"> (16/27)</tspan></text></a>
+<text y="418" font-size="11" class="tg"><tspan x="967" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M886.1 438L902.1 438"/>
+<text y="442" font-size="11"><tspan x="909.1">g_map[*].nxt  31×7 </tspan><tspan x="1004.8" class="z">位</tspan></text>
+<rect class="s" x="1160.8" y="454" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p19.svg"><text y="473.7" font-size="13" class="B"><tspan x="1168.8" class="z">第</tspan><tspan x="1181.8"> 19 </tspan><tspan x="1203.5" class="z">页</tspan><tspan x="1216.5">  </tspan><tspan x="1223.8" class="z">退休映射与旧物理寄存器</tspan><tspan x="1366.8"> (17/27)</tspan></text></a>
+<text y="490" font-size="11" class="tg"><tspan x="1251.7" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1170.8 510L1186.8 510"/>
+<text y="514" font-size="11"><tspan x="1193.8">g_map[*].nxt  31×7 </tspan><tspan x="1289.5" class="z">位</tspan></text>
+<rect class="s" x="22" y="472" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p20.svg"><text y="491.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 20 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">退休映射与旧物理寄存器</tspan><tspan x="227.9"> (18/27)</tspan></text></a>
+<text y="508" font-size="11" class="tg"><tspan x="112.9" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M32 528L48 528"/>
+<text y="532" font-size="11"><tspan x="55">g_map[*].nxt  31×7 </tspan><tspan x="150.7" class="z">位</tspan></text>
+<rect class="s" x="306.7" y="479" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p21.svg"><text y="498.7" font-size="13" class="B"><tspan x="314.7" class="z">第</tspan><tspan x="327.7"> 21 </tspan><tspan x="349.4" class="z">页</tspan><tspan x="362.4">  </tspan><tspan x="369.6" class="z">退休映射与旧物理寄存器</tspan><tspan x="512.6"> (19/27)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="397.6" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M316.7 535L332.7 535"/>
+<text y="539" font-size="11"><tspan x="339.7">g_map[*].nxt  31×7 </tspan><tspan x="435.4" class="z">位</tspan></text>
+<rect class="s" x="591.4" y="479" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p22.svg"><text y="498.7" font-size="13" class="B"><tspan x="599.4" class="z">第</tspan><tspan x="612.4"> 22 </tspan><tspan x="634.1" class="z">页</tspan><tspan x="647.1">  </tspan><tspan x="654.3" class="z">退休映射与旧物理寄存器</tspan><tspan x="797.3"> (20/27)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="682.3" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M601.4 535L617.4 535"/>
+<text y="539" font-size="11"><tspan x="624.4">g_map[*].nxt  31×7 </tspan><tspan x="720.1" class="z">位</tspan></text>
+<rect class="s" x="876.1" y="479" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p23.svg"><text y="498.7" font-size="13" class="B"><tspan x="884.1" class="z">第</tspan><tspan x="897.1"> 23 </tspan><tspan x="918.8" class="z">页</tspan><tspan x="931.8">  </tspan><tspan x="939" class="z">退休映射与旧物理寄存器</tspan><tspan x="1082"> (21/27)</tspan></text></a>
+<text y="515" font-size="11" class="tg"><tspan x="967" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M886.1 535L902.1 535"/>
+<text y="539" font-size="11"><tspan x="909.1">g_map[*].nxt  31×7 </tspan><tspan x="1004.8" class="z">位</tspan></text>
+<rect class="s" x="1160.8" y="551" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p24.svg"><text y="570.7" font-size="13" class="B"><tspan x="1168.8" class="z">第</tspan><tspan x="1181.8"> 24 </tspan><tspan x="1203.5" class="z">页</tspan><tspan x="1216.5">  </tspan><tspan x="1223.8" class="z">退休映射与旧物理寄存器</tspan><tspan x="1366.8"> (22/27)</tspan></text></a>
+<text y="587" font-size="11" class="tg"><tspan x="1251.7" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1170.8 607L1186.8 607"/>
+<text y="611" font-size="11"><tspan x="1193.8">g_map[*].nxt  31×7 </tspan><tspan x="1289.5" class="z">位</tspan></text>
+<rect class="s" x="22" y="569" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p25.svg"><text y="588.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 25 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">退休映射与旧物理寄存器</tspan><tspan x="227.9"> (23/27)</tspan></text></a>
+<text y="605" font-size="11" class="tg"><tspan x="112.9" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M32 625L48 625"/>
+<text y="629" font-size="11"><tspan x="55">g_map[*].nxt  31×7 </tspan><tspan x="150.7" class="z">位</tspan></text>
+<rect class="s" x="306.7" y="576" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p26.svg"><text y="595.7" font-size="13" class="B"><tspan x="314.7" class="z">第</tspan><tspan x="327.7"> 26 </tspan><tspan x="349.4" class="z">页</tspan><tspan x="362.4">  </tspan><tspan x="369.6" class="z">退休映射与旧物理寄存器</tspan><tspan x="512.6"> (24/27)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="397.6" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M316.7 632L332.7 632"/>
+<text y="636" font-size="11"><tspan x="339.7">g_map[*].nxt  31×7 </tspan><tspan x="435.4" class="z">位</tspan></text>
+<rect class="s" x="591.4" y="576" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p27.svg"><text y="595.7" font-size="13" class="B"><tspan x="599.4" class="z">第</tspan><tspan x="612.4"> 27 </tspan><tspan x="634.1" class="z">页</tspan><tspan x="647.1">  </tspan><tspan x="654.3" class="z">退休映射与旧物理寄存器</tspan><tspan x="797.3"> (25/27)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="682.3" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M601.4 632L617.4 632"/>
+<text y="636" font-size="11"><tspan x="624.4">g_map[*].nxt  31×7 </tspan><tspan x="720.1" class="z">位</tspan></text>
+<rect class="s" x="876.1" y="576" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p28.svg"><text y="595.7" font-size="13" class="B"><tspan x="884.1" class="z">第</tspan><tspan x="897.1"> 28 </tspan><tspan x="918.8" class="z">页</tspan><tspan x="931.8">  </tspan><tspan x="939" class="z">退休映射与旧物理寄存器</tspan><tspan x="1082"> (26/27)</tspan></text></a>
+<text y="612" font-size="11" class="tg"><tspan x="967" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M886.1 632L902.1 632"/>
+<text y="636" font-size="11"><tspan x="909.1">g_map[*].nxt  31×7 </tspan><tspan x="1004.8" class="z">位</tspan></text>
+<rect class="s" x="1160.8" y="648" width="258.7" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p29.svg"><text y="667.7" font-size="13" class="B"><tspan x="1168.8" class="z">第</tspan><tspan x="1181.8"> 29 </tspan><tspan x="1203.5" class="z">页</tspan><tspan x="1216.5">  </tspan><tspan x="1223.8" class="z">退休映射与旧物理寄存器</tspan><tspan x="1366.8"> (27/27)</tspan></text></a>
+<text y="684" font-size="11" class="tg"><tspan x="1251.7" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1170.8 704L1186.8 704"/>
+<text y="708" font-size="11"><tspan x="1193.8">g_map[*].nxt  31×7 </tspan><tspan x="1289.5" class="z">位</tspan></text>
+<rect class="s" x="1445.6" y="454" width="192.3" height="269" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p30.svg"><text y="473.7" font-size="13" class="B"><tspan x="1453.6" class="z">第</tspan><tspan x="1466.6"> 30 </tspan><tspan x="1488.2" class="z">页</tspan><tspan x="1501.2">  </tspan><tspan x="1508.5" class="z">异常及冲刷控制</tspan><tspan x="1599.5"> (1/2)</tspan></text></a>
+<text y="490" font-size="11" class="tg"><tspan x="1503.2" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="1455.6" y="503" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1455.6 511l4 2.5l-4 2.5"/>
+<text y="514" font-size="11"><tspan x="1478.6">flush  1 </tspan><tspan x="1517.1" class="z">位</tspan></text>
+<path class="w b" d="M1455.6 528L1471.6 528"/>
+<text y="532" font-size="11"><tspan x="1478.6">flush_pc  30 </tspan><tspan x="1540.9" class="z">位</tspan></text>
+<path class="w b" d="M1455.6 546L1471.6 546"/>
+<text y="550" font-size="11"><tspan x="1478.6">trap  1 </tspan><tspan x="1512.8" class="z">位</tspan></text>
+<path class="w b" d="M1455.6 564L1471.6 564"/>
+<text y="568" font-size="11"><tspan x="1478.6">mret  1 </tspan><tspan x="1515.8" class="z">位</tspan></text>
+<path class="w b" d="M1455.6 582L1471.6 582"/>
+<text y="586" font-size="11"><tspan x="1478.6">viol  1 </tspan><tspan x="1510.3" class="z">位</tspan></text>
+<rect class="i" x="1455.6" y="593" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1455.6 601l4 2.5l-4 2.5"/>
+<text y="604" font-size="11"><tspan x="1478.6">cause  4 </tspan><tspan x="1523.2" class="z">位</tspan></text>
+<path class="w b" d="M1455.6 618L1471.6 618"/>
+<text y="622" font-size="11"><tspan x="1478.6">trap_pc  32 </tspan><tspan x="1536.6" class="z">位</tspan></text>
+<rect class="i" x="1455.6" y="629" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1455.6 637l4 2.5l-4 2.5"/>
+<text y="640" font-size="11"><tspan x="1478.6">tval  32 </tspan><tspan x="1517.1" class="z">位</tspan></text>
+<path class="w b" d="M1455.6 654L1471.6 654"/>
+<text y="658" font-size="11"><tspan x="1478.6">ma  32 </tspan><tspan x="1515.2" class="z">位</tspan></text>
+<path class="w b" d="M1455.6 672L1471.6 672"/>
+<text y="676" font-size="11"><tspan x="1478.6">mx  2 </tspan><tspan x="1508.5" class="z">位</tspan></text>
+<rect class="i" x="1455.6" y="683" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1455.6 691l4 2.5l-4 2.5"/>
+<text y="694" font-size="11"><tspan x="1478.6">to_mtvec  1 </tspan><tspan x="1538.5" class="z">位</tspan></text>
+<rect class="i" x="1455.6" y="701" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1455.6 709l4 2.5l-4 2.5"/>
+<text y="712" font-size="11"><tspan x="1478.6">to_mepc  1 </tspan><tspan x="1536" class="z">位</tspan></text>
+<rect class="s" x="22" y="666" width="192.3" height="71" rx="4" fill="#fbfcfd"/>
+<a href="commit_unit_detailed_p31.svg"><text y="685.7" font-size="13" class="B"><tspan x="30" class="z">第</tspan><tspan x="43"> 31 </tspan><tspan x="64.7" class="z">页</tspan><tspan x="77.7">  </tspan><tspan x="84.9" class="z">异常及冲刷控制</tspan><tspan x="175.9"> (2/2)</tspan></text></a>
+<text y="702" font-size="11" class="tg"><tspan x="79.6" class="z">本页产生的信号</tspan></text>
+<rect class="i" x="32" y="715" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M32 723l4 2.5l-4 2.5"/>
+<text y="726" font-size="11"><tspan x="55">pc_q  30 </tspan><tspan x="100.3" class="z">位</tspan></text>
+<text y="775.3" font-size="12" class="B"><tspan x="22" class="z">端口</tspan></text>
+<rect class="" x="22" y="783" width="813.8" height="16" fill="#eceff3"/>
+<text y="795" font-size="11" class="tg"><tspan x="28" class="z">方向</tspan></text>
+<text y="795" font-size="11" class="tg"><tspan x="64" class="z">名称</tspan></text>
+<text y="795" font-size="11" class="tg"><tspan x="128.7" class="z">位宽</tspan></text>
+<text y="795" font-size="11" class="tg"><tspan x="173.6" class="z">所在页</tspan></text>
+<text y="811" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="811" font-size="11" x="64">clk</text>
+<text y="811" font-size="11" x="128.7">1</text>
+<text y="811" font-size="11"><tspan x="173.6" class="z">全部寄存器</tspan></text>
+<path class="h" d="M22 815L835.8 815"/>
+<text y="827" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="827" font-size="11" x="64">rst</text>
+<text y="827" font-size="11" x="128.7">1</text>
+<text y="827" font-size="11"><tspan x="173.6" class="z">全部寄存器</tspan></text>
+<path class="h" d="M22 831L835.8 831"/>
+<text y="843" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="843" font-size="11" x="64">hd_valid</text>
+<text y="843" font-size="11" x="128.7">3</text>
+<text y="843" font-size="11" x="173.6">1</text>
+<path class="h" d="M22 847L835.8 847"/>
+<text y="859" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="859" font-size="11" x="64">hd_done</text>
+<text y="859" font-size="11" x="128.7">3</text>
+<text y="859" font-size="11" x="173.6">1</text>
+<path class="h" d="M22 863L835.8 863"/>
+<text y="875" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="875" font-size="11" x="64">hd_dead</text>
+<text y="875" font-size="11" x="128.7">3</text>
+<text y="875" font-size="11"><tspan x="173.6">1</tspan><tspan x="179.7" class="z">、</tspan><tspan x="190.7">2</tspan><tspan x="196.9" class="z">、</tspan><tspan x="207.9">3</tspan></text>
+<path class="h" d="M22 879L835.8 879"/>
+<text y="891" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="891" font-size="11" x="64">hd</text>
+<text y="891" font-size="11" x="128.7">3×60</text>
+<text y="891" font-size="11"><tspan x="173.6">1</tspan><tspan x="179.7" class="z">、</tspan><tspan x="190.7">2</tspan><tspan x="196.9" class="z">、</tspan><tspan x="207.9">3</tspan><tspan x="214" class="z">、</tspan><tspan x="225">4</tspan><tspan x="231.1" class="z">、</tspan><tspan x="242.1">5</tspan><tspan x="248.2" class="z">、</tspan><tspan x="259.2">6</tspan><tspan x="265.3" class="z">、</tspan><tspan x="276.3">7</tspan><tspan x="282.4" class="z">、</tspan><tspan x="293.4">8</tspan><tspan x="299.6" class="z">、</tspan><tspan x="310.6">9</tspan><tspan x="316.7" class="z">、</tspan><tspan x="327.7">10</tspan><tspan x="339.9" class="z">、</tspan><tspan x="350.9">11</tspan><tspan x="363.1" class="z">、</tspan><tspan x="374.1">12</tspan><tspan x="386.4" class="z">、</tspan><tspan x="397.4">13</tspan><tspan x="409.6" class="z">、</tspan><tspan x="420.6">14</tspan><tspan x="432.8" class="z">、</tspan><tspan x="443.8">15</tspan><tspan x="456.1" class="z">、</tspan><tspan x="467.1">16</tspan><tspan x="479.3" class="z">、</tspan><tspan x="490.3">17</tspan><tspan x="502.5" class="z">、</tspan><tspan x="513.5">18</tspan><tspan x="525.8" class="z">、</tspan><tspan x="536.8">19</tspan><tspan x="549" class="z">、</tspan><tspan x="560">20</tspan><tspan x="572.2" class="z">、</tspan><tspan x="583.2">21</tspan><tspan x="595.5" class="z">、</tspan><tspan x="606.5">22</tspan><tspan x="618.7" class="z">、</tspan><tspan x="629.7">23</tspan><tspan x="641.9" class="z">、</tspan><tspan x="652.9">24</tspan><tspan x="665.2" class="z">、</tspan><tspan x="676.2">25</tspan><tspan x="688.4" class="z">、</tspan><tspan x="699.4">26</tspan><tspan x="711.6" class="z">、</tspan><tspan x="722.6">27</tspan><tspan x="734.9" class="z">、</tspan><tspan x="745.9">28</tspan><tspan x="758.1" class="z">、</tspan><tspan x="769.1">29</tspan><tspan x="781.3" class="z">、</tspan><tspan x="792.3">30</tspan><tspan x="804.5" class="z">、</tspan><tspan x="815.5">31</tspan></text>
+<path class="h" d="M22 895L835.8 895"/>
+<text y="907" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="907" font-size="11" x="64">sq_ready</text>
+<text y="907" font-size="11" x="128.7">16</text>
+<text y="907" font-size="11" x="173.6">1</text>
+<path class="h" d="M22 911L835.8 911"/>
+<text y="923" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="923" font-size="11" x="64">sq_exc</text>
+<text y="923" font-size="11" x="128.7">16×2</text>
+<text y="923" font-size="11"><tspan x="173.6">2</tspan><tspan x="179.7" class="z">、</tspan><tspan x="190.7">30</tspan></text>
+<path class="h" d="M22 927L835.8 927"/>
+<text y="939" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="939" font-size="11" x="64">sq_addr</text>
+<text y="939" font-size="11" x="128.7">16×32</text>
+<text y="939" font-size="11" x="173.6">30</text>
+<path class="h" d="M22 943L835.8 943"/>
+<text y="955" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="955" font-size="11" x="64">lq_viol</text>
+<text y="955" font-size="11" x="128.7">16</text>
+<text y="955" font-size="11" x="173.6">2</text>
+<path class="h" d="M22 959L835.8 959"/>
+<text y="971" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="971" font-size="11" x="64">lq_exc</text>
+<text y="971" font-size="11" x="128.7">16×2</text>
+<text y="971" font-size="11"><tspan x="173.6">1</tspan><tspan x="179.7" class="z">、</tspan><tspan x="190.7">30</tspan></text>
+<path class="h" d="M22 975L835.8 975"/>
+<text y="987" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="987" font-size="11" x="64">lq_addr</text>
+<text y="987" font-size="11" x="128.7">16×32</text>
+<text y="987" font-size="11" x="173.6">30</text>
+<path class="h" d="M22 991L835.8 991"/>
+<text y="1003" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1003" font-size="11" x="64">serial_tval</text>
+<text y="1003" font-size="11" x="128.7">32</text>
+<text y="1003" font-size="11" x="173.6">30</text>
+<path class="h" d="M22 1007L835.8 1007"/>
+<text y="1019" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1019" font-size="11" x="64">bad_valid</text>
+<text y="1019" font-size="11" x="128.7">1</text>
+<text y="1019" font-size="11" x="173.6">30</text>
+<path class="h" d="M22 1023L835.8 1023"/>
+<text y="1035" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1035" font-size="11" x="64">bad_tval</text>
+<text y="1035" font-size="11" x="128.7">32</text>
+<text y="1035" font-size="11" x="173.6">30</text>
+<path class="h" d="M22 1039L835.8 1039"/>
+<text y="1051" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1051" font-size="11" x="64">mtvec</text>
+<text y="1051" font-size="11" x="128.7">32</text>
+<text y="1051" font-size="11" x="173.6">30</text>
+<path class="h" d="M22 1055L835.8 1055"/>
+<text y="1067" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="1067" font-size="11" x="64">mepc</text>
+<text y="1067" font-size="11" x="128.7">32</text>
+<text y="1067" font-size="11" x="173.6">30</text>
+<path class="h" d="M22 1071L835.8 1071"/>
+<text y="1083" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="1083" font-size="11" x="64">pop_n</text>
+<text y="1083" font-size="11" x="128.7">2</text>
+<text y="1083" font-size="11" x="173.6">1</text>
+<path class="h" d="M22 1087L835.8 1087"/>
+<rect class="" x="847.8" y="783" width="813.8" height="16" fill="#eceff3"/>
+<text y="795" font-size="11" class="tg"><tspan x="853.8" class="z">方向</tspan></text>
+<text y="795" font-size="11" class="tg"><tspan x="889.8" class="z">名称</tspan></text>
+<text y="795" font-size="11" class="tg"><tspan x="954.5" class="z">位宽</tspan></text>
+<text y="795" font-size="11" class="tg"><tspan x="999.4" class="z">所在页</tspan></text>
+<text y="811" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="811" font-size="11" x="889.8">lq_pop_n</text>
+<text y="811" font-size="11" x="954.5">2</text>
+<text y="811" font-size="11" x="999.4">1</text>
+<path class="h" d="M847.8 815L1661.6 815"/>
+<text y="827" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="827" font-size="11" x="889.8">retire</text>
+<text y="827" font-size="11" x="954.5">3</text>
+<text y="827" font-size="11" x="999.4">1</text>
+<path class="h" d="M847.8 831L1661.6 831"/>
+<text y="843" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="843" font-size="11" x="889.8">retire_n</text>
+<text y="843" font-size="11" x="954.5">2</text>
+<text y="843" font-size="11" x="999.4">1</text>
+<path class="h" d="M847.8 847L1661.6 847"/>
+<text y="859" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="859" font-size="11" x="889.8">st_commit</text>
+<text y="859" font-size="11" x="954.5">3</text>
+<text y="859" font-size="11" x="999.4">1</text>
+<path class="h" d="M847.8 863L1661.6 863"/>
+<text y="875" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="875" font-size="11" x="889.8">st_idx</text>
+<text y="875" font-size="11" x="954.5">3×4</text>
+<text y="875" font-size="11" x="999.4">1</text>
+<path class="h" d="M847.8 879L1661.6 879"/>
+<text y="891" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="891" font-size="11" x="889.8">rel_valid</text>
+<text y="891" font-size="11" x="954.5">3</text>
+<text y="891" font-size="11"><tspan x="999.4">3</tspan><tspan x="1005.5" class="z">、</tspan><tspan x="1016.5">14</tspan></text>
+<path class="h" d="M847.8 895L1661.6 895"/>
+<text y="907" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="907" font-size="11" x="889.8">rel</text>
+<text y="907" font-size="11" x="954.5">3×7</text>
+<text y="907" font-size="11"><tspan x="999.4">3</tspan><tspan x="1005.5" class="z">、</tspan><tspan x="1016.5">14</tspan></text>
+<path class="h" d="M847.8 911L1661.6 911"/>
+<text y="923" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="923" font-size="11" x="889.8">arch_map</text>
+<text y="923" font-size="11" x="954.5">32×7</text>
+<text y="923" font-size="11" x="999.4">3</text>
+<path class="h" d="M847.8 927L1661.6 927"/>
+<text y="939" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="939" font-size="11" x="889.8">arch_busy</text>
+<text y="939" font-size="11" x="954.5">96</text>
+<text y="939" font-size="11" x="999.4">3</text>
+<path class="h" d="M847.8 943L1661.6 943"/>
+<text y="955" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="955" font-size="11" x="889.8">flush</text>
+<text y="955" font-size="11" x="954.5">1</text>
+<text y="955" font-size="11"><tspan x="999.4">1</tspan><tspan x="1005.5" class="z">、</tspan><tspan x="1016.5">2</tspan><tspan x="1022.6" class="z">、</tspan><tspan x="1033.6">30</tspan></text>
+<path class="h" d="M847.8 959L1661.6 959"/>
+<text y="971" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="971" font-size="11" x="889.8">flush_pc</text>
+<text y="971" font-size="11" x="954.5">30</text>
+<text y="971" font-size="11" x="999.4">30</text>
+<path class="h" d="M847.8 975L1661.6 975"/>
+<text y="987" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="987" font-size="11" x="889.8">trap</text>
+<text y="987" font-size="11" x="954.5">1</text>
+<text y="987" font-size="11" x="999.4">30</text>
+<path class="h" d="M847.8 991L1661.6 991"/>
+<text y="1003" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="1003" font-size="11" x="889.8">mret</text>
+<text y="1003" font-size="11" x="954.5">1</text>
+<text y="1003" font-size="11" x="999.4">30</text>
+<path class="h" d="M847.8 1007L1661.6 1007"/>
+<text y="1019" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="1019" font-size="11" x="889.8">viol</text>
+<text y="1019" font-size="11" x="954.5">1</text>
+<text y="1019" font-size="11" x="999.4">30</text>
+<path class="h" d="M847.8 1023L1661.6 1023"/>
+<text y="1035" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="1035" font-size="11" x="889.8">cause</text>
+<text y="1035" font-size="11" x="954.5">4</text>
+<text y="1035" font-size="11" x="999.4">30</text>
+<path class="h" d="M847.8 1039L1661.6 1039"/>
+<text y="1051" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="1051" font-size="11" x="889.8">trap_pc</text>
+<text y="1051" font-size="11" x="954.5">32</text>
+<text y="1051" font-size="11" x="999.4">30</text>
+<path class="h" d="M847.8 1055L1661.6 1055"/>
+<text y="1067" font-size="11"><tspan x="853.8" class="z">输出</tspan></text>
+<text y="1067" font-size="11" x="889.8">tval</text>
+<text y="1067" font-size="11" x="954.5">32</text>
+<text y="1067" font-size="11" x="999.4">30</text>
+<path class="h" d="M847.8 1071L1661.6 1071"/>
+<path class="f" d="M22 1101L1661.6 1101"/>
+<path class="w" d="M22 1114L46 1114"/>
+<path class="w b" d="M22 1121L46 1121"/>
+<text y="1121" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+</svg>

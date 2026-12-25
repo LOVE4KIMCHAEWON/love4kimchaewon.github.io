@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1327" height="267" viewBox="0 0 1327 267"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1327" height="267" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">free_list</text>
+<text y="40" font-size="14"><tspan x="114.7" class="z">物理寄存器空闲列表：位向量加每槽一个预选候选，分配不经过任何查找</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="1226.6" class="z">概览数据通路</tspan></text>
+<a href="free_list_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1049.2" class="z">详细数据通路</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/free_list_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1135.2" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/rename_dispatch_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1185.2" class="z">上级</tspan><tspan x="1209.2"> rename_dispatch</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按实际配置画出：</tspan><tspan x="118">N=3</tspan><tspan x="140.3" class="z">、</tspan><tspan x="152.3">PRF_SZ=96</tspan></text>
+<text y="81.3" font-size="12" class="tg"><tspan x="22" class="z">蓝：取指</tspan><tspan x="70">/</tspan><tspan x="73.3" class="z">译码；紫：重命名；黄：调度；橙：执行；绿：存储；粉：退休；灰：恢复</tspan><tspan x="469.3">/</tspan><tspan x="472.7" class="z">其他。线束为代表信号；回馈用同名标签，蓝色线及标签为控制。全部信号及位宽见详细图。</tspan></text>
+<path class="w" d="M22 92L1304.6 92"/>
+<path class="w u" d="M311.1 182L333.1 182"/>
+<path class="w u" d="M838.7 191L860.7 191"/>
+<path class="s" fill="#ffffff" d="M74.7 165L184.1 165L192.1 173L184.1 181L74.7 181Z"/>
+<text y="177.3" font-size="12" x="184.1" text-anchor="end">arch_busy, flush +3</text>
+<path class="w u" d="M192.1 173L198.1 173"/>
+<text y="195.3" font-size="12" x="188.1" text-anchor="end">gone[3*e+b], req[b][e] +6: gone</text>
+<path class="w u" d="M192.1 191L198.1 191"/>
+<rect class="s" x="198.1" y="117" width="107" height="87" rx="4" fill="#f1f5f9"/>
+<text y="136.7" font-size="13" class="B"><tspan x="206.1" class="z">空闲位图与回收</tspan></text>
+<text y="153" font-size="11" class="tg" x="251.6" text-anchor="middle">free, free_n[0] +2</text>
+<path class="w u" d="M305.1 182L311.1 182"/>
+<path class="s" fill="#ffffff" d="M480.5 156L510.9 156L518.9 164L510.9 172L480.5 172Z"/>
+<text y="168.3" font-size="12" x="510.9" text-anchor="end">flush</text>
+<path class="w u" d="M518.9 164L524.9 164"/>
+<path class="w u" d="M333.1 182L524.9 182"/>
+<text y="204.3" font-size="12" x="514.9" text-anchor="end">cand_valid[i], cand[i] +5: src, need</text>
+<path class="w u" d="M518.9 200L524.9 200"/>
+<rect class="s" x="524.9" y="108" width="135.7" height="105" rx="4" fill="#f1f5f9"/>
+<text y="127.7" font-size="13" class="B"><tspan x="553.7" class="z">分</tspan><tspan x="566.7"> Bank </tspan><tspan x="605.8" class="z">仲裁</tspan></text>
+<text y="144" font-size="11" class="tg" x="592.7" text-anchor="middle">gone[3*e+b], req[b][e] +6</text>
+<text y="186" font-size="11" x="529.9">free</text>
+<path class="w u" d="M660.6 173L838.7 173"/>
+<text y="168.3" font-size="12" x="666.6">gone[3*e+b], req[b][e] +6: gone</text>
+<path class="w u" d="M660.6 191L838.7 191"/>
+<path class="s" fill="#ffffff" d="M864.7 165L924.4 165L932.4 173L924.4 181L864.7 181Z"/>
+<text y="177.3" font-size="12" x="924.4" text-anchor="end">flush, take</text>
+<path class="w u" d="M932.4 173L938.4 173"/>
+<path class="w u" d="M860.7 191L938.4 191"/>
+<rect class="s" x="938.4" y="114" width="172.4" height="93" rx="4" fill="#f1f5f9"/>
+<text y="133.7" font-size="13" class="B"><tspan x="972.6" class="z">候选寄存器与轮转</tspan></text>
+<text y="150" font-size="11" class="tg" x="1024.6" text-anchor="middle">cand_valid[i], cand[i] +5</text>
+<text y="195" font-size="11" x="943.4">any, bank_pick</text>
+<path class="w u" d="M1110.8 170L1116.8 170"/>
+<path class="s" fill="#ffffff" d="M1116.8 162L1231.9 162L1239.9 170L1231.9 178L1116.8 178Z"/>
+<text y="174.3" font-size="12" x="1121.8">cand_valid, cand +2</text>
+<path class="w u" d="M1110.8 194L1304.6 194"/>
+<text y="189.3" font-size="12" x="1116.8">cand_valid[i], cand[i] +5: src, need</text>
+<path class="f" d="M22 225L1304.6 225"/>
+<path class="w" d="M22 238L46 238"/>
+<path class="w b" d="M22 245L46 245"/>
+<text y="245" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="s" fill="#ffffff" d="M262.2 234L278.2 234L285.2 241L278.2 248L262.2 248Z"/>
+<text y="245" font-size="11" class="tg"><tspan x="291.2" class="z">模块端口</tspan></text>
+</svg>

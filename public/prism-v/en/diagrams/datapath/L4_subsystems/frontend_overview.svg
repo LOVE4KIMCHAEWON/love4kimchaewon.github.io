@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1968" height="448" viewBox="0 0 1968 448"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1968" height="448" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">frontend</text>
+<text y="40" font-size="14" x="119.1">Path-local fetch state shares prediction and the instruction cache. Redirects select a new PC while preserving the surviving context.</text>
+<text y="34.7" font-size="13" class="B" x="1946.1" text-anchor="end">Overview datapath</text>
+<a href="frontend_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1701.4">Detailed datapath</text></a>
+<a href="../../hardware_design/L4_subsystems/frontend_structure.svg"><text y="52.3" font-size="12" class="tl" x="1809.4">Circuit</text></a>
+<a href="../L5_processor/ooo_core_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1857.4">Parent ooo_core</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with IIW=4 at the actual configuration: N=3, GHR_W=7, IC_SETS=4, IC_WAYS=4, MEM_AW=22</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1946.1 109"/>
+<path class="w u" d="M333 202L355 202"/>
+<path class="w u" d="M922.3 223L944.3 223"/>
+<path class="w u" d="M922.3 241L932.3 241L932.3 281L1494.8 281L1494.8 235L1506.8 235"/>
+<path class="w u" d="M1484.8 253L1506.8 253"/>
+<path class="s" fill="#ffffff" d="M101.7 176L185.8 176L193.8 184L185.8 192L101.7 192Z"/>
+<text y="188.3" font-size="12" x="185.8" text-anchor="end">res, dec_wr +3</text>
+<path class="w u" d="M193.8 184L199.8 184"/>
+<text y="206.3" font-size="12" x="189.8" text-anchor="end">g_ctx[0].u_ctx: fp_pc, fp_ghr +1</text>
+<path class="w u" d="M193.8 202L199.8 202"/>
+<text y="224.3" font-size="12" x="189.8" text-anchor="end">fp_go, if_go +8: fsel</text>
+<path class="w u" d="M193.8 220L199.8 220"/>
+<rect class="s" x="199.8" y="128" width="127.2" height="105" rx="4" fill="#dbeafe"/>
+<a href="../L3_microarchitecture_units/bpu_detailed.svg"><text y="147.7" font-size="13" class="B" x="263.4" text-anchor="middle">Branch prediction</text></a>
+<text y="164" font-size="11" class="tg" x="263.4" text-anchor="middle">u_bpu</text>
+<path class="w u" d="M327 202L333 202"/>
+<path class="s" fill="#ffffff" d="M437.8 176L530.5 176L538.5 184L530.5 192L437.8 192Z"/>
+<text y="188.3" font-size="12" x="530.5" text-anchor="end">redir, rn_take +1</text>
+<path class="w u" d="M538.5 184L544.5 184"/>
+<path class="w u" d="M355 202L544.5 202"/>
+<text y="224.3" font-size="12" x="534.5" text-anchor="end">pf_adv, pl +2: line, pf_adv</text>
+<path class="w u" d="M538.5 220L544.5 220"/>
+<text y="242.3" font-size="12" x="534.5" text-anchor="end">fp_go, if_go +8: fp_go, if_done +1</text>
+<path class="w u" d="M538.5 238L544.5 238"/>
+<rect class="s" x="544.5" y="125" width="198" height="129" rx="4" fill="#dbeafe"/>
+<a href="../L3_microarchitecture_units/fetch_ctx_detailed.svg"><text y="144.7" font-size="13" class="B" x="643.5" text-anchor="middle">Fetch paths, FTQ and decode</text></a>
+<text y="161" font-size="11" class="tg" x="643.5" text-anchor="middle">g_ctx[0].u_ctx</text>
+<text y="206" font-size="11" x="549.5">blk, kind</text>
+<path class="w u" d="M742.5 181L748.5 181"/>
+<path class="s" fill="#ffffff" d="M748.5 173L854.9 173L862.9 181L854.9 189L748.5 189Z"/>
+<text y="185.3" font-size="12" x="753.5">rn_valid, rn_ins +1</text>
+<path class="w u" d="M742.5 205L922.3 205"/>
+<text y="200.3" font-size="12" x="748.5">g_ctx[0].u_ctx: fp_pc, fp_ghr +1</text>
+<path class="w u" d="M742.5 223L922.3 223"/>
+<path class="w u" d="M742.5 241L922.3 241"/>
+<path class="s" fill="#ffffff" d="M1005.7 197L1116.4 197L1124.4 205L1116.4 213L1005.7 213Z"/>
+<text y="209.3" font-size="12" x="1116.4" text-anchor="end">m_ready, r_valid +2</text>
+<path class="w u" d="M1124.4 205L1130.4 205"/>
+<path class="w u" d="M944.3 223L1130.4 223"/>
+<text y="245.3" font-size="12" x="1120.4" text-anchor="end">frr, irr +1: restart</text>
+<path class="w u" d="M1124.4 241L1130.4 241"/>
+<text y="263.3" font-size="12" x="1120.4" text-anchor="end">fp_go, if_go +8: p_bad, p_any +3</text>
+<path class="w u" d="M1124.4 259L1130.4 259"/>
+<rect class="s" x="1130.4" y="149" width="205.3" height="123" rx="4" fill="#dbeafe"/>
+<a href="../L3_microarchitecture_units/icache_detailed.svg"><text y="168.7" font-size="13" class="B" x="1233.1" text-anchor="middle">Instruction cache and prefetch</text></a>
+<text y="185" font-size="11" class="tg" x="1233.1" text-anchor="middle">pf_adv, pl +2</text>
+<text y="227" font-size="11" x="1135.4">pf_line</text>
+<path class="w u" d="M1335.7 211L1341.7 211"/>
+<path class="s" fill="#ffffff" d="M1341.7 203L1455.4 203L1463.4 211L1455.4 219L1341.7 219Z"/>
+<text y="215.3" font-size="12" x="1346.7">m_valid, m_addr +1</text>
+<path class="w u" d="M1335.7 235L1484.8 235"/>
+<text y="230.3" font-size="12" x="1341.7">pf_adv, pl +2: line, pf_adv</text>
+<path class="w u" d="M1335.7 253L1484.8 253"/>
+<path class="s" fill="#ffffff" d="M1510.8 209L1531.8 209L1539.8 217L1531.8 225L1510.8 225Z"/>
+<text y="221.3" font-size="12" x="1531.8" text-anchor="end">act</text>
+<path class="w u" d="M1539.8 217L1545.8 217"/>
+<path class="w u" d="M1506.8 235L1545.8 235"/>
+<path class="w u" d="M1506.8 253L1545.8 253"/>
+<rect class="s" x="1545.8" y="152" width="208.9" height="123" rx="4" fill="#f1f5f9"/>
+<text y="171.7" font-size="13" class="B" x="1650.2" text-anchor="middle">Wiring and combinational logic</text>
+<text y="188" font-size="11" class="tg" x="1650.2" text-anchor="middle">fp_go, if_go +8</text>
+<text y="239" font-size="11" x="1550.8">fp_ready, if_valid +3</text>
+<text y="257" font-size="11" x="1550.8">hit, psel +1</text>
+<path class="w u" d="M1754.7 208L1871.7 208"/>
+<text y="203.3" font-size="12" x="1760.7">fp_go, if_go +8: fsel</text>
+<path class="w u" d="M1754.7 226L1946.1 226"/>
+<text y="221.3" font-size="12" x="1760.7">fp_go, if_go +8: fp_go, if_done +1</text>
+<path class="w u" d="M1754.7 244L1942.8 244"/>
+<text y="239.3" font-size="12" x="1760.7">fp_go, if_go +8: p_bad, p_any +3</text>
+<path class="w u" d="M1754.7 262L1925.4 262"/>
+<text y="257.3" font-size="12" x="1760.7">fp_go, if_go +8: fsel, fp_go +2</text>
+<path class="s" fill="#ffffff" d="M147.8 355L176.8 355L184.8 363L176.8 371L147.8 371Z"/>
+<text y="367.3" font-size="12" x="176.8" text-anchor="end">redir</text>
+<path class="w u" d="M184.8 363L190.8 363"/>
+<text y="385.3" font-size="12" x="180.8" text-anchor="end">fp_go, if_go +8: fsel, fp_go +2</text>
+<path class="w u" d="M184.8 381L190.8 381"/>
+<rect class="s" x="190.8" y="307" width="98.4" height="87" rx="4" fill="#f1f5f9"/>
+<text y="326.7" font-size="13" class="B" x="240" text-anchor="middle">State storage</text>
+<text y="343" font-size="11" class="tg" x="240" text-anchor="middle">frr, irr +1</text>
+<path class="w u" d="M289.1 372L387.5 372"/>
+<text y="367.3" font-size="12" x="295.1">frr, irr +1: restart</text>
+<path class="f" d="M22 406L1946.1 406"/>
+<path class="w" d="M22 419L46 419"/>
+<path class="w b" d="M22 426L46 426"/>
+<text y="426" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 415L305.8 415L312.8 422L305.8 429L289.8 429Z"/>
+<text y="426" font-size="11" class="tg" x="318.8">module port</text>
+</svg>

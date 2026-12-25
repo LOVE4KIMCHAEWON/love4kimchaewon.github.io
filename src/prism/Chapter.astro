@@ -1,0 +1,87 @@
+---
+import {chapters} from './chapters.ts';
+import {asset,link,hardware,copy,findModule,diagram} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+import points from './points.json';
+import { readFileSync } from 'node:fs';
+const cores:Record<'ino'|'w3',Record<string,{cycles:number}>>=JSON.parse(readFileSync('public/prism-v/data/cores.json','utf8'));
+interface Props {part:string}
+const {part}=Astro.props,lang=langOf(Astro.params),L=copy(lang),url=link(lang);
+const [,z,e,zh,en,module,group]=chapters.find(c=>c[0]===part)!;
+const m=findModule(module)!,path=m.overview||m.details[0]!;
+const timing=[...new Set(hardware.flatMap(x=>x.timing))];
+const cases:Record<string,string[]>={
+ 'pipeline':[
+  '分支预测单元决定一个取指块的边界。FTQ 保存目标地址，指令缓冲把返回的指令送入译码队列。重命名按序保留一个前缀，分派将记录写入执行和访存队列。队列中单条操作可以等待很久，独立操作仍可前进。',
+  'A predictor bounds each fetch block. The FTQ holds fetch targets. Returned instructions cross the instruction buffer into decode. Rename reserves an ordered prefix. Dispatch distributes the records to integer and memory queues. One long wait can be confined to a single entry.',
+  '就绪标签允许指令发射，CDB 传回结果，ROB 决定何时退休。比较 micro/alu_indep 和 micro/raw_chain，观察同样宽度的机器受数据相关限制的程度。',
+  'Ready tags permit issue. Result buses carry values. The ROB determines when they retire. Compare micro/alu_indep with micro/raw_chain to see how dependencies constrain a machine of the same width.'],
+ 'profile':[
+  '整数运算包含乘法、除法与余数。控制转移、访存、FENCE、CSR 访问、ECALL、EBREAK 和 MRET 进入提交端的顺序约束。x0 固定为零。精确异常要求较老操作先完成，年轻操作不改变架构状态。',
+  'Integer operations include multiplication, division and remainder. The extended profile includes FENCE, CSR access, ECALL, EBREAK and MRET. Register x0 remains zero. A precise trap requires older work to finish without allowing younger results to change architectural state.',
+  '异常记录保留故障 PC、原因与附加值，处理器跳转到 mtvec。MRET 退休后回到 mepc。AXI 错误仅上报 bus_err。未实现中断、S/U 模式、PMP、压缩、浮点与原子扩展。',
+  'The trap records a faulting PC, cause and auxiliary value before transfer to mtvec. MRET resumes at mepc after retirement. AXI errors only signal bus_err. Interrupts, S/U modes, PMP, compressed instructions, floating point and atomics are excluded.'],
+ 'configuration':[
+  '发射宽度 N 决定最大发射规模。ROB、物理寄存器和分支标签共同约束在途窗口。即使 ROB 仍有空位，空闲寄存器或发射队列不足也会让重命名暂停。',
+  'Width N bounds issue. ROB slots, physical names and branch tags jointly limit the speculative window. Rename can stop for a full issue queue or lack of a free register even when ROB slots remain.',
+  'IQ_SZ 按整数端口计，MIQ_SZ 按存储管线计。LQ 和 SQ 分别按程序序保留加载与存储。默认三发射保留两条存储管线，以便同拍发起两个访问。',
+  'IQ_SZ is per integer port and MIQ_SZ per memory pipe. LQ and SQ reserve loads and stores in order. W3 keeps two memory pipes for concurrent accesses.'],
+ 'features':[
+  '提前分支解析可在到达队头之前重定向。双路径允许低置信度分支的两个方向进入机器。检查点恢复映射，分支掩码识别需作废的操作。全局清空时恢复提交映射，但不重建历史和返回栈。',
+  'Early branch resolution redirects before the head. Dual paths admit both successors of a low-confidence prediction. Checkpoints restore register mappings while branch masks identify cancelled work. A global flush restores the committed map without reconstructing history or the return stack.',
+  '提前标签让消费者在生产者结果到达前获得调度机会。若推测加载未命中，需要撤销就绪并重试。访存地址稍后发现冲突时，从违规加载的 PC 重新取指。',
+  'Early tags schedule consumers ahead of the value. A missed speculative load needs readiness cancellation and retry. If a late store address exposes an ordering violation, restart at the offending load PC.'],
+ 'interfaces':[
+  '请求方提出 valid 并保持地址、编号与数据，直到 ready 同时有效。主存以行为单位，行地址省略低 4 位。读响应携带编号，因而可乱序返回。仲裁器在接受后轮转，回写缓冲满时可反压。',
+  'The line requester holds valid, address, identifier and payload until ready coincides with valid. A 16-byte line address omits four low bits. Tagged responses may arrive out of order. The arbiter rotates on acceptance. A full writeback buffer can stall responses.',
+  'AXI4 使用独立的读地址、读响应、写地址、写数据和写响应通道。检查末拍标记与 ID 的关联。内部接口则以分配数量、队列空间和清空优先级协调。下列模块的端口表列出信号方向与位宽。',
+  'AXI4 separates read addresses, read data, write addresses, write data and write responses. Check the last beat against the outstanding ID. Internal stages coordinate through reservation counts, queue space and flush priority. The linked port tables give directions and widths.'],
+ 'timing':[
+  '先定位导致状态变化的有效沿。对比时序窗口中前后两拍的握手与有效位，再在模块电路中找保存它的寄存器。',
+  'Locate the active edge. Compare the surrounding handshake and valid signals and find the register holding the new value in the module drawing.',
+  '状态机图描述允许的转换。采样窗口只代表该次仿真实际发生的一条路径。',
+  'A state machine describes possible transitions. Each sampled waveform covers one observed execution.'],
+ 'benchmarks':[
+  '33 个程序等权。每项使用自身时钟周期换算时间。相比只看 IPC，执行时间体现了三发射周期 4.758 ns 与顺序核 3.764 ns 的差别。',
+  'All 33 workloads have equal weight. The in-order period is 3.764 ns and W3 requires 4.758 ns. Converting cycles to time captures this difference that IPC alone omits.',
+  'CoreMark 和 Embench 仅执行一次迭代。选中下表的程序，在计数器中比较分支误预测、数据缺失与发射停顿。',
+  'CoreMark and Embench run one iteration. Pick a program below to inspect mispredictions, data misses and scheduling stalls.'],
+ 'design-space':[
+  'ROB 64 → 16 项可节省 7.8% 面积，执行时间增加 20.5%。同时扩到 128 项 ROB 和 160 个物理寄存器则增加 28.4% 面积，时间仅减少 3.2%。单条访存管线节约 8% 面积，时间变化仅 0.6%。',
+  'Shrinking the ROB from 64 to 16 saves 7.8% area but adds 20.5% time. Enlarging it to 128 with 160 physical registers costs 28.4% area for a 3.2% reduction. One memory pipe saves 8% area with only 0.6% difference in time.',
+  '扩展缓存点超出公平对比预算。4096 B 配置需 5.870 ns，面积达 5.677 mm²。相对 1024 B，增加 87.7% 面积仅伴随约 1.6% 的时间变化。',
+  'Extended caches exceed the comparison budget. The 4096 B point needs 5.870 ns and 5.677 mm². Compared with 1024 B, an 87.7% area increase accompanies only a 1.6% time difference.'],
+ 'ablation':[
+  '同一应用与默认 W3 配对。禁用提前标签，时间增加 33.7%。按序执行加载，时间增加 51.8%。关闭指令预取，时间增加 44.6%。只保留一个 MSHR、单 Bank 且关闭预取，时间增加 93.2%。',
+  'Pair each program with default W3. Time rises 33.7% without early tags, 51.8% with ordered loads and 44.6% without instruction prefetch. One MSHR, one bank and no prefetch add 93.2%.',
+  '启用双路径可以在定向程序中减少重定向，综合周期却达到 5.206 ns，整体时间增加 11.8%。全部关闭时只有顺序核速度的 0.93 倍。',
+  'Dual paths avoid redirects in a directed test but lengthen the period to 5.206 ns. Overall time rises 11.8%. With all advanced mechanisms disabled, speed falls to 0.93× the in-order baseline.'],
+ 'synthesis':[
+  'Yosys 映射到 SKY130 标准单元，OpenSTA 按典型角 25°C、1.80 V 检查。W3 最紧路径从空闲列表 free[36] 到忙表 rdy_q[66]。4.758 ns 时余量 +0.0018 ns，4.710 ns 时为 −0.0462 ns。',
+  'Yosys maps to SKY130 standard cells. OpenSTA uses the typical 25°C, 1.80 V corner. W3 runs from free-list free[36] to busy-table rdy_q[66]. Slack is +0.0018 ns at 4.758 ns and −0.0462 ns at 4.710 ns.',
+  '未布局布线，忽略线负载，存储为触发器阵列。六个核心的活动率统一为 0.1，占空比 0.5。W3 的 7.664 W 只用于该假设下的估算，不能代表硅片或负载功耗。',
+  'Pre-layout mapping omits wire loads and uses flip-flop arrays. Six estimates use activity 0.1 and duty 0.5. W3 gives 7.664 W under these assumptions. This does not predict silicon power on an actual workload.'],
+ 'methodology':[
+  '在相同二进制程序上检查 Spike 提交结果。主存每周期最多接收一个请求，100 ns 延迟向上取整。W3 需要 22 周期，顺序基线需要 27 周期。P3 单独使用共享字端口。',
+  'Check retirement against Spike for identical binaries. Main memory accepts at most one request each cycle. Round 100 ns upward to 22 W3 cycles or 27 in-order cycles. P3 uses a separate shared word port.',
+  '对每个程序计算参考时间除以当前时间，取对数平均后再求指数。微基准只刻画特定机制。比较小幅差异时同时核对周期数与映射周期，避免将映射波动当作结构优势。',
+  'Divide reference time by design time per workload. Average the logarithms and exponentiate. Microbenchmarks target individual mechanisms. Inspect both cycles and mapped periods before interpreting small differences that may reflect mapping variation.'],
+ 'formal':[
+  '分配器假设归还的物理寄存器确实已被占用。ROB 验证环境只在有空间时保留条目，只允许已写入且未完成的指令报告完成。存储队列依赖 ROB 按序释放。',
+  'The allocator assumes a returned register is owned. The ROB reserves only within available space and accepts completions only for written, unfinished entries. Stores rely on ordered release by retirement.',
+  'AXI64 在两个读槽与两个写槽上证明响应关联，假设从设备遵守协议。4096 B 整机使用更多槽位，需要仿真补充。乘法器只检查前 14 步。',
+  'AXI64 response matching is proven with two read and two write slots under legal slave behavior. Larger tables in the 4096 B machine need simulation coverage. Multiplier checking stops at depth 14.']
+};
+const row=cases[part.split('/')[1]!]!;
+
+---
+<h1>{L(z,e)}</h1>
+<p>{L(zh,en)}</p>
+<p>{L(row[0]!,row[1]!)}</p>
+{part.startsWith('performance/') ? <figure><a href={url('performance')+'?group='+group}><img loading="lazy" alt={L(z,e)} src={asset('figures/'+(group==='dse'||group==='ablation'?group:group==='cores'?'speedup':'cores')+'.svg')}/></a></figure>:<figure><a href={diagram(lang,path)}><img src={asset(path,lang)} alt={module}/></a><figcaption><a href={url('manual/'+module)}>{module}</a></figcaption></figure>}
+<p>{L(row[2]!,row[3]!)}</p>
+{part==='architecture/interfaces'&&<div class="grid">{['frontend','rename_dispatch','int_cluster','lsu','retirement','recovery_ctrl','ooo_top','axi4_master_adapter'].map(n=><a href={url('manual/'+n)+'#interface'}>{n} →</a>)}</div>}
+{part==='architecture/timing'&&timing.map(file=><figure><a href={asset('figures/'+file,lang)}><img loading="lazy" src={asset('figures/'+file,lang)} alt={file.replaceAll('_',' ')}/></a><figcaption>{file.slice(0,-4).replaceAll('_',' ')} · {hardware.filter(x=>(x.timing as string[]).includes(file)).map(x=><a href={url('manual/'+x.name)+'#timing'}>{x.name} </a>)}</figcaption></figure>)}
+{part==='performance/benchmarks'&&<div class="scroll"><table><thead><tr><th>{L('程序','Workload')}</th><th>In-order µs</th><th>W3 µs</th><th>×</th></tr></thead><tbody>{Object.entries(cores.w3).map(([k,v])=>{const a=cores.ino[k]!.cycles*points.ino.period_ns,b=v.cycles*points.w3.period_ns;return <tr><td><a href={url('performance')+'?program='+encodeURIComponent(k)}>{k}</a></td><td>{(a/1000).toFixed(3)}</td><td>{(b/1000).toFixed(3)}</td><td>{(a/b).toFixed(3)}</td></tr>})}</tbody></table></div>}
+{['architecture/configuration','performance/design-space','performance/ablation'].includes(part)&&<div class="scroll"><table><thead><tr><th>{L('配置','Point')}</th><th>{L('参数','Settings')}</th><th>ns</th><th>mm²</th></tr></thead><tbody>{Object.entries(points).filter(([,p])=>p.group===group).map(([k,p])=><tr><td><a href={url('performance')+'?group='+group+'&point='+k}>{k}</a></td><td>{Object.entries(group==='cores'?p.params:p.overrides).map(([n,v])=>n+'='+v).join(' ')||p.label}</td><td>{p.period_ns}</td><td>{(p.area_um2/1e6).toFixed(3)}</td></tr>)}</tbody></table></div>}
+<div class="row">{group&&<a class="button primary" href={url('performance')+'?group='+group}>{L('打开交互对比','Compare interactively')} →</a>}<a href={url('manual/'+module)}>{module}</a><a href={url('debugger')}>{L('调试器','Debugger')}</a><a href={url('verification')+'#formal'}>{L('验证范围','Proof scope')}</a></div>

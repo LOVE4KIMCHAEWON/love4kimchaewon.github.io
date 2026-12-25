@@ -1,0 +1,139 @@
+---
+import {link,copy} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+import e from './evidence.json';
+const lang=langOf(Astro.params),L=copy(lang),url=link(lang);
+const scopes:Record<string,string>={
+  f_arbiter:'Exclusive grants, hold and round-robin fairness',f_arith:'Arithmetic equivalence at selected widths',
+  f_axi_adapter:'AXI64 · two read and two write slots, legal slave responses and same-line ordering',
+  f_fifo:'Five entries · order, occupancy, hold and bounds',f_free_list:'Two-wide, 36 registers · ownership and disjoint allocation',
+  f_lru:'Replacement order',f_mshr:'Two entries · IDs, response routing and stability under pressure',
+  f_mult:'Short pipeline · product and validity through depth 14',f_ps:'Priority and work conservation',
+  f_rob_commit:'Two-wide, four entries and two contexts · only a completed live prefix retires',
+  f_store_queue:'Single issue, four entries · only committed live stores may write'
+};
+const criteria=[
+  [
+    "W4 IPC ≥ 3.6",
+    "W3 IPC ≥ 2.7",
+    "W2 IPC ≥ 1.8",
+    "W1 IPC ≥ 0.9"
+  ],
+  [
+    "Repeated writes to one register sustain IPC ≥ 2.5"
+  ],
+  [
+    "Over 800 early misprediction recoveries",
+    "All recover at the head when disabled",
+    "Fewer cycles"
+  ],
+  [
+    "Branch tags exhausted at least once",
+    "Over 1,000 early recoveries",
+    "Fewer cycles"
+  ],
+  [
+    "Over 100 forks",
+    "Over 30 redirects avoided",
+    "Both paths reach the ROB",
+    "Zero forks when disabled"
+  ],
+  [
+    "Dependent chain IPC ≥ 0.95 with back-to-back issue",
+    "IPC below 0.6 when disabled"
+  ],
+  [
+    "Fewer cycles on hits"
+  ],
+  [
+    "Over 500 issued consumers cancelled and reissued",
+    "No replay when disabled"
+  ],
+  [
+    "Over 500 loads pass older stores with unresolved addresses",
+    "Ordering violations occur and recover",
+    "Fewer violations than always speculating",
+    "Faster than always waiting",
+    "Zero violations when always waiting"
+  ],
+  [
+    "Over 1,000 hits complete under a miss",
+    "Loads wait for order when disabled",
+    "Fewer cycles"
+  ],
+  [
+    "Over 3,000 forwarded loads",
+    "Wait for missing data",
+    "Without forwarding, wait until the store writes",
+    "Fewer cycles"
+  ],
+  [
+    "Over 100 loads merge bytes from multiple sources"
+  ],
+  [
+    "Bimodal beats static",
+    "Gshare beats bimodal",
+    "Tournament within one percentage point of the best component or better"
+  ],
+  [
+    "Return mispredictions more than halved",
+    "Fewer cycles"
+  ],
+  [
+    "At least five outstanding misses on average",
+    "At most two with one MSHR per bank",
+    "Fewer cycles"
+  ],
+  [
+    "Over 1,000 victim hits",
+    "Substantially fewer misses than without victim lines",
+    "Fewer misses than using a fourth way"
+  ],
+  [
+    "Over 500 conflicts with correct results"
+  ],
+  [
+    "Over 100 lines written back"
+  ],
+  [
+    "Over 1,000 prefetched lines used",
+    "Zero when disabled",
+    "Cycle count more than halved"
+  ],
+  [
+    "Accuracy ≥ 90%",
+    "Zero prefetches when disabled",
+    "Fewer cycles"
+  ],
+  [
+    "Exception handling matches Spike"
+  ],
+  [
+    "Over 300 mispredictions",
+    "Also holds with dual paths"
+  ]
+];
+const features=['Peak issue','Register renaming','Early resolution','Nested checkpoints','Dual paths','Early tags','Load wakeup','Wakeup replay','Unknown older store','Memory reordering','Store forwarding','Partial overlap and merging','Direction prediction','Return stack','Multiple misses','Victim hits','Bank conflicts','Write-back and allocation','Instruction prefetch','Data prefetch','Precise traps','Wrong-path isolation'];
+---
+<div class="stats">{[['5,633','Spike'],['43',L('配置','configs')],['3 × 116',L('单元测试','unit runs')],['250',L('植错','mutants')],['11',L('形式化','formal')],['22',L('机制','features')]].map(([v,t])=><span><b>{v}</b>{t}</span>)}</div>
+<h2 id="differential">{L('在提交边界逐条核对','Compare every retirement')}</h2>
+<p>{L('43 种配置各运行 131 个程序，包含种子 1001–1040 的随机指令流。与 Spike 逐条比对 PC、指令编码、寄存器写入、存储及异常，共退休 59,711,047 条指令。4096 B 行接口和 AXI64 两种配置的 262 次运行已计入。','Each of 43 configurations ran 131 programs including random streams from seeds 1001–1040. Comparisons against Spike check PC, encoding, destination writes, stores and traps across 59,711,047 retired instructions. The matrix includes 262 runs for the 4096 B cache variant over line and AXI64 interfaces.')}</p>
+<div class="scroll" tabindex="0" role="region" aria-label={L('验证记录','Verification records')}><table><thead><tr><th>{L('配置','Configuration')}</th><th>{L('运行','Runs')}</th><th>{L('失败','Failed')}</th><th>{L('退休指令','Retired')}</th></tr></thead><tbody>{Object.entries(e.runs).map(([name,r])=><tr><td>{name}</td><td>{r.runs}</td><td>{r.failed}</td><td>{r.instructions.toLocaleString('en-US')}</td></tr>)}</tbody></table></div>
+<h2 id="unit">{L('单元测试与植错','Unit and mutation tests')}</h2>
+<p>{L('通过定向边界条件和随机激励检查局部行为。对选定的 250 个故障逐一改动并重新运行测试，全部被检测出。编译失败不算检出。该集合无法覆盖所有硬件缺陷。','Directed edge cases and seeded stimuli exercise local behavior. Tests caught all 250 selected injected faults. A compile failure does not count as detection. Other defects may escape this fault set.')}</p>
+<div class="grid">{e.unit.map(u=><div class="panel"><strong>Seed {u.seed} · {u.passed}/{u.runs}</strong>{u.checks.toLocaleString('en-US')} checks</div>)}</div>
+<details><summary>{L('单元测试明细','Bench checks')} · 116</summary><div class="scroll" tabindex="0" role="region" aria-label={L('验证记录','Verification records')}><table><tbody>{e.benches.map(b=><tr><td>{b.tb}</td><td>{b.checks}</td><td>{b.status}</td></tr>)}</tbody></table></div></details>
+<details><summary>{L('各模块植错数量','Mutation counts by target')}</summary><div class="tokens">{Object.entries(e.faults).map(([name,n])=><span>{name} · {n}</span>)}</div></details>
+<h2 id="formal">{L('形式化验证范围','Formal scope')}</h2>
+<p>{L('十项无界证明仅适用于指定参数和接口假设。乘法器采用深度 14 的有界检查。证明假定合法分配、按序释放与有效响应。完整处理器通过仿真检查，未作全机形式化证明。','Ten unbounded proofs cover specific properties at instantiated parameters. The multiplier check is bounded at depth 14. Contracts assume legal reservations, ordered releases and valid responses. Full-machine correctness relies on testing beyond these local proofs.')}</p>
+{e.formal.map(f=><details><summary>{f.name} · {f.engine} · {f.mode==='bmc'?'BMC '+f.depth:L('无界','Unbounded')} · {f.status}</summary>
+<p>{L(f.about,scopes[f.name]!)}</p><div class="tokens">{f.dut.map(n=><a href={url('manual/'+n)}>{n}</a>)}</div></details>)}
+<h2 id="features">{L('确认机制真正发生','Check that a mechanism fired')}</h2>
+<p>{L('使用 22 周期固定主存延迟，结合 Spike 比对与事件计数。展开查看检查条件。','At a fixed 22-cycle memory latency, event counts supplement the Spike comparisons. Expand each result for the check criteria.')}</p>
+{e.features.map((f,i)=><details><summary>{L(f.feature,features[i]!)} · {f.program} · {f.passed?'PASS':'FAIL'}</summary>
+<p>{Object.keys(f.machines).join(' / ')}</p>{f.checks.map((c,j)=><p>{c.passed?'✓':'×'} {L(c.text,criteria[i]![j]!)}</p>)}</details>)}
+<h2 id="repeat">{L('结果如何复核','Reproducibility')}</h2>
+<p>{L('检查 118 个综合点的配置和输入指纹，将 2,156 条实验记录与逐程序计数器核对。固定延迟回归另查周期数。图纸检查覆盖 122 个模块与 881 张图的结构和连接。调试器通过 94 个记录检查、两次 FST 对照和一次植错检查。','Configuration and input fingerprints cover 118 synthesis points. All 2,156 measurement rows were cross-checked against workload counters. A fixed-latency regression checks cycles separately. Structural and connectivity checks cover 122 modules and 881 drawings. Debugger checks include 94 captures, two FST comparisons and one injected error.')}</p>
+<p>{L('文档复核覆盖 156 份文档，72 条需求关联测试与结果。AXI 报错仅产生 bus_err。未实现中断、S/U 模式、PMP、压缩、原子和浮点指令。','Documentation checks cover 156 documents and 72 requirements link to evidence. AXI errors only signal bus_err. Interrupts, S/U modes, PMP, compressed instructions, atomics and floating point are outside this implementation.')}</p>
+<div class="tokens">{Object.entries(e.tools).map(([t,v])=><span>{t} {v}</span>)}</div>
+<div class="row"><a href={url('tools/regression')}>{L('回归步骤','Regression workflow')} →</a><a href={url('tools/formal')}>{L('形式化工具','Property checking')} →</a></div>

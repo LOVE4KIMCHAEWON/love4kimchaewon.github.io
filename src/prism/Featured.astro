@@ -1,0 +1,31 @@
+---
+import Mark from './Mark.astro';
+import { copy,link } from './index.ts';
+import { langOf } from '../lib/ui.ts';
+const lang=langOf(Astro.params), L=copy(lang), url=link(lang);
+---
+<article class="featured">
+  <div class="art"><Mark/></div>
+  <div>
+    <span class="badge">{L('置顶项目 · 计算机体系结构','Pinned project · Computer architecture')}</span>
+    <h2><a href={url()}>PRISM-V</a></h2>
+    <strong>Superscalar Out-of-Order RISC-V Processor</strong>
+    <p>{L('从逻辑门到推测执行。','From logic gates to speculative execution.')}</p>
+    <p>{L('逐级拆解 RV32IM 处理器，回放流水线，再用真实负载比较不同设计。','Trace an RV32IM instruction through the hardware, replay its execution and compare designs on real workloads.')}</p>
+    <div class="stats">{[['122',L('RTL 模块','RTL modules')],['881',L('工程图','diagrams')],['L0–L5',L('硬件层级','hardware levels')]].map(([n,s])=><span><b>{n}</b> {s}</span>)}</div>
+    <div class="links"><a class="button primary" href={url()}>{L('探索项目','Explore project')} →</a><a class="button" href={url('debugger')}>{L('互动调试器','Interactive debugger')} →</a></div>
+  </div>
+</article>
+<style>
+.featured{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%;padding:clamp(20px,4vw,54px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:0 0 26px;overflow-wrap:anywhere}
+.art :global(svg){width:100%;display:block}
+.badge{color:var(--accent);font-size:.8rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+h2{font-size:clamp(2.6rem,5vw,4rem);letter-spacing:-.05em;margin:10px 0 4px;line-height:1.1}
+h2 a:hover{color:var(--accent)}
+strong{font-size:1.12rem}
+p{color:var(--muted);margin-top:8px;line-height:1.5}
+.stats,.links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.stats{border-block:1px solid var(--line);padding:14px 0;margin:22px 0;color:var(--muted);font-size:.88rem}
+b{color:var(--text);font-size:1.03rem}
+@media(max-width:800px){.featured{grid-template-columns:1fr;gap:14px}.art{width:min(68%,250px);margin:auto}.links{gap:8px}}
+</style>

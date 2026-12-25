@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1339" height="388" viewBox="0 0 1339 388"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1339" height="388" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">muldiv_unit</text>
+<text y="40" font-size="14" x="150.2">A pipelined multiplier and an iterative divider share scheduling resources. Each operation must reserve a wakeup and result slot.</text>
+<text y="34.7" font-size="13" class="B" x="1316.5" text-anchor="end">Overview datapath</text>
+<a href="muldiv_unit_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1067.1">Detailed datapath</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/muldiv_unit_structure.svg"><text y="52.3" font-size="12" class="tl" x="1175.2">Circuit</text></a>
+<a href="../L4_subsystems/int_cluster_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1223.2">Parent int_cluster</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn at the actual configuration: MEMP=2, MUL_STAGES=3</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1316.5 109"/>
+<path class="s" fill="#ffffff" d="M26 173L128.1 173L136.1 181L128.1 189L26 189Z"/>
+<text y="185.3" font-size="12" x="128.1" text-anchor="end">ex_fu, ex_valid +4</text>
+<path class="w u" d="M136.1 181L142.1 181"/>
+<rect class="s" x="142.1" y="125" width="94" height="69" rx="4" fill="#fed7aa"/>
+<a href="mul_unit_detailed.svg"><text y="144.7" font-size="13" class="B" x="189.1" text-anchor="middle">mul_unit</text></a>
+<text y="161" font-size="11" class="tg" x="189.1" text-anchor="middle">u_mul</text>
+<path class="w u" d="M236.1 181L242.1 181"/>
+<path class="s" fill="#ffffff" d="M242.1 173L282.1 173L290.1 181L282.1 189L242.1 189Z"/>
+<text y="185.3" font-size="12" x="247.1">mul_y</text>
+<path class="w u" d="M400.5 297L422.5 297"/>
+<path class="w u" d="M931.5 318L953.5 318"/>
+<path class="s" fill="#ffffff" d="M102 280L212.7 280L220.7 288L212.7 296L102 296Z"/>
+<text y="292.3" font-size="12" x="212.7" text-anchor="end">sel_slot, sel_mul +5</text>
+<path class="w u" d="M220.7 288L226.7 288"/>
+<text y="310.3" font-size="12" x="216.7" text-anchor="end">mul_win, mul_now +11: start, dvs +2</text>
+<path class="w u" d="M220.7 306L226.7 306"/>
+<rect class="s" x="226.7" y="232" width="167.8" height="87" rx="4" fill="#f1f5f9"/>
+<text y="251.7" font-size="13" class="B" x="310.6" text-anchor="middle">State storage</text>
+<text y="268" font-size="11" class="tg" x="310.6" text-anchor="middle">mp[1].{src..ldv}, mp[1].valid +11</text>
+<path class="w u" d="M394.5 297L400.5 297"/>
+<path class="s" fill="#ffffff" d="M458.2 271L501.9 271L509.9 279L501.9 287L458.2 287Z"/>
+<text y="283.3" font-size="12" x="501.9" text-anchor="end">res, fail</text>
+<path class="w u" d="M509.9 279L515.9 279"/>
+<path class="w u" d="M422.5 297L515.9 297"/>
+<text y="319.3" font-size="12" class="tc" x="505.9" text-anchor="end">u_div: out_valid</text>
+<path class="w u c" d="M509.9 315L515.9 315"/>
+<rect class="s" x="515.9" y="220" width="208.9" height="111" rx="4" fill="#fed7aa"/>
+<text y="239.7" font-size="13" class="B" x="620.3" text-anchor="middle">Wiring and combinational logic</text>
+<text y="256" font-size="11" class="tg" x="620.3" text-anchor="middle">mul_win, mul_now +11</text>
+<text y="301" font-size="11" x="520.9">mp, gw +4</text>
+<path class="w u" d="M724.8 276L730.8 276"/>
+<path class="s" fill="#ffffff" d="M730.8 268L854.5 268L862.5 276L854.5 284L730.8 284Z"/>
+<text y="280.3" font-size="12" x="735.8">mul_win, mul_now +5</text>
+<path class="w u" d="M724.8 300L931.5 300"/>
+<text y="295.3" font-size="12" x="730.8">mul_win, mul_now +11: start, dvs +2</text>
+<path class="w u" d="M724.8 318L931.5 318"/>
+<path class="s" fill="#ffffff" d="M957.5 292L1040.9 292L1048.9 300L1040.9 308L957.5 308Z"/>
+<text y="304.3" font-size="12" x="1040.9" text-anchor="end">flush, ex_f3 +3</text>
+<path class="w u" d="M1048.9 300L1054.9 300"/>
+<path class="w u" d="M953.5 318L1054.9 318"/>
+<rect class="s" x="1054.9" y="241" width="166.3" height="93" rx="4" fill="#fed7aa"/>
+<a href="divider_detailed.svg"><text y="260.7" font-size="13" class="B" x="1138" text-anchor="middle">divider</text></a>
+<text y="277" font-size="11" class="tg" x="1138" text-anchor="middle">u_div</text>
+<text y="322" font-size="11" x="1059.9">dv_drop, start</text>
+<path class="w u" d="M1221.1 297L1227.1 297"/>
+<path class="s" fill="#ffffff" d="M1227.1 289L1263.2 289L1271.2 297L1263.2 305L1227.1 305Z"/>
+<text y="301.3" font-size="12" x="1232.1">div_y</text>
+<path class="w u c" d="M1221.1 321L1316.5 321"/>
+<text y="316.3" font-size="12" class="tc" x="1227.1">u_div: out_valid</text>
+<path class="f" d="M22 346L1316.5 346"/>
+<path class="w" d="M22 359L46 359"/>
+<path class="w b" d="M22 366L46 366"/>
+<text y="366" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 362L313.8 362"/>
+<text y="366" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 355L526.6 355L533.6 362L526.6 369L510.6 369Z"/>
+<text y="366" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

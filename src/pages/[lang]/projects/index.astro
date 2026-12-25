@@ -1,4 +1,5 @@
 ---
+import Featured from '../../../prism/Featured.astro';
 import Base from '../../../layouts/Base.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
 import { LANGS } from '../../../lib/lang.ts';
@@ -12,7 +13,8 @@ const lang = langOf(Astro.params), projects = projectCards(lang);
   <header class="page-heading">
     <h1>{l(lang, '项目', 'Projects')}</h1>
     <p class="lead">{l(lang, '每个项目都附有成套的技术文档：从概览开始，依次说明设计、实现、验证和已知的局限。', 'Each project comes with a set of technical documentation. It starts with an overview and goes on to design, implementation, verification and known limits.')}</p>
-    <p class="meta"><span>{counted(projects.length, lang, '个项目', 'project')}</span></p>
+    <p class="meta"><span>{counted(projects.length + 1, lang, '个项目', 'project')}</span></p>
   </header>
+  <Featured/>
   <div class="projects projects-index">{projects.map((project, i) => <ProjectCard project={project} size="full" eager={i === 0}/>)}</div>
 </Base>

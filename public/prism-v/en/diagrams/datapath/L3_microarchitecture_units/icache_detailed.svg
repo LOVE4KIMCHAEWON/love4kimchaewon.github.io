@@ -1,0 +1,671 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2889" height="1227" viewBox="0 0 2889 1227"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2889" height="1227" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">icache</text>
+<text y="40" font-size="14" x="100.3">A fetch port and a prefetch probe share a nonblocking instruction array. Returning lines fill the array directly.</text>
+<text y="34.7" font-size="13" class="B" x="2867" text-anchor="end">Detailed datapath · sheet index</text>
+<a href="icache_overview.svg"><text y="52.3" font-size="12" class="tl" x="2672.3">Overview</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/icache_structure.svg"><text y="52.3" font-size="12" class="tl" x="2736.3">Circuit</text></a>
+<a href="../L4_subsystems/frontend_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2784.3">Parent frontend</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with SETS=4, WAYS=4 at the actual configuration: IC_SETS=4, IC_WAYS=4</text>
+<path class="w" d="M22 75L2867 75"/>
+<path class="w u" d="M259.5 649L269.5 649L269.5 738L281.5 738"/>
+<path class="w u" d="M259.5 320L309.2 320"/>
+<path class="w b" d="M676.2 221L707.7 221L707.7 167L735.7 167"/>
+<path class="w b" d="M679.7 696L716.7 696L716.7 185L735.7 185"/>
+<path class="w b" d="M676.2 203L735.7 203"/>
+<path class="w b" d="M676.2 167L698.7 167L698.7 239L735.7 239"/>
+<path class="w b" d="M679.7 696L1145 696L1145 458L1164.7 458"/>
+<path class="w u" d="M1027 309L1154 309L1154 494L1164.7 494"/>
+<path class="w" d="M679.7 600L725.7 600L725.7 619L1164 619"/>
+<path class="w u" d="M1027 399L1127 399L1127 655L1164 655"/>
+<path class="w u" d="M259.5 760L1154 760L1154 673L1164 673"/>
+<path class="w b" d="M676.2 239L689.7 239L689.7 261L1875 261L1875 251L1894 251"/>
+<path class="w b" d="M676.2 185L689.7 185L689.7 91L1884 91L1884 269L1894 269"/>
+<path class="w b" d="M1117 185L1866 185L1866 305L1894 305"/>
+<path class="w" d="M1117 203L1830 203L1830 323L1894 323"/>
+<path class="w" d="M1117 221L1821 221L1821 341L1894 341"/>
+<path class="w" d="M1554.8 449L1830 449L1830 359L1894 359"/>
+<path class="w" d="M1554.8 467L1839 467L1839 377L1894 377"/>
+<path class="w b" d="M1554.8 485L1848 485L1848 413L1894 413"/>
+<path class="w b" d="M676.2 221L707.7 221L707.7 101L1857 101L1857 449L1894 449"/>
+<path class="w" d="M679.7 564L1154 564L1154 516L1857 516L1857 467L1894 467"/>
+<path class="w u" d="M1811 637L1866 637L1866 485L1894 485"/>
+<path class="w b" d="M1117 185L2414.8 185L2414.8 453L2424.8 453"/>
+<path class="w b" d="M679.7 696L2414.8 696L2414.8 471L2424.8 471"/>
+<path class="w b" d="M1555.3 619L1565.3 619L1565.3 526L2396.8 526L2396.8 489L2424.8 489"/>
+<path class="w u" d="M1027 503L1136 503L1136 374L1821 374L1821 507L2424.8 507"/>
+<path class="w u" d="M2386.8 377L2405.8 377L2405.8 525L2424.8 525"/>
+<path class="w u" d="M676.2 311L725.7 311L725.7 309L825.7 309"/>
+<path class="w u" d="M676.2 329L725.7 329L725.7 399L825.7 399"/>
+<path class="w u" d="M1555.3 637L1577.3 637"/>
+<path class="w u" d="M676.2 347L689.7 347L689.7 503L825.7 503"/>
+<path class="w u" d="M2208.1 377L2230.1 377"/>
+<circle class="" cx="707.7" cy="167" r="3.2" fill="#1b2733"/>
+<circle class="" cx="716.7" cy="696" r="3.2" fill="#1b2733"/>
+<circle class="" cx="1145" cy="696" r="3.2" fill="#1b2733"/>
+<circle class="" cx="1866" cy="185" r="3.2" fill="#1b2733"/>
+<path class="w" d="M354.3 527L360.3 517"/>
+<text y="518" font-size="11" class="tg" x="362.3">4</text>
+<text y="526.3" font-size="12" x="347.3" text-anchor="end">f_way</text>
+<path class="w b" d="M351.3 522L377.4 522"/>
+<path class="s" fill="#ffffff" d="M304.8 532L337.2 532L345.2 540L337.2 548L304.8 548Z"/>
+<text y="544.3" font-size="12" x="337.2" text-anchor="end">f_req</text>
+<path class="w" d="M345.2 540L377.4 540"/>
+<path class="s" fill="#ffffff" d="M301.5 550L337.2 550L345.2 558L337.2 566L301.5 566Z"/>
+<text y="562.3" font-size="12" x="337.2" text-anchor="end">p_req</text>
+<path class="w" d="M345.2 558L377.4 558"/>
+<path class="s" fill="#ffffff" d="M285.5 568L337.2 568L345.2 576L337.2 584L285.5 584Z"/>
+<text y="580.3" font-size="12" x="337.2" text-anchor="end">m_ready</text>
+<path class="w" d="M345.2 576L377.4 576"/>
+<path class="w" d="M348.2 599L354.2 589"/>
+<text y="590" font-size="11" class="tg" x="356.2">28</text>
+<path class="s" fill="#ffffff" d="M300.2 586L337.2 586L345.2 594L337.2 602L300.2 602Z"/>
+<text y="598.3" font-size="12" x="337.2" text-anchor="end">p_line</text>
+<path class="w b" d="M345.2 594L377.4 594"/>
+<path class="w" d="M348.2 617L354.2 607"/>
+<text y="608" font-size="11" class="tg" x="356.2">28</text>
+<path class="s" fill="#ffffff" d="M303.5 604L337.2 604L345.2 612L337.2 620L303.5 620Z"/>
+<text y="616.3" font-size="12" x="337.2" text-anchor="end">f_line</text>
+<path class="w b" d="M345.2 612L377.4 612"/>
+<path class="w" d="M354.3 635L360.3 625"/>
+<text y="626" font-size="11" class="tg" x="362.3">2</text>
+<text y="634.3" font-size="12" x="347.3" text-anchor="end">aw</text>
+<path class="w b" d="M351.3 630L377.4 630"/>
+<path class="w" d="M354.3 653L360.3 643"/>
+<text y="644" font-size="11" class="tg" x="362.3">2</text>
+<text y="652.3" font-size="12" x="347.3" text-anchor="end">as</text>
+<path class="w b" d="M351.3 648L377.4 648"/>
+<path class="w" d="M354.3 671L360.3 661"/>
+<text y="662" font-size="11" class="tg" x="362.3">2</text>
+<text y="670.3" font-size="12" x="347.3" text-anchor="end">rs</text>
+<path class="w b" d="M351.3 666L377.4 666"/>
+<path class="w" d="M354.3 689L360.3 679"/>
+<text y="680" font-size="11" class="tg" x="362.3">2</text>
+<text y="688.3" font-size="12" x="347.3" text-anchor="end">rw</text>
+<path class="w b" d="M351.3 684L377.4 684"/>
+<path class="w" d="M354.3 707L360.3 697"/>
+<text y="698" font-size="11" class="tg" x="362.3">4</text>
+<text y="706.3" font-size="12" x="347.3" text-anchor="end">vic</text>
+<path class="w b" d="M351.3 702L377.4 702"/>
+<path class="s" fill="#ffffff" d="M296.8 712L337.2 712L345.2 720L337.2 728L296.8 728Z"/>
+<text y="724.3" font-size="12" x="337.2" text-anchor="end">r_valid</text>
+<path class="w" d="M345.2 720L377.4 720"/>
+<path class="w u" d="M281.5 738L377.4 738"/>
+<rect class="s" x="377.4" y="466" width="206" height="285" rx="4" fill="#fbfcfd"/>
+<a href="icache_detailed_p01.svg"><text y="485.7" font-size="13" class="B" x="480.4" text-anchor="middle">Sheet 1  f_hit, p_done, m_valid</text></a>
+<text y="502" font-size="11" class="tg" x="480.4" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M387.4 522L403.4 522"/>
+<text y="526" font-size="11" x="410.4">f_hit  1 bit</text>
+<path class="w b" d="M387.4 540L403.4 540"/>
+<text y="544" font-size="11" x="410.4">p_done  1 bit</text>
+<rect class="i" x="387.4" y="551" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M387.4 559l4 2.5l-4 2.5"/>
+<text y="562" font-size="11" x="410.4">m_valid  1 bit</text>
+<rect class="i" x="387.4" y="569" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M387.4 577l4 2.5l-4 2.5"/>
+<text y="580" font-size="11" x="410.4">m_addr  28 bits</text>
+<rect class="i" x="387.4" y="587" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M387.4 595l4 2.5l-4 2.5"/>
+<text y="598" font-size="11" x="410.4">m_id  4 bits</text>
+<path class="w b" d="M387.4 612L403.4 612"/>
+<text y="616" font-size="11" x="410.4">ev_miss  1 bit</text>
+<path class="w b" d="M387.4 630L403.4 630"/>
+<text y="634" font-size="11" x="410.4">ev_pf  1 bit</text>
+<rect class="i" x="387.4" y="641" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M387.4 649l4 2.5l-4 2.5"/>
+<text y="652" font-size="11" x="410.4">valid  16 bits</text>
+<path class="w" d="M583.4 564L679.7 564"/>
+<path class="s" fill="#ffffff" d="M615.7 556L646.3 556L654.3 564L646.3 572L615.7 572Z"/>
+<text y="568.3" font-size="12" x="620.7">f_hit</text>
+<path class="w" d="M583.4 582L615.7 582"/>
+<path class="s" fill="#ffffff" d="M615.7 574L663.7 574L671.7 582L663.7 590L615.7 590Z"/>
+<text y="586.3" font-size="12" x="620.7">p_done</text>
+<path class="w" d="M583.4 600L679.7 600"/>
+<path class="s" fill="#ffffff" d="M615.7 592L665 592L673 600L665 608L615.7 608Z"/>
+<text y="604.3" font-size="12" x="620.7">m_valid</text>
+<path class="w b" d="M583.4 618L615.7 618"/>
+<path class="w" d="M588.4 623L594.4 613"/>
+<text y="614" font-size="11" class="tg" x="596.4">28</text>
+<path class="s" fill="#ffffff" d="M615.7 610L664.3 610L672.3 618L664.3 626L615.7 626Z"/>
+<text y="622.3" font-size="12" x="620.7">m_addr</text>
+<path class="w b" d="M583.4 636L615.7 636"/>
+<path class="w" d="M588.4 641L594.4 631"/>
+<text y="632" font-size="11" class="tg" x="596.4">4</text>
+<path class="s" fill="#ffffff" d="M615.7 628L649.7 628L657.7 636L649.7 644L615.7 644Z"/>
+<text y="640.3" font-size="12" x="620.7">m_id</text>
+<path class="w" d="M583.4 654L615.7 654"/>
+<path class="s" fill="#ffffff" d="M615.7 646L667.7 646L675.7 654L667.7 662L615.7 662Z"/>
+<text y="658.3" font-size="12" x="620.7">ev_miss</text>
+<path class="w" d="M583.4 672L615.7 672"/>
+<path class="s" fill="#ffffff" d="M615.7 664L653 664L661 672L653 680L615.7 680Z"/>
+<text y="676.3" font-size="12" x="620.7">ev_pf</text>
+<path class="w b" d="M583.4 696L679.7 696"/>
+<path class="w" d="M588.4 701L594.4 691"/>
+<text y="692" font-size="11" class="tg" x="596.4">4×4</text>
+<text y="691.3" font-size="12" x="622.1">valid</text>
+<path class="w" d="M370.6 199L376.6 189"/>
+<text y="190" font-size="11" class="tg" x="378.6">4</text>
+<text y="198.3" font-size="12" x="363.6" text-anchor="end">vic</text>
+<path class="w b" d="M367.6 194L393.8 194"/>
+<path class="s" fill="#ffffff" d="M313.2 204L353.5 204L361.5 212L353.5 220L313.2 220Z"/>
+<text y="216.3" font-size="12" x="353.5" text-anchor="end">r_valid</text>
+<path class="w" d="M361.5 212L393.8 212"/>
+<path class="w" d="M370.6 235L376.6 225"/>
+<text y="226" font-size="11" class="tg" x="378.6">4</text>
+<text y="234.3" font-size="12" x="363.6" text-anchor="end">f_way</text>
+<path class="w b" d="M367.6 230L393.8 230"/>
+<path class="s" fill="#ffffff" d="M314.5 240L353.5 240L361.5 248L353.5 256L314.5 256Z"/>
+<text y="252.3" font-size="12" x="353.5" text-anchor="end">restart</text>
+<path class="w" d="M361.5 248L393.8 248"/>
+<path class="w" d="M364.5 271L370.5 261"/>
+<text y="262" font-size="11" class="tg" x="372.5">28</text>
+<path class="s" fill="#ffffff" d="M316.5 258L353.5 258L361.5 266L353.5 274L316.5 274Z"/>
+<text y="270.3" font-size="12" x="353.5" text-anchor="end">p_line</text>
+<path class="w b" d="M361.5 266L393.8 266"/>
+<path class="w" d="M364.5 289L370.5 279"/>
+<text y="280" font-size="11" class="tg" x="372.5">28</text>
+<path class="s" fill="#ffffff" d="M319.8 276L353.5 276L361.5 284L353.5 292L319.8 292Z"/>
+<text y="288.3" font-size="12" x="353.5" text-anchor="end">f_line</text>
+<path class="w b" d="M361.5 284L393.8 284"/>
+<path class="w" d="M370.6 307L376.6 297"/>
+<text y="298" font-size="11" class="tg" x="378.6">4</text>
+<path class="s" fill="#ffffff" d="M334.6 294L359.6 294L367.6 302L359.6 310L334.6 310Z"/>
+<text y="306.3" font-size="12" x="359.6" text-anchor="end">r_id</text>
+<path class="w b" d="M367.6 302L393.8 302"/>
+<path class="w u" d="M309.2 320L393.8 320"/>
+<rect class="s" x="393.8" y="111" width="208.9" height="249" rx="4" fill="#fbfcfd"/>
+<a href="icache_detailed_p02.svg"><text y="130.7" font-size="13" class="B" x="498.2" text-anchor="middle">Sheet 2  pend, fresh[s], used[s]</text></a>
+<text y="147" font-size="11" class="tg" x="498.2" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="403.8" y="160" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M403.8 168l4 2.5l-4 2.5"/>
+<text y="171" font-size="11" x="426.8">pend  16 bits</text>
+<rect class="i" x="403.8" y="178" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M403.8 186l4 2.5l-4 2.5"/>
+<text y="189" font-size="11" x="426.8">fresh  4×4 bits</text>
+<path class="w b" d="M403.8 203L419.8 203"/>
+<text y="207" font-size="11" x="426.8">used  4×4 bits</text>
+<rect class="i" x="403.8" y="214" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M403.8 222l4 2.5l-4 2.5"/>
+<text y="225" font-size="11" x="426.8">tag  416 bits</text>
+<path class="w b" d="M403.8 239L419.8 239"/>
+<text y="243" font-size="11" x="426.8">fs  2 bits</text>
+<path class="w b" d="M403.8 257L419.8 257"/>
+<text y="261" font-size="11" x="426.8">ps  2 bits</text>
+<path class="w b" d="M403.8 275L419.8 275"/>
+<text y="279" font-size="11" x="426.8">as  2 bits</text>
+<path class="w b" d="M403.8 293L419.8 293"/>
+<text y="297" font-size="11" x="426.8">rs  2 bits</text>
+<path class="w b" d="M403.8 311L419.8 311"/>
+<text y="315" font-size="11" x="426.8">rw  2 bits</text>
+<path class="w b" d="M602.6 167L676.2 167"/>
+<path class="w" d="M607.6 172L613.6 162"/>
+<text y="163" font-size="11" class="tg" x="615.6">4×4</text>
+<text y="162.3" font-size="12" x="641.3">pend</text>
+<path class="w b" d="M602.6 185L676.2 185"/>
+<path class="w" d="M607.6 190L613.6 180"/>
+<text y="181" font-size="11" class="tg" x="615.6">4×4</text>
+<text y="180.3" font-size="12" x="641.3">used</text>
+<path class="w b" d="M602.6 203L676.2 203"/>
+<path class="w" d="M607.6 208L613.6 198"/>
+<text y="199" font-size="11" class="tg" x="615.6">16×26</text>
+<text y="198.3" font-size="12" x="653.5">tag</text>
+<path class="w b" d="M602.6 221L676.2 221"/>
+<path class="w" d="M607.6 226L613.6 216"/>
+<text y="217" font-size="11" class="tg" x="615.6">2</text>
+<text y="216.3" font-size="12" x="628.7">fs</text>
+<path class="w b" d="M602.6 239L676.2 239"/>
+<path class="w" d="M607.6 244L613.6 234"/>
+<text y="235" font-size="11" class="tg" x="615.6">2</text>
+<text y="234.3" font-size="12" x="628.7">ps</text>
+<path class="w b" d="M602.6 257L647.4 257"/>
+<path class="w" d="M607.6 262L613.6 252"/>
+<text y="253" font-size="11" class="tg" x="615.6">2</text>
+<text y="252.3" font-size="12" x="628.7">as</text>
+<path class="w b" d="M602.6 275L644.7 275"/>
+<path class="w" d="M607.6 280L613.6 270"/>
+<text y="271" font-size="11" class="tg" x="615.6">2</text>
+<text y="270.3" font-size="12" x="628.7">rs</text>
+<path class="w b" d="M602.6 293L647.4 293"/>
+<path class="w" d="M607.6 298L613.6 288"/>
+<text y="289" font-size="11" class="tg" x="615.6">2</text>
+<text y="288.3" font-size="12" x="628.7">rw</text>
+<path class="w u" d="M602.6 311L676.2 311"/>
+<path class="w u" d="M602.6 329L676.2 329"/>
+<path class="w u" d="M602.6 347L676.2 347"/>
+<path class="w" d="M790.5 172L796.5 162"/>
+<text y="163" font-size="11" class="tg" x="798.5">2</text>
+<path class="w b" d="M735.7 167L813.6 167"/>
+<path class="w" d="M777.9 190L783.9 180"/>
+<text y="181" font-size="11" class="tg" x="785.9">4×4</text>
+<path class="w b" d="M735.7 185L813.6 185"/>
+<path class="w" d="M765.7 208L771.7 198"/>
+<text y="199" font-size="11" class="tg" x="773.7">16×26</text>
+<path class="w b" d="M735.7 203L813.6 203"/>
+<path class="w" d="M784.3 226L790.3 216"/>
+<text y="217" font-size="11" class="tg" x="792.3">28</text>
+<path class="s" fill="#ffffff" d="M739.7 213L773.3 213L781.3 221L773.3 229L739.7 229Z"/>
+<text y="225.3" font-size="12" x="773.3" text-anchor="end">f_line</text>
+<path class="w b" d="M781.3 221L813.6 221"/>
+<path class="w" d="M777.9 244L783.9 234"/>
+<text y="235" font-size="11" class="tg" x="785.9">4×4</text>
+<path class="w b" d="M735.7 239L813.6 239"/>
+<rect class="s" x="813.6" y="111" width="240" height="141" rx="4" fill="#fbfcfd"/>
+<a href="icache_detailed_p03.svg"><text y="130.7" font-size="13" class="B" x="933.6" text-anchor="middle">Sheet 3  f_way[0], f_way[1], f_way[2]</text></a>
+<text y="147" font-size="11" class="tg" x="933.6" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M853 167L869 167"/>
+<text y="171" font-size="11" x="876">f_way  4 bits</text>
+<path class="w b" d="M853 185L869 185"/>
+<text y="189" font-size="11" x="876">f_pnd  4 bits</text>
+<text y="171" font-size="11" x="818.6">fs</text>
+<text y="189" font-size="11" x="818.6">valid</text>
+<text y="207" font-size="11" x="818.6">tag</text>
+<text y="243" font-size="11" x="818.6">pend</text>
+<path class="w b" d="M1053.5 185L1117 185"/>
+<path class="w" d="M1058.5 190L1064.5 180"/>
+<text y="181" font-size="11" class="tg" x="1066.5">4</text>
+<text y="180.3" font-size="12" x="1079.7">f_way</text>
+<path class="w" d="M1053.5 203L1117 203"/>
+<text y="198.3" font-size="12" x="1059.5">f_pnd[0]</text>
+<path class="w" d="M1053.5 221L1117 221"/>
+<text y="216.3" font-size="12" x="1059.5">f_pnd[1]</text>
+<path class="w" d="M1216.7 445L1222.7 435"/>
+<text y="436" font-size="11" class="tg" x="1224.7">28</text>
+<path class="s" fill="#ffffff" d="M1172 432L1205.7 432L1213.7 440L1205.7 448L1172 448Z"/>
+<text y="444.3" font-size="12" x="1205.7" text-anchor="end">f_line</text>
+<path class="w b" d="M1213.7 440L1245.9 440"/>
+<path class="w" d="M1210.3 463L1216.3 453"/>
+<text y="454" font-size="11" class="tg" x="1218.3">4×4</text>
+<path class="w b" d="M1164.7 458L1245.9 458"/>
+<path class="w" d="M1216.7 481L1222.7 471"/>
+<text y="472" font-size="11" class="tg" x="1224.7">28</text>
+<path class="s" fill="#ffffff" d="M1168.7 468L1205.7 468L1213.7 476L1205.7 484L1168.7 484Z"/>
+<text y="480.3" font-size="12" x="1205.7" text-anchor="end">p_line</text>
+<path class="w b" d="M1213.7 476L1245.9 476"/>
+<path class="w u" d="M1164.7 494L1245.9 494"/>
+<rect class="s" x="1245.9" y="384" width="242.1" height="123" rx="4" fill="#fbfcfd"/>
+<a href="icache_detailed_p04.svg"><text y="403.7" font-size="13" class="B" x="1367" text-anchor="middle">Sheet 4  f_pnd[2], f_pnd[3], p_way[0]</text></a>
+<text y="420" font-size="11" class="tg" x="1367" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1283.5 440L1299.5 440"/>
+<text y="444" font-size="11" x="1306.5">f_pnd  4 bits</text>
+<path class="w b" d="M1283.5 458L1299.5 458"/>
+<text y="462" font-size="11" x="1306.5">p_way  4 bits</text>
+<text y="462" font-size="11" x="1250.9">valid</text>
+<path class="w" d="M1488 449L1554.8 449"/>
+<text y="444.3" font-size="12" x="1494">f_pnd[2]</text>
+<path class="w" d="M1488 467L1554.8 467"/>
+<text y="462.3" font-size="12" x="1494">f_pnd[3]</text>
+<path class="w b" d="M1488 485L1554.8 485"/>
+<path class="w" d="M1493 490L1499 480"/>
+<text y="481" font-size="11" class="tg" x="1501">4</text>
+<text y="480.3" font-size="12" x="1514.1">p_way</text>
+<path class="w" d="M1230.7 588L1236.7 578"/>
+<text y="579" font-size="11" class="tg" x="1238.7">28</text>
+<path class="s" fill="#ffffff" d="M1182.7 575L1219.7 575L1227.7 583L1219.7 591L1182.7 591Z"/>
+<text y="587.3" font-size="12" x="1219.7" text-anchor="end">p_line</text>
+<path class="w b" d="M1227.7 583L1259.9 583"/>
+<text y="605.3" font-size="12" x="1223.7" text-anchor="end">f_miss</text>
+<path class="w" d="M1227.7 601L1259.9 601"/>
+<path class="w" d="M1164 619L1259.9 619"/>
+<path class="s" fill="#ffffff" d="M1168 629L1219.7 629L1227.7 637L1219.7 645L1168 645Z"/>
+<text y="641.3" font-size="12" x="1219.7" text-anchor="end">m_ready</text>
+<path class="w" d="M1227.7 637L1259.9 637"/>
+<path class="w u" d="M1164 655L1259.9 655"/>
+<path class="w u" d="M1164 673L1259.9 673"/>
+<rect class="s" x="1259.9" y="526" width="248.6" height="161" rx="4" fill="#fbfcfd"/>
+<a href="icache_detailed_p05.svg"><text y="545.7" font-size="13" class="B" x="1384.2" text-anchor="middle">Sheet 5  p_pnd[0], p_pnd[1], p_pnd[2]</text></a>
+<text y="562" font-size="11" class="tg" x="1384.2" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M1312.8 582L1328.8 582"/>
+<text y="586" font-size="11" x="1335.8">p_pnd  4 bits</text>
+<path class="w b" d="M1312.8 600L1328.8 600"/>
+<text y="604" font-size="11" x="1335.8">f_vic  4 bits</text>
+<path class="w b" d="M1312.8 618L1328.8 618"/>
+<text y="622" font-size="11" x="1335.8">p_vic  4 bits</text>
+<path class="w b" d="M1312.8 636L1328.8 636"/>
+<text y="640" font-size="11" x="1335.8">vic  4 bits</text>
+<path class="w b" d="M1312.8 654L1328.8 654"/>
+<text y="658" font-size="11" x="1335.8">m_free  1 bit</text>
+<path class="w b" d="M1312.8 672L1328.8 672"/>
+<text y="676" font-size="11" x="1335.8">f_can  1 bit</text>
+<text y="623" font-size="11" x="1264.9">m_valid</text>
+<path class="w b" d="M1508.5 619L1555.3 619"/>
+<path class="w" d="M1513.5 624L1519.5 614"/>
+<text y="615" font-size="11" class="tg" x="1521.5">4</text>
+<text y="614.3" font-size="12" x="1534.6">vic</text>
+<path class="w u" d="M1508.5 637L1555.3 637"/>
+<path class="w" d="M1957.3 256L1963.3 246"/>
+<text y="247" font-size="11" class="tg" x="1965.3">2</text>
+<path class="w b" d="M1894 251L1980.4 251"/>
+<path class="w" d="M1944.7 274L1950.7 264"/>
+<text y="265" font-size="11" class="tg" x="1952.7">4×4</text>
+<path class="w b" d="M1894 269L1980.4 269"/>
+<text y="291.3" font-size="12" x="1937.7" text-anchor="end">p_any</text>
+<path class="w" d="M1941.7 287L1980.4 287"/>
+<path class="w" d="M1957.3 310L1963.3 300"/>
+<text y="301" font-size="11" class="tg" x="1965.3">4</text>
+<path class="w b" d="M1894 305L1980.4 305"/>
+<path class="w" d="M1894 323L1980.4 323"/>
+<path class="w" d="M1894 341L1980.4 341"/>
+<path class="w" d="M1894 359L1980.4 359"/>
+<path class="w" d="M1894 377L1980.4 377"/>
+<path class="s" fill="#ffffff" d="M1901.4 387L1933.7 387L1941.7 395L1933.7 403L1901.4 403Z"/>
+<text y="399.3" font-size="12" x="1933.7" text-anchor="end">f_req</text>
+<path class="w" d="M1941.7 395L1980.4 395"/>
+<path class="w" d="M1957.3 418L1963.3 408"/>
+<text y="409" font-size="11" class="tg" x="1965.3">4</text>
+<path class="w b" d="M1894 413L1980.4 413"/>
+<path class="s" fill="#ffffff" d="M1898 423L1933.7 423L1941.7 431L1933.7 439L1898 439Z"/>
+<text y="435.3" font-size="12" x="1933.7" text-anchor="end">p_req</text>
+<path class="w" d="M1941.7 431L1980.4 431"/>
+<path class="w" d="M1957.3 454L1963.3 444"/>
+<text y="445" font-size="11" class="tg" x="1965.3">2</text>
+<path class="w b" d="M1894 449L1980.4 449"/>
+<path class="w" d="M1894 467L1980.4 467"/>
+<path class="w u" d="M1894 485L1980.4 485"/>
+<rect class="s" x="1980.4" y="195" width="181.1" height="303" rx="4" fill="#fbfcfd"/>
+<a href="icache_detailed_p06.svg"><text y="214.7" font-size="13" class="B" x="2070.9" text-anchor="middle">Sheet 6  p_can, fa, pa</text></a>
+<text y="231" font-size="11" class="tg" x="2070.9" text-anchor="middle">Signals produced on this sheet</text>
+<path class="w b" d="M2035.1 251L2051.1 251"/>
+<text y="255" font-size="11" x="2058.1">p_can  1 bit</text>
+<path class="w b" d="M2035.1 269L2051.1 269"/>
+<text y="273" font-size="11" x="2058.1">fa  1 bit</text>
+<path class="w b" d="M2035.1 287L2051.1 287"/>
+<text y="291" font-size="11" x="2058.1">pa  1 bit</text>
+<path class="w b" d="M2035.1 305L2051.1 305"/>
+<text y="309" font-size="11" x="2058.1">alloc  1 bit</text>
+<path class="w b" d="M2035.1 323L2051.1 323"/>
+<text y="327" font-size="11" x="2058.1">f_miss  1 bit</text>
+<path class="w b" d="M2035.1 341L2051.1 341"/>
+<text y="345" font-size="11" x="2058.1">p_miss  1 bit</text>
+<path class="w b" d="M2035.1 359L2051.1 359"/>
+<text y="363" font-size="11" x="2058.1">g_set[*].ta  4 bits</text>
+<path class="w b" d="M2035.1 377L2051.1 377"/>
+<text y="381" font-size="11" x="2058.1">g_set[*].tf  4 bits</text>
+<path class="w b" d="M2035.1 395L2051.1 395"/>
+<text y="399" font-size="11" x="2058.1">g_set[*].tp  4 bits</text>
+<path class="w b" d="M2035.1 413L2051.1 413"/>
+<text y="417" font-size="11" x="2058.1">g_set[*].tw  4×4 bits</text>
+<text y="255" font-size="11" x="1985.4">ps</text>
+<text y="273" font-size="11" x="1985.4">used</text>
+<text y="309" font-size="11" x="1985.4">f_way</text>
+<text y="327" font-size="11" x="1985.4">f_pnd[0]</text>
+<text y="345" font-size="11" x="1985.4">f_pnd[1]</text>
+<text y="363" font-size="11" x="1985.4">f_pnd[2]</text>
+<text y="381" font-size="11" x="1985.4">f_pnd[3]</text>
+<text y="417" font-size="11" x="1985.4">p_way</text>
+<text y="453" font-size="11" x="1985.4">fs</text>
+<text y="471" font-size="11" x="1985.4">f_hit</text>
+<path class="w" d="M2161.4 359L2208.1 359"/>
+<text y="354.3" font-size="12" x="2167.4">f_miss</text>
+<path class="w u" d="M2161.4 377L2208.1 377"/>
+<path class="s" fill="#ffffff" d="M2428.8 409L2469.1 409L2477.1 417L2469.1 425L2428.8 425Z"/>
+<text y="421.3" font-size="12" x="2469.1" text-anchor="end">r_valid</text>
+<path class="w" d="M2477.1 417L2515.8 417"/>
+<path class="w" d="M2480.4 440L2486.4 430"/>
+<text y="431" font-size="11" class="tg" x="2488.4">128</text>
+<path class="s" fill="#ffffff" d="M2430.4 427L2469.4 427L2477.4 435L2469.4 443L2430.4 443Z"/>
+<text y="439.3" font-size="12" x="2469.4" text-anchor="end">r_data</text>
+<path class="w b" d="M2477.4 435L2515.8 435"/>
+<path class="w" d="M2492.7 458L2498.7 448"/>
+<text y="449" font-size="11" class="tg" x="2500.7">4</text>
+<path class="w b" d="M2424.8 453L2515.8 453"/>
+<path class="w" d="M2480.1 476L2486.1 466"/>
+<text y="467" font-size="11" class="tg" x="2488.1">4×4</text>
+<path class="w b" d="M2424.8 471L2515.8 471"/>
+<path class="w" d="M2492.7 494L2498.7 484"/>
+<text y="485" font-size="11" class="tg" x="2500.7">4</text>
+<path class="w b" d="M2424.8 489L2515.8 489"/>
+<path class="w u" d="M2424.8 507L2515.8 507"/>
+<path class="w u" d="M2424.8 525L2515.8 525"/>
+<rect class="s" x="2515.8" y="361" width="259.5" height="177" rx="4" fill="#fbfcfd"/>
+<a href="icache_detailed_p07.svg"><text y="380.7" font-size="13" class="B" x="2645.5" text-anchor="middle">Sheet 7  g_way[w].u_data, u_sel, u_finv</text></a>
+<text y="397" font-size="11" class="tg" x="2645.5" text-anchor="middle">Signals produced on this sheet</text>
+<rect class="i" x="2559.5" y="411" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="421" font-size="11" x="2582.5">ram_1r1w  g_way[w].u_data</text>
+<rect class="i" x="2559.5" y="429" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="439" font-size="11" x="2582.5">mux_onehot  u_sel</text>
+<rect class="i" x="2559.5" y="447" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="457" font-size="11" x="2582.5">ps_n  u_finv</text>
+<rect class="i" x="2559.5" y="465" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="475" font-size="11" x="2582.5">ps_n  u_pinv</text>
+<rect class="i" x="2559.5" y="483" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="493" font-size="11" x="2582.5">onehot_to_bin  u_aw</text>
+<rect class="i" x="2559.5" y="501" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="511" font-size="11" x="2582.5">lru_matrix  g_set[s].u_lru</text>
+<text y="457" font-size="11" x="2520.8">f_way</text>
+<text y="475" font-size="11" x="2520.8">valid</text>
+<text y="493" font-size="11" x="2520.8">vic</text>
+<path class="w b" d="M2775.3 450L2813.6 450"/>
+<path class="w" d="M2780.3 455L2786.3 445"/>
+<text y="446" font-size="11" class="tg" x="2788.3">128</text>
+<path class="s" fill="#ffffff" d="M2813.6 442L2855 442L2863 450L2855 458L2813.6 458Z"/>
+<text y="454.3" font-size="12" x="2818.6">f_data</text>
+<path class="w" d="M2775.3 474L2820 474"/>
+<text y="469.3" font-size="12" x="2781.3">p_any</text>
+<path class="w b" d="M2775.3 492L2822.7 492"/>
+<path class="w" d="M2780.3 497L2786.3 487"/>
+<text y="488" font-size="11" class="tg" x="2788.3">2</text>
+<text y="487.3" font-size="12" x="2801.4">aw</text>
+<rect class="i" x="108.8" y="597" width="144.7" height="104" rx="3" fill="#ffffff"/>
+<text y="610" font-size="11" class="tg" x="181.2" text-anchor="middle">from Sheet 6  p_can, fa, pa</text>
+<path class="f" d="M108.8 614L253.5 614"/>
+<text y="626" font-size="11" x="113.8">p_can</text>
+<text y="626" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="640" font-size="11" x="113.8">f_miss</text>
+<text y="640" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="654" font-size="11" x="113.8">p_miss</text>
+<text y="654" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="668" font-size="11" x="113.8">alloc</text>
+<text y="668" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="682" font-size="11" x="113.8">fa</text>
+<text y="682" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="696" font-size="11" x="113.8">pa</text>
+<text y="696" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<path class="w u" d="M253.5 649L259.5 649"/>
+<rect class="i" x="108.8" y="282" width="144.7" height="76" rx="3" fill="#ffffff"/>
+<text y="295" font-size="11" class="tg" x="181.2" text-anchor="middle">from Sheet 6  p_can, fa, pa</text>
+<path class="f" d="M108.8 299L253.5 299"/>
+<text y="311" font-size="11" x="113.8">alloc</text>
+<text y="311" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="325" font-size="11" x="113.8">g_set[*].tf</text>
+<text y="325" font-size="11" class="tg" x="248.5" text-anchor="end">4</text>
+<text y="339" font-size="11" x="113.8">g_set[*].ta</text>
+<text y="339" font-size="11" class="tg" x="248.5" text-anchor="end">4</text>
+<text y="353" font-size="11" x="113.8">f_miss</text>
+<text y="353" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<path class="w u" d="M253.5 320L259.5 320"/>
+<path class="w u" d="M825.7 309L831.7 309"/>
+<rect class="i" x="831.7" y="271" width="189.3" height="76" rx="3" fill="#ffffff"/>
+<text y="284" font-size="11" class="tg" x="926.3" text-anchor="middle">from Sheet 2  pend, fresh[s], used[s]</text>
+<path class="f" d="M831.7 288L1021 288"/>
+<text y="300" font-size="11" x="836.7">fs</text>
+<text y="300" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<text y="314" font-size="11" x="836.7">pend</text>
+<text y="314" font-size="11" class="tg" x="1016" text-anchor="end">4×4</text>
+<text y="328" font-size="11" x="836.7">tag</text>
+<text y="328" font-size="11" class="tg" x="1016" text-anchor="end">16×26</text>
+<text y="342" font-size="11" x="836.7">ps</text>
+<text y="342" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<path class="w u" d="M1021 309L1027 309"/>
+<path class="w u" d="M825.7 399L831.7 399"/>
+<rect class="i" x="831.7" y="361" width="189.3" height="76" rx="3" fill="#ffffff"/>
+<text y="374" font-size="11" class="tg" x="926.3" text-anchor="middle">from Sheet 2  pend, fresh[s], used[s]</text>
+<path class="f" d="M831.7 378L1021 378"/>
+<text y="390" font-size="11" x="836.7">ps</text>
+<text y="390" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<text y="404" font-size="11" x="836.7">pend</text>
+<text y="404" font-size="11" class="tg" x="1016" text-anchor="end">4×4</text>
+<text y="418" font-size="11" x="836.7">tag</text>
+<text y="418" font-size="11" class="tg" x="1016" text-anchor="end">16×26</text>
+<text y="432" font-size="11" x="836.7">fs</text>
+<text y="432" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<path class="w u" d="M1021 399L1027 399"/>
+<rect class="i" x="22" y="715" width="231.5" height="90" rx="3" fill="#ffffff"/>
+<text y="728" font-size="11" class="tg" x="137.8" text-anchor="middle">from Sheet 7  g_way[w].u_data, u_sel, u_finv</text>
+<path class="f" d="M22 732L253.5 732"/>
+<text y="744" font-size="11" x="27">lru</text>
+<text y="744" font-size="11" class="tg" x="248.5" text-anchor="end">4×4</text>
+<text y="758" font-size="11" x="27">f_any</text>
+<text y="758" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="772" font-size="11" x="27">f_inv</text>
+<text y="772" font-size="11" class="tg" x="248.5" text-anchor="end">4</text>
+<text y="786" font-size="11" x="27">p_any</text>
+<text y="786" font-size="11" class="tg" x="248.5" text-anchor="end">1</text>
+<text y="800" font-size="11" x="27">p_inv</text>
+<text y="800" font-size="11" class="tg" x="248.5" text-anchor="end">4</text>
+<path class="w u" d="M253.5 760L259.5 760"/>
+<path class="w u" d="M1577.3 637L1583.3 637"/>
+<rect class="i" x="1583.3" y="599" width="221.8" height="76" rx="3" fill="#ffffff"/>
+<text y="612" font-size="11" class="tg" x="1694.2" text-anchor="middle">from Sheet 5  p_pnd[0], p_pnd[1], p_pnd[2]</text>
+<path class="f" d="M1583.3 616L1805 616"/>
+<text y="628" font-size="11" x="1588.3">m_free</text>
+<text y="628" font-size="11" class="tg" x="1800" text-anchor="end">1</text>
+<text y="642" font-size="11" x="1588.3">f_can</text>
+<text y="642" font-size="11" class="tg" x="1800" text-anchor="end">1</text>
+<text y="656" font-size="11" x="1588.3">p_pnd</text>
+<text y="656" font-size="11" class="tg" x="1800" text-anchor="end">4</text>
+<text y="670" font-size="11" x="1588.3">vic</text>
+<text y="670" font-size="11" class="tg" x="1800" text-anchor="end">4</text>
+<path class="w u" d="M1805 637L1811 637"/>
+<path class="w u" d="M825.7 503L831.7 503"/>
+<rect class="i" x="831.7" y="451" width="189.3" height="104" rx="3" fill="#ffffff"/>
+<text y="464" font-size="11" class="tg" x="926.3" text-anchor="middle">from Sheet 2  pend, fresh[s], used[s]</text>
+<path class="f" d="M831.7 468L1021 468"/>
+<text y="480" font-size="11" x="836.7">rw</text>
+<text y="480" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<text y="494" font-size="11" x="836.7">fs</text>
+<text y="494" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<text y="508" font-size="11" x="836.7">rs</text>
+<text y="508" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<text y="522" font-size="11" x="836.7">pend</text>
+<text y="522" font-size="11" class="tg" x="1016" text-anchor="end">4×4</text>
+<text y="536" font-size="11" x="836.7">ps</text>
+<text y="536" font-size="11" class="tg" x="1016" text-anchor="end">2</text>
+<text y="550" font-size="11" x="836.7">used</text>
+<text y="550" font-size="11" class="tg" x="1016" text-anchor="end">4×4</text>
+<path class="w u" d="M1021 503L1027 503"/>
+<path class="w u" d="M2230.1 377L2236.1 377"/>
+<rect class="i" x="2236.1" y="339" width="144.7" height="76" rx="3" fill="#ffffff"/>
+<text y="352" font-size="11" class="tg" x="2308.4" text-anchor="middle">from Sheet 6  p_can, fa, pa</text>
+<path class="f" d="M2236.1 356L2380.8 356"/>
+<text y="368" font-size="11" x="2241.1">g_set[*].ta</text>
+<text y="368" font-size="11" class="tg" x="2375.8" text-anchor="end">4</text>
+<text y="382" font-size="11" x="2241.1">g_set[*].tf</text>
+<text y="382" font-size="11" class="tg" x="2375.8" text-anchor="end">4</text>
+<text y="396" font-size="11" x="2241.1">g_set[*].tp</text>
+<text y="396" font-size="11" class="tg" x="2375.8" text-anchor="end">4</text>
+<text y="410" font-size="11" x="2241.1">g_set[*].tw</text>
+<text y="410" font-size="11" class="tg" x="2375.8" text-anchor="end">4×4</text>
+<path class="w u" d="M2380.8 377L2386.8 377"/>
+<text y="843.3" font-size="12" class="B" x="22">Ports</text>
+<rect class="" x="22" y="851" width="226.5" height="16" fill="#eceff3"/>
+<text y="863" font-size="11" class="tg" x="28">Direction</text>
+<text y="863" font-size="11" class="tg" x="85.4">Name</text>
+<text y="863" font-size="11" class="tg" x="142.2">Width</text>
+<text y="863" font-size="11" class="tg" x="184.3">Sheets</text>
+<text y="879" font-size="11" x="28">input</text>
+<text y="879" font-size="11" x="85.4">clk</text>
+<text y="879" font-size="11" x="142.2">1</text>
+<text y="879" font-size="11" x="184.3">all registers</text>
+<path class="h" d="M22 883L248.5 883"/>
+<text y="895" font-size="11" x="28">input</text>
+<text y="895" font-size="11" x="85.4">rst</text>
+<text y="895" font-size="11" x="142.2">1</text>
+<text y="895" font-size="11" x="184.3">all registers</text>
+<path class="h" d="M22 899L248.5 899"/>
+<text y="911" font-size="11" x="28">input</text>
+<text y="911" font-size="11" x="85.4">restart</text>
+<text y="911" font-size="11" x="142.2">1</text>
+<text y="911" font-size="11" x="184.3">2</text>
+<path class="h" d="M22 915L248.5 915"/>
+<text y="927" font-size="11" x="28">input</text>
+<text y="927" font-size="11" x="85.4">f_req</text>
+<text y="927" font-size="11" x="142.2">1</text>
+<text y="927" font-size="11" x="184.3">1, 6</text>
+<path class="h" d="M22 931L248.5 931"/>
+<text y="943" font-size="11" x="28">input</text>
+<text y="943" font-size="11" x="85.4">f_line</text>
+<text y="943" font-size="11" x="142.2">28</text>
+<text y="943" font-size="11" x="184.3">1, 2, 3, 4</text>
+<path class="h" d="M22 947L248.5 947"/>
+<text y="959" font-size="11" x="28">output</text>
+<text y="959" font-size="11" x="85.4">f_hit</text>
+<text y="959" font-size="11" x="142.2">1</text>
+<text y="959" font-size="11" x="184.3">1, 6</text>
+<path class="h" d="M22 963L248.5 963"/>
+<text y="975" font-size="11" x="28">output</text>
+<text y="975" font-size="11" x="85.4">f_data</text>
+<text y="975" font-size="11" x="142.2">128</text>
+<text y="975" font-size="11" x="184.3">7</text>
+<path class="h" d="M22 979L248.5 979"/>
+<text y="991" font-size="11" x="28">input</text>
+<text y="991" font-size="11" x="85.4">p_req</text>
+<text y="991" font-size="11" x="142.2">1</text>
+<text y="991" font-size="11" x="184.3">1, 6</text>
+<path class="h" d="M22 995L248.5 995"/>
+<text y="1007" font-size="11" x="28">input</text>
+<text y="1007" font-size="11" x="85.4">p_line</text>
+<text y="1007" font-size="11" x="142.2">28</text>
+<text y="1007" font-size="11" x="184.3">1, 2, 4, 5</text>
+<path class="h" d="M22 1011L248.5 1011"/>
+<text y="1023" font-size="11" x="28">output</text>
+<text y="1023" font-size="11" x="85.4">p_done</text>
+<text y="1023" font-size="11" x="142.2">1</text>
+<text y="1023" font-size="11" x="184.3">1</text>
+<path class="h" d="M22 1027L248.5 1027"/>
+<text y="1039" font-size="11" x="28">output</text>
+<text y="1039" font-size="11" x="85.4">m_valid</text>
+<text y="1039" font-size="11" x="142.2">1</text>
+<text y="1039" font-size="11" x="184.3">1, 5</text>
+<path class="h" d="M22 1043L248.5 1043"/>
+<text y="1055" font-size="11" x="28">input</text>
+<text y="1055" font-size="11" x="85.4">m_ready</text>
+<text y="1055" font-size="11" x="142.2">1</text>
+<text y="1055" font-size="11" x="184.3">1, 5</text>
+<path class="h" d="M22 1059L248.5 1059"/>
+<text y="1071" font-size="11" x="28">output</text>
+<text y="1071" font-size="11" x="85.4">m_addr</text>
+<text y="1071" font-size="11" x="142.2">28</text>
+<text y="1071" font-size="11" x="184.3">1</text>
+<path class="h" d="M22 1075L248.5 1075"/>
+<text y="1087" font-size="11" x="28">output</text>
+<text y="1087" font-size="11" x="85.4">m_id</text>
+<text y="1087" font-size="11" x="142.2">4</text>
+<text y="1087" font-size="11" x="184.3">1</text>
+<path class="h" d="M22 1091L248.5 1091"/>
+<text y="1103" font-size="11" x="28">input</text>
+<text y="1103" font-size="11" x="85.4">r_valid</text>
+<text y="1103" font-size="11" x="142.2">1</text>
+<text y="1103" font-size="11" x="184.3">1, 2, 7</text>
+<path class="h" d="M22 1107L248.5 1107"/>
+<text y="1119" font-size="11" x="28">input</text>
+<text y="1119" font-size="11" x="85.4">r_id</text>
+<text y="1119" font-size="11" x="142.2">4</text>
+<text y="1119" font-size="11" x="184.3">2</text>
+<path class="h" d="M22 1123L248.5 1123"/>
+<text y="1135" font-size="11" x="28">input</text>
+<text y="1135" font-size="11" x="85.4">r_data</text>
+<text y="1135" font-size="11" x="142.2">128</text>
+<text y="1135" font-size="11" x="184.3">7</text>
+<path class="h" d="M22 1139L248.5 1139"/>
+<text y="1151" font-size="11" x="28">output</text>
+<text y="1151" font-size="11" x="85.4">ev_miss</text>
+<text y="1151" font-size="11" x="142.2">1</text>
+<text y="1151" font-size="11" x="184.3">1</text>
+<path class="h" d="M22 1155L248.5 1155"/>
+<text y="1167" font-size="11" x="28">output</text>
+<text y="1167" font-size="11" x="85.4">ev_pf</text>
+<text y="1167" font-size="11" x="142.2">1</text>
+<text y="1167" font-size="11" x="184.3">1</text>
+<path class="h" d="M22 1171L248.5 1171"/>
+<path class="f" d="M22 1185L2867 1185"/>
+<path class="w" d="M22 1198L46 1198"/>
+<path class="w b" d="M22 1205L46 1205"/>
+<text y="1205" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 1194L305.8 1194L312.8 1201L305.8 1208L289.8 1208Z"/>
+<text y="1205" font-size="11" class="tg" x="318.8">module port</text>
+<path class="w u" d="M398.9 1201L422.9 1201"/>
+<text y="1205" font-size="11" class="tg" x="428.9">bundle: the box lists its signals</text>
+</svg>

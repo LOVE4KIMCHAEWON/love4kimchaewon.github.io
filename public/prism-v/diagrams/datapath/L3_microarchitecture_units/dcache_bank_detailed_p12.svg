@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1116" height="549" viewBox="0 0 1116 549"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1116" height="549" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">dcache_bank</text>
+<text y="40" font-size="14"><tspan x="164.7" class="z">数据</tspan><tspan x="192.7"> Cache </tspan><tspan x="241" class="z">的一个</tspan><tspan x="283"> Bank</tspan><tspan x="318.8" class="z">：组相联主阵列</tspan><tspan x="416.8"> + Victim Cache + MSHR + </tspan><tspan x="588.3" class="z">写回缓冲，非阻塞、写回、写分配</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="843.7" class="z">详细数据通路</tspan><tspan x="921.7"> · </tspan><tspan x="933.2" class="z">第</tspan><tspan x="946.2"> 12/12 </tspan><tspan x="986" class="z">页：其余逻辑</tspan><tspan x="1064"> (2/2)</tspan></text>
+<a href="dcache_bank_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="852.3" class="z">目录</tspan></text></a>
+<a href="dcache_bank_detailed_p11.svg"><text y="52.3" font-size="12" class="tl"><tspan x="890.3" class="z">上一页</tspan></text></a>
+<a href="dcache_bank_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="940.3" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/dcache_bank_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="978.3" class="z">硬件图</tspan></text></a>
+<a href="dcache_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1028.3" class="z">上级</tspan><tspan x="1052.3"> dcache</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按实际配置画出：</tspan><tspan x="118">DC_BANKS=2</tspan><tspan x="196.4" class="z">、</tspan><tspan x="208.4">DC_SETS=2</tspan><tspan x="277.4" class="z">、</tspan><tspan x="289.4">DC_WAYS=3</tspan><tspan x="362.4" class="z">、</tspan><tspan x="374.4">MSHRS=4</tspan></text>
+<path class="w" d="M22 75L1094.3 75"/>
+<path class="w b" d="M177.3 157L199.3 157"/>
+<a href="dcache_bank_detailed_p01.svg"><text y="186.3" font-size="12" class="tc" x="67" text-anchor="end">fs</text></a>
+<circle class="s" cx="47.7" cy="182" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p01.svg"><text y="186" font-size="11" class="tl" x="47.7" text-anchor="middle">1</text></a>
+<path class="w c" d="M71 182L130.4 182L130.4 166"/>
+<path class="w" d="M74 162L80 152"/>
+<text y="153" font-size="11" class="tg" x="82">2×78</text>
+<a href="dcache_bank_detailed_p05.svg"><text y="161.3" font-size="12" x="67" text-anchor="end">tag[*]</text></a>
+<circle class="s" cx="29" cy="157" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p05.svg"><text y="161" font-size="11" class="tl" x="29" text-anchor="middle">5</text></a>
+<path class="w b" d="M71 157L115.8 157"/>
+<path class="s" fill="#dff5e3" d="M115.8 144L145.1 152L145.1 162L115.8 170Z"/>
+<text y="161" font-size="11" x="120.8">2:1</text>
+<path class="w b" d="M145.1 157L177.3 157"/>
+<path class="w" d="M150.1 162L156.1 152"/>
+<text y="153" font-size="11" class="tg" x="158.1">78</text>
+<path class="w" d="M231.9 162L237.9 152"/>
+<text y="153" font-size="11" class="tg" x="239.9">78</text>
+<path class="w b" d="M199.3 157L261.1 157"/>
+<path class="w" d="M238 180L244 170"/>
+<text y="171" font-size="11" class="tg" x="246">3</text>
+<a href="dcache_bank_detailed_p04.svg"><text y="179.3" font-size="12" x="231" text-anchor="end">vic</text></a>
+<circle class="s" cx="206.3" cy="175" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="179" font-size="11" class="tl" x="206.3" text-anchor="middle">4</text></a>
+<path class="w b" d="M235 175L261.1 175"/>
+<rect class="s" x="261.1" y="91" width="87.3" height="99" rx="3" fill="#eceff3"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="109.3" font-size="12" class="B" x="304.8" text-anchor="middle">mux_onehot</text></a>
+<text y="124" font-size="11" class="tg" x="304.8" text-anchor="middle">u_ot</text>
+<text y="139" font-size="11" class="tg" x="304.8" text-anchor="middle">N=3, W=26</text>
+<text y="161" font-size="11" x="266.1">d</text>
+<text y="179" font-size="11" x="266.1">sel</text>
+<text y="161" font-size="11" x="343.4" text-anchor="end">y</text>
+<path class="w b" d="M348.4 157L416.7 157"/>
+<path class="w" d="M353.4 162L359.4 152"/>
+<text y="153" font-size="11" class="tg" x="361.4">26</text>
+<text y="152.3" font-size="12" x="380.7">o_tag</text>
+<circle class="s" cx="425.7" cy="157" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="161" font-size="11" class="tl" x="425.7" text-anchor="middle">4</text></a>
+<path class="w" d="M127 426L149 426"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="421.3" font-size="12" x="77" text-anchor="end">fill</text></a>
+<circle class="s" cx="55.7" cy="417" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="421" font-size="11" class="tl" x="55.7" text-anchor="middle">4</text></a>
+<path class="w" d="M81 417L87 417"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="439.3" font-size="12" x="77" text-anchor="end">o_valid</text></a>
+<circle class="s" cx="29" cy="435" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="439" font-size="11" class="tl" x="29" text-anchor="middle">4</text></a>
+<path class="w" d="M81 435L87 435"/>
+<path class="s" fill="#ffffff" d="M87 408H103A18 18 0 0 1 103 444H87Z"/>
+<path class="w" d="M121 426L127 426"/>
+<path class="s" fill="#ffffff" d="M228.1 274L247.8 274L255.8 282L247.8 290L228.1 290Z"/>
+<text y="286.3" font-size="12" class="tc" x="247.8" text-anchor="end">clk</text>
+<path class="w c" d="M255.8 282L294.2 282"/>
+<path class="s" fill="#ffffff" d="M229.5 292L247.8 292L255.8 300L247.8 308L229.5 308Z"/>
+<text y="304.3" font-size="12" class="tc" x="247.8" text-anchor="end">rst</text>
+<path class="w c" d="M255.8 300L294.2 300"/>
+<path class="w" d="M264.9 323L270.9 313"/>
+<text y="314" font-size="11" class="tg" x="272.9">28</text>
+<path class="s" fill="#ffffff" d="M220.9 310L253.9 310L261.9 318L253.9 326L220.9 326Z"/>
+<text y="322.3" font-size="12" x="253.9" text-anchor="end">l_line</text>
+<path class="w b" d="M261.9 318L294.2 318"/>
+<path class="s" fill="#ffffff" d="M216.1 328L247.8 328L255.8 336L247.8 344L216.1 344Z"/>
+<text y="340.3" font-size="12" x="247.8" text-anchor="end">l_req</text>
+<path class="w" d="M255.8 336L294.2 336"/>
+<path class="w" d="M264.9 359L270.9 349"/>
+<text y="350" font-size="11" class="tg" x="272.9">28</text>
+<path class="s" fill="#ffffff" d="M182.2 346L253.9 346L261.9 354L253.9 362L182.2 362Z"/>
+<text y="358.3" font-size="12" x="253.9" text-anchor="end">s_addr[31:4]</text>
+<path class="w b" d="M261.9 354L294.2 354"/>
+<a href="dcache_bank_detailed_p09.svg"><text y="376.3" font-size="12" x="251.8" text-anchor="end">s_we</text></a>
+<circle class="s" cx="213.8" cy="372" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p09.svg"><text y="376" font-size="11" class="tl" x="213.8" text-anchor="middle">9</text></a>
+<path class="w" d="M255.8 372L294.2 372"/>
+<path class="w" d="M264.9 395L270.9 385"/>
+<text y="386" font-size="11" class="tg" x="272.9">16</text>
+<a href="dcache_bank_detailed_p09.svg"><text y="394.3" font-size="12" x="257.9" text-anchor="end">sbe</text></a>
+<circle class="s" cx="228.6" cy="390" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p09.svg"><text y="394" font-size="11" class="tl" x="228.6" text-anchor="middle">9</text></a>
+<path class="w b" d="M261.9 390L294.2 390"/>
+<path class="w" d="M258.8 413L264.8 403"/>
+<text y="404" font-size="11" class="tg" x="266.8">128</text>
+<path class="w b" d="M255.8 408L294.2 408"/>
+<rect class="s" x="233.3" y="400" width="22.5" height="16" rx="7" fill="#fbe4ef"/>
+<text y="412" font-size="11" x="244.5" text-anchor="middle">×4</text>
+<path class="w" d="M205 413L211 403"/>
+<text y="404" font-size="11" class="tg" x="213">32</text>
+<path class="s" fill="#ffffff" d="M153 400L194 400L202 408L194 416L153 416Z"/>
+<text y="412.3" font-size="12" x="194" text-anchor="end">s_data</text>
+<path class="w b" d="M202 408L233.3 408"/>
+<path class="w" d="M149 426L294.2 426"/>
+<path class="w" d="M264.9 449L270.9 439"/>
+<text y="440" font-size="11" class="tg" x="272.9">28</text>
+<a href="dcache_bank_detailed_p04.svg"><text y="448.3" font-size="12" x="257.9" text-anchor="end">o_line</text></a>
+<circle class="s" cx="215.9" cy="444" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="448" font-size="11" class="tl" x="215.9" text-anchor="middle">4</text></a>
+<path class="w b" d="M261.9 444L294.2 444"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="466.3" font-size="12" x="251.8" text-anchor="end">o_dirty</text></a>
+<circle class="s" cx="205.8" cy="462" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="466" font-size="11" class="tl" x="205.8" text-anchor="middle">4</text></a>
+<path class="w" d="M255.8 462L294.2 462"/>
+<path class="w" d="M258.8 485L264.8 475"/>
+<text y="476" font-size="11" class="tg" x="266.8">128</text>
+<a href="dcache_bank_detailed_p11.svg"><text y="484.3" font-size="12" x="251.8" text-anchor="end">o_data</text></a>
+<circle class="s" cx="205.1" cy="480" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p11.svg"><text y="484" font-size="11" class="tl" x="205.1" text-anchor="middle">11</text></a>
+<path class="w b" d="M255.8 480L294.2 480"/>
+<rect class="s" x="294.2" y="216" width="108.5" height="279" rx="3" fill="#eceff3"/>
+<a href="victim_cache_detailed.svg"><text y="234.3" font-size="12" class="B" x="348.4" text-anchor="middle">victim_cache</text></a>
+<text y="249" font-size="11" class="tg" x="348.4" text-anchor="middle">g_vc.u_vc</text>
+<text y="264" font-size="11" class="tg" x="348.4" text-anchor="middle">NL=2</text>
+<text y="286" font-size="11" x="299.2">clk</text>
+<text y="304" font-size="11" x="299.2">rst</text>
+<text y="322" font-size="11" x="299.2">l_line</text>
+<text y="340" font-size="11" x="299.2">l_use</text>
+<text y="358" font-size="11" x="299.2">s_line</text>
+<text y="376" font-size="11" x="299.2">s_we</text>
+<text y="394" font-size="11" x="299.2">s_be</text>
+<text y="412" font-size="11" x="299.2">s_data</text>
+<text y="430" font-size="11" x="299.2">insert</text>
+<text y="448" font-size="11" x="299.2">in_line</text>
+<text y="466" font-size="11" x="299.2">in_dirty</text>
+<text y="484" font-size="11" x="299.2">in_data</text>
+<text y="286" font-size="11" x="397.7" text-anchor="end">l_hit</text>
+<text y="304" font-size="11" x="397.7" text-anchor="end">l_data</text>
+<text y="322" font-size="11" x="397.7" text-anchor="end">s_hit</text>
+<text y="340" font-size="11" x="397.7" text-anchor="end">spill</text>
+<text y="358" font-size="11" x="397.7" text-anchor="end">spill_line</text>
+<text y="376" font-size="11" x="397.7" text-anchor="end">spill_data</text>
+<path class="w" d="M402.7 282L436 282"/>
+<text y="277.3" font-size="12" x="408.7">vc_l</text>
+<circle class="s" cx="445" cy="282" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p11.svg"><text y="286" font-size="11" class="tl" x="445" text-anchor="middle">11</text></a>
+<path class="w b" d="M402.7 300L472.4 300"/>
+<path class="w" d="M407.7 305L413.7 295"/>
+<text y="296" font-size="11" class="tg" x="415.7">128</text>
+<text y="295.3" font-size="12" x="441.1">vc_d</text>
+<circle class="s" cx="481.4" cy="300" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p11.svg"><text y="304" font-size="11" class="tl" x="481.4" text-anchor="middle">11</text></a>
+<path class="w" d="M402.7 318L439.4 318"/>
+<text y="313.3" font-size="12" x="408.7">vc_s</text>
+<circle class="s" cx="448.4" cy="318" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p02.svg"><text y="322" font-size="11" class="tl" x="448.4" text-anchor="middle">2</text></a>
+<path class="w" d="M402.7 336L458.7 336"/>
+<text y="331.3" font-size="12" x="408.7">sp_valid</text>
+<circle class="s" cx="467.7" cy="336" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="340" font-size="11" class="tl" x="467.7" text-anchor="middle">4</text></a>
+<path class="w b" d="M402.7 354L479 354"/>
+<path class="w" d="M407.7 359L413.7 349"/>
+<text y="350" font-size="11" class="tg" x="415.7">28</text>
+<text y="349.3" font-size="12" x="434.9">sp_line</text>
+<circle class="s" cx="488" cy="354" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="358" font-size="11" class="tl" x="488" text-anchor="middle">4</text></a>
+<path class="w b" d="M402.7 372L489.7 372"/>
+<path class="w" d="M407.7 377L413.7 367"/>
+<text y="368" font-size="11" class="tg" x="415.7">128</text>
+<text y="367.3" font-size="12" x="441.1">sp_data</text>
+<circle class="s" cx="498.7" cy="372" r="7.5" fill="#fff7d6"/>
+<a href="dcache_bank_detailed_p04.svg"><text y="376" font-size="11" class="tl" x="498.7" text-anchor="middle">4</text></a>
+<path class="f" d="M22 507L1094.3 507"/>
+<path class="w" d="M22 520L46 520"/>
+<path class="w b" d="M22 527L46 527"/>
+<text y="527" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 523L286.2 523"/>
+<text y="527" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 516L484.2 516L491.2 523L484.2 530L468.2 530Z"/>
+<text y="527" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+<circle class="s" cx="571.2" cy="523" r="7.5" fill="#fff7d6"/>
+<text y="527" font-size="11" class="tl" x="571.2" text-anchor="middle">2</text>
+<text y="527" font-size="11" class="tg"><tspan x="585.2" class="z">离页连接，圆内为页号</tspan></text>
+</svg>

@@ -1,3 +1,4 @@
+import { entries, route, articleText } from '../prism/index.ts';
 /** What the pages show, in one language. Pure functions over the content; they only need Node. */
 import { getContent, type Note, type Project, type Release } from './content.ts';
 import { LANGS, pick, t, type Lang } from './lang.ts';
@@ -123,7 +124,7 @@ export function getProjectPage(lang: Lang, slug: string, pageSlug: string | unde
 /** Every page of the site, as an address without the language. */
 export function allPaths(): string[] {
   const { notes, columns, projects } = getContent();
-  return [paths.home, paths.notes, ...columns.map((c) => paths.column(c.slug)), ...notes.map((n) => paths.note(n.slug)), paths.projects,
+  return [...entries("en").map(p => route(p.part)), paths.home, paths.notes, ...columns.map((c) => paths.column(c.slug)), ...notes.map((n) => paths.note(n.slug)), paths.projects,
     ...projects.flatMap((p) => p.pages.map((page, i) => (i === 0 ? paths.project(p.slug) : paths.page(p.slug, page.slug))))];
 }
 
@@ -143,6 +144,10 @@ export function searchDocs(lang: Lang): SearchDoc[] {
       href: pageHref(project, i, lang), section: 'projects', label: i === 0 ? (lang === 'zh' ? '项目' : 'Project') : name, title: i === 0 ? name : title,
       summary: i === 0 ? t(project.description, lang) : t(page.summary, lang), headings: plain.headings.join('\n'), tags: i === 0 ? project.stack.join(' ') : '', text: plain.text, code: plain.code,
     });
+  });
+  for (const item of entries(lang)) docs.push({
+    href: href(lang, route(item.part)), section: 'projects', label: 'PRISM-V', title: item.title,
+    summary: item.description, headings: '', tags: item.tags, text: articleText(item.part, lang), code: '',
   });
   return docs;
 }

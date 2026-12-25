@@ -1,0 +1,685 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2232" height="1000" viewBox="0 0 2232 1000"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2232" height="1000" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">int_cluster</text>
+<text y="40" font-size="14"><tspan x="139.1" class="z">整数执行簇：</tspan><tspan x="223.1">N </tspan><tspan x="237.1" class="z">个发射端口（发射队列、</tspan><tspan x="391.1">RR/EX </tspan><tspan x="437.8" class="z">流水、</tspan><tspan x="479.8">ALU</tspan><tspan x="507" class="z">）、分支单元、乘除法、</tspan><tspan x="661">N </tspan><tspan x="675" class="z">条</tspan><tspan x="689"> CDB </tspan><tspan x="726.4" class="z">与唤醒总线</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="2094.3" class="z">详细数据通路</tspan><tspan x="2172.3"> · </tspan><tspan x="2183.8" class="z">目录</tspan></text>
+<a href="int_cluster_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="2044.5" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L4_subsystems/int_cluster_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="2082.5" class="z">硬件图</tspan></text></a>
+<a href="../L5_processor/ooo_core_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="2132.5" class="z">上级</tspan><tspan x="2156.5"> ooo_core</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按实际配置画出：</tspan><tspan x="118">N=3</tspan><tspan x="140.3" class="z">、</tspan><tspan x="152.3">MEMP=2</tspan><tspan x="202" class="z">、</tspan><tspan x="214">MUL_STAGES=3</tspan></text>
+<path class="w" d="M22 75L2209.8 75"/>
+<path class="w u" d="M328.6 294L350.6 294"/>
+<path class="w b" d="M888.5 351L898.5 351L898.5 376L910.5 376"/>
+<path class="w u" d="M888.5 484L910.5 484"/>
+<path class="w b" d="M888.5 291L1642.9 291"/>
+<path class="w b" d="M888.5 309L1630.9 309L1630.9 345L1642.9 345"/>
+<path class="w u" d="M1620.9 381L1642.9 381"/>
+<path class="w u" d="M1371.9 457L1381.9 457L1381.9 381L1393.9 381"/>
+<path class="w" d="M427.6 209L433.6 199"/>
+<text y="200" font-size="11" class="tg" x="435.6">3×32</text>
+<text y="208.3" font-size="12" x="420.6" text-anchor="end">win</text>
+<path class="w b" d="M424.6 204L469.4 204"/>
+<path class="w" d="M446.3 227L452.3 217"/>
+<text y="218" font-size="11" class="tg" x="454.3">3</text>
+<text y="226.3" font-size="12" x="439.3" text-anchor="end">g_port[*].ok</text>
+<path class="w b" d="M443.3 222L469.4 222"/>
+<path class="s" fill="#ffffff" d="M386.3 232L416.6 232L424.6 240L416.6 248L386.3 248Z"/>
+<text y="244.3" font-size="12" x="416.6" text-anchor="end">flush</text>
+<path class="w" d="M424.6 240L469.4 240"/>
+<path class="s" fill="#ffffff" d="M358.3 250L416.6 250L424.6 258L416.6 266L358.3 266Z"/>
+<text y="262.3" font-size="12" x="416.6" text-anchor="end">csr_illegal</text>
+<path class="w" d="M424.6 258L469.4 258"/>
+<path class="w" d="M446.3 281L452.3 271"/>
+<text y="272" font-size="11" class="tg" x="454.3">3</text>
+<text y="280.3" font-size="12" x="439.3" text-anchor="end">g_port[*].ld_here</text>
+<path class="w b" d="M443.3 276L469.4 276"/>
+<path class="w u" d="M350.6 294L469.4 294"/>
+<rect class="s" x="469.4" y="91" width="300.3" height="273" rx="4" fill="#fbfcfd"/>
+<a href="int_cluster_detailed_p01.svg"><text y="110.7" font-size="13" class="B"><tspan x="477.4" class="z">第</tspan><tspan x="490.4"> 1 </tspan><tspan x="504.9" class="z">页</tspan><tspan x="517.9">  ld_slot_ok[k]</tspan><tspan x="605.3" class="z">、</tspan><tspan x="618.3">rf_ra[2*p]</tspan><tspan x="676.1" class="z">、</tspan><tspan x="689.1">rf_ra[2*p+1]</tspan></text></a>
+<text y="127" font-size="11" class="tg"><tspan x="581" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M479.4 147L495.4 147"/>
+<text y="151" font-size="11"><tspan x="502.4">ld_slot_ok  2 </tspan><tspan x="567.2" class="z">位</tspan></text>
+<path class="w b" d="M479.4 165L495.4 165"/>
+<text y="169" font-size="11"><tspan x="502.4">rf_ra  6×7 </tspan><tspan x="552.9" class="z">位</tspan></text>
+<path class="w b" d="M479.4 183L495.4 183"/>
+<text y="187" font-size="11"><tspan x="502.4">bt_tag  3 </tspan><tspan x="548.3" class="z">位</tspan></text>
+<path class="w b" d="M479.4 201L495.4 201"/>
+<text y="205" font-size="11"><tspan x="502.4">csr_en  1 </tspan><tspan x="550.7" class="z">位</tspan></text>
+<path class="w b" d="M479.4 219L495.4 219"/>
+<text y="223" font-size="11"><tspan x="502.4">csr_addr  12 </tspan><tspan x="566.6" class="z">位</tspan></text>
+<path class="w b" d="M479.4 237L495.4 237"/>
+<text y="241" font-size="11"><tspan x="502.4">csr_op  2 </tspan><tspan x="550.7" class="z">位</tspan></text>
+<path class="w b" d="M479.4 255L495.4 255"/>
+<text y="259" font-size="11"><tspan x="502.4">csr_wr  1 </tspan><tspan x="550.1" class="z">位</tspan></text>
+<path class="w b" d="M479.4 273L495.4 273"/>
+<text y="277" font-size="11"><tspan x="502.4">csr_src  32 </tspan><tspan x="559.3" class="z">位</tspan></text>
+<path class="w b" d="M479.4 291L495.4 291"/>
+<text y="295" font-size="11"><tspan x="502.4">wake  3×14 </tspan><tspan x="562" class="z">位</tspan></text>
+<rect class="i" x="479.4" y="302" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M479.4 310l4 2.5l-4 2.5"/>
+<text y="313" font-size="11"><tspan x="502.4">cdb  3×49 </tspan><tspan x="554.1" class="z">位</tspan></text>
+<path class="w b" d="M479.4 327L495.4 327"/>
+<text y="331" font-size="11"><tspan x="502.4">issued  3 </tspan><tspan x="549.5" class="z">位</tspan></text>
+<path class="w b" d="M479.4 345L495.4 345"/>
+<text y="349" font-size="11"><tspan x="502.4">busy_now  3 </tspan><tspan x="567.2" class="z">位</tspan></text>
+<path class="w b" d="M769.7 147L814.4 147"/>
+<path class="w" d="M774.7 152L780.7 142"/>
+<text y="143" font-size="11" class="tg" x="782.7">2</text>
+<path class="s" fill="#ffffff" d="M814.4 139L876.5 139L884.5 147L876.5 155L814.4 155Z"/>
+<text y="151.3" font-size="12" x="819.4">ld_slot_ok</text>
+<path class="w b" d="M769.7 165L814.4 165"/>
+<path class="w" d="M774.7 170L780.7 160"/>
+<text y="161" font-size="11" class="tg" x="782.7">6×7</text>
+<path class="s" fill="#ffffff" d="M814.4 157L847.1 157L855.1 165L847.1 173L814.4 173Z"/>
+<text y="169.3" font-size="12" x="819.4">rf_ra</text>
+<path class="w b" d="M769.7 183L814.4 183"/>
+<path class="w" d="M774.7 188L780.7 178"/>
+<text y="179" font-size="11" class="tg" x="782.7">3</text>
+<path class="s" fill="#ffffff" d="M814.4 175L855.8 175L863.8 183L855.8 191L814.4 191Z"/>
+<text y="187.3" font-size="12" x="819.4">bt_tag</text>
+<path class="w" d="M769.7 201L814.4 201"/>
+<path class="s" fill="#ffffff" d="M814.4 193L858.4 193L866.4 201L858.4 209L814.4 209Z"/>
+<text y="205.3" font-size="12" x="819.4">csr_en</text>
+<path class="w b" d="M769.7 219L814.4 219"/>
+<path class="w" d="M774.7 224L780.7 214"/>
+<text y="215" font-size="11" class="tg" x="782.7">12</text>
+<path class="s" fill="#ffffff" d="M814.4 211L869.1 211L877.1 219L869.1 227L814.4 227Z"/>
+<text y="223.3" font-size="12" x="819.4">csr_addr</text>
+<path class="w b" d="M769.7 237L814.4 237"/>
+<path class="w" d="M774.7 242L780.7 232"/>
+<text y="233" font-size="11" class="tg" x="782.7">2</text>
+<path class="s" fill="#ffffff" d="M814.4 229L858.4 229L866.4 237L858.4 245L814.4 245Z"/>
+<text y="241.3" font-size="12" x="819.4">csr_op</text>
+<path class="w" d="M769.7 255L814.4 255"/>
+<path class="s" fill="#ffffff" d="M814.4 247L857.8 247L865.8 255L857.8 263L814.4 263Z"/>
+<text y="259.3" font-size="12" x="819.4">csr_wr</text>
+<path class="w b" d="M769.7 273L814.4 273"/>
+<path class="w" d="M774.7 278L780.7 268"/>
+<text y="269" font-size="11" class="tg" x="782.7">32</text>
+<path class="s" fill="#ffffff" d="M814.4 265L861.1 265L869.1 273L861.1 281L814.4 281Z"/>
+<text y="277.3" font-size="12" x="819.4">csr_src</text>
+<path class="w b" d="M769.7 291L888.5 291"/>
+<path class="w" d="M774.7 296L780.7 286"/>
+<text y="287" font-size="11" class="tg" x="782.7">3×14</text>
+<path class="s" fill="#ffffff" d="M814.4 283L850.4 283L858.4 291L850.4 299L814.4 299Z"/>
+<text y="295.3" font-size="12" x="819.4">wake</text>
+<path class="w b" d="M769.7 309L888.5 309"/>
+<path class="w" d="M774.7 314L780.7 304"/>
+<text y="305" font-size="11" class="tg" x="782.7">3×49</text>
+<path class="s" fill="#ffffff" d="M814.4 301L841.8 301L849.8 309L841.8 317L814.4 317Z"/>
+<text y="313.3" font-size="12" x="819.4">cdb</text>
+<path class="w b" d="M769.7 327L814.4 327"/>
+<path class="w" d="M774.7 332L780.7 322"/>
+<text y="323" font-size="11" class="tg" x="782.7">3</text>
+<path class="s" fill="#ffffff" d="M814.4 319L857.1 319L865.1 327L857.1 335L814.4 335Z"/>
+<text y="331.3" font-size="12" x="819.4">issued</text>
+<path class="w b" d="M769.7 351L888.5 351"/>
+<path class="w" d="M774.7 356L780.7 346"/>
+<text y="347" font-size="11" class="tg" x="782.7">3</text>
+<text y="346.3" font-size="12" x="795.8">busy_now</text>
+<path class="w" d="M986.6 381L992.6 371"/>
+<text y="372" font-size="11" class="tg" x="994.6">3</text>
+<path class="w b" d="M910.5 376L1009.7 376"/>
+<path class="w" d="M967.9 399L973.9 389"/>
+<text y="390" font-size="11" class="tg" x="975.9">2×32</text>
+<path class="s" fill="#ffffff" d="M917.9 386L956.9 386L964.9 394L956.9 402L917.9 402Z"/>
+<text y="398.3" font-size="12" x="956.9" text-anchor="end">ld_win</text>
+<path class="w b" d="M964.9 394L1009.7 394"/>
+<path class="w" d="M980.5 417L986.5 407"/>
+<text y="408" font-size="11" class="tg" x="988.5">32</text>
+<path class="s" fill="#ffffff" d="M914.5 404L969.5 404L977.5 412L969.5 420L914.5 420Z"/>
+<text y="416.3" font-size="12" x="969.5" text-anchor="end">csr_rdata</text>
+<path class="w b" d="M977.5 412L1009.7 412"/>
+<path class="w" d="M974.4 435L980.4 425"/>
+<text y="426" font-size="11" class="tg" x="982.4">157</text>
+<path class="s" fill="#ffffff" d="M935 422L963.4 422L971.4 430L963.4 438L935 438Z"/>
+<text y="434.3" font-size="12" x="963.4" text-anchor="end">bt_d</text>
+<path class="w b" d="M971.4 430L1009.7 430"/>
+<path class="w" d="M986.6 453L992.6 443"/>
+<text y="444" font-size="11" class="tg" x="994.6">2</text>
+<path class="s" fill="#ffffff" d="M932.6 440L975.6 440L983.6 448L975.6 456L932.6 456Z"/>
+<text y="452.3" font-size="12" x="975.6" text-anchor="end">ld_now</text>
+<path class="w b" d="M983.6 448L1009.7 448"/>
+<path class="w" d="M986.6 471L992.6 461"/>
+<text y="462" font-size="11" class="tg" x="994.6">2</text>
+<path class="s" fill="#ffffff" d="M941.9 458L975.6 458L983.6 466L975.6 474L941.9 474Z"/>
+<text y="470.3" font-size="12" x="975.6" text-anchor="end">ld_ok</text>
+<path class="w b" d="M983.6 466L1009.7 466"/>
+<path class="w u" d="M910.5 484L1009.7 484"/>
+<rect class="s" x="1009.7" y="319" width="241.4" height="179" rx="4" fill="#fbfcfd"/>
+<a href="int_cluster_detailed_p02.svg"><text y="338.7" font-size="13" class="B"><tspan x="1017.7" class="z">第</tspan><tspan x="1030.7"> 2 </tspan><tspan x="1045.2" class="z">页</tspan><tspan x="1058.2">  allow[p]</tspan><tspan x="1114.5" class="z">、</tspan><tspan x="1127.5">sel_slot[p]</tspan><tspan x="1192.5" class="z">、</tspan><tspan x="1205.5">win[0]</tspan></text></a>
+<text y="355" font-size="11" class="tg"><tspan x="1091.9" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1074.2 375L1090.2 375"/>
+<text y="379" font-size="11"><tspan x="1097.2">allow  3×4 </tspan><tspan x="1150.1" class="z">位</tspan></text>
+<path class="w b" d="M1074.2 393L1090.2 393"/>
+<text y="397" font-size="11"><tspan x="1097.2">sel_slot  3×32 </tspan><tspan x="1168.5" class="z">位</tspan></text>
+<path class="w b" d="M1074.2 411L1090.2 411"/>
+<text y="415" font-size="11"><tspan x="1097.2">win  3×32 </tspan><tspan x="1147.7" class="z">位</tspan></text>
+<path class="w b" d="M1074.2 429L1090.2 429"/>
+<text y="433" font-size="11"><tspan x="1097.2">int_y  3×32 </tspan><tspan x="1154.4" class="z">位</tspan></text>
+<rect class="i" x="1074.2" y="440" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1074.2 448l4 2.5l-4 2.5"/>
+<text y="451" font-size="11"><tspan x="1097.2">ex_b_ent  157 </tspan><tspan x="1170" class="z">位</tspan></text>
+<path class="w b" d="M1074.2 465L1090.2 465"/>
+<text y="469" font-size="11"><tspan x="1097.2">g_port[*].ld_here  3 </tspan><tspan x="1193.8" class="z">位</tspan></text>
+<path class="w b" d="M1074.2 483L1090.2 483"/>
+<text y="487" font-size="11"><tspan x="1097.2">g_port[*].ok  3 </tspan><tspan x="1168.8" class="z">位</tspan></text>
+<text y="380" font-size="11" x="1014.7">busy_now</text>
+<path class="w b" d="M1251.1 403L1319.8 403"/>
+<path class="w" d="M1256.1 408L1262.1 398"/>
+<text y="399" font-size="11" class="tg" x="1264.1">3×32</text>
+<text y="398.3" font-size="12" x="1295.8">win</text>
+<path class="w b" d="M1251.1 421L1371.9 421"/>
+<path class="w" d="M1256.1 426L1262.1 416"/>
+<text y="417" font-size="11" class="tg" x="1264.1">3</text>
+<text y="416.3" font-size="12" x="1277.2">g_port[*].ld_here</text>
+<path class="w b" d="M1251.1 439L1344.6 439"/>
+<path class="w" d="M1256.1 444L1262.1 434"/>
+<text y="435" font-size="11" class="tg" x="1264.1">3</text>
+<text y="434.3" font-size="12" x="1277.2">g_port[*].ok</text>
+<path class="w u" d="M1251.1 457L1371.9 457"/>
+<path class="w" d="M1702.2 170L1708.2 160"/>
+<text y="161" font-size="11" class="tg" x="1710.2">2×32</text>
+<path class="s" fill="#ffffff" d="M1646.9 157L1691.2 157L1699.2 165L1691.2 173L1646.9 173Z"/>
+<text y="169.3" font-size="12" x="1691.2" text-anchor="end">ld_data</text>
+<path class="w b" d="M1699.2 165L1744 165"/>
+<path class="s" fill="#ffffff" d="M1660.9 175L1691.2 175L1699.2 183L1691.2 191L1660.9 191Z"/>
+<text y="187.3" font-size="12" x="1691.2" text-anchor="end">flush</text>
+<path class="w" d="M1699.2 183L1744 183"/>
+<path class="w" d="M1720.9 206L1726.9 196"/>
+<text y="197" font-size="11" class="tg" x="1728.9">3</text>
+<path class="s" fill="#ffffff" d="M1676.2 193L1709.9 193L1717.9 201L1709.9 209L1676.2 209Z"/>
+<text y="205.3" font-size="12" x="1709.9" text-anchor="end">iq_wr</text>
+<path class="w b" d="M1717.9 201L1744 201"/>
+<path class="w" d="M1702.2 224L1708.2 214"/>
+<text y="215" font-size="11" class="tg" x="1710.2">3×83</text>
+<path class="s" fill="#ffffff" d="M1656.9 211L1691.2 211L1699.2 219L1691.2 227L1656.9 227Z"/>
+<text y="223.3" font-size="12" x="1691.2" text-anchor="end">iq_op</text>
+<path class="w b" d="M1699.2 219L1744 219"/>
+<path class="w" d="M1708.3 242L1714.3 232"/>
+<text y="233" font-size="11" class="tg" x="1716.3">3×4</text>
+<path class="s" fill="#ffffff" d="M1661.7 229L1697.3 229L1705.3 237L1697.3 245L1661.7 245Z"/>
+<text y="241.3" font-size="12" x="1697.3" text-anchor="end">iq_cls</text>
+<path class="w b" d="M1705.3 237L1744 237"/>
+<path class="w" d="M1708.3 260L1714.3 250"/>
+<text y="251" font-size="11" class="tg" x="1716.3">3×2</text>
+<path class="s" fill="#ffffff" d="M1659.7 247L1697.3 247L1705.3 255L1697.3 263L1659.7 263Z"/>
+<text y="259.3" font-size="12" x="1697.3" text-anchor="end">iq_rdy</text>
+<path class="w b" d="M1705.3 255L1744 255"/>
+<path class="w" d="M1702.2 278L1708.2 268"/>
+<text y="269" font-size="11" class="tg" x="1710.2">12×3</text>
+<path class="s" fill="#ffffff" d="M1654.9 265L1691.2 265L1699.2 273L1691.2 281L1654.9 281Z"/>
+<text y="277.3" font-size="12" x="1691.2" text-anchor="end">iq_ldv</text>
+<path class="w b" d="M1699.2 273L1744 273"/>
+<path class="w" d="M1702.2 296L1708.2 286"/>
+<text y="287" font-size="11" class="tg" x="1710.2">3×14</text>
+<path class="w b" d="M1642.9 291L1744 291"/>
+<path class="w" d="M1720.9 314L1726.9 304"/>
+<text y="305" font-size="11" class="tg" x="1728.9">2</text>
+<path class="s" fill="#ffffff" d="M1689.5 301L1709.9 301L1717.9 309L1709.9 317L1689.5 317Z"/>
+<text y="313.3" font-size="12" x="1709.9" text-anchor="end">fail</text>
+<path class="w b" d="M1717.9 309L1744 309"/>
+<path class="w" d="M1702.2 332L1708.2 322"/>
+<text y="323" font-size="11" class="tg" x="1710.2">6×32</text>
+<path class="s" fill="#ffffff" d="M1661.5 319L1691.2 319L1699.2 327L1691.2 335L1661.5 335Z"/>
+<text y="331.3" font-size="12" x="1691.2" text-anchor="end">rf_rd</text>
+<path class="w b" d="M1699.2 327L1744 327"/>
+<path class="w" d="M1702.2 350L1708.2 340"/>
+<text y="341" font-size="11" class="tg" x="1710.2">3×49</text>
+<path class="w b" d="M1642.9 345L1744 345"/>
+<path class="w" d="M1720.9 368L1726.9 358"/>
+<text y="359" font-size="11" class="tg" x="1728.9">6</text>
+<path class="s" fill="#ffffff" d="M1678.2 355L1709.9 355L1717.9 363L1709.9 371L1678.2 371Z"/>
+<text y="367.3" font-size="12" x="1709.9" text-anchor="end">head</text>
+<path class="w b" d="M1717.9 363L1744 363"/>
+<path class="w u" d="M1642.9 381L1744 381"/>
+<rect class="s" x="1744" y="109" width="349.7" height="285" rx="4" fill="#fbfcfd"/>
+<a href="int_cluster_detailed_p03.svg"><text y="128.7" font-size="13" class="B"><tspan x="1752" class="z">第</tspan><tspan x="1765"> 3 </tspan><tspan x="1779.4" class="z">页</tspan><tspan x="1792.4">  g_port[0].y</tspan><tspan x="1866.8" class="z">、</tspan><tspan x="1879.8">g_port[p].y</tspan><tspan x="1947.7" class="z">、</tspan><tspan x="1960.7">md_slot.{rd_en..ldv}</tspan></text></a>
+<text y="145" font-size="11" class="tg"><tspan x="1880.4" class="z">本页产生的信号</tspan></text>
+<path class="w b" d="M1784.7 165L1800.7 165"/>
+<text y="169" font-size="11"><tspan x="1807.7">g_port[*].y  3×32 </tspan><tspan x="1891.7" class="z">位</tspan></text>
+<path class="w b" d="M1784.7 183L1800.7 183"/>
+<text y="187" font-size="11"><tspan x="1807.7">md_slot.{rd_en..ldv}  28 </tspan><tspan x="1926.3" class="z">位</tspan></text>
+<path class="w b" d="M1784.7 201L1800.7 201"/>
+<text y="205" font-size="11"><tspan x="1807.7">md_slot.cpl  1 </tspan><tspan x="1878.6" class="z">位</tspan></text>
+<path class="w b" d="M1784.7 219L1800.7 219"/>
+<text y="223" font-size="11"><tspan x="1807.7">md_slot.src  2 </tspan><tspan x="1879.2" class="z">位</tspan></text>
+<path class="w b" d="M1784.7 237L1800.7 237"/>
+<text y="241" font-size="11"><tspan x="1807.7">md_slot.valid  1 </tspan><tspan x="1887.1" class="z">位</tspan></text>
+<rect class="i" x="1784.7" y="249" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="259" font-size="11" x="1807.7">issue_queue  g_port[p].u_iq</text>
+<rect class="i" x="1784.7" y="267" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="277" font-size="11" x="1807.7">exec_port  g_port[p].u_ex</text>
+<rect class="i" x="1784.7" y="285" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="295" font-size="11" x="1807.7">slot_pipe  g_port[p].u_slot</text>
+<rect class="i" x="1784.7" y="303" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="313" font-size="11" x="1807.7">muldiv_unit  u_md</text>
+<rect class="i" x="1784.7" y="321" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="331" font-size="11" x="1807.7">branch_unit  u_bru</text>
+<text y="295" font-size="11" x="1749">wake</text>
+<text y="349" font-size="11" x="1749">cdb</text>
+<path class="w b" d="M2093.7 201L2138.5 201"/>
+<path class="w" d="M2098.7 206L2104.7 196"/>
+<text y="197" font-size="11" class="tg" x="2106.7">3</text>
+<path class="s" fill="#ffffff" d="M2138.5 193L2196.5 193L2204.5 201L2196.5 209L2138.5 209Z"/>
+<text y="205.3" font-size="12" x="2143.5">iq_room1</text>
+<path class="w b" d="M2093.7 219L2138.5 219"/>
+<path class="w" d="M2098.7 224L2104.7 214"/>
+<text y="215" font-size="11" class="tg" x="2106.7">3</text>
+<path class="s" fill="#ffffff" d="M2138.5 211L2196.5 211L2204.5 219L2196.5 227L2138.5 227Z"/>
+<text y="223.3" font-size="12" x="2143.5">iq_room2</text>
+<path class="w b" d="M2093.7 237L2138.5 237"/>
+<path class="w" d="M2098.7 242L2104.7 232"/>
+<text y="233" font-size="11" class="tg" x="2106.7">3×32</text>
+<path class="s" fill="#ffffff" d="M2138.5 229L2159.2 229L2167.2 237L2159.2 245L2138.5 245Z"/>
+<text y="241.3" font-size="12" x="2143.5">s2</text>
+<path class="w b" d="M2093.7 255L2138.5 255"/>
+<path class="w" d="M2098.7 260L2104.7 250"/>
+<text y="251" font-size="11" class="tg" x="2106.7">211</text>
+<path class="s" fill="#ffffff" d="M2138.5 247L2163.2 247L2171.2 255L2163.2 263L2138.5 263Z"/>
+<text y="259.3" font-size="12" x="2143.5">res</text>
+<path class="w" d="M2093.7 273L2138.5 273"/>
+<path class="s" fill="#ffffff" d="M2138.5 265L2188.5 265L2196.5 273L2188.5 281L2138.5 281Z"/>
+<text y="277.3" font-size="12" x="2143.5">rd_valid</text>
+<path class="w" d="M2093.7 291L2138.5 291"/>
+<path class="s" fill="#ffffff" d="M2138.5 283L2179.2 283L2187.2 291L2179.2 299L2138.5 299Z"/>
+<text y="295.3" font-size="12" x="2143.5">rd_ctx</text>
+<path class="w b" d="M2093.7 309L2138.5 309"/>
+<path class="w" d="M2098.7 314L2104.7 304"/>
+<text y="305" font-size="11" class="tg" x="2106.7">73</text>
+<path class="s" fill="#ffffff" d="M2138.5 301L2157.2 301L2165.2 309L2157.2 317L2138.5 317Z"/>
+<text y="313.3" font-size="12" x="2143.5">rd</text>
+<path class="w" d="M2093.7 327L2138.5 327"/>
+<path class="s" fill="#ffffff" d="M2138.5 319L2197.8 319L2205.8 327L2197.8 335L2138.5 335Z"/>
+<text y="331.3" font-size="12" x="2143.5">bad_valid</text>
+<path class="w b" d="M2093.7 345L2138.5 345"/>
+<path class="w" d="M2098.7 350L2104.7 340"/>
+<text y="341" font-size="11" class="tg" x="2106.7">32</text>
+<path class="s" fill="#ffffff" d="M2138.5 337L2191.8 337L2199.8 345L2191.8 353L2138.5 353Z"/>
+<text y="349.3" font-size="12" x="2143.5">bad_tval</text>
+<rect class="i" x="22" y="200" width="300.6" height="188" rx="3" fill="#ffffff"/>
+<text y="213" font-size="11" class="tg"><tspan x="28" class="z">来自</tspan><tspan x="50"> </tspan><tspan x="53.1" class="z">第</tspan><tspan x="64.1"> 3 </tspan><tspan x="76.3" class="z">页</tspan><tspan x="87.3">  g_port[0].y</tspan><tspan x="145.4" class="z">、</tspan><tspan x="156.4">g_port[p].y</tspan><tspan x="208.4" class="z">、</tspan><tspan x="219.4">md_slot.{rd_en..ldv}</tspan></text>
+<path class="f" d="M22 217L322.6 217"/>
+<text y="229" font-size="11" x="27">mul_next</text>
+<text y="229" font-size="11" class="tg" x="317.6" text-anchor="end">1</text>
+<text y="243" font-size="11" x="27">div_hold</text>
+<text y="243" font-size="11" class="tg" x="317.6" text-anchor="end">1</text>
+<text y="257" font-size="11" x="27">rr_op</text>
+<text y="257" font-size="11" class="tg" x="317.6" text-anchor="end">3×83</text>
+<text y="271" font-size="11" x="27">ex_op</text>
+<text y="271" font-size="11" class="tg" x="317.6" text-anchor="end">3×83</text>
+<text y="285" font-size="11" x="27">ex_v</text>
+<text y="285" font-size="11" class="tg" x="317.6" text-anchor="end">3</text>
+<text y="299" font-size="11" x="27">ex_a</text>
+<text y="299" font-size="11" class="tg" x="317.6" text-anchor="end">3×32</text>
+<text y="313" font-size="11" x="27">s2s</text>
+<text y="313" font-size="11" class="tg" x="317.6" text-anchor="end">3×32</text>
+<text y="327" font-size="11" x="27">s2</text>
+<text y="327" font-size="11" class="tg" x="317.6" text-anchor="end">3×32</text>
+<text y="341" font-size="11" x="27">g_port[*].y</text>
+<text y="341" font-size="11" class="tg" x="317.6" text-anchor="end">3×32</text>
+<text y="355" font-size="11" x="27">sel_v</text>
+<text y="355" font-size="11" class="tg" x="317.6" text-anchor="end">3</text>
+<text y="369" font-size="11" x="27">mul_now</text>
+<text y="369" font-size="11" class="tg" x="317.6" text-anchor="end">1</text>
+<text y="383" font-size="11" x="27">div_now</text>
+<text y="383" font-size="11" class="tg" x="317.6" text-anchor="end">1</text>
+<path class="w u" d="M322.6 294L328.6 294"/>
+<rect class="i" x="581.9" y="390" width="300.6" height="188" rx="3" fill="#ffffff"/>
+<text y="403" font-size="11" class="tg"><tspan x="587.9" class="z">来自</tspan><tspan x="609.9"> </tspan><tspan x="612.9" class="z">第</tspan><tspan x="623.9"> 3 </tspan><tspan x="636.2" class="z">页</tspan><tspan x="647.2">  g_port[0].y</tspan><tspan x="705.3" class="z">、</tspan><tspan x="716.3">g_port[p].y</tspan><tspan x="768.2" class="z">、</tspan><tspan x="779.2">md_slot.{rd_en..ldv}</tspan></text>
+<path class="f" d="M581.9 407L882.5 407"/>
+<text y="419" font-size="11" x="586.9">div_idle</text>
+<text y="419" font-size="11" class="tg" x="877.5" text-anchor="end">1</text>
+<text y="433" font-size="11" x="586.9">sel_v</text>
+<text y="433" font-size="11" class="tg" x="877.5" text-anchor="end">3</text>
+<text y="447" font-size="11" x="586.9">sel_cls</text>
+<text y="447" font-size="11" class="tg" x="877.5" text-anchor="end">3×4</text>
+<text y="461" font-size="11" x="586.9">sel_op</text>
+<text y="461" font-size="11" class="tg" x="877.5" text-anchor="end">3×83</text>
+<text y="475" font-size="11" x="586.9">sel_ldv</text>
+<text y="475" font-size="11" class="tg" x="877.5" text-anchor="end">6×3</text>
+<text y="489" font-size="11" x="586.9">mul_now</text>
+<text y="489" font-size="11" class="tg" x="877.5" text-anchor="end">1</text>
+<text y="503" font-size="11" x="586.9">mul_win</text>
+<text y="503" font-size="11" class="tg" x="877.5" text-anchor="end">32</text>
+<text y="517" font-size="11" x="586.9">div_now</text>
+<text y="517" font-size="11" class="tg" x="877.5" text-anchor="end">1</text>
+<text y="531" font-size="11" x="586.9">div_win</text>
+<text y="531" font-size="11" class="tg" x="877.5" text-anchor="end">32</text>
+<text y="545" font-size="11" x="586.9">ex_op</text>
+<text y="545" font-size="11" class="tg" x="877.5" text-anchor="end">3×83</text>
+<text y="559" font-size="11" x="586.9">ex_y</text>
+<text y="559" font-size="11" class="tg" x="877.5" text-anchor="end">3×32</text>
+<text y="573" font-size="11" x="586.9">s2</text>
+<text y="573" font-size="11" class="tg" x="877.5" text-anchor="end">3×32</text>
+<path class="w u" d="M882.5 484L888.5 484"/>
+<path class="w u" d="M1393.9 381L1399.9 381"/>
+<rect class="i" x="1399.9" y="336" width="214.9" height="90" rx="3" fill="#ffffff"/>
+<text y="349" font-size="11" class="tg"><tspan x="1405.9" class="z">来自</tspan><tspan x="1427.9"> </tspan><tspan x="1431" class="z">第</tspan><tspan x="1442"> 2 </tspan><tspan x="1454.2" class="z">页</tspan><tspan x="1465.2">  allow[p]</tspan><tspan x="1508.6" class="z">、</tspan><tspan x="1519.6">sel_slot[p]</tspan><tspan x="1569.1" class="z">、</tspan><tspan x="1580.1">win[0]</tspan></text>
+<path class="f" d="M1399.9 353L1614.9 353"/>
+<text y="365" font-size="11" x="1404.9">int_y</text>
+<text y="365" font-size="11" class="tg" x="1609.9" text-anchor="end">3×32</text>
+<text y="379" font-size="11" x="1404.9">sel_slot</text>
+<text y="379" font-size="11" class="tg" x="1609.9" text-anchor="end">3×32</text>
+<text y="393" font-size="11" x="1404.9">allow</text>
+<text y="393" font-size="11" class="tg" x="1609.9" text-anchor="end">3×4</text>
+<text y="407" font-size="11" x="1404.9">win</text>
+<text y="407" font-size="11" class="tg" x="1609.9" text-anchor="end">3×32</text>
+<text y="421" font-size="11" x="1404.9">ex_b_ent</text>
+<text y="421" font-size="11" class="tg" x="1609.9" text-anchor="end">157</text>
+<path class="w u" d="M1614.9 381L1620.9 381"/>
+<text y="616.3" font-size="12" class="B"><tspan x="22" class="z">端口</tspan></text>
+<rect class="" x="22" y="624" width="207.3" height="16" fill="#eceff3"/>
+<text y="636" font-size="11" class="tg"><tspan x="28" class="z">方向</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="64" class="z">名称</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="127.5" class="z">位宽</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="166.3" class="z">所在页</tspan></text>
+<text y="652" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="652" font-size="11" x="64">clk</text>
+<text y="652" font-size="11" x="127.5">1</text>
+<text y="652" font-size="11"><tspan x="166.3" class="z">全部寄存器</tspan></text>
+<path class="h" d="M22 656L229.3 656"/>
+<text y="668" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="668" font-size="11" x="64">rst</text>
+<text y="668" font-size="11" x="127.5">1</text>
+<text y="668" font-size="11"><tspan x="166.3" class="z">全部寄存器</tspan></text>
+<path class="h" d="M22 672L229.3 672"/>
+<text y="684" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="684" font-size="11" x="64">flush</text>
+<text y="684" font-size="11" x="127.5">1</text>
+<text y="684" font-size="11"><tspan x="166.3">1</tspan><tspan x="172.4" class="z">、</tspan><tspan x="183.4">3</tspan></text>
+<path class="h" d="M22 688L229.3 688"/>
+<text y="700" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="700" font-size="11" x="64">head</text>
+<text y="700" font-size="11" x="127.5">6</text>
+<text y="700" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 704L229.3 704"/>
+<text y="716" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="716" font-size="11" x="64">iq_room1</text>
+<text y="716" font-size="11" x="127.5">3</text>
+<text y="716" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 720L229.3 720"/>
+<text y="732" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="732" font-size="11" x="64">iq_room2</text>
+<text y="732" font-size="11" x="127.5">3</text>
+<text y="732" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 736L229.3 736"/>
+<text y="748" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="748" font-size="11" x="64">iq_wr</text>
+<text y="748" font-size="11" x="127.5">3</text>
+<text y="748" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 752L229.3 752"/>
+<text y="764" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="764" font-size="11" x="64">iq_op</text>
+<text y="764" font-size="11" x="127.5">3×83</text>
+<text y="764" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 768L229.3 768"/>
+<text y="780" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="780" font-size="11" x="64">iq_cls</text>
+<text y="780" font-size="11" x="127.5">3×4</text>
+<text y="780" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 784L229.3 784"/>
+<text y="796" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="796" font-size="11" x="64">iq_rdy</text>
+<text y="796" font-size="11" x="127.5">3×2</text>
+<text y="796" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 800L229.3 800"/>
+<text y="812" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="812" font-size="11" x="64">iq_ldv</text>
+<text y="812" font-size="11" x="127.5">12×3</text>
+<text y="812" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 816L229.3 816"/>
+<text y="828" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="828" font-size="11" x="64">ld_win</text>
+<text y="828" font-size="11" x="127.5">2×32</text>
+<text y="828" font-size="11" x="166.3">2</text>
+<path class="h" d="M22 832L229.3 832"/>
+<text y="844" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="844" font-size="11" x="64">ld_now</text>
+<text y="844" font-size="11" x="127.5">2</text>
+<text y="844" font-size="11" x="166.3">2</text>
+<path class="h" d="M22 848L229.3 848"/>
+<text y="860" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="860" font-size="11" x="64">ld_slot_ok</text>
+<text y="860" font-size="11" x="127.5">2</text>
+<text y="860" font-size="11" x="166.3">1</text>
+<path class="h" d="M22 864L229.3 864"/>
+<text y="876" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="876" font-size="11" x="64">ld_ok</text>
+<text y="876" font-size="11" x="127.5">2</text>
+<text y="876" font-size="11" x="166.3">2</text>
+<path class="h" d="M22 880L229.3 880"/>
+<text y="892" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="892" font-size="11" x="64">ld_data</text>
+<text y="892" font-size="11" x="127.5">2×32</text>
+<text y="892" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 896L229.3 896"/>
+<text y="908" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="908" font-size="11" x="64">fail</text>
+<text y="908" font-size="11" x="127.5">2</text>
+<text y="908" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 912L229.3 912"/>
+<text y="924" font-size="11"><tspan x="28" class="z">输出</tspan></text>
+<text y="924" font-size="11" x="64">rf_ra</text>
+<text y="924" font-size="11" x="127.5">6×7</text>
+<text y="924" font-size="11" x="166.3">1</text>
+<path class="h" d="M22 928L229.3 928"/>
+<text y="940" font-size="11"><tspan x="28" class="z">输入</tspan></text>
+<text y="940" font-size="11" x="64">rf_rd</text>
+<text y="940" font-size="11" x="127.5">6×32</text>
+<text y="940" font-size="11" x="166.3">3</text>
+<path class="h" d="M22 944L229.3 944"/>
+<rect class="" x="241.3" y="624" width="207.3" height="16" fill="#eceff3"/>
+<text y="636" font-size="11" class="tg"><tspan x="247.3" class="z">方向</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="283.3" class="z">名称</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="346.8" class="z">位宽</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="385.6" class="z">所在页</tspan></text>
+<text y="652" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="652" font-size="11" x="283.3">bt_tag</text>
+<text y="652" font-size="11" x="346.8">3</text>
+<text y="652" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 656L448.6 656"/>
+<text y="668" font-size="11"><tspan x="247.3" class="z">输入</tspan></text>
+<text y="668" font-size="11" x="283.3">bt_d</text>
+<text y="668" font-size="11" x="346.8">157</text>
+<text y="668" font-size="11" x="385.6">2</text>
+<path class="h" d="M241.3 672L448.6 672"/>
+<text y="684" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="684" font-size="11" x="283.3">res</text>
+<text y="684" font-size="11" x="346.8">211</text>
+<text y="684" font-size="11" x="385.6">3</text>
+<path class="h" d="M241.3 688L448.6 688"/>
+<text y="700" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="700" font-size="11" x="283.3">rd_valid</text>
+<text y="700" font-size="11" x="346.8">1</text>
+<text y="700" font-size="11" x="385.6">3</text>
+<path class="h" d="M241.3 704L448.6 704"/>
+<text y="716" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="716" font-size="11" x="283.3">rd_ctx</text>
+<text y="716" font-size="11" x="346.8">1</text>
+<text y="716" font-size="11" x="385.6">3</text>
+<path class="h" d="M241.3 720L448.6 720"/>
+<text y="732" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="732" font-size="11" x="283.3">rd</text>
+<text y="732" font-size="11" x="346.8">73</text>
+<text y="732" font-size="11" x="385.6">3</text>
+<path class="h" d="M241.3 736L448.6 736"/>
+<text y="748" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="748" font-size="11" x="283.3">bad_valid</text>
+<text y="748" font-size="11" x="346.8">1</text>
+<text y="748" font-size="11" x="385.6">3</text>
+<path class="h" d="M241.3 752L448.6 752"/>
+<text y="764" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="764" font-size="11" x="283.3">bad_tval</text>
+<text y="764" font-size="11" x="346.8">32</text>
+<text y="764" font-size="11" x="385.6">3</text>
+<path class="h" d="M241.3 768L448.6 768"/>
+<text y="780" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="780" font-size="11" x="283.3">csr_en</text>
+<text y="780" font-size="11" x="346.8">1</text>
+<text y="780" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 784L448.6 784"/>
+<text y="796" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="796" font-size="11" x="283.3">csr_addr</text>
+<text y="796" font-size="11" x="346.8">12</text>
+<text y="796" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 800L448.6 800"/>
+<text y="812" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="812" font-size="11" x="283.3">csr_op</text>
+<text y="812" font-size="11" x="346.8">2</text>
+<text y="812" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 816L448.6 816"/>
+<text y="828" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="828" font-size="11" x="283.3">csr_wr</text>
+<text y="828" font-size="11" x="346.8">1</text>
+<text y="828" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 832L448.6 832"/>
+<text y="844" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="844" font-size="11" x="283.3">csr_src</text>
+<text y="844" font-size="11" x="346.8">32</text>
+<text y="844" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 848L448.6 848"/>
+<text y="860" font-size="11"><tspan x="247.3" class="z">输入</tspan></text>
+<text y="860" font-size="11" x="283.3">csr_rdata</text>
+<text y="860" font-size="11" x="346.8">32</text>
+<text y="860" font-size="11" x="385.6">2</text>
+<path class="h" d="M241.3 864L448.6 864"/>
+<text y="876" font-size="11"><tspan x="247.3" class="z">输入</tspan></text>
+<text y="876" font-size="11" x="283.3">csr_illegal</text>
+<text y="876" font-size="11" x="346.8">1</text>
+<text y="876" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 880L448.6 880"/>
+<text y="892" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="892" font-size="11" x="283.3">wake</text>
+<text y="892" font-size="11" x="346.8">3×14</text>
+<text y="892" font-size="11"><tspan x="385.6">1</tspan><tspan x="391.7" class="z">、</tspan><tspan x="402.7">3</tspan></text>
+<path class="h" d="M241.3 896L448.6 896"/>
+<text y="908" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="908" font-size="11" x="283.3">s2</text>
+<text y="908" font-size="11" x="346.8">3×32</text>
+<text y="908" font-size="11"><tspan x="385.6">1</tspan><tspan x="391.7" class="z">、</tspan><tspan x="402.7">2</tspan><tspan x="408.8" class="z">、</tspan><tspan x="419.8">3</tspan></text>
+<path class="h" d="M241.3 912L448.6 912"/>
+<text y="924" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="924" font-size="11" x="283.3">cdb</text>
+<text y="924" font-size="11" x="346.8">3×49</text>
+<text y="924" font-size="11"><tspan x="385.6">1</tspan><tspan x="391.7" class="z">、</tspan><tspan x="402.7">3</tspan></text>
+<path class="h" d="M241.3 928L448.6 928"/>
+<text y="940" font-size="11"><tspan x="247.3" class="z">输出</tspan></text>
+<text y="940" font-size="11" x="283.3">issued</text>
+<text y="940" font-size="11" x="346.8">3</text>
+<text y="940" font-size="11" x="385.6">1</text>
+<path class="h" d="M241.3 944L448.6 944"/>
+<text y="616.3" font-size="12" class="B"><tspan x="474.6">cdb_t</tspan><tspan x="506.6" class="z">：</tspan><tspan x="518.6">cdb </tspan><tspan x="543.3" class="z">每项的字段，共</tspan><tspan x="627.3"> 49 </tspan><tspan x="647.3" class="z">位</tspan></text>
+<rect class="" x="474.6" y="624" width="155.6" height="16" fill="#eceff3"/>
+<text y="636" font-size="11" class="tg"><tspan x="480.6" class="z">位</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="522.1" class="z">字段</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="564.2" class="z">位宽</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="600.2" class="z">类型</tspan></text>
+<text y="652" font-size="11" x="480.6">48</text>
+<text y="652" font-size="11" x="522.1">valid</text>
+<text y="652" font-size="11" x="564.2">1</text>
+<path class="h" d="M474.6 656L630.2 656"/>
+<text y="668" font-size="11" x="480.6">47</text>
+<text y="668" font-size="11" x="522.1">rd_en</text>
+<text y="668" font-size="11" x="564.2">1</text>
+<path class="h" d="M474.6 672L630.2 672"/>
+<text y="684" font-size="11" x="480.6">46:40</text>
+<text y="684" font-size="11" x="522.1">pd</text>
+<text y="684" font-size="11" x="564.2">7</text>
+<path class="h" d="M474.6 688L630.2 688"/>
+<text y="700" font-size="11" x="480.6">39:8</text>
+<text y="700" font-size="11" x="522.1">data</text>
+<text y="700" font-size="11" x="564.2">32</text>
+<path class="h" d="M474.6 704L630.2 704"/>
+<text y="716" font-size="11" x="480.6">7:2</text>
+<text y="716" font-size="11" x="522.1">rob</text>
+<text y="716" font-size="11" x="564.2">6</text>
+<path class="h" d="M474.6 720L630.2 720"/>
+<text y="732" font-size="11" x="480.6">1</text>
+<text y="732" font-size="11" x="522.1">cpl</text>
+<text y="732" font-size="11" x="564.2">1</text>
+<path class="h" d="M474.6 736L630.2 736"/>
+<text y="748" font-size="11" x="480.6">0</text>
+<text y="748" font-size="11" x="522.1">exc</text>
+<text y="748" font-size="11" x="564.2">1</text>
+<path class="h" d="M474.6 752L630.2 752"/>
+<text y="616.3" font-size="12" class="B"><tspan x="689.3">btab_t</tspan><tspan x="725.3" class="z">：</tspan><tspan x="737.3">ex_b_ent </tspan><tspan x="792.6" class="z">每项的字段，共</tspan><tspan x="876.6"> 157 </tspan><tspan x="903.3" class="z">位</tspan></text>
+<rect class="" x="689.3" y="624" width="219.9" height="16" fill="#eceff3"/>
+<text y="636" font-size="11" class="tg"><tspan x="695.3" class="z">位</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="749" class="z">字段</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="810.7" class="z">位宽</tspan></text>
+<text y="636" font-size="11" class="tg"><tspan x="846.7" class="z">类型</tspan></text>
+<text y="652" font-size="11" x="695.3">156:127</text>
+<text y="652" font-size="11" x="749">pc</text>
+<text y="652" font-size="11" x="810.7">30</text>
+<path class="h" d="M689.3 656L909.1 656"/>
+<text y="668" font-size="11" x="695.3">126:97</text>
+<text y="668" font-size="11" x="749">alt_pc</text>
+<text y="668" font-size="11" x="810.7">30</text>
+<path class="h" d="M689.3 672L909.1 672"/>
+<text y="684" font-size="11" x="695.3">96</text>
+<text y="684" font-size="11" x="749">ptaken</text>
+<text y="684" font-size="11" x="810.7">1</text>
+<path class="h" d="M689.3 688L909.1 688"/>
+<text y="700" font-size="11" x="695.3">95:66</text>
+<text y="700" font-size="11" x="749">ptarget</text>
+<text y="700" font-size="11" x="810.7">30</text>
+<path class="h" d="M689.3 704L909.1 704"/>
+<text y="716" font-size="11" x="695.3">65:63</text>
+<text y="716" font-size="11" x="749">kind</text>
+<text y="716" font-size="11" x="810.7">3</text>
+<text y="716" font-size="11" x="846.7">cti_e</text>
+<path class="h" d="M689.3 720L909.1 720"/>
+<text y="732" font-size="11" x="695.3">62</text>
+<text y="732" font-size="11" x="749">known</text>
+<text y="732" font-size="11" x="810.7">1</text>
+<path class="h" d="M689.3 736L909.1 736"/>
+<text y="748" font-size="11" x="695.3">61</text>
+<text y="748" font-size="11" x="749">has_cond</text>
+<text y="748" font-size="11" x="810.7">1</text>
+<path class="h" d="M689.3 752L909.1 752"/>
+<text y="764" font-size="11" x="695.3">60</text>
+<text y="764" font-size="11" x="749">ctx</text>
+<text y="764" font-size="11" x="810.7">1</text>
+<path class="h" d="M689.3 768L909.1 768"/>
+<text y="780" font-size="11" x="695.3">59</text>
+<text y="780" font-size="11" x="749">forked</text>
+<text y="780" font-size="11" x="810.7">1</text>
+<path class="h" d="M689.3 784L909.1 784"/>
+<text y="796" font-size="11" x="695.3">58:56</text>
+<text y="796" font-size="11" x="749">fork_tag</text>
+<text y="796" font-size="11" x="810.7">3</text>
+<path class="h" d="M689.3 800L909.1 800"/>
+<text y="812" font-size="11" x="695.3">55:49</text>
+<text y="812" font-size="11" x="749">ghr</text>
+<text y="812" font-size="11" x="810.7">7</text>
+<path class="h" d="M689.3 816L909.1 816"/>
+<text y="828" font-size="11" x="695.3">48:16</text>
+<text y="828" font-size="11" x="749">ras</text>
+<text y="828" font-size="11" x="810.7">33</text>
+<text y="828" font-size="11" x="846.7">ras_snap_t</text>
+<path class="h" d="M689.3 832L909.1 832"/>
+<text y="844" font-size="11" x="695.3">15:10</text>
+<text y="844" font-size="11" x="749">rob</text>
+<text y="844" font-size="11" x="810.7">6</text>
+<path class="h" d="M689.3 848L909.1 848"/>
+<text y="860" font-size="11" x="695.3">9:5</text>
+<text y="860" font-size="11" x="749">lq_tail</text>
+<text y="860" font-size="11" x="810.7">5</text>
+<path class="h" d="M689.3 864L909.1 864"/>
+<text y="876" font-size="11" x="695.3">4:0</text>
+<text y="876" font-size="11" x="749">sq_tail</text>
+<text y="876" font-size="11" x="810.7">5</text>
+<path class="h" d="M689.3 880L909.1 880"/>
+<path class="f" d="M22 958L2209.8 958"/>
+<path class="w" d="M22 971L46 971"/>
+<path class="w b" d="M22 978L46 978"/>
+<text y="978" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="s" fill="#ffffff" d="M262.2 967L278.2 967L285.2 974L278.2 981L262.2 981Z"/>
+<text y="978" font-size="11" class="tg"><tspan x="291.2" class="z">模块端口</tspan></text>
+<path class="w u" d="M357.2 974L381.2 974"/>
+<text y="978" font-size="11" class="tg"><tspan x="387.2" class="z">线束：方框列出其中的信号</tspan></text>
+</svg>

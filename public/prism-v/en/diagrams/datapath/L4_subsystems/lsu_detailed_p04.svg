@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1413" height="541" viewBox="0 0 1413 541"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1413" height="541" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">lsu</text>
+<text y="40" font-size="14" x="66.9">Memory queues, address pipes, dependency prediction and the banked cache cooperate to overlap misses without exposing speculative stores.</text>
+<text y="34.7" font-size="13" class="B" x="1390.9" text-anchor="end">Detailed datapath · sheet 4/5: Data cache</text>
+<a href="lsu_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1013.4">Sheet index</text></a>
+<a href="lsu_detailed_p03.svg"><text y="52.3" font-size="12" class="tl" x="1090.8">Previous</text></a>
+<a href="lsu_detailed_p05.svg"><text y="52.3" font-size="12" class="tl" x="1151.5">Next</text></a>
+<a href="lsu_overview.svg"><text y="52.3" font-size="12" class="tl" x="1190.2">Overview</text></a>
+<a href="../../hardware_design/L4_subsystems/lsu_structure.svg"><text y="52.3" font-size="12" class="tl" x="1254.2">Circuit</text></a>
+<a href="../L5_processor/ooo_core_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1302.2">Parent ooo_core</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with CW=2 at the actual configuration: N=3, LQ_SZ=16, SQ_SZ=16, MEMP=2, DC_BANKS=2, MSHRS=4, MEMDEP_MODE=2</text>
+<path class="w" d="M22 75L1390.9 75"/>
+<path class="w" d="M141.1 250L163.1 250"/>
+<path class="w" d="M270.8 241L321.4 241"/>
+<path class="w" d="M411.7 232L450.3 232L450.3 268L462.3 268"/>
+<path class="w" d="M440.3 286L462.3 286"/>
+<path class="w b" d="M440.3 364L450.3 364L450.3 322L462.3 322"/>
+<path class="w" d="M76 255L82 245"/>
+<text y="246" font-size="11" class="tg" x="84">8</text>
+<path class="s" fill="#ffffff" d="M26 242L65 242L73 250L65 258L26 258Z"/>
+<text y="254.3" font-size="12" x="65" text-anchor="end">res.kill</text>
+<path class="w b" d="M73 250L106.1 250"/>
+<path class="s" fill="#ffffff" d="M99.1 237Q113.1 250 99.1 263Q121.1 263 135.1 250Q121.1 237 99.1 237Z"/>
+<path class="w" d="M135.1 250L141.1 250"/>
+<path class="s" fill="#ffffff" d="M167.1 224L216.8 224L224.8 232L216.8 240L167.1 240Z"/>
+<text y="236.3" font-size="12" x="216.8" text-anchor="end">res.valid</text>
+<path class="w" d="M224.8 232L230.8 232"/>
+<path class="w" d="M163.1 250L230.8 250"/>
+<path class="s" fill="#ffffff" d="M230.8 223H246.8A18 18 0 0 1 246.8 259H230.8Z"/>
+<path class="w" d="M264.8 241L270.8 241"/>
+<path class="s" fill="#ffffff" d="M325.4 215L355.7 215L363.7 223L355.7 231L325.4 231Z"/>
+<text y="227.3" font-size="12" x="355.7" text-anchor="end">flush</text>
+<path class="w" d="M363.7 223L374.9 223"/>
+<path class="w" d="M321.4 241L374.9 241"/>
+<path class="s" fill="#ffffff" d="M369.7 214Q383.7 232 369.7 250Q391.7 250 405.7 232Q391.7 214 369.7 214Z"/>
+<path class="w" d="M405.7 232L411.7 232"/>
+<a href="lsu_detailed_p03.svg"><text y="324.3" font-size="12" class="tc" x="398.3" text-anchor="end">rp_sel</text></a>
+<circle class="s" cx="355.6" cy="320" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="324" font-size="11" class="tl" x="355.6" text-anchor="middle">3</text></a>
+<path class="w c" d="M402.3 320L421.3 320L421.3 304"/>
+<a href="lsu_detailed_p05.svg"><text y="281.3" font-size="12" x="398.3" text-anchor="end">pf_v</text></a>
+<circle class="s" cx="365.6" cy="277" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p05.svg"><text y="281" font-size="11" class="tl" x="365.6" text-anchor="middle">5</text></a>
+<path class="w" d="M402.3 277L408.3 277"/>
+<a href="lsu_detailed_p03.svg"><text y="299.3" font-size="12" x="398.3" text-anchor="end">rp_v</text></a>
+<circle class="s" cx="364.9" cy="295" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="299" font-size="11" class="tl" x="364.9" text-anchor="middle">3</text></a>
+<path class="w" d="M402.3 295L408.3 295"/>
+<path class="s" fill="#dff5e3" d="M408.3 264L434.3 272L434.3 300L408.3 308Z"/>
+<text y="281" font-size="11" x="413.3">0</text>
+<text y="299" font-size="11" x="413.3">1</text>
+<path class="w" d="M434.3 286L440.3 286"/>
+<a href="lsu_detailed_p03.svg"><text y="402.3" font-size="12" class="tc" x="345.8" text-anchor="end">rp_sel</text></a>
+<circle class="s" cx="303.1" cy="398" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="402" font-size="11" class="tl" x="303.1" text-anchor="middle">3</text></a>
+<path class="w c" d="M349.8 398L395 398L395 382"/>
+<path class="w" d="M352.8 360L358.8 350"/>
+<text y="351" font-size="11" class="tg" x="360.8">28</text>
+<a href="lsu_detailed_p05.svg"><text y="359.3" font-size="12" x="345.8" text-anchor="end">pf_line</text></a>
+<circle class="s" cx="300.4" cy="355" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p05.svg"><text y="359" font-size="11" class="tl" x="300.4" text-anchor="middle">5</text></a>
+<path class="w b" d="M349.8 355L382 355"/>
+<path class="w" d="M352.8 378L358.8 368"/>
+<text y="369" font-size="11" class="tg" x="360.8">28</text>
+<a href="lsu_detailed_p03.svg"><text y="377.3" font-size="12" x="345.8" text-anchor="end">rp_line</text></a>
+<circle class="s" cx="299.8" cy="373" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="377" font-size="11" class="tl" x="299.8" text-anchor="middle">3</text></a>
+<path class="w b" d="M349.8 373L382 373"/>
+<path class="s" fill="#dff5e3" d="M382 342L408 350L408 378L382 386Z"/>
+<text y="359" font-size="11" x="387">0</text>
+<text y="377" font-size="11" x="387">1</text>
+<path class="w b" d="M408 364L440.3 364"/>
+<path class="w" d="M413 369L419 359"/>
+<text y="360" font-size="11" class="tg" x="421">28</text>
+<path class="s" fill="#ffffff" d="M490.8 134L510.5 134L518.5 142L510.5 150L490.8 150Z"/>
+<text y="146.3" font-size="12" class="tc" x="510.5" text-anchor="end">clk</text>
+<path class="w c" d="M518.5 142L556.8 142"/>
+<path class="s" fill="#ffffff" d="M492.2 152L510.5 152L518.5 160L510.5 168L492.2 168Z"/>
+<text y="164.3" font-size="12" class="tc" x="510.5" text-anchor="end">rst</text>
+<path class="w c" d="M518.5 160L556.8 160"/>
+<path class="w" d="M533.7 183L539.7 173"/>
+<text y="174" font-size="11" class="tg" x="541.7">2</text>
+<a href="lsu_detailed_p01.svg"><text y="182.3" font-size="12" x="526.7" text-anchor="end">c_req</text></a>
+<circle class="s" cx="486.7" cy="178" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="182" font-size="11" class="tl" x="486.7" text-anchor="middle">1</text></a>
+<path class="w b" d="M530.7 178L556.8 178"/>
+<path class="w" d="M533.7 201L539.7 191"/>
+<text y="192" font-size="11" class="tg" x="541.7">2</text>
+<a href="lsu_detailed_p01.svg"><text y="200.3" font-size="12" x="526.7" text-anchor="end">c_ld</text></a>
+<circle class="s" cx="494.7" cy="196" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="200" font-size="11" class="tl" x="494.7" text-anchor="middle">1</text></a>
+<path class="w b" d="M530.7 196L556.8 196"/>
+<a href="lsu_detailed_p05.svg"><text y="218.3" font-size="12" x="514.5" text-anchor="end">swap</text></a>
+<circle class="s" cx="476.5" cy="214" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p05.svg"><text y="218" font-size="11" class="tl" x="476.5" text-anchor="middle">5</text></a>
+<path class="w" d="M518.5 214L556.8 214"/>
+<path class="w" d="M533.7 237L539.7 227"/>
+<text y="228" font-size="11" class="tg" x="541.7">2</text>
+<a href="lsu_detailed_p01.svg"><text y="236.3" font-size="12" x="526.7" text-anchor="end">c_alloc</text></a>
+<circle class="s" cx="479.4" cy="232" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="236" font-size="11" class="tl" x="479.4" text-anchor="middle">1</text></a>
+<path class="w b" d="M530.7 232L556.8 232"/>
+<path class="w" d="M527.6 255L533.6 245"/>
+<text y="246" font-size="11" class="tg" x="535.6">60</text>
+<a href="lsu_detailed_p05.svg"><text y="254.3" font-size="12" x="520.6" text-anchor="end">m_wa</text></a>
+<circle class="s" cx="478.6" cy="250" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p05.svg"><text y="254" font-size="11" class="tl" x="478.6" text-anchor="middle">5</text></a>
+<path class="w b" d="M524.6 250L556.8 250"/>
+<path class="w" d="M462.3 268L556.8 268"/>
+<path class="w" d="M462.3 286L556.8 286"/>
+<a href="lsu_detailed_p03.svg"><text y="308.3" font-size="12" x="514.5" text-anchor="end">rp_sel</text></a>
+<circle class="s" cx="471.8" cy="304" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="308" font-size="11" class="tl" x="471.8" text-anchor="middle">3</text></a>
+<path class="w" d="M518.5 304L556.8 304"/>
+<path class="w" d="M527.6 327L533.6 317"/>
+<text y="318" font-size="11" class="tg" x="535.6">28</text>
+<path class="w b" d="M462.3 322L556.8 322"/>
+<a href="lsu_detailed_p03.svg"><text y="344.3" font-size="12" x="514.5" text-anchor="end">dr_req</text></a>
+<circle class="s" cx="469.8" cy="340" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="344" font-size="11" class="tl" x="469.8" text-anchor="middle">3</text></a>
+<path class="w" d="M518.5 340L556.8 340"/>
+<path class="w" d="M527.6 363L533.6 353"/>
+<text y="354" font-size="11" class="tg" x="535.6">30</text>
+<a href="lsu_detailed_p03.svg"><text y="362.3" font-size="12" x="520.6" text-anchor="end">dr_addr</text></a>
+<circle class="s" cx="469.3" cy="358" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="362" font-size="11" class="tl" x="469.3" text-anchor="middle">3</text></a>
+<path class="w b" d="M524.6 358L556.8 358"/>
+<path class="w" d="M527.6 381L533.6 371"/>
+<text y="372" font-size="11" class="tg" x="535.6">32</text>
+<a href="lsu_detailed_p03.svg"><text y="380.3" font-size="12" x="520.6" text-anchor="end">dr_data</text></a>
+<circle class="s" cx="469.9" cy="376" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="380" font-size="11" class="tl" x="469.9" text-anchor="middle">3</text></a>
+<path class="w b" d="M524.6 376L556.8 376"/>
+<path class="w" d="M533.7 399L539.7 389"/>
+<text y="390" font-size="11" class="tg" x="541.7">4</text>
+<a href="lsu_detailed_p03.svg"><text y="398.3" font-size="12" x="526.7" text-anchor="end">dr_be</text></a>
+<circle class="s" cx="486" cy="394" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="398" font-size="11" class="tl" x="486" text-anchor="middle">3</text></a>
+<path class="w b" d="M530.7 394L556.8 394"/>
+<path class="w" d="M533.7 417L539.7 407"/>
+<text y="408" font-size="11" class="tg" x="541.7">2</text>
+<path class="s" fill="#ffffff" d="M471.1 404L522.7 404L530.7 412L522.7 420L471.1 420Z"/>
+<text y="416.3" font-size="12" x="522.7" text-anchor="end">m_ready</text>
+<path class="w b" d="M530.7 412L556.8 412"/>
+<path class="w" d="M533.7 435L539.7 425"/>
+<text y="426" font-size="11" class="tg" x="541.7">2</text>
+<path class="s" fill="#ffffff" d="M482.4 422L522.7 422L530.7 430L522.7 438L482.4 438Z"/>
+<text y="434.3" font-size="12" x="522.7" text-anchor="end">r_valid</text>
+<path class="w b" d="M530.7 430L556.8 430"/>
+<path class="w" d="M533.7 453L539.7 443"/>
+<text y="444" font-size="11" class="tg" x="541.7">2</text>
+<path class="s" fill="#ffffff" d="M497.7 440L522.7 440L530.7 448L522.7 456L497.7 456Z"/>
+<text y="452.3" font-size="12" x="522.7" text-anchor="end">r_id</text>
+<path class="w b" d="M530.7 448L556.8 448"/>
+<path class="w" d="M521.5 471L527.5 461"/>
+<text y="462" font-size="11" class="tg" x="529.5">128</text>
+<path class="s" fill="#ffffff" d="M471.5 458L510.5 458L518.5 466L510.5 474L471.5 474Z"/>
+<text y="470.3" font-size="12" x="510.5" text-anchor="end">r_data</text>
+<path class="w b" d="M518.5 466L556.8 466"/>
+<rect class="s" x="556.8" y="91" width="124.4" height="396" rx="3" fill="#eceff3"/>
+<a href="../L3_microarchitecture_units/dcache_detailed.svg"><text y="109.3" font-size="12" class="B" x="619.1" text-anchor="middle">dcache</text></a>
+<text y="124" font-size="11" class="tg" x="619.1" text-anchor="middle">u_dc</text>
+<text y="146" font-size="11" x="561.8">clk</text>
+<text y="164" font-size="11" x="561.8">rst</text>
+<text y="182" font-size="11" x="561.8">p_req</text>
+<text y="200" font-size="11" x="561.8">p_ld</text>
+<text y="218" font-size="11" x="561.8">p_swap</text>
+<text y="236" font-size="11" x="561.8">p_alloc</text>
+<text y="254" font-size="11" x="561.8">p_addr</text>
+<text y="272" font-size="11" x="561.8">release_all</text>
+<text y="290" font-size="11" x="561.8">f_req</text>
+<text y="308" font-size="11" x="561.8">f_st</text>
+<text y="326" font-size="11" x="561.8">f_line</text>
+<text y="344" font-size="11" x="561.8">s_req</text>
+<text y="362" font-size="11" x="561.8">s_addr</text>
+<text y="380" font-size="11" x="561.8">s_data</text>
+<text y="398" font-size="11" x="561.8">s_be</text>
+<text y="416" font-size="11" x="561.8">m_ready</text>
+<text y="434" font-size="11" x="561.8">r_valid</text>
+<text y="452" font-size="11" x="561.8">r_id</text>
+<text y="470" font-size="11" x="561.8">r_data</text>
+<text y="146" font-size="11" x="676.3" text-anchor="end">p_served</text>
+<text y="164" font-size="11" x="676.3" text-anchor="end">p_hit</text>
+<text y="182" font-size="11" x="676.3" text-anchor="end">p_word</text>
+<text y="200" font-size="11" x="676.3" text-anchor="end">p_own</text>
+<text y="218" font-size="11" x="676.3" text-anchor="end">p_id</text>
+<text y="236" font-size="11" x="676.3" text-anchor="end">f_take</text>
+<text y="254" font-size="11" x="676.3" text-anchor="end">f_ok</text>
+<text y="272" font-size="11" x="676.3" text-anchor="end">s_done</text>
+<text y="290" font-size="11" x="676.3" text-anchor="end">m_valid</text>
+<text y="308" font-size="11" x="676.3" text-anchor="end">m_we</text>
+<text y="326" font-size="11" x="676.3" text-anchor="end">m_id</text>
+<text y="344" font-size="11" x="676.3" text-anchor="end">m_line</text>
+<text y="362" font-size="11" x="676.3" text-anchor="end">m_data</text>
+<text y="380" font-size="11" x="676.3" text-anchor="end">r_ready</text>
+<text y="404" font-size="11" x="676.3" text-anchor="end">busy</text>
+<text y="422" font-size="11" x="676.3" text-anchor="end">busy_n</text>
+<text y="440" font-size="11" x="676.3" text-anchor="end">room</text>
+<text y="458" font-size="11" x="676.3" text-anchor="end">ev_miss</text>
+<text y="476" font-size="11" x="676.3" text-anchor="end">ev_pf</text>
+<path class="w b" d="M681.3 142L762.1 142"/>
+<path class="w" d="M686.3 147L692.3 137"/>
+<text y="138" font-size="11" class="tg" x="694.3">2</text>
+<text y="137.3" font-size="12" x="707.4">c_served</text>
+<circle class="s" cx="771.1" cy="142" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="146" font-size="11" class="tl" x="771.1" text-anchor="middle">1</text></a>
+<path class="w b" d="M681.3 160L738.7 160"/>
+<path class="w" d="M686.3 165L692.3 155"/>
+<text y="156" font-size="11" class="tg" x="694.3">2</text>
+<text y="155.3" font-size="12" x="707.4">c_hit</text>
+<circle class="s" cx="747.7" cy="160" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="164" font-size="11" class="tl" x="747.7" text-anchor="middle">1</text></a>
+<path class="w b" d="M681.3 178L758.2 178"/>
+<path class="w" d="M686.3 183L692.3 173"/>
+<text y="174" font-size="11" class="tg" x="694.3">64</text>
+<text y="173.3" font-size="12" x="713.5">c_word</text>
+<circle class="s" cx="767.2" cy="178" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="182" font-size="11" class="tl" x="767.2" text-anchor="middle">1</text></a>
+<path class="w b" d="M681.3 196L748.1 196"/>
+<path class="w" d="M686.3 201L692.3 191"/>
+<text y="192" font-size="11" class="tg" x="694.3">2</text>
+<text y="191.3" font-size="12" x="707.4">c_own</text>
+<circle class="s" cx="757.1" cy="196" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="200" font-size="11" class="tl" x="757.1" text-anchor="middle">1</text></a>
+<path class="w b" d="M681.3 214L735.4 214"/>
+<path class="w" d="M686.3 219L692.3 209"/>
+<text y="210" font-size="11" class="tg" x="694.3">4</text>
+<text y="209.3" font-size="12" x="707.4">c_id</text>
+<circle class="s" cx="744.4" cy="214" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p01.svg"><text y="218" font-size="11" class="tl" x="744.4" text-anchor="middle">1</text></a>
+<path class="w" d="M681.3 232L726 232"/>
+<text y="227.3" font-size="12" x="687.3">f_take</text>
+<circle class="s" cx="735" cy="232" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="236" font-size="11" class="tl" x="735" text-anchor="middle">3</text></a>
+<circle class="s" cx="752" cy="232" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p05.svg"><text y="236" font-size="11" class="tl" x="752" text-anchor="middle">5</text></a>
+<path class="w" d="M681.3 250L716 250"/>
+<text y="245.3" font-size="12" x="687.3">f_ok</text>
+<circle class="s" cx="725" cy="250" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="254" font-size="11" class="tl" x="725" text-anchor="middle">3</text></a>
+<path class="w" d="M681.3 268L737.3 268"/>
+<text y="263.3" font-size="12" x="687.3">dr_done</text>
+<circle class="s" cx="746.3" cy="268" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="272" font-size="11" class="tl" x="746.3" text-anchor="middle">3</text></a>
+<path class="w b" d="M681.3 286L719.6 286"/>
+<path class="w" d="M686.3 291L692.3 281"/>
+<text y="282" font-size="11" class="tg" x="694.3">2</text>
+<path class="s" fill="#ffffff" d="M719.6 278L769 278L777 286L769 294L719.6 294Z"/>
+<text y="290.3" font-size="12" x="724.6">m_valid</text>
+<path class="w b" d="M681.3 304L719.6 304"/>
+<path class="w" d="M686.3 309L692.3 299"/>
+<text y="300" font-size="11" class="tg" x="694.3">2</text>
+<path class="s" fill="#ffffff" d="M719.6 296L759.6 296L767.6 304L759.6 312L719.6 312Z"/>
+<text y="308.3" font-size="12" x="724.6">m_we</text>
+<path class="w b" d="M681.3 322L719.6 322"/>
+<path class="w" d="M686.3 327L692.3 317"/>
+<text y="318" font-size="11" class="tg" x="694.3">4</text>
+<path class="s" fill="#ffffff" d="M719.6 314L753.6 314L761.6 322L753.6 330L719.6 330Z"/>
+<text y="326.3" font-size="12" x="724.6">m_id</text>
+<path class="w b" d="M681.3 340L719.6 340"/>
+<path class="w" d="M686.3 345L692.3 335"/>
+<text y="336" font-size="11" class="tg" x="694.3">56</text>
+<path class="s" fill="#ffffff" d="M719.6 332L763 332L771 340L763 348L719.6 348Z"/>
+<text y="344.3" font-size="12" x="724.6">m_line</text>
+<path class="w b" d="M681.3 358L719.6 358"/>
+<path class="w" d="M686.3 363L692.3 353"/>
+<text y="354" font-size="11" class="tg" x="694.3">256</text>
+<path class="s" fill="#ffffff" d="M719.6 350L767.6 350L775.6 358L767.6 366L719.6 366Z"/>
+<text y="362.3" font-size="12" x="724.6">m_data</text>
+<path class="w b" d="M681.3 376L719.6 376"/>
+<path class="w" d="M686.3 381L692.3 371"/>
+<text y="372" font-size="11" class="tg" x="694.3">2</text>
+<path class="s" fill="#ffffff" d="M719.6 368L768.3 368L776.3 376L768.3 384L719.6 384Z"/>
+<text y="380.3" font-size="12" x="724.6">r_ready</text>
+<path class="w b" d="M681.3 400L738.7 400"/>
+<path class="w" d="M686.3 405L692.3 395"/>
+<text y="396" font-size="11" class="tg" x="694.3">8</text>
+<text y="395.3" font-size="12" x="707.4">busy</text>
+<path class="w b" d="M681.3 418L752.1 418"/>
+<path class="w" d="M686.3 423L692.3 413"/>
+<text y="414" font-size="11" class="tg" x="694.3">8</text>
+<text y="413.3" font-size="12" x="707.4">busy_n</text>
+<circle class="s" cx="761.1" cy="418" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p02.svg"><text y="422" font-size="11" class="tl" x="761.1" text-anchor="middle">2</text></a>
+<path class="w b" d="M681.3 436L740.7 436"/>
+<path class="w" d="M686.3 441L692.3 431"/>
+<text y="432" font-size="11" class="tg" x="694.3">2</text>
+<text y="431.3" font-size="12" x="707.4">room</text>
+<circle class="s" cx="749.7" cy="436" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p02.svg"><text y="440" font-size="11" class="tl" x="749.7" text-anchor="middle">2</text></a>
+<circle class="s" cx="766.7" cy="436" r="7.5" fill="#fff7d6"/>
+<a href="lsu_detailed_p03.svg"><text y="440" font-size="11" class="tl" x="766.7" text-anchor="middle">3</text></a>
+<path class="w b" d="M681.3 454L757.4 454"/>
+<path class="w" d="M686.3 459L692.3 449"/>
+<text y="450" font-size="11" class="tg" x="694.3">2</text>
+<text y="449.3" font-size="12" x="707.4">ev_miss</text>
+<path class="w b" d="M681.3 472L742.7 472"/>
+<path class="w" d="M686.3 477L692.3 467"/>
+<text y="468" font-size="11" class="tg" x="694.3">2</text>
+<text y="467.3" font-size="12" x="707.4">ev_pf</text>
+<path class="f" d="M22 499L1390.9 499"/>
+<path class="w" d="M22 512L46 512"/>
+<path class="w b" d="M22 519L46 519"/>
+<text y="519" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 515L313.8 515"/>
+<text y="519" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 508L526.6 508L533.6 515L526.6 522L510.6 522Z"/>
+<text y="519" font-size="11" class="tg" x="539.6">module port</text>
+<circle class="s" cx="627.6" cy="515" r="7.5" fill="#fff7d6"/>
+<text y="519" font-size="11" class="tl" x="627.6" text-anchor="middle">2</text>
+<text y="519" font-size="11" class="tg" x="641.6">off-sheet link, sheet number in the circle</text>
+</svg>

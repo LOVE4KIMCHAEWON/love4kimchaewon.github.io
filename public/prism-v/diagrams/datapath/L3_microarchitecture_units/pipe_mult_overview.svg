@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4526" height="366" viewBox="0 0 4526 366"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="4526" height="366" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">pipe_mult</text>
+<text y="40" font-size="14"><tspan x="132.5" class="z">参数化流水乘法器：</tspan><tspan x="258.5">W x W → 2W </tspan><tspan x="346.4" class="z">位，</tspan><tspan x="374.4">STAGES </tspan><tspan x="435" class="z">级，每周期可接受一个新操作</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="4426.5" class="z">概览数据通路</tspan></text>
+<a href="pipe_mult_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4231.8" class="z">详细数据通路</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/pipe_mult_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4317.8" class="z">硬件图</tspan></text></a>
+<a href="isqrt_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4367.8" class="z">上级</tspan><tspan x="4391.8"> isqrt</tspan></text></a>
+<a href="mul_unit_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="4431.8" class="z">上级</tspan><tspan x="4455.8"> mul_unit</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> W=64</tspan><tspan x="69" class="z">、</tspan><tspan x="81">STAGES=8 </tspan><tspan x="146.7" class="z">画出</tspan></text>
+<text y="81.3" font-size="12" class="tg"><tspan x="22" class="z">蓝：取指</tspan><tspan x="70">/</tspan><tspan x="73.3" class="z">译码；紫：重命名；黄：调度；橙：执行；绿：存储；粉：退休；灰：恢复</tspan><tspan x="469.3">/</tspan><tspan x="472.7" class="z">其他。线束为代表信号；回馈用同名标签，蓝色线及标签为控制。全部信号及位宽见详细图。</tspan></text>
+<path class="w" d="M22 92L4504.5 92"/>
+<path class="w u" d="M416.5 191L454.5 191"/>
+<path class="w u" d="M416.5 209L444.5 209L444.5 231L980.4 231L980.4 182L992.4 182"/>
+<path class="w u" d="M970.4 200L992.4 200"/>
+<path class="w u" d="M416.5 227L435.5 227L435.5 241L1494.2 241L1494.2 191L1506.2 191"/>
+<path class="w u" d="M1484.2 209L1506.2 209"/>
+<path class="w u" d="M416.5 245L426.5 245L426.5 251L2008 251L2008 200L2020 200"/>
+<path class="w u" d="M1998 218L2020 218"/>
+<path class="w u" d="M416.5 263L2521.9 263L2521.9 209L2533.9 209"/>
+<path class="w u" d="M2511.9 227L2533.9 227"/>
+<path class="w u" d="M416.5 281L3035.7 281L3035.7 218L3047.7 218"/>
+<path class="w u" d="M3025.7 236L3047.7 236"/>
+<path class="w u" d="M416.5 299L3549.6 299L3549.6 227L3561.6 227"/>
+<path class="w u" d="M3539.6 245L3561.6 245"/>
+<path class="w u" d="M3981.4 245L4003.4 245"/>
+<path class="w u" d="M3981.4 263L3991.4 263L3991.4 267L4176.9 267L4176.9 227L4188.9 227"/>
+<path class="w u" d="M4166.9 245L4188.9 245"/>
+<path class="s" fill="#ffffff" d="M105.4 162L223.5 162L231.5 170L223.5 178L105.4 178Z"/>
+<text y="174.3" font-size="12" x="223.5" text-anchor="end">in_valid, a_signed +3</text>
+<path class="w u" d="M231.5 170L237.5 170"/>
+<text y="192.3" font-size="12" x="227.5" text-anchor="end">g_stage[0].u_stage: r[0], g_stage[0].bo</text>
+<path class="w u" d="M231.5 188L237.5 188"/>
+<text y="210.3" font-size="12" x="227.5" text-anchor="end">g_stage[1].u_stage: g_stage[1].bo</text>
+<path class="w u" d="M231.5 206L237.5 206"/>
+<text y="228.3" font-size="12" x="227.5" text-anchor="end">g_stage[2].u_stage: g_stage[2].bo</text>
+<path class="w u" d="M231.5 224L237.5 224"/>
+<text y="246.3" font-size="12" x="227.5" text-anchor="end">g_stage[3].u_stage: g_stage[3].bo</text>
+<path class="w u" d="M231.5 242L237.5 242"/>
+<text y="264.3" font-size="12" x="227.5" text-anchor="end">g_stage[4].u_stage: g_stage[4].bo</text>
+<path class="w u" d="M231.5 260L237.5 260"/>
+<text y="282.3" font-size="12" x="227.5" text-anchor="end">g_stage[5].u_stage: g_stage[5].bo</text>
+<path class="w u" d="M231.5 278L237.5 278"/>
+<text y="300.3" font-size="12" x="227.5" text-anchor="end">g_stage[6].u_stage: g_stage[6].bo</text>
+<path class="w u" d="M231.5 296L237.5 296"/>
+<rect class="s" x="237.5" y="111" width="107" height="201" rx="4" fill="#f1f5f9"/>
+<text y="130.7" font-size="13" class="B"><tspan x="245.5" class="z">连接与组合逻辑</tspan></text>
+<text y="147" font-size="11" class="tg" x="291" text-anchor="middle">in_ready, v[0] +13</text>
+<path class="w u" d="M344.5 167L350.5 167"/>
+<path class="s" fill="#ffffff" d="M350.5 159L404.5 159L412.5 167L404.5 175L350.5 175Z"/>
+<text y="171.3" font-size="12" x="355.5">in_ready</text>
+<path class="w u" d="M344.5 191L416.5 191"/>
+<path class="w u" d="M344.5 209L416.5 209"/>
+<path class="w u" d="M344.5 227L416.5 227"/>
+<path class="w u" d="M344.5 245L416.5 245"/>
+<path class="w u" d="M344.5 263L416.5 263"/>
+<path class="w u" d="M344.5 281L416.5 281"/>
+<path class="w u" d="M344.5 299L416.5 299"/>
+<path class="s" fill="#ffffff" d="M546.2 165L576.6 165L584.6 173L576.6 181L546.2 181Z"/>
+<text y="177.3" font-size="12" x="576.6" text-anchor="end">flush</text>
+<path class="w u" d="M584.6 173L590.6 173"/>
+<path class="w u" d="M454.5 191L590.6 191"/>
+<text y="213.3" font-size="12" x="580.6" text-anchor="end">g_stage[1].u_stage: r[1]</text>
+<path class="w u" d="M584.6 209L590.6 209"/>
+<rect class="s" x="590.6" y="117" width="162.3" height="105" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/mult_stage_detailed.svg"><text y="136.7" font-size="13" class="B" x="671.7" text-anchor="middle">mult_stage</text></a>
+<text y="153" font-size="11" class="tg" x="671.7" text-anchor="middle">g_stage[0].u_stage</text>
+<text y="195" font-size="11" x="595.6">v[0], sa[0] +4</text>
+<path class="w u" d="M752.9 182L970.3 182"/>
+<text y="177.3" font-size="12" x="758.9">g_stage[0].u_stage: r[0], g_stage[0].bo</text>
+<path class="w u" d="M752.9 200L970.4 200"/>
+<path class="s" fill="#ffffff" d="M1084.1 156L1114.4 156L1122.4 164L1114.4 172L1084.1 172Z"/>
+<text y="168.3" font-size="12" x="1114.4" text-anchor="end">flush</text>
+<path class="w u" d="M1122.4 164L1128.4 164"/>
+<path class="w u" d="M992.4 182L1128.4 182"/>
+<path class="w u" d="M992.4 200L1128.4 200"/>
+<text y="222.3" font-size="12" x="1118.4" text-anchor="end">g_stage[2].u_stage: r[2]</text>
+<path class="w u" d="M1122.4 218L1128.4 218"/>
+<rect class="s" x="1128.4" y="108" width="162.3" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/mult_stage_detailed.svg"><text y="127.7" font-size="13" class="B" x="1209.6" text-anchor="middle">mult_stage</text></a>
+<text y="144" font-size="11" class="tg" x="1209.6" text-anchor="middle">g_stage[1].u_stage</text>
+<text y="186" font-size="11" x="1133.4">sb</text>
+<text y="204" font-size="11" x="1133.4">v[1], sa[1] +3</text>
+<path class="w u" d="M1290.7 173L1484.2 173"/>
+<text y="168.3" font-size="12" x="1296.7">g_stage[1].u_stage: g_stage[1].bo</text>
+<path class="w u" d="M1290.7 191L1428.8 191"/>
+<text y="186.3" font-size="12" x="1296.7">g_stage[1].u_stage: r[1]</text>
+<path class="w u" d="M1290.7 209L1484.2 209"/>
+<path class="s" fill="#ffffff" d="M1597.9 165L1628.3 165L1636.3 173L1628.3 181L1597.9 181Z"/>
+<text y="177.3" font-size="12" x="1628.3" text-anchor="end">flush</text>
+<path class="w u" d="M1636.3 173L1642.3 173"/>
+<path class="w u" d="M1506.2 191L1642.3 191"/>
+<path class="w u" d="M1506.2 209L1642.3 209"/>
+<text y="231.3" font-size="12" x="1632.3" text-anchor="end">g_stage[3].u_stage: r[3]</text>
+<path class="w u" d="M1636.3 227L1642.3 227"/>
+<rect class="s" x="1642.3" y="117" width="162.3" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/mult_stage_detailed.svg"><text y="136.7" font-size="13" class="B" x="1723.4" text-anchor="middle">mult_stage</text></a>
+<text y="153" font-size="11" class="tg" x="1723.4" text-anchor="middle">g_stage[2].u_stage</text>
+<text y="195" font-size="11" x="1647.3">sb</text>
+<text y="213" font-size="11" x="1647.3">v[2], sa[2] +3</text>
+<path class="w u" d="M1804.6 182L1998 182"/>
+<text y="177.3" font-size="12" x="1810.6">g_stage[2].u_stage: g_stage[2].bo</text>
+<path class="w u" d="M1804.6 200L1942.7 200"/>
+<text y="195.3" font-size="12" x="1810.6">g_stage[2].u_stage: r[2]</text>
+<path class="w u" d="M1804.6 218L1998 218"/>
+<path class="s" fill="#ffffff" d="M2111.8 174L2142.1 174L2150.1 182L2142.1 190L2111.8 190Z"/>
+<text y="186.3" font-size="12" x="2142.1" text-anchor="end">flush</text>
+<path class="w u" d="M2150.1 182L2156.1 182"/>
+<path class="w u" d="M2020 200L2156.1 200"/>
+<path class="w u" d="M2020 218L2156.1 218"/>
+<text y="240.3" font-size="12" x="2146.1" text-anchor="end">g_stage[4].u_stage: r[4]</text>
+<path class="w u" d="M2150.1 236L2156.1 236"/>
+<rect class="s" x="2156.1" y="126" width="162.3" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/mult_stage_detailed.svg"><text y="145.7" font-size="13" class="B" x="2237.3" text-anchor="middle">mult_stage</text></a>
+<text y="162" font-size="11" class="tg" x="2237.3" text-anchor="middle">g_stage[3].u_stage</text>
+<text y="204" font-size="11" x="2161.1">sb</text>
+<text y="222" font-size="11" x="2161.1">v[3], sa[3] +3</text>
+<path class="w u" d="M2318.4 191L2511.9 191"/>
+<text y="186.3" font-size="12" x="2324.4">g_stage[3].u_stage: g_stage[3].bo</text>
+<path class="w u" d="M2318.4 209L2456.5 209"/>
+<text y="204.3" font-size="12" x="2324.4">g_stage[3].u_stage: r[3]</text>
+<path class="w u" d="M2318.4 227L2511.9 227"/>
+<path class="s" fill="#ffffff" d="M2625.6 183L2656 183L2664 191L2656 199L2625.6 199Z"/>
+<text y="195.3" font-size="12" x="2656" text-anchor="end">flush</text>
+<path class="w u" d="M2664 191L2670 191"/>
+<path class="w u" d="M2533.9 209L2670 209"/>
+<path class="w u" d="M2533.9 227L2670 227"/>
+<text y="249.3" font-size="12" x="2660" text-anchor="end">g_stage[5].u_stage: r[5]</text>
+<path class="w u" d="M2664 245L2670 245"/>
+<rect class="s" x="2670" y="135" width="162.3" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/mult_stage_detailed.svg"><text y="154.7" font-size="13" class="B" x="2751.1" text-anchor="middle">mult_stage</text></a>
+<text y="171" font-size="11" class="tg" x="2751.1" text-anchor="middle">g_stage[4].u_stage</text>
+<text y="213" font-size="11" x="2675">sb</text>
+<text y="231" font-size="11" x="2675">v[4], sa[4] +3</text>
+<path class="w u" d="M2832.3 200L3025.7 200"/>
+<text y="195.3" font-size="12" x="2838.3">g_stage[4].u_stage: g_stage[4].bo</text>
+<path class="w u" d="M2832.3 218L2970.3 218"/>
+<text y="213.3" font-size="12" x="2838.3">g_stage[4].u_stage: r[4]</text>
+<path class="w u" d="M2832.3 236L3025.7 236"/>
+<path class="s" fill="#ffffff" d="M3139.5 192L3169.8 192L3177.8 200L3169.8 208L3139.5 208Z"/>
+<text y="204.3" font-size="12" x="3169.8" text-anchor="end">flush</text>
+<path class="w u" d="M3177.8 200L3183.8 200"/>
+<path class="w u" d="M3047.7 218L3183.8 218"/>
+<path class="w u" d="M3047.7 236L3183.8 236"/>
+<text y="258.3" font-size="12" x="3173.8" text-anchor="end">g_stage[6].u_stage: r[6]</text>
+<path class="w u" d="M3177.8 254L3183.8 254"/>
+<rect class="s" x="3183.8" y="144" width="162.3" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/mult_stage_detailed.svg"><text y="163.7" font-size="13" class="B" x="3264.9" text-anchor="middle">mult_stage</text></a>
+<text y="180" font-size="11" class="tg" x="3264.9" text-anchor="middle">g_stage[5].u_stage</text>
+<text y="222" font-size="11" x="3188.8">sb</text>
+<text y="240" font-size="11" x="3188.8">v[5], sa[5] +3</text>
+<path class="w u" d="M3346.1 209L3539.6 209"/>
+<text y="204.3" font-size="12" x="3352.1">g_stage[5].u_stage: g_stage[5].bo</text>
+<path class="w u" d="M3346.1 227L3484.2 227"/>
+<text y="222.3" font-size="12" x="3352.1">g_stage[5].u_stage: r[5]</text>
+<path class="w u" d="M3346.1 245L3539.6 245"/>
+<path class="s" fill="#ffffff" d="M3581.3 201L3611.6 201L3619.6 209L3611.6 217L3581.3 217Z"/>
+<text y="213.3" font-size="12" x="3611.6" text-anchor="end">flush</text>
+<path class="w u" d="M3619.6 209L3625.6 209"/>
+<path class="w u" d="M3561.6 227L3625.6 227"/>
+<path class="w u" d="M3561.6 245L3625.6 245"/>
+<text y="267.3" font-size="12" x="3615.6" text-anchor="end">u_out: r[7]</text>
+<path class="w u" d="M3619.6 263L3625.6 263"/>
+<rect class="s" x="3625.6" y="153" width="162.3" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/mult_stage_detailed.svg"><text y="172.7" font-size="13" class="B" x="3706.7" text-anchor="middle">mult_stage</text></a>
+<text y="189" font-size="11" class="tg" x="3706.7" text-anchor="middle">g_stage[6].u_stage</text>
+<text y="231" font-size="11" x="3630.6">sb</text>
+<text y="249" font-size="11" x="3630.6">v[6], sa[6] +3</text>
+<path class="w u" d="M3787.9 209L3981.4 209"/>
+<text y="204.3" font-size="12" x="3793.9">g_stage[6].u_stage: g_stage[6].bo</text>
+<path class="w u" d="M3787.9 227L3926 227"/>
+<text y="222.3" font-size="12" x="3793.9">g_stage[6].u_stage: r[6]</text>
+<path class="w u" d="M3787.9 245L3981.4 245"/>
+<path class="w u" d="M3787.9 263L3981.4 263"/>
+<path class="w u" d="M4003.4 245L4009.4 245"/>
+<rect class="s" x="4009.4" y="189" width="151.6" height="69" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/prefix_adder_detailed.svg"><text y="208.7" font-size="13" class="B" x="4085.1" text-anchor="middle">prefix_adder</text></a>
+<text y="225" font-size="11" class="tg" x="4085.1" text-anchor="middle">u_cpa</text>
+<text y="249" font-size="11" x="4014.4">ss[7], sc[7]</text>
+<path class="w u" d="M4160.9 245L4166.9 245"/>
+<path class="s" fill="#ffffff" d="M4192.9 201L4283.3 201L4291.3 209L4283.3 217L4192.9 217Z"/>
+<text y="213.3" font-size="12" x="4283.3" text-anchor="end">flush, out_ready</text>
+<path class="w u" d="M4291.3 209L4297.3 209"/>
+<path class="w u" d="M4188.9 227L4297.3 227"/>
+<path class="w u" d="M4188.9 245L4297.3 245"/>
+<rect class="s" x="4297.3" y="153" width="119.8" height="105" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/pipe_reg_detailed.svg"><text y="172.7" font-size="13" class="B" x="4357.2" text-anchor="middle">pipe_reg</text></a>
+<text y="189" font-size="11" class="tg" x="4357.2" text-anchor="middle">u_out</text>
+<text y="231" font-size="11" x="4302.3">v[7]</text>
+<text y="249" font-size="11" x="4302.3">sum</text>
+<path class="w u" d="M4417.1 215L4423.1 215"/>
+<path class="s" fill="#ffffff" d="M4423.1 207L4492.5 207L4500.5 215L4492.5 223L4423.1 223Z"/>
+<text y="219.3" font-size="12" x="4428.1">out_valid, p</text>
+<path class="w u" d="M4417.1 239L4483.1 239"/>
+<text y="234.3" font-size="12" x="4423.1">u_out: r[7]</text>
+<path class="f" d="M22 324L4504.5 324"/>
+<path class="w" d="M22 337L46 337"/>
+<path class="w b" d="M22 344L46 344"/>
+<text y="344" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="s" fill="#ffffff" d="M262.2 333L278.2 333L285.2 340L278.2 347L262.2 347Z"/>
+<text y="344" font-size="11" class="tg"><tspan x="291.2" class="z">模块端口</tspan></text>
+</svg>

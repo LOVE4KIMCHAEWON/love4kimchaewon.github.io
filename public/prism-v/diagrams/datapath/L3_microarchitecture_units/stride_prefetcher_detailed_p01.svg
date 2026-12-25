@@ -1,0 +1,515 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1367" height="1045" viewBox="0 0 1367 1045"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1367" height="1045" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">stride_prefetcher</text>
+<text y="40" font-size="14"><tspan x="201.4" class="z">步长数据预取器：按</tspan><tspan x="327.4"> Load </tspan><tspan x="366.3" class="z">的</tspan><tspan x="380.3"> PC </tspan><tspan x="407.5" class="z">记录上次地址与步长，步长连续重复后请求前方的行</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="1043" class="z">详细数据通路</tspan><tspan x="1121"> · </tspan><tspan x="1132.6" class="z">第</tspan><tspan x="1145.6"> 1/3 </tspan><tspan x="1170.9" class="z">页：</tspan><tspan x="1196.9">rq_valid</tspan><tspan x="1246.7" class="z">、</tspan><tspan x="1259.7">rq_line</tspan><tspan x="1302.3" class="z">、</tspan><tspan x="1315.3">valid</tspan></text>
+<a href="stride_prefetcher_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1126.3" class="z">目录</tspan></text></a>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1164.3" class="z">下一页</tspan></text></a>
+<a href="stride_prefetcher_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1214.3" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/stride_prefetcher_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1252.3" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/lsu_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1302.3" class="z">上级</tspan><tspan x="1326.3"> lsu</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> IW=4</tspan><tspan x="65.7" class="z">、</tspan><tspan x="77.7">DIST=1 </tspan><tspan x="122" class="z">画出；按实际配置画出：</tspan><tspan x="254">MEM_AW=22</tspan></text>
+<path class="w" d="M22 75L1345 75"/>
+<path class="w" d="M132 118L154 118"/>
+<path class="w" d="M239.7 109L261.7 109"/>
+<circle class="s" cx="88.5" cy="109" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M26 101L71 101L79 109L71 117L26 117Z"/>
+<text y="113.3" font-size="12" x="71" text-anchor="end">rq_take</text>
+<path class="w" d="M79 109L85 109"/>
+<text y="131.3" font-size="12" x="82" text-anchor="end">rq_valid</text>
+<path class="w" d="M86 127L92 127"/>
+<path class="s" fill="#ffffff" d="M92 100H108A18 18 0 0 1 108 136H92Z"/>
+<path class="w" d="M126 118L132 118"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="104.3" font-size="12" x="187.7" text-anchor="end">fire</text></a>
+<circle class="s" cx="161" cy="100" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="104" font-size="11" class="tl" x="161" text-anchor="middle">2</text></a>
+<path class="w" d="M191.7 100L202.9 100"/>
+<path class="w" d="M154 118L202.9 118"/>
+<path class="s" fill="#ffffff" d="M197.7 91Q211.7 109 197.7 127Q219.7 127 233.7 109Q219.7 91 197.7 91Z"/>
+<path class="w" d="M233.7 109L239.7 109"/>
+<path class="w" d="M261.7 109L298 109"/>
+<path class="s" fill="#ffffff" d="M265.7 119L284 119L292 127L284 135L265.7 135Z"/>
+<text y="131.3" font-size="12" class="tc" x="284" text-anchor="end">rst</text>
+<path class="w c" d="M292 127L298 127"/>
+<text y="149.3" font-size="12" class="tc" x="294" text-anchor="end">clk</text>
+<rect class="s" x="298" y="96" width="65.1" height="62" fill="#d9e8fb"/>
+<text y="113" font-size="11" x="303">D</text>
+<text y="131" font-size="11" x="303">RST→0</text>
+<path class="s" fill="none" d="M298 139L307 145L298 151"/>
+<text y="113" font-size="11" x="358.1" text-anchor="end">Q</text>
+<path class="w" d="M363.1 109L369.1 109"/>
+<path class="s" fill="#ffffff" d="M369.1 101L419.1 101L427.1 109L419.1 117L369.1 117Z"/>
+<text y="113.3" font-size="12" x="374.1">rq_valid</text>
+<path class="w" d="M499.8 115L505.8 105"/>
+<text y="106" font-size="11" class="tg" x="507.8">28</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="114.3" font-size="12" x="492.8" text-anchor="end">line</text></a>
+<circle class="s" cx="464.1" cy="110" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="114" font-size="11" class="tl" x="464.1" text-anchor="middle">2</text></a>
+<path class="w b" d="M496.8 110L529.1 110"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="132.3" font-size="12" class="tc" x="492.8" text-anchor="end">fire</text></a>
+<circle class="s" cx="466.2" cy="128" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="132" font-size="11" class="tl" x="466.2" text-anchor="middle">2</text></a>
+<path class="w c" d="M496.8 128L529.1 128"/>
+<path class="s" fill="#ffffff" d="M470.5 138L488.8 138L496.8 146L488.8 154L470.5 154Z"/>
+<text y="150.3" font-size="12" class="tc" x="488.8" text-anchor="end">rst</text>
+<path class="w c" d="M496.8 146L529.1 146"/>
+<text y="168.3" font-size="12" class="tc" x="498.8" text-anchor="end">clk</text>
+<path class="w c" d="M502.8 164L529.1 164"/>
+<rect class="s" x="529.1" y="97" width="65.1" height="80" fill="#d9e8fb"/>
+<text y="114" font-size="11" x="534.1">D</text>
+<text y="132" font-size="11" x="534.1">EN</text>
+<text y="150" font-size="11" x="534.1">RST→0</text>
+<path class="s" fill="none" d="M529.1 158L538.1 164L529.1 170"/>
+<text y="114" font-size="11" x="589.2" text-anchor="end">Q</text>
+<path class="w b" d="M594.2 110L626.4 110"/>
+<path class="w" d="M599.2 115L605.2 105"/>
+<text y="106" font-size="11" class="tg" x="607.2">28</text>
+<path class="s" fill="#ffffff" d="M626.4 102L670.4 102L678.4 110L670.4 118L626.4 118Z"/>
+<text y="114.3" font-size="12" x="631.4">rq_line</text>
+<circle class="s" cx="687.4" cy="110" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="114" font-size="11" class="tl" x="687.4" text-anchor="middle">2</text></a>
+<path class="w c" d="M217.8 270L280.7 270"/>
+<path class="w c" d="M217.8 270L227.8 270L227.8 454L261.3 454"/>
+<path class="w b" d="M217.8 490L261.3 490"/>
+<path class="w c" d="M217.8 270L227.8 270L227.8 609L246.8 609"/>
+<path class="w b" d="M217.8 645L246.8 645"/>
+<path class="w b" d="M494 306L702.3 306"/>
+<path class="w b" d="M498.9 473L549.9 473"/>
+<path class="w b" d="M667.9 473L689.9 473"/>
+<path class="w b" d="M217.8 490L236.8 490L236.8 532L677.9 532L677.9 491L689.9 491"/>
+<path class="w" d="M800.2 306L834.6 306"/>
+<path class="w" d="M812.6 482L822.6 482L822.6 324L834.6 324"/>
+<circle class="" cx="227.8" cy="270" r="2.6" fill="#1f5fbf"/>
+<circle class="" cx="227.8" cy="454" r="2.6" fill="#1f5fbf"/>
+<circle class="" cx="236.8" cy="490" r="3.2" fill="#1b2733"/>
+<path class="w c" d="M280.7 270L337.2 270"/>
+<path class="w c" d="M314 293L320 283"/>
+<text y="284" font-size="11" class="tc" x="322">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="292.3" font-size="12" class="tc" x="307" text-anchor="end">i1</text></a>
+<circle class="s" cx="287.7" cy="288" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="292" font-size="11" class="tl" x="287.7" text-anchor="middle">2</text></a>
+<path class="w b c" d="M311 288L337.2 288"/>
+<text y="310.3" font-size="12" class="tg" x="307" text-anchor="end">1</text>
+<path class="w" d="M311 306L337.2 306"/>
+<path class="s" fill="#ffffff" d="M284.7 332L303 332L311 340L303 348L284.7 348Z"/>
+<text y="344.3" font-size="12" class="tc" x="303" text-anchor="end">rst</text>
+<path class="w c" d="M311 340L337.2 340"/>
+<text y="362.3" font-size="12" class="tc" x="313" text-anchor="end">clk</text>
+<path class="w c" d="M317 358L337.2 358"/>
+<rect class="s" x="337.2" y="203" width="93.9" height="170" fill="#fdf0c4"/>
+<text y="221.3" font-size="12" class="B" x="384.1" text-anchor="middle">valid</text>
+<text y="236" font-size="11" class="tg"><tspan x="345.2">16 × 1 </tspan><tspan x="379.1" class="z">位触发器</tspan></text>
+<path class="s" d="M337.2 244L431.1 244"/>
+<text y="257" font-size="11" class="tg"><tspan x="343.2" class="z">写口</tspan><tspan x="365.2"> 1</tspan></text>
+<text y="327" font-size="11" class="tg"><tspan x="343.2" class="z">整体</tspan></text>
+<text y="274" font-size="11" x="342.2">WE</text>
+<text y="292" font-size="11" x="342.2">WA</text>
+<text y="310" font-size="11" x="342.2">WD</text>
+<text y="344" font-size="11" x="342.2">RST</text>
+<path class="s" fill="none" d="M337.2 352L346.2 358L337.2 364"/>
+<path class="w b" d="M431.1 306L494 306"/>
+<path class="w" d="M436.1 311L442.1 301"/>
+<text y="302" font-size="11" class="tg" x="444.1">16</text>
+<text y="301.3" font-size="12" x="463.3">valid</text>
+<path class="w c" d="M261.3 454L350.1 454"/>
+<path class="w c" d="M326.9 477L332.9 467"/>
+<text y="468" font-size="11" class="tc" x="334.9">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="476.3" font-size="12" class="tc" x="319.9" text-anchor="end">i1</text></a>
+<circle class="s" cx="300.6" cy="472" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="476" font-size="11" class="tl" x="300.6" text-anchor="middle">2</text></a>
+<path class="w b c" d="M323.9 472L350.1 472"/>
+<path class="w" d="M326.9 495L332.9 485"/>
+<text y="486" font-size="11" class="tg" x="334.9">6</text>
+<path class="w b" d="M323.9 490L350.1 490"/>
+<rect class="s" x="292.5" y="482" width="31.4" height="16" rx="7" fill="#f4f6f8"/>
+<text y="494" font-size="11" x="308.2" text-anchor="middle">[9:4]</text>
+<path class="w" d="M264.3 495L270.3 485"/>
+<text y="486" font-size="11" class="tg" x="272.3">10</text>
+<path class="w b" d="M261.3 490L292.5 490"/>
+<text y="512.3" font-size="12" class="tc" x="325.9" text-anchor="end">clk</text>
+<path class="w c" d="M329.9 508L350.1 508"/>
+<rect class="s" x="350.1" y="387" width="93.9" height="136" fill="#fdf0c4"/>
+<text y="405.3" font-size="12" class="B" x="397" text-anchor="middle">tag</text>
+<text y="420" font-size="11" class="tg"><tspan x="358.1">16 × 6 </tspan><tspan x="392" class="z">位触发器</tspan></text>
+<path class="s" d="M350.1 428L444 428"/>
+<text y="441" font-size="11" class="tg"><tspan x="356.1" class="z">写口</tspan><tspan x="378.1"> 1</tspan></text>
+<text y="458" font-size="11" x="355.1">WE</text>
+<text y="476" font-size="11" x="355.1">WA</text>
+<text y="494" font-size="11" x="355.1">WD</text>
+<path class="s" fill="none" d="M350.1 502L359.1 508L350.1 514"/>
+<path class="w b" d="M444 473L498.9 473"/>
+<path class="w" d="M449 478L455 468"/>
+<text y="469" font-size="11" class="tg" x="457">96</text>
+<text y="468.3" font-size="12" x="476.2">tag</text>
+<path class="w c" d="M246.8 609L347.8 609"/>
+<path class="w c" d="M324.7 632L330.7 622"/>
+<text y="623" font-size="11" class="tc" x="332.7">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="631.3" font-size="12" class="tc" x="317.7" text-anchor="end">i1</text></a>
+<circle class="s" cx="298.4" cy="627" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="631" font-size="11" class="tl" x="298.4" text-anchor="middle">2</text></a>
+<path class="w b c" d="M321.7 627L347.8 627"/>
+<path class="w" d="M318.6 650L324.6 640"/>
+<text y="641" font-size="11" class="tg" x="326.6">22</text>
+<path class="w b" d="M315.6 645L347.8 645"/>
+<rect class="s" x="278.1" y="637" width="37.5" height="16" rx="7" fill="#f4f6f8"/>
+<text y="649" font-size="11" x="296.8" text-anchor="middle">[21:0]</text>
+<path class="w" d="M249.8 650L255.8 640"/>
+<text y="641" font-size="11" class="tg" x="257.8">32</text>
+<path class="w b" d="M246.8 645L278.1 645"/>
+<text y="667.3" font-size="12" class="tc" x="317.6" text-anchor="end">clk</text>
+<path class="w c" d="M321.6 663L347.8 663"/>
+<rect class="s" x="347.8" y="542" width="100.1" height="136" fill="#fdf0c4"/>
+<text y="560.3" font-size="12" class="B" x="397.8" text-anchor="middle">last</text>
+<text y="575" font-size="11" class="tg"><tspan x="355.8">16 × 22 </tspan><tspan x="395.9" class="z">位触发器</tspan></text>
+<path class="s" d="M347.8 583L447.9 583"/>
+<text y="596" font-size="11" class="tg"><tspan x="353.8" class="z">写口</tspan><tspan x="375.8"> 1</tspan></text>
+<text y="613" font-size="11" x="352.8">WE</text>
+<text y="631" font-size="11" x="352.8">WA</text>
+<text y="649" font-size="11" x="352.8">WD</text>
+<path class="s" fill="none" d="M347.8 657L356.8 663L347.8 669"/>
+<path class="w b" d="M447.9 628L510.9 628"/>
+<path class="w" d="M452.9 633L458.9 623"/>
+<text y="624" font-size="11" class="tg" x="460.9">352</text>
+<text y="623.3" font-size="12" x="486.2">last</text>
+<circle class="s" cx="519.9" cy="628" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="632" font-size="11" class="tl" x="519.9" text-anchor="middle">2</text></a>
+<path class="s" fill="#ffffff" d="M68.7 262L97 262L105 270L97 278L68.7 278Z"/>
+<text y="274.3" font-size="12" x="97" text-anchor="end">train</text>
+<path class="w" d="M105 270L111 270"/>
+<path class="s" fill="#ffffff" d="M78.7 280L97 280L105 288L97 296L78.7 296Z"/>
+<text y="292.3" font-size="12" class="tc" x="97" text-anchor="end">rst</text>
+<path class="w c" d="M105 288L111 288"/>
+<text y="310.3" font-size="12" class="tc" x="107" text-anchor="end">clk</text>
+<rect class="s" x="111" y="257" width="65.1" height="62" fill="#d9e8fb"/>
+<text y="274" font-size="11" x="116">D</text>
+<text y="292" font-size="11" x="116">RST→0</text>
+<path class="s" fill="none" d="M111 300L120 306L111 312"/>
+<text y="274" font-size="11" x="171.1" text-anchor="end">Q</text>
+<path class="w" d="M176.1 270L217.8 270"/>
+<text y="265.3" font-size="12" x="182.1">v1</text>
+<circle class="s" cx="209.8" cy="260" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="264" font-size="11" class="tl" x="209.8" text-anchor="middle">2</text></a>
+<path class="w c" d="M735.6 336L741.6 326"/>
+<text y="327" font-size="11" class="tc" x="743.6">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="335.3" font-size="12" class="tc" x="728.6" text-anchor="end">i1</text></a>
+<circle class="s" cx="709.3" cy="331" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="335" font-size="11" class="tl" x="709.3" text-anchor="middle">2</text></a>
+<path class="w b c" d="M732.6 331L776.5 331L776.5 315"/>
+<path class="w" d="M729.5 311L735.5 301"/>
+<text y="302" font-size="11" class="tg" x="737.5">16</text>
+<path class="w b" d="M702.3 306L758.8 306"/>
+<path class="s" fill="#dff5e3" d="M758.8 293L794.2 301L794.2 311L758.8 319Z"/>
+<text y="310" font-size="11" x="763.8">16:1</text>
+<path class="w" d="M794.2 306L800.2 306"/>
+<path class="w c" d="M583.2 503L589.2 493"/>
+<text y="494" font-size="11" class="tc" x="591.2">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="502.3" font-size="12" class="tc" x="576.2" text-anchor="end">i1</text></a>
+<circle class="s" cx="556.9" cy="498" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="502" font-size="11" class="tl" x="556.9" text-anchor="middle">2</text></a>
+<path class="w b c" d="M580.2 498L624 498L624 482"/>
+<path class="w" d="M564.6 478L570.6 468"/>
+<text y="469" font-size="11" class="tg" x="572.6">16×6</text>
+<path class="w b" d="M549.9 473L606.3 473"/>
+<path class="s" fill="#dff5e3" d="M606.3 460L641.7 468L641.7 478L606.3 486Z"/>
+<text y="477" font-size="11" x="611.3">16:1</text>
+<path class="w b" d="M641.7 473L667.9 473"/>
+<path class="w" d="M646.7 478L652.7 468"/>
+<text y="469" font-size="11" class="tg" x="654.7">6</text>
+<path class="w" d="M755.5 478L761.5 468"/>
+<text y="469" font-size="11" class="tg" x="763.5">6</text>
+<path class="w b" d="M689.9 473L781.9 473"/>
+<path class="w" d="M755.5 496L761.5 486"/>
+<text y="487" font-size="11" class="tg" x="763.5">6</text>
+<path class="w b" d="M752.5 491L781.9 491"/>
+<rect class="s" x="721.1" y="483" width="31.4" height="16" rx="7" fill="#f4f6f8"/>
+<text y="495" font-size="11" x="736.8" text-anchor="middle">[9:4]</text>
+<path class="w" d="M692.9 496L698.9 486"/>
+<text y="487" font-size="11" class="tg" x="700.9">10</text>
+<path class="w b" d="M689.9 491L721.1 491"/>
+<circle class="s" cx="792.6" cy="482" r="14" fill="#e9e2fb"/>
+<text y="487.8" font-size="16" class="B" x="792.6" text-anchor="middle">=</text>
+<path class="w" d="M806.6 482L812.6 482"/>
+<path class="w" d="M834.6 306L840.6 306"/>
+<path class="w" d="M834.6 324L840.6 324"/>
+<path class="s" fill="#ffffff" d="M840.6 297H856.6A18 18 0 0 1 856.6 333H840.6Z"/>
+<path class="w" d="M874.6 315L906 315"/>
+<text y="310.3" font-size="12" x="880.6">hit1</text>
+<circle class="s" cx="915" cy="315" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="319" font-size="11" class="tl" x="915" text-anchor="middle">2</text></a>
+<path class="w" d="M66 495L72 485"/>
+<text y="486" font-size="11" class="tg" x="74">10</text>
+<path class="s" fill="#ffffff" d="M30.7 482L55 482L63 490L55 498L30.7 498Z"/>
+<text y="494.3" font-size="12" x="55" text-anchor="end">pch</text>
+<path class="w b" d="M63 490L95.2 490"/>
+<text y="512.3" font-size="12" class="tc" x="65" text-anchor="end">clk</text>
+<path class="w c" d="M69 508L95.2 508"/>
+<rect class="s" x="95.2" y="477" width="54" height="44" fill="#d9e8fb"/>
+<text y="494" font-size="11" x="100.2">D</text>
+<path class="s" fill="none" d="M95.2 502L104.2 508L95.2 514"/>
+<text y="494" font-size="11" x="144.2" text-anchor="end">Q</text>
+<path class="w b" d="M149.2 490L217.8 490"/>
+<path class="w" d="M154.2 495L160.2 485"/>
+<text y="486" font-size="11" class="tg" x="162.2">10</text>
+<text y="485.3" font-size="12" x="181.5">p1</text>
+<circle class="s" cx="209.8" cy="480" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="484" font-size="11" class="tl" x="209.8" text-anchor="middle">2</text></a>
+<path class="w" d="M66 650L72 640"/>
+<text y="641" font-size="11" class="tg" x="74">32</text>
+<path class="s" fill="#ffffff" d="M26 637L55 637L63 645L55 653L26 653Z"/>
+<text y="649.3" font-size="12" x="55" text-anchor="end">addr</text>
+<path class="w b" d="M63 645L95.2 645"/>
+<text y="667.3" font-size="12" class="tc" x="65" text-anchor="end">clk</text>
+<path class="w c" d="M69 663L95.2 663"/>
+<rect class="s" x="95.2" y="632" width="54" height="44" fill="#d9e8fb"/>
+<text y="649" font-size="11" x="100.2">D</text>
+<path class="s" fill="none" d="M95.2 657L104.2 663L95.2 669"/>
+<text y="649" font-size="11" x="144.2" text-anchor="end">Q</text>
+<path class="w b" d="M149.2 645L217.8 645"/>
+<path class="w" d="M154.2 650L160.2 640"/>
+<text y="641" font-size="11" class="tg" x="162.2">32</text>
+<text y="640.3" font-size="12" x="181.5">a1</text>
+<circle class="s" cx="209.8" cy="635" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="639" font-size="11" class="tl" x="209.8" text-anchor="middle">2</text></a>
+<path class="w c" d="M1075.8 131L1085.8 131L1085.8 158L1097.8 158"/>
+<path class="w b" d="M1075.8 194L1097.8 194"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="117.3" font-size="12" class="tc" x="1025.8" text-anchor="end">v2</text></a>
+<circle class="s" cx="1003.1" cy="113" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="117" font-size="11" class="tl" x="1003.1" text-anchor="middle">2</text></a>
+<path class="w c" d="M1029.8 113L1035.8 113"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="135.3" font-size="12" class="tc" x="1025.8" text-anchor="end">hit2</text></a>
+<circle class="s" cx="996.4" cy="131" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="135" font-size="11" class="tl" x="996.4" text-anchor="middle">2</text></a>
+<path class="w c" d="M1029.8 131L1035.8 131"/>
+<circle class="s" cx="1032.3" cy="149" r="3.5" fill="#ffffff"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="153.3" font-size="12" class="tc" x="1018.8" text-anchor="end">same</text></a>
+<circle class="s" cx="979.4" cy="149" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="153" font-size="11" class="tl" x="979.4" text-anchor="middle">2</text></a>
+<path class="w c" d="M1022.8 149L1028.8 149"/>
+<path class="s" fill="#ffffff" d="M1035.8 111H1051.8A18 20 0 0 1 1051.8 151H1035.8Z"/>
+<path class="s" d="M1035.8 109L1035.8 111"/>
+<path class="s" d="M1035.8 151L1035.8 153"/>
+<path class="w c" d="M1069.8 131L1075.8 131"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="232.3" font-size="12" class="tc" x="981.3" text-anchor="end">fits</text></a>
+<circle class="s" cx="956" cy="228" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="232" font-size="11" class="tl" x="956" text-anchor="middle">2</text></a>
+<path class="w c" d="M985.3 228L1030.5 228L1030.5 212"/>
+<path class="w" d="M988.3 190L994.3 180"/>
+<text y="181" font-size="11" class="tg" x="996.3">13</text>
+<text y="189.3" font-size="12" class="tg" x="981.3" text-anchor="end">0</text>
+<path class="w b" d="M985.3 185L1017.5 185"/>
+<path class="w" d="M988.3 208L994.3 198"/>
+<text y="199" font-size="11" class="tg" x="996.3">13</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="207.3" font-size="12" x="981.3" text-anchor="end">sn</text></a>
+<circle class="s" cx="958.6" cy="203" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="207" font-size="11" class="tl" x="958.6" text-anchor="middle">2</text></a>
+<path class="w b" d="M985.3 203L1017.5 203"/>
+<path class="s" fill="#dff5e3" d="M1017.5 172L1043.5 180L1043.5 208L1017.5 216Z"/>
+<text y="189" font-size="11" x="1022.5">0</text>
+<text y="207" font-size="11" x="1022.5">1</text>
+<path class="w b" d="M1043.5 194L1075.8 194"/>
+<path class="w" d="M1048.5 199L1054.5 189"/>
+<text y="190" font-size="11" class="tg" x="1056.5">13</text>
+<path class="w c" d="M1097.8 158L1154.2 158"/>
+<path class="w c" d="M1131.1 181L1137.1 171"/>
+<text y="172" font-size="11" class="tc" x="1139.1">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="180.3" font-size="12" class="tc" x="1124.1" text-anchor="end">i2</text></a>
+<circle class="s" cx="1104.8" cy="176" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="180" font-size="11" class="tl" x="1104.8" text-anchor="middle">2</text></a>
+<path class="w b c" d="M1128.1 176L1154.2 176"/>
+<path class="w" d="M1125 199L1131 189"/>
+<text y="190" font-size="11" class="tg" x="1133">13</text>
+<path class="w b" d="M1097.8 194L1154.2 194"/>
+<text y="216.3" font-size="12" class="tc" x="1124" text-anchor="end">clk</text>
+<path class="w c" d="M1128 212L1154.2 212"/>
+<rect class="s" x="1154.2" y="91" width="100.1" height="136" fill="#fdf0c4"/>
+<text y="109.3" font-size="12" class="B" x="1204.2" text-anchor="middle">stride</text>
+<text y="124" font-size="11" class="tg"><tspan x="1162.2">16 × 13 </tspan><tspan x="1202.3" class="z">位触发器</tspan></text>
+<path class="s" d="M1154.2 132L1254.3 132"/>
+<text y="145" font-size="11" class="tg"><tspan x="1160.2" class="z">写口</tspan><tspan x="1182.2"> 1</tspan></text>
+<text y="162" font-size="11" x="1159.2">WE</text>
+<text y="180" font-size="11" x="1159.2">WA</text>
+<text y="198" font-size="11" x="1159.2">WD</text>
+<path class="s" fill="none" d="M1154.2 206L1163.2 212L1154.2 218"/>
+<path class="w b" d="M1254.3 177L1328 177"/>
+<path class="w" d="M1259.3 182L1265.3 172"/>
+<text y="173" font-size="11" class="tg" x="1267.3">208</text>
+<text y="172.3" font-size="12" x="1292.6">stride</text>
+<circle class="s" cx="1337" cy="177" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="181" font-size="11" class="tl" x="1337" text-anchor="middle">2</text></a>
+<path class="w b c" d="M166.3 945L176.3 945L176.3 964L188.3 964"/>
+<path class="w b" d="M166.3 945L176.3 945L176.3 905L188.4 905"/>
+<path class="w c" d="M281.4 973L303.4 973"/>
+<path class="w b" d="M281.3 914L291.4 914L291.4 930L303.4 930"/>
+<path class="w b" d="M166.3 945L291.4 945L291.4 948L303.4 948"/>
+<path class="w b" d="M381.6 939L403.6 939"/>
+<path class="w b" d="M558.8 781L568.8 781L568.8 895L580.8 895"/>
+<path class="w b" d="M558.8 913L580.8 913"/>
+<path class="w b" d="M558.8 781L731.6 781L731.6 886L743.6 886"/>
+<path class="w b" d="M721.6 904L743.6 904"/>
+<path class="w b" d="M874.4 895L896.4 895"/>
+<circle class="" cx="176.3" cy="945" r="3.2" fill="#1f5fbf"/>
+<circle class="" cx="568.8" cy="781" r="3.2" fill="#1b2733"/>
+<path class="w" d="M433.3 760L439.3 750"/>
+<text y="751" font-size="11" class="tg" x="441.3">32</text>
+<text y="759.3" font-size="12" x="426.3" text-anchor="end">conf</text>
+<path class="w b" d="M430.3 755L462.6 755"/>
+<path class="w c" d="M439.4 794L445.4 784"/>
+<text y="785" font-size="11" class="tc" x="447.4">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="793.3" font-size="12" class="tc" x="432.4" text-anchor="end">i2</text></a>
+<circle class="s" cx="413.1" cy="789" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="793" font-size="11" class="tl" x="413.1" text-anchor="middle">2</text></a>
+<path class="w b c" d="M436.4 789L462.6 789"/>
+<path class="w" d="M439.4 812L445.4 802"/>
+<text y="803" font-size="11" class="tg" x="447.4">2</text>
+<text y="811.3" font-size="12" class="tg" x="432.4" text-anchor="end">0</text>
+<path class="w b" d="M436.4 807L462.6 807"/>
+<rect class="s" x="462.6" y="704" width="64" height="118" fill="#f4f6f8"/>
+<text y="722.3" font-size="12" class="B"><tspan x="470.6" class="z">按项改写</tspan></text>
+<text y="737" font-size="11" class="tg"><tspan x="472.1">16 × 2 </tspan><tspan x="506" class="z">位</tspan></text>
+<text y="776" font-size="11" class="tg"><tspan x="468.6" class="z">写口</tspan><tspan x="490.6"> 1</tspan></text>
+<text y="759" font-size="11"><tspan x="467.6" class="z">原值</tspan></text>
+<text y="793" font-size="11" x="467.6">WA</text>
+<text y="811" font-size="11" x="467.6">WD</text>
+<path class="w b" d="M526.6 781L558.8 781"/>
+<path class="w" d="M531.6 786L537.6 776"/>
+<text y="777" font-size="11" class="tg" x="539.6">32</text>
+<path class="w c" d="M81.7 975L87.7 965"/>
+<text y="966" font-size="11" class="tc" x="89.7">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="974.3" font-size="12" class="tc" x="74.7" text-anchor="end">i2</text></a>
+<circle class="s" cx="55.3" cy="970" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="974" font-size="11" class="tl" x="55.3" text-anchor="middle">2</text></a>
+<path class="w b c" d="M78.7 970L122.5 970L122.5 954"/>
+<path class="w" d="M63 950L69 940"/>
+<text y="941" font-size="11" class="tg" x="71">16×2</text>
+<text y="949.3" font-size="12" x="56" text-anchor="end">conf[*]</text>
+<path class="w b" d="M60 945L104.8 945"/>
+<path class="s" fill="#dff5e3" d="M104.8 932L140.2 940L140.2 950L104.8 958Z"/>
+<text y="949" font-size="11" x="109.8">16:1</text>
+<path class="w b" d="M140.2 945L166.3 945"/>
+<path class="w" d="M145.2 950L151.2 940"/>
+<text y="941" font-size="11" class="tg" x="153.2">2</text>
+<path class="w c" d="M224.3 969L230.3 959"/>
+<text y="960" font-size="11" class="tc" x="232.3">2</text>
+<path class="w b c" d="M188.3 964L250.7 964"/>
+<path class="w c" d="M224.3 987L230.3 977"/>
+<text y="978" font-size="11" class="tc" x="232.3">2</text>
+<text y="986.3" font-size="12" class="tg" x="217.3" text-anchor="end">2&#x27;b11</text>
+<path class="w b c" d="M221.3 982L250.7 982"/>
+<circle class="s" cx="261.4" cy="973" r="14" fill="#e9e2fb"/>
+<text y="978.8" font-size="16" class="B" x="261.4" text-anchor="middle">=</text>
+<path class="w c" d="M275.4 973L281.4 973"/>
+<path class="w" d="M202.1 910L208.1 900"/>
+<text y="901" font-size="11" class="tg" x="210.1">2</text>
+<path class="w b" d="M188.4 905L225.2 905"/>
+<path class="w" d="M202.1 928L208.1 918"/>
+<text y="919" font-size="11" class="tg" x="210.1">2</text>
+<text y="927.3" font-size="12" class="tg" x="195.1" text-anchor="end">1</text>
+<path class="w b" d="M199.1 923L225.2 923"/>
+<path class="s" fill="#fde3cc" d="M225.2 892L255.2 901L255.2 927L225.2 936L225.2 919L231.2 914L225.2 909Z"/>
+<text y="919.8" font-size="16" class="B" x="242.2" text-anchor="middle">+</text>
+<path class="w b" d="M255.2 914L281.3 914"/>
+<path class="w" d="M260.2 919L266.2 909"/>
+<text y="910" font-size="11" class="tg" x="268.2">2</text>
+<path class="w c" d="M303.4 973L342.5 973L342.5 957"/>
+<path class="w" d="M306.4 935L312.4 925"/>
+<text y="926" font-size="11" class="tg" x="314.4">2</text>
+<path class="w b" d="M303.4 930L329.5 930"/>
+<path class="w" d="M306.4 953L312.4 943"/>
+<text y="944" font-size="11" class="tg" x="314.4">2</text>
+<path class="w b" d="M303.4 948L329.5 948"/>
+<path class="s" fill="#dff5e3" d="M329.5 917L355.5 925L355.5 953L329.5 961Z"/>
+<text y="934" font-size="11" x="334.5">0</text>
+<text y="952" font-size="11" x="334.5">1</text>
+<path class="w b" d="M355.5 939L381.6 939"/>
+<path class="w" d="M360.5 944L366.5 934"/>
+<text y="935" font-size="11" class="tg" x="368.5">2</text>
+<path class="w" d="M433.3 892L439.3 882"/>
+<text y="883" font-size="11" class="tg" x="441.3">32</text>
+<text y="891.3" font-size="12" x="426.3" text-anchor="end">conf</text>
+<path class="w b" d="M430.3 887L462.6 887"/>
+<path class="w c" d="M439.4 926L445.4 916"/>
+<text y="917" font-size="11" class="tc" x="447.4">4</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="925.3" font-size="12" class="tc" x="432.4" text-anchor="end">i2</text></a>
+<circle class="s" cx="413.1" cy="921" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="925" font-size="11" class="tl" x="413.1" text-anchor="middle">2</text></a>
+<path class="w b c" d="M436.4 921L462.6 921"/>
+<path class="w" d="M439.4 944L445.4 934"/>
+<text y="935" font-size="11" class="tg" x="447.4">2</text>
+<path class="w b" d="M403.6 939L462.6 939"/>
+<rect class="s" x="462.6" y="836" width="64" height="118" fill="#f4f6f8"/>
+<text y="854.3" font-size="12" class="B"><tspan x="470.6" class="z">按项改写</tspan></text>
+<text y="869" font-size="11" class="tg"><tspan x="472.1">16 × 2 </tspan><tspan x="506" class="z">位</tspan></text>
+<text y="908" font-size="11" class="tg"><tspan x="468.6" class="z">写口</tspan><tspan x="490.6"> 1</tspan></text>
+<text y="891" font-size="11"><tspan x="467.6" class="z">原值</tspan></text>
+<text y="925" font-size="11" x="467.6">WA</text>
+<text y="943" font-size="11" x="467.6">WD</text>
+<path class="w b" d="M526.6 913L558.8 913"/>
+<path class="w" d="M531.6 918L537.6 908"/>
+<text y="909" font-size="11" class="tg" x="539.6">32</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="942.3" font-size="12" class="tc" x="627.1" text-anchor="end">same</text></a>
+<circle class="s" cx="587.8" cy="938" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="942" font-size="11" class="tl" x="587.8" text-anchor="middle">2</text></a>
+<path class="w c" d="M631.1 938L676.4 938L676.4 922"/>
+<path class="w" d="M634.1 900L640.1 890"/>
+<text y="891" font-size="11" class="tg" x="642.1">32</text>
+<path class="w b" d="M580.8 895L663.4 895"/>
+<path class="w" d="M634.1 918L640.1 908"/>
+<text y="909" font-size="11" class="tg" x="642.1">32</text>
+<path class="w b" d="M580.8 913L663.4 913"/>
+<path class="s" fill="#dff5e3" d="M663.4 882L689.4 890L689.4 918L663.4 926Z"/>
+<text y="899" font-size="11" x="668.4">0</text>
+<text y="917" font-size="11" x="668.4">1</text>
+<path class="w b" d="M689.4 904L721.6 904"/>
+<path class="w" d="M694.4 909L700.4 899"/>
+<text y="900" font-size="11" class="tg" x="702.4">32</text>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="933.3" font-size="12" class="tc" x="779.9" text-anchor="end">hit2</text></a>
+<circle class="s" cx="750.6" cy="929" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="933" font-size="11" class="tl" x="750.6" text-anchor="middle">2</text></a>
+<path class="w c" d="M783.9 929L829.2 929L829.2 913"/>
+<path class="w" d="M786.9 891L792.9 881"/>
+<text y="882" font-size="11" class="tg" x="794.9">32</text>
+<path class="w b" d="M743.6 886L816.2 886"/>
+<path class="w" d="M786.9 909L792.9 899"/>
+<text y="900" font-size="11" class="tg" x="794.9">32</text>
+<path class="w b" d="M743.6 904L816.2 904"/>
+<path class="s" fill="#dff5e3" d="M816.2 873L842.2 881L842.2 909L816.2 917Z"/>
+<text y="890" font-size="11" x="821.2">0</text>
+<text y="908" font-size="11" x="821.2">1</text>
+<path class="w b" d="M842.2 895L874.4 895"/>
+<path class="w" d="M847.2 900L853.2 890"/>
+<text y="891" font-size="11" class="tg" x="855.2">32</text>
+<path class="w" d="M933.1 900L939.1 890"/>
+<text y="891" font-size="11" class="tg" x="941.1">32</text>
+<path class="w b" d="M896.4 895L962.3 895"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="917.3" font-size="12" class="tc" x="926.1" text-anchor="end">v2</text></a>
+<circle class="s" cx="903.4" cy="913" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="917" font-size="11" class="tl" x="903.4" text-anchor="middle">2</text></a>
+<path class="w c" d="M930.1 913L962.3 913"/>
+<text y="935.3" font-size="12" class="tc" x="932.1" text-anchor="end">clk</text>
+<path class="w c" d="M936.1 931L962.3 931"/>
+<rect class="s" x="962.3" y="882" width="54" height="62" fill="#d9e8fb"/>
+<text y="899" font-size="11" x="967.3">D</text>
+<text y="917" font-size="11" x="967.3">EN</text>
+<path class="s" fill="none" d="M962.3 925L971.3 931L962.3 937"/>
+<text y="899" font-size="11" x="1011.3" text-anchor="end">Q</text>
+<path class="w b" d="M1016.3 895L1077.2 895"/>
+<path class="w" d="M1021.3 900L1027.3 890"/>
+<text y="891" font-size="11" class="tg" x="1029.3">32</text>
+<text y="890.3" font-size="12" x="1048.5">conf</text>
+<circle class="s" cx="1086.2" cy="895" r="7.5" fill="#fff7d6"/>
+<a href="stride_prefetcher_detailed_p02.svg"><text y="899" font-size="11" class="tl" x="1086.2" text-anchor="middle">2</text></a>
+<path class="f" d="M22 1003L1345 1003"/>
+<path class="w" d="M22 1016L46 1016"/>
+<path class="w b" d="M22 1023L46 1023"/>
+<text y="1023" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 1019L286.2 1019"/>
+<text y="1023" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 1012L484.2 1012L491.2 1019L484.2 1026L468.2 1026Z"/>
+<text y="1023" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+<circle class="s" cx="571.2" cy="1019" r="7.5" fill="#fff7d6"/>
+<text y="1023" font-size="11" class="tl" x="571.2" text-anchor="middle">2</text>
+<text y="1023" font-size="11" class="tg"><tspan x="585.2" class="z">离页连接，圆内为页号</tspan></text>
+</svg>

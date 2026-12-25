@@ -1,4 +1,6 @@
 ---
+import Featured from '../../prism/Featured.astro';
+import { entries } from '../../prism/index.ts';
 import Base from '../../layouts/Base.astro';
 import ColumnCard from '../../components/ColumnCard.astro';
 import Icon from '../../components/Icon.astro';
@@ -17,7 +19,7 @@ const lang = langOf(Astro.params), { site } = getContent();
 // The newest five by the day they were last worked on, whichever series they belong to.
 const projects = projectCards(lang), columns = columnCards(lang), notes = noteCards(lang), recent = recentNotes(lang, 5, Infinity);
 const notesHref = href(lang, paths.notes), projectsHref = href(lang, paths.projects);
-const pages = projects.reduce((n, p) => n + p.pages.length, 0), picture = brandImage('hero');
+const pages = entries(lang).length + projects.reduce((n, p) => n + p.pages.length, 0), picture = brandImage('hero');
 // The name is set on two lines, broken after its figure: LOVE4 / KIMCHAEWON.
 const [, first = site.name, second = ''] = /^(.*?\d)(.+)$/.exec(site.name) ?? [];
 ---
@@ -46,7 +48,7 @@ const [, first = site.name, second = ''] = /^(.*?\d)(.+)$/.exec(site.name) ?? []
       </a>
       <a class="entry" href={projectsHref}>
         <strong>{l(lang, '项目', 'Projects')}</strong>
-        <span class="entry-count">{counted(projects.length, lang, '个项目', 'project')} · {counted(pages, lang, '页文档', 'page')}</span>
+        <span class="entry-count">{counted(projects.length + 1, lang, '个项目', 'project')} · {counted(pages, lang, '页文档', 'page')}</span>
         <Icon name="arrow" size={26}/>
       </a>
     </nav>
@@ -54,6 +56,7 @@ const [, first = site.name, second = ''] = /^(.*?\d)(.+)$/.exec(site.name) ?? []
 
   {projects.length > 0 && <section class="section">
     <SectionHead title={l(lang, '项目', 'Projects')} href={projectsHref} link={l(lang, '全部项目', 'All projects')}/>
+    <Featured/>
     <div class="projects">{projects.map((project) => <ProjectCard project={project} size="tile"/>)}</div>
   </section>}
 

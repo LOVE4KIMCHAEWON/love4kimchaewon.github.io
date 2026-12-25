@@ -1,0 +1,89 @@
+---
+/** Reference page of one module: written text, drawings and the data that the engineering project recorded about it. */
+import { inlineHtml, type TocEntry } from '../lib/markdown.ts';
+import { langOf } from '../lib/ui.ts';
+import Doc from './Doc.astro';
+import ModuleTree from './ModuleTree.astro';
+import evidence from './evidence.json' with { type: 'json' };
+import { ORDER, copy, diagram, findModule, groupOf, levelName, link, moduleTitle, sheetName } from './index.ts';
+import { drawingFigure, moduleCards, observeCard, render, timingFigure } from './render.ts';
+import synthesis from './synthesis.json' with { type: 'json' };
+import { SECTIONS, hasModule, moduleText, type Section } from './text.ts';
+import { reference, watch } from './reference.ts';
+
+interface Props { name: string }
+const { name } = Astro.props, m = findModule(name)!, text = hasModule(name) ? moduleText(name) : reference(m), lang = langOf(Astro.params), L = copy(lang), url = link(lang);
+const prose = Object.fromEntries(await Promise.all(SECTIONS.map(async (s) => [s, text.sections[s] ? (await render(text.sections[s]![lang], { lang, self: name })).html : ''] as const))) as Record<Section, string>;
+
+const heads: [string, string, boolean][] = [
+  ['why', L('为什么需要它', 'Why it exists'), !!prose.why], ['how', L('工作方式', 'Operation'), !!prose.how],
+  ['circuit', L('电路结构', 'Circuit design'), true], ['flow', L('数据通路', 'Datapath'), true],
+  ['state', L('状态与控制', 'State and control'), !!prose.state], ['interface', L('接口与参数', 'Interface and parameters'), true],
+  ['timing', L('时序', 'Timing'), !!prose.timing || m.timing.length > 0], ['tradeoffs', L('设计取舍', 'Design trade-offs'), !!prose.tradeoffs],
+  ['verification', L('验证', 'Verification'), true], ['related', L('相关模块', 'Related modules'), true],
+];
+const toc: TocEntry[] = heads.filter((h) => h[2]).map(([id, label]) => ({ id, text: label, depth: 2 }));
+const label = (id: string) => heads.find((h) => h[0] === id)![1];
+
+
+const benches = m.benches.filter((b) => b !== 'sim_top').map((tb) => { const runs = evidence.benches.filter((x) => x.tb === tb); return { tb, runs: runs.length, checks: runs.reduce((n, x) => n + x.checks, 0) }; }).filter((b) => b.runs);
+const faults = (evidence.faults as Record<string, number>)[name] ?? 0, proofs = evidence.formal.filter((f) => (m.proofs as string[]).includes(f.name));
+const points = Object.entries(synthesis).filter(([, s]) => s.top === name).sort((a, b) => a[1].area_um2 - b[1].area_um2);
+const number = (n: number, digits = 0) => n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const direction = (d: string) => (d === 'input' ? L('输入', 'in') : d === 'output' ? L('输出', 'out') : L('双向', 'inout'));
+const names = (list: string[]) => list.map((n) => `<a href="${url('manual/' + n)}">${moduleTitle(n, lang)}</a>`).join(L('、', ', '));
+---
+<Doc part={'manual/' + name} title={text.title[lang]} summary={text.summary[lang]} toc={toc} order={['manual', ...ORDER.map((n) => 'manual/' + n)]}>
+  <ModuleTree slot="nav" current={name}/>
+  <p slot="eyebrow" class="category level-line"><span class={'dot ' + m.level}></span>{m.level} · {levelName(m.level, lang)}{groupOf(name).title[lang]!==levelName(m.level,lang)&&' · '+groupOf(name).title[lang]}</p>
+  <p slot="summary" class="abstract"><code class="code-name">{name}</code> <Fragment set:html={inlineHtml(text.summary[lang])}/></p>
+  <dl slot="facts" class="facts">
+    <div><dt>{L('所在模块', 'Part of')}</dt><dd set:html={m.parents.length ? names(m.parents) : L('顶层，不属于其他模块', 'Top level, not part of another module')}/></div>
+    <div><dt>{L('包含', 'Contains')}</dt><dd set:html={m.children.length ? names(m.children) : L('没有子模块', 'No submodules')}/></div>
+    <div><dt>{L('图纸', 'Drawings')}</dt><dd><a href={diagram(lang, m.circuit)}>{L('电路', 'Circuit')}</a>{L('、', ', ')}<a href={diagram(lang, m.overview || m.details[0]!)}>{L('数据通路', 'datapath')}</a>{m.details.length > 1 && L(`（${m.details.length - 1} 页详图）`, ` (${m.details.length - 1} detail sheets)`)}</dd></div>
+    <div><dt>{L('验证', 'Verification')}</dt><dd>{[benches.length ? L(`${benches.length} 个单元测试平台`, `${benches.length} unit test ${benches.length === 1 ? 'bench' : 'benches'}`) : L('整机回归', 'processor regression'), faults ? L(`${faults} 个植入错误全部检出`, `${faults} planted ${faults === 1 ? 'fault' : 'faults'} detected`) : '', proofs.length ? L(`${proofs.length} 项形式化证明`, `${proofs.length} formal ${proofs.length === 1 ? 'proof' : 'proofs'}`) : ''].filter(Boolean).join(L('，', ', '))}</dd></div>
+  </dl>
+  <div class="prose">
+    {(['why', 'how'] as const).map((id) => prose[id] && <section><h2 id={id}>{label(id)}</h2><Fragment set:html={prose[id]}/></section>)}
+    <section><h2 id="circuit">{label('circuit')}</h2>
+      <Fragment set:html={drawingFigure({ lang, self: name }, name, 'structure', L(`\`${name}\` 的电路结构`, `Circuit structure of \`${name}\``))}/>
+      <Fragment set:html={prose.circuit}/>
+      {m.instances.length > 0 && <details class="plain"><summary>{L(`实例与参数（${m.instances.length}）`, `Instances and their parameters (${m.instances.length})`)}</summary><div class="table-wrap" tabindex="0" role="region" aria-label={L('实例', 'Instances')}><table><thead><tr><th>{L('实例', 'Instance')}</th><th>{L('模块', 'Module')}</th><th>{L('参数', 'Parameters')}</th></tr></thead><tbody>{m.instances.map((i) => <tr><td><code>{i.name}</code></td><td><a href={url('manual/' + i.module)}><code>{i.module}</code></a></td><td>{Object.entries(i.parameters).map(([k, v]) => `${k} = ${v}`).join(', ') || '–'}</td></tr>)}</tbody></table></div></details>}
+    </section>
+    <section><h2 id="flow">{label('flow')}</h2>
+      <Fragment set:html={drawingFigure({ lang, self: name }, name, m.overview ? 'overview' : 'detailed', L(`\`${name}\` 的数据通路`, `Datapath of \`${name}\``))}/>
+      <Fragment set:html={prose.flow}/>
+      {(m.overview || m.details.length>1) && <Fragment>
+        <p class="sheets-title">{L('详细数据通路逐页给出每个信号、位宽和选择条件：', 'The detailed drawing shows every signal, width and selection condition, sheet by sheet:')}</p>
+        <ol class="sheets">{m.details.map((path) => <li><a href={diagram(lang, path)}>{sheetName(m, path, lang)}</a></li>)}</ol>
+      </Fragment>}
+    </section>
+    {prose.state && <section><h2 id="state">{label('state')}</h2><Fragment set:html={prose.state}/></section>}
+    <section><h2 id="interface">{label('interface')}</h2>
+      <p>{m.defines.length ? L(`位宽按图纸使用的配置展开（${m.defines.join('、')}）。`, `Widths are those of the configuration used in the drawings (${m.defines.join(', ')}).`) : L('位宽按默认的三发射配置展开。', 'Widths are those of the default three-wide configuration.')}</p>
+      <div class="table-wrap ports" tabindex="0" role="region" aria-label={L('端口', 'Ports')}><table><thead><tr><th>{L('信号', 'Signal')}</th><th>{L('方向', 'Direction')}</th><th>{L('位宽', 'Bits')}</th><th>{L('含义', 'Meaning')}</th></tr></thead>
+        <tbody>{m.ports.map((p) => <tr id={'port-' + p.name}><td><code>{p.name}</code></td><td>{direction(p.direction)}</td><td class="num">{p.width}</td><td set:html={p.name === 'clk' ? L('时钟', 'Clock') : p.name === 'rst' ? L('同步复位，高有效', 'Synchronous reset, active high') : inlineHtml(text.ports.get(p.name)?.[lang] ?? '')}/></tr>)}</tbody></table></div>
+      {m.parameters.length > 0 && <div class="table-wrap" tabindex="0" role="region" aria-label={L('参数', 'Parameters')}><table><thead><tr><th>{L('参数', 'Parameter')}</th><th>{L('图中取值', 'Value in the drawings')}</th><th>{L('含义', 'Meaning')}</th></tr></thead><tbody>{m.parameters.map((p) => <tr><td><code>{p.name}</code>{p.local && <small> {L('派生', 'derived')}</small>}</td><td class="num">{p.value}</td><td set:html={inlineHtml(text.params.get(p.name)?.[lang] ?? '')}/></tr>)}</tbody></table></div>}
+    </section>
+    {toc.some((t) => t.id === 'timing') && <section><h2 id="timing">{label('timing')}</h2><Fragment set:html={prose.timing}/>
+      {m.timing.map((file) => { const id = file.replace('.svg', ''); return <Fragment set:html={timingFigure(lang, id, id.replaceAll('_',' '))}/>; })}
+    </section>}
+    {prose.tradeoffs && <section><h2 id="tradeoffs">{label('tradeoffs')}</h2><Fragment set:html={prose.tradeoffs}/></section>}
+    {points.length > 0 && <section><h3>{L('综合结果', 'Synthesis results')}</h3>
+      <p>{L('SKY130 标准单元库，布局布线之前的估计值。最小周期是时序检查通过的最短时钟周期。', 'Estimates for the SKY130 standard cell library before placement and routing. The minimum period is the shortest clock period that passes the timing check.')} <a href={url('performance/synthesis')}>{L('方法与全部结果', 'Method and all results')}</a></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={L('综合结果', 'Synthesis results')}><table><thead><tr><th>{L('配置', 'Configuration')}</th><th align="right">{L('最小周期 (ns)', 'Minimum period (ns)')}</th><th align="right">{L('面积 (µm²)', 'Area (µm²)')}</th><th align="right">{L('标准单元', 'Cells')}</th><th align="right">{L('其中触发器', 'Flip-flops')}</th></tr></thead><tbody>{points.map(([key, s]) => <tr><td>{[...s.defines,...s.params].join(', ') || key}</td><td align="right">{number(s.min_period_ns, 3)}</td><td align="right">{number(s.area_um2)}</td><td align="right">{number(s.cells)}</td><td align="right">{number(s.seq_cells)}</td></tr>)}</tbody></table></div>
+    </section>}
+    <section><h2 id="verification">{label('verification')}</h2><Fragment set:html={prose.verification}/>
+      {benches.length > 0 && <div class="table-wrap" tabindex="0" role="region" aria-label={L('测试平台', 'Test benches')}><table><thead><tr><th>{L('测试平台', 'Test bench')}</th><th align="right">{L('参数组合', 'Parameter sets')}</th><th align="right">{L('检查次数', 'Checks')}</th><th>{L('结果', 'Result')}</th></tr></thead><tbody>{benches.map((b) => <tr><td><code>{b.tb}</code></td><td align="right">{b.runs}</td><td align="right">{number(b.checks)}</td><td>{L('通过', 'pass')}</td></tr>)}</tbody></table></div>}
+      {faults > 0 && <p>{L('逐个植入并检出故障数量','Individually injected and detected faults')} · {faults}</p>}
+      {proofs.length > 0 && <p>{L('形式化证明：', 'Formal proof: ')}{proofs.map((p, i) => <Fragment>{i > 0 && L('、', ', ')}<a href={url('verification/formal')}><code>{p.name}</code></a>{p.mode === 'prove' ? L('（不限周期数）', ' (unbounded)') : L(`（前 ${p.depth} 个周期）`, ` (first ${p.depth} cycles)`)}</Fragment>)}</p>}
+      <p>{L('此外，处理器的每条退休指令都与 Spike 参考模型比对。', 'In addition, every instruction the processor retires is compared with the Spike reference model.')} <a href={url('verification')}>{L('验证方法', 'Verification methods')}</a></p>
+      {watch(name) && <Fragment set:html={observeCard(lang, watch(name)!.lab, watch(name)!.text[lang])}/>}
+    </section>
+    <section><h2 id="related">{label('related')}</h2>
+      {m.parents.length > 0 && <Fragment><h3>{L('使用它的模块', 'Used by')}</h3><Fragment set:html={moduleCards(lang, m.parents)}/></Fragment>}
+      {m.children.length > 0 && <Fragment><h3>{L('它使用的模块', 'Built from')}</h3><Fragment set:html={moduleCards(lang, m.children)}/></Fragment>}
+      {!m.children.length && <Fragment><h3>{L('同一组', 'In the same group')}</h3><Fragment set:html={moduleCards(lang, groupOf(name).modules.filter((n) => n !== name && !(m.parents as string[]).includes(n)).slice(0, 6))}/></Fragment>}
+    </section>
+  </div>
+</Doc>

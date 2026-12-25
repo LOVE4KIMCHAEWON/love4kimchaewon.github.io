@@ -1,0 +1,58 @@
+---
+import Chapter from '../../../../prism/Chapter.astro';
+import Directory from '../../../../prism/Directory.astro';
+import { chapters } from '../../../../prism/chapters.ts';
+import Base from '../../../../layouts/Base.astro';
+import { LANGS } from '../../../../lib/lang.ts';
+import { langOf } from '../../../../lib/ui.ts';
+import { href,paths } from '../../../../lib/routes.ts';
+import { copy,entries,link,sections } from '../../../../prism/index.ts';
+import Overview from '../../../../prism/Overview.astro';
+import Guide from '../../../../prism/Guide.astro';
+import Manual from '../../../../prism/Manual.astro';
+import Explorer from '../../../../prism/Explorer.astro';
+import Debugger from '../../../../prism/Debugger.astro';
+import Performance from '../../../../prism/Performance.astro';
+import Verification from '../../../../prism/Verification.astro';
+import Tools from '../../../../prism/Tools.astro';
+import Glossary from '../../../../prism/Glossary.astro';
+import '../../../../prism/prism.css';
+
+export const getStaticPaths=()=>LANGS.flatMap(lang=>entries(lang).map(item=>({
+  params:{lang,part:item.part||undefined},props:item
+})));
+const lang=langOf(Astro.params),L=copy(lang),url=link(lang);
+const {part,title,description}=Astro.props;
+const [section,id]=part.split('/');
+const chapter=chapters.find(c=>c[0]===part);
+const subpages=chapters.filter(c=>c[0].startsWith(section+'/'));
+const current=sections.find(([path])=>path===section)!;
+---
+<Base title={part ? title+' · PRISM-V' : title} description={description} section="projects">
+  <div class="pv">
+    <nav class="pv-nav" aria-label="PRISM-V">
+      {sections.map(([path,z,e])=><a aria-current={section===path?'page':undefined} href={url(path)}>{path?L(z,e):'PRISM-V'}</a>)}
+    </nav>
+    {part && !(section==='manual'&&id) && <div class="pv-crumb"><a href={href(lang,paths.projects)}>{L('项目','Projects')}</a> / <a href={url()}>PRISM-V</a> / {id?<><a href={url(section)}>{L(current[1],current[2])}</a> / {title}</>:title}</div>}
+    {part && !id && <h1>{title}</h1>}
+    {subpages.length>0 && <div class="row">{subpages.map(([path,z,e])=><a href={url(path)} aria-current={path===part?'page':undefined}>{L(z,e)}</a>)}</div>}
+    {chapter&&<Chapter part={part}/>}
+    {part==='architecture'&&<><p>{description}</p><div class="grid">{subpages.map(([path,z,e,zh,en])=><a href={url(path)}><strong>{L(z,e)} →</strong><small>{L(zh,en)}</small></a>)}</div></>}
+    {!part && <Overview/>}
+    {section==='guide' && <Guide/>}
+    {section==='manual' && (id?<Manual name={id}/>:<Directory/>)}
+    {section==='explorer' && (id?<><h1>{title}</h1><Directory sheets/></>:<Explorer/>)}
+    {section==='debugger' && <Debugger/>}
+    {part==='performance' && <Performance/>}
+    {part==='verification' && <Verification/>}
+    {section==='tools' && <Tools id={id}/>}
+    {section==='glossary' && <Glossary/>}
+  </div>
+</Base>
+<script>
+  const nav=document.querySelector<HTMLElement>('.pv-nav');
+  const active=nav?.querySelector<HTMLElement>('[aria-current]');
+  if(nav&&active&&active.offsetLeft+active.offsetWidth>nav.clientWidth){
+    nav.scrollLeft=active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2;
+  }
+</script>

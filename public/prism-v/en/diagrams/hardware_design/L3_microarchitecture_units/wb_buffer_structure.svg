@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1291" height="361" viewBox="0 0 1291 361"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1291" height="361" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">wb_buffer</text>
+<text y="40" font-size="14" x="133.6">A FIFO absorbs dirty evictions so a refill can proceed before the external write finishes. A full buffer can backpressure responses.</text>
+<text y="34.7" font-size="13" class="B" x="1268.8" text-anchor="end">Circuit design · structure</text>
+<a href="../../datapath/L3_microarchitecture_units/wb_buffer_overview.svg"><text y="52.3" font-size="12" class="tl" x="986.7">Overview</text></a>
+<a href="../../datapath/L3_microarchitecture_units/wb_buffer_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1050.7">Detailed datapath</text></a>
+<a href="dcache_bank_structure.svg"><text y="52.3" font-size="12" class="tl" x="1158.7">Parent dcache_bank</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with DEPTH=2 at the actual configuration: WB_SZ=2</text>
+<text y="81.3" font-size="12" class="tg" x="22">Circuit counts follow the RTL operators; synthesis optimizes further. clk and rst reach every register and are not drawn.</text>
+<path class="w" d="M22 92L1268.8 92"/>
+<path class="w b" d="M362.7 192L384.7 192"/>
+<path class="w b" d="M362.7 210L384.7 210"/>
+<path class="w b" d="M362.7 228L384.7 228"/>
+<path class="w" d="M110.3 179L116.3 169"/>
+<text y="170" font-size="11" class="tg" x="118.3">2</text>
+<text y="178.3" font-size="12" x="103.3" text-anchor="end">busy_s</text>
+<path class="w b" d="M107.3 174L133.4 174"/>
+<path class="w" d="M110.3 197L116.3 187"/>
+<text y="188" font-size="11" class="tg" x="118.3">2</text>
+<text y="196.3" font-size="12" x="103.3" text-anchor="end">put</text>
+<path class="w b" d="M107.3 192L133.4 192"/>
+<path class="s" fill="#ffffff" d="M59.4 202L87 202L95 210L87 218L59.4 218Z"/>
+<text y="214.3" font-size="12" x="87" text-anchor="end">take</text>
+<path class="w" d="M95 210L133.4 210"/>
+<path class="w" d="M104.2 233L110.2 223"/>
+<text y="224" font-size="11" class="tg" x="112.2">28</text>
+<path class="s" fill="#ffffff" d="M36.8 220L93.2 220L101.2 228L93.2 236L36.8 236Z"/>
+<text y="232.3" font-size="12" x="93.2" text-anchor="end">push_line</text>
+<path class="w b" d="M101.2 228L133.4 228"/>
+<path class="w" d="M98 251L104 241"/>
+<text y="242" font-size="11" class="tg" x="106">128</text>
+<path class="s" fill="#ffffff" d="M26 238L87 238L95 246L87 254L26 254Z"/>
+<text y="250.3" font-size="12" x="87" text-anchor="end">push_data</text>
+<path class="w b" d="M95 246L133.4 246"/>
+<rect class="s" x="133.4" y="108" width="143" height="161" rx="4" fill="#fbfcfd"/>
+<text y="127.7" font-size="13" class="B" x="204.9" text-anchor="middle">State storage</text>
+<text y="144" font-size="11" class="tg" x="204.9" text-anchor="middle">busy, lines, datas</text>
+<rect class="i" x="143.4" y="157" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M143.4 165l4 2.5l-4 2.5"/>
+<text y="168" font-size="11" x="166.4">register, 1 bit ×2</text>
+<rect class="i" x="143.4" y="175" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M143.4 183l4 2.5l-4 2.5"/>
+<text y="186" font-size="11" x="166.4">register, 28 bits ×2</text>
+<rect class="i" x="143.4" y="193" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M143.4 201l4 2.5l-4 2.5"/>
+<text y="204" font-size="11" x="166.4">register, 128 bits ×2</text>
+<path class="i" fill="#dff5e3" d="M145.4 210L156.4 213.5L156.4 222.5L145.4 226Z"/>
+<text y="222" font-size="11" x="166.4">MUX 2:1, 28 bits ×4</text>
+<path class="i" fill="#dff5e3" d="M145.4 228L156.4 231.5L156.4 240.5L145.4 244Z"/>
+<text y="240" font-size="11" x="166.4">MUX 2:1, 128 bits ×4</text>
+<path class="i" fill="#ffffff" d="M144.4 248h6a6 6 0 0 1 0 12h-6z"/>
+<text y="258" font-size="11" x="166.4">OR ×2, AND ×2</text>
+<path class="w b" d="M276.4 192L362.7 192"/>
+<path class="w" d="M281.4 197L287.4 187"/>
+<text y="188" font-size="11" class="tg" x="289.4">2</text>
+<text y="187.3" font-size="12" x="302.5">busy</text>
+<path class="w b" d="M276.4 210L362.7 210"/>
+<path class="w" d="M281.4 215L287.4 205"/>
+<text y="206" font-size="11" class="tg" x="289.4">2×28</text>
+<text y="205.3" font-size="12" x="321.2">lines</text>
+<path class="w b" d="M276.4 228L362.7 228"/>
+<path class="w" d="M281.4 233L287.4 223"/>
+<text y="224" font-size="11" class="tg" x="289.4">2×128</text>
+<text y="223.3" font-size="12" x="327.3">datas</text>
+<path class="w" d="M455.4 197L461.4 187"/>
+<text y="188" font-size="11" class="tg" x="463.4">2</text>
+<path class="w b" d="M384.7 192L478.6 192"/>
+<path class="w" d="M436.8 215L442.8 205"/>
+<text y="206" font-size="11" class="tg" x="444.8">2×28</text>
+<path class="w b" d="M384.7 210L478.6 210"/>
+<path class="w" d="M430.7 233L436.7 223"/>
+<text y="224" font-size="11" class="tg" x="438.7">2×128</text>
+<path class="w b" d="M384.7 228L478.6 228"/>
+<path class="s" fill="#ffffff" d="M392 238L419.7 238L427.7 246L419.7 254L392 254Z"/>
+<text y="250.3" font-size="12" x="419.7" text-anchor="end">take</text>
+<path class="w" d="M427.7 246L478.6 246"/>
+<path class="s" fill="#ffffff" d="M388.7 256L419.7 256L427.7 264L419.7 272L388.7 272Z"/>
+<text y="268.3" font-size="12" x="419.7" text-anchor="end">push</text>
+<path class="w" d="M427.7 264L478.6 264"/>
+<path class="w" d="M436.8 287L442.8 277"/>
+<text y="278" font-size="11" class="tg" x="444.8">2×28</text>
+<path class="s" fill="#ffffff" d="M398.8 274L425.8 274L433.8 282L425.8 290L398.8 290Z"/>
+<text y="286.3" font-size="12" x="425.8" text-anchor="end">look</text>
+<path class="w b" d="M433.8 282L478.6 282"/>
+<rect class="s" x="478.6" y="110" width="208.9" height="197" rx="4" fill="#fbfcfd"/>
+<text y="129.7" font-size="13" class="B" x="583" text-anchor="middle">Wiring and combinational logic</text>
+<text y="146" font-size="11" class="tg" x="583" text-anchor="middle">full, match, valid, line, data, </text>
+<text y="160" font-size="11" class="tg" x="583" text-anchor="middle">busy_s, put, g_look[*].eq</text>
+<path class="i" fill="#dff5e3" d="M522.5 172L533.5 175.5L533.5 184.5L522.5 188Z"/>
+<text y="184" font-size="11" x="543.5">MUX 2:1, 2 bits</text>
+<path class="i" fill="#dff5e3" d="M522.5 190L533.5 193.5L533.5 202.5L522.5 206Z"/>
+<text y="202" font-size="11" x="543.5">MUX 2:1, 1 bit</text>
+<circle class="i" cx="528.5" cy="216" r="7" fill="#e9e2fb"/>
+<path class="i" d="M525.5 214.5L531.5 214.5"/>
+<path class="i" d="M525.5 217.5L531.5 217.5"/>
+<text y="220" font-size="11" x="543.5">comparator =, 28 bits ×4</text>
+<path class="i" fill="#ffffff" d="M521.5 228h6a6 6 0 0 1 0 12h-6z"/>
+<text y="238" font-size="11" x="543.5">OR ×2, AND ×7</text>
+<text y="196" font-size="11" x="483.6">busy</text>
+<text y="214" font-size="11" x="483.6">lines</text>
+<text y="232" font-size="11" x="483.6">datas</text>
+<path class="w" d="M687.4 180L725.8 180"/>
+<path class="s" fill="#ffffff" d="M725.8 172L749.1 172L757.1 180L749.1 188L725.8 188Z"/>
+<text y="184.3" font-size="12" x="730.8">full</text>
+<path class="w b" d="M687.4 198L725.8 198"/>
+<path class="w" d="M692.4 203L698.4 193"/>
+<text y="194" font-size="11" class="tg" x="700.4">2</text>
+<path class="s" fill="#ffffff" d="M725.8 190L766.4 190L774.4 198L766.4 206L725.8 206Z"/>
+<text y="202.3" font-size="12" x="730.8">match</text>
+<path class="w" d="M687.4 216L725.8 216"/>
+<path class="s" fill="#ffffff" d="M725.8 208L758.4 208L766.4 216L758.4 224L725.8 224Z"/>
+<text y="220.3" font-size="12" x="730.8">valid</text>
+<path class="w b" d="M687.4 234L725.8 234"/>
+<path class="w" d="M692.4 239L698.4 229"/>
+<text y="230" font-size="11" class="tg" x="700.4">28</text>
+<path class="s" fill="#ffffff" d="M725.8 226L752.4 226L760.4 234L752.4 242L725.8 242Z"/>
+<text y="238.3" font-size="12" x="730.8">line</text>
+<path class="w b" d="M687.4 252L725.8 252"/>
+<path class="w" d="M692.4 257L698.4 247"/>
+<text y="248" font-size="11" class="tg" x="700.4">128</text>
+<path class="s" fill="#ffffff" d="M725.8 244L757.1 244L765.1 252L757.1 260L725.8 260Z"/>
+<text y="256.3" font-size="12" x="730.8">data</text>
+<path class="w b" d="M687.4 276L757.6 276"/>
+<path class="w" d="M692.4 281L698.4 271"/>
+<text y="272" font-size="11" class="tg" x="700.4">2</text>
+<text y="271.3" font-size="12" x="713.5">busy_s</text>
+<path class="w b" d="M687.4 294L736.2 294"/>
+<path class="w" d="M692.4 299L698.4 289"/>
+<text y="290" font-size="11" class="tg" x="700.4">2</text>
+<text y="289.3" font-size="12" x="713.5">put</text>
+<path class="f" d="M22 319L1268.8 319"/>
+<path class="w" d="M22 332L46 332"/>
+<path class="w b" d="M22 339L46 339"/>
+<text y="339" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 328L305.8 328L312.8 335L305.8 342L289.8 342Z"/>
+<text y="339" font-size="11" class="tg" x="318.8">module port</text>
+</svg>

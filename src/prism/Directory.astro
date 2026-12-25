@@ -1,0 +1,21 @@
+---
+import {GROUPS,copy,link,diagram,findModule,moduleTitle,moduleSummary,sheetName} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+import ModuleTree from './ModuleTree.astro';
+interface Props {sheets?:boolean}
+const {sheets}=Astro.props,lang=langOf(Astro.params),L=copy(lang),url=link(lang);
+---
+<div class="book">
+  <aside class="rail"><ModuleTree/></aside>
+  <article class="body">
+    <p>{sheets?L('122 张电路图，101 张数据通路总览，658 张详图及目录。','122 circuit drawings, 101 datapath overviews and 658 detail sheets including indexes.'):L('按功能查找模块，再从实例向上追踪到处理器，或逐级向下查看逻辑门。端口名也可以检索。','Browse by function. Follow instances up to their enclosing processors or down to individual gates. Search includes port names.')}</p>
+    {GROUPS.map(group=><section id={group.id}>
+      <h2>{group.title[lang]}</h2><p class="sub">{group.about[lang]}</p>
+      {group.modules.map(n=>{const m=findModule(n)!;return <div class="directory-item">
+        <a href={url('manual/'+n)}><strong>{moduleTitle(n,lang)}</strong> · <code>{m.level} {n}</code></a>
+        {sheets?<div class="row">{[m.circuit,m.overview,...m.details].filter(Boolean).map(path=><a href={diagram(lang,path)}>{sheetName(m,path,lang)}</a>)}</div>:<p>{moduleSummary(n,lang)}</p>}
+      </div>})}
+    </section>)}
+  </article>
+  <aside class="rail toc">{GROUPS.map(g=><a href={'#'+g.id}>{g.title[lang]}</a>)}</aside>
+</div>

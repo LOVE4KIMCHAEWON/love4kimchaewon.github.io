@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1422" height="570" viewBox="0 0 1422 570"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1422" height="570" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">issue_queue</text>
+<text y="40" font-size="14"><tspan x="159.2" class="z">整数发射队列（每个发射端口一个）：每周期写入一条、发射一条，最老就绪优先</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="1099.1" class="z">详细数据通路</tspan><tspan x="1177.1"> · </tspan><tspan x="1188.7" class="z">第</tspan><tspan x="1201.7"> 3/5 </tspan><tspan x="1227" class="z">页：条目状态与推测恢复</tspan><tspan x="1370"> (1/2)</tspan></text>
+<a href="issue_queue_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1092.3" class="z">目录</tspan></text></a>
+<a href="issue_queue_detailed_p02.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1130.3" class="z">上一页</tspan></text></a>
+<a href="issue_queue_detailed_p04.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1180.3" class="z">下一页</tspan></text></a>
+<a href="issue_queue_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1230.3" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/issue_queue_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1268.3" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/int_cluster_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1318.3" class="z">上级</tspan><tspan x="1342.3"> int_cluster</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> SZ=8</tspan><tspan x="66.4" class="z">、</tspan><tspan x="78.4">CLS=4 </tspan><tspan x="118.7" class="z">画出；按实际配置画出：</tspan><tspan x="250.7">IQ_SZ=8</tspan><tspan x="299.1" class="z">、</tspan><tspan x="311.1">MEMP=2</tspan></text>
+<path class="w" d="M22 75L1400.3 75"/>
+<path class="w" d="M904.8 133L926.8 133"/>
+<path class="w b" d="M778.5 230L818.6 230"/>
+<path class="w" d="M886.7 230L946.2 230"/>
+<path class="w" d="M1080.2 133L1102.2 133"/>
+<path class="w" d="M1060.8 221L1090.2 221L1090.2 151L1102.2 151"/>
+<path class="w" d="M1204.5 142L1226.5 142"/>
+<path class="w c" d="M1204.5 216L1214.5 216L1214.5 160L1226.5 160"/>
+<path class="w" d="M183.8 124L205.8 124"/>
+<path class="w" d="M183.8 175L193.8 175L193.8 142L205.8 142"/>
+<path class="w" d="M323.2 124L345.2 124"/>
+<path class="w" d="M500.9 124L522.9 124"/>
+<path class="w" d="M183.8 175L510.9 175L510.9 142L522.9 142"/>
+<path class="w" d="M581.9 133L638.6 133"/>
+<path class="w" d="M743.7 124L800.5 124"/>
+<path class="w" d="M778.5 180L788.5 180L788.5 142L800.5 142"/>
+<circle class="" cx="193.8" cy="175" r="2.6" fill="#1b2733"/>
+<path class="s" fill="#ffffff" d="M1040.2 107H1056.2A18 20 0 0 1 1056.2 147H1040.2Z"/>
+<path class="s" fill="#ffffff" d="M1037.2 110H1053.2A18 20 0 0 1 1053.2 150H1037.2Z"/>
+<text y="119.3" font-size="12" x="1024.2" text-anchor="end">valid[e]</text>
+<path class="w" d="M1028.2 115L1034.2 115"/>
+<path class="w" d="M926.8 133L1034.2 133"/>
+<circle class="s" cx="1030.7" cy="151" r="3.5" fill="#ffffff"/>
+<a href="issue_queue_detailed_p04.svg"><text y="155.3" font-size="12" x="1017.2" text-anchor="end">g_ent[e].dead</text></a>
+<circle class="s" cx="933.8" cy="151" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p04.svg"><text y="155" font-size="11" class="tl" x="933.8" text-anchor="middle">4</text></a>
+<path class="w" d="M1021.2 151L1027.2 151"/>
+<path class="s" fill="#ffffff" d="M1034.2 113H1050.2A18 20 0 0 1 1050.2 153H1034.2Z"/>
+<path class="s" d="M1034.2 111L1034.2 113"/>
+<path class="s" d="M1034.2 153L1034.2 155"/>
+<path class="w" d="M1068.2 133L1080.2 133"/>
+<path class="w" d="M695.2 226L701.2 216"/>
+<text y="217" font-size="11" class="tg" x="703.2">8</text>
+<path class="s" fill="#ffffff" d="M607.9 213L684.2 213L692.2 221L684.2 229L607.9 229Z"/>
+<text y="225.3" font-size="12" x="684.2" text-anchor="end">wr_op.bmask</text>
+<path class="w b" d="M692.2 221L718.3 221"/>
+<path class="w" d="M695.2 244L701.2 234"/>
+<text y="235" font-size="11" class="tg" x="703.2">8</text>
+<path class="s" fill="#ffffff" d="M645.2 231L684.2 231L692.2 239L684.2 247L645.2 247Z"/>
+<text y="243.3" font-size="12" x="684.2" text-anchor="end">res.kill</text>
+<path class="w b" d="M692.2 239L718.3 239"/>
+<path class="s" fill="#ffffff" d="M718.3 212H734.3A18 18 0 0 1 734.3 248H718.3Z"/>
+<path class="w b" d="M752.3 230L778.5 230"/>
+<path class="w" d="M757.3 235L763.3 225"/>
+<text y="226" font-size="11" class="tg" x="765.3">8</text>
+<path class="w" d="M821.6 235L827.6 225"/>
+<text y="226" font-size="11" class="tg" x="829.6">8</text>
+<path class="w b" d="M818.6 230L851.7 230"/>
+<path class="s" fill="#ffffff" d="M844.7 217Q858.7 230 844.7 243Q866.7 243 880.7 230Q866.7 217 844.7 217Z"/>
+<path class="w" d="M880.7 230L886.7 230"/>
+<path class="s" fill="#ffffff" d="M950.2 204L999.8 204L1007.8 212L999.8 220L950.2 220Z"/>
+<text y="216.3" font-size="12" x="999.8" text-anchor="end">res.valid</text>
+<path class="w" d="M1007.8 212L1013.8 212"/>
+<path class="w" d="M946.2 230L1013.8 230"/>
+<path class="s" fill="#ffffff" d="M1013.8 203H1029.8A18 18 0 0 1 1029.8 239H1013.8Z"/>
+<circle class="s" cx="1051.3" cy="221" r="3.5" fill="#ffffff"/>
+<path class="w" d="M1054.8 221L1060.8 221"/>
+<path class="s" fill="#ffffff" d="M1172.5 114L1198.5 122L1198.5 150L1172.5 158Z"/>
+<path class="s" fill="#ffffff" d="M1169.5 117L1195.5 125L1195.5 153L1169.5 161Z"/>
+<a href="issue_queue_detailed_p01.svg"><text y="180.3" font-size="12" class="tc" x="1156.5" text-anchor="end">wsel[e]</text></a>
+<circle class="s" cx="1109.2" cy="176" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p01.svg"><text y="180" font-size="11" class="tl" x="1109.2" text-anchor="middle">1</text></a>
+<path class="w c" d="M1160.5 176L1179.5 176L1179.5 160"/>
+<path class="w" d="M1102.2 133L1166.5 133"/>
+<path class="w" d="M1102.2 151L1166.5 151"/>
+<path class="s" fill="#dff5e3" d="M1166.5 120L1192.5 128L1192.5 156L1166.5 164Z"/>
+<text y="137" font-size="11" x="1171.5">0</text>
+<text y="155" font-size="11" x="1171.5">1</text>
+<path class="w" d="M1192.5 142L1204.5 142"/>
+<path class="s" fill="#ffffff" d="M1130.2 199L1148.5 199L1156.5 207L1148.5 215L1130.2 215Z"/>
+<text y="211.3" font-size="12" class="tc" x="1148.5" text-anchor="end">rst</text>
+<path class="w c" d="M1156.5 207L1167.8 207"/>
+<path class="s" fill="#ffffff" d="M1118.2 217L1148.5 217L1156.5 225L1148.5 233L1118.2 233Z"/>
+<text y="229.3" font-size="12" class="tc" x="1148.5" text-anchor="end">flush</text>
+<path class="w c" d="M1156.5 225L1167.8 225"/>
+<path class="s" fill="#ffffff" d="M1162.5 198Q1176.5 216 1162.5 234Q1184.5 234 1198.5 216Q1184.5 198 1162.5 198Z"/>
+<path class="w c" d="M1198.5 216L1204.5 216"/>
+<rect class="s" x="1251.2" y="123" width="65.1" height="62" fill="#ffffff"/>
+<rect class="s" x="1248.2" y="126" width="65.1" height="62" fill="#ffffff"/>
+<path class="w" d="M1226.5 142L1245.2 142"/>
+<path class="w c" d="M1226.5 160L1245.2 160"/>
+<text y="182.3" font-size="12" class="tc" x="1241.2" text-anchor="end">clk</text>
+<rect class="s" x="1245.2" y="129" width="65.1" height="62" fill="#d9e8fb"/>
+<text y="146" font-size="11" x="1250.2">D</text>
+<text y="164" font-size="11" x="1250.2">RST→0</text>
+<path class="s" fill="none" d="M1245.2 172L1254.2 178L1245.2 184"/>
+<text y="146" font-size="11" x="1305.3" text-anchor="end">Q</text>
+<path class="w" d="M1310.3 142L1366.3 142"/>
+<text y="155" font-size="11" class="tg" x="1322.3">e=0..7</text>
+<text y="137.3" font-size="12" x="1322.3">valid[e]</text>
+<circle class="s" cx="1375.3" cy="142" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p01.svg"><text y="146" font-size="11" class="tl" x="1375.3" text-anchor="middle">1</text></a>
+<circle class="s" cx="1392.3" cy="142" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="146" font-size="11" class="tl" x="1392.3" text-anchor="middle">5</text></a>
+<path class="s" fill="#ffffff" d="M141.8 100Q155.8 118 141.8 136Q163.8 136 177.8 118Q163.8 100 141.8 100Z"/>
+<path class="s" fill="#ffffff" d="M138.8 103Q152.8 121 138.8 139Q160.8 139 174.8 121Q160.8 103 138.8 103Z"/>
+<text y="119.3" font-size="12" x="125.8" text-anchor="end">issued[e]</text>
+<path class="w" d="M129.8 115L141.1 115"/>
+<a href="issue_queue_detailed_p05.svg"><text y="137.3" font-size="12" x="125.8" text-anchor="end">gnt[e]</text></a>
+<circle class="s" cx="85.8" cy="133" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="137" font-size="11" class="tl" x="85.8" text-anchor="middle">5</text></a>
+<path class="w" d="M129.8 133L141.1 133"/>
+<path class="s" fill="#ffffff" d="M135.8 106Q149.8 124 135.8 142Q157.8 142 171.8 124Q157.8 106 135.8 106Z"/>
+<path class="w" d="M171.8 124L183.8 124"/>
+<path class="s" fill="#ffffff" d="M141.8 156Q155.8 169 141.8 182Q163.8 182 177.8 169Q163.8 156 141.8 156Z"/>
+<path class="s" fill="#ffffff" d="M138.8 159Q152.8 172 138.8 185Q160.8 185 174.8 172Q160.8 159 138.8 159Z"/>
+<path class="w" d="M112.7 180L118.7 170"/>
+<text y="171" font-size="11" class="tg" x="120.7">2</text>
+<a href="issue_queue_detailed_p02.svg"><text y="179.3" font-size="12" x="105.7" text-anchor="end">g_ent[e].bad</text></a>
+<circle class="s" cx="29" cy="175" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p02.svg"><text y="179" font-size="11" class="tl" x="29" text-anchor="middle">2</text></a>
+<path class="w b" d="M109.7 175L142.8 175"/>
+<path class="s" fill="#ffffff" d="M135.8 162Q149.8 175 135.8 188Q157.8 188 171.8 175Q157.8 162 135.8 162Z"/>
+<path class="w" d="M171.8 175L183.8 175"/>
+<path class="s" fill="#ffffff" d="M283.2 98H299.2A18 20 0 0 1 299.2 138H283.2Z"/>
+<path class="s" fill="#ffffff" d="M280.2 101H296.2A18 20 0 0 1 296.2 141H280.2Z"/>
+<circle class="s" cx="273.7" cy="106" r="3.5" fill="#ffffff"/>
+<a href="issue_queue_detailed_p01.svg"><text y="110.3" font-size="12" x="260.2" text-anchor="end">wsel[e]</text></a>
+<circle class="s" cx="212.8" cy="106" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p01.svg"><text y="110" font-size="11" class="tl" x="212.8" text-anchor="middle">1</text></a>
+<path class="w" d="M264.2 106L270.2 106"/>
+<path class="w" d="M205.8 124L277.2 124"/>
+<circle class="s" cx="273.7" cy="142" r="3.5" fill="#ffffff"/>
+<path class="w" d="M205.8 142L270.2 142"/>
+<path class="s" fill="#ffffff" d="M277.2 104H293.2A18 20 0 0 1 293.2 144H277.2Z"/>
+<path class="s" d="M277.2 102L277.2 104"/>
+<path class="s" d="M277.2 144L277.2 146"/>
+<path class="w" d="M311.2 124L323.2 124"/>
+<rect class="s" x="369.8" y="105" width="54" height="44" fill="#ffffff"/>
+<rect class="s" x="366.8" y="108" width="54" height="44" fill="#ffffff"/>
+<path class="w" d="M345.2 124L363.8 124"/>
+<text y="146.3" font-size="12" class="tc" x="359.8" text-anchor="end">clk</text>
+<rect class="s" x="363.8" y="111" width="54" height="44" fill="#d9e8fb"/>
+<text y="128" font-size="11" x="368.8">D</text>
+<path class="s" fill="none" d="M363.8 136L372.8 142L363.8 148"/>
+<text y="128" font-size="11" x="412.8" text-anchor="end">Q</text>
+<path class="w" d="M417.8 124L500.9 124"/>
+<text y="137" font-size="11" class="tg" x="429.8">e=0..7</text>
+<text y="119.3" font-size="12" x="429.8">issued[e]</text>
+<circle class="s" cx="492.9" cy="114" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="118" font-size="11" class="tl" x="492.9" text-anchor="middle">5</text></a>
+<path class="s" fill="#ffffff" d="M541.9 109H557.9A18 18 0 0 1 557.9 145H541.9Z"/>
+<path class="s" fill="#ffffff" d="M538.9 112H554.9A18 18 0 0 1 554.9 148H538.9Z"/>
+<path class="w" d="M522.9 124L535.9 124"/>
+<circle class="s" cx="532.4" cy="142" r="3.5" fill="#ffffff"/>
+<path class="w" d="M522.9 142L528.9 142"/>
+<path class="s" fill="#ffffff" d="M535.9 115H551.9A18 18 0 0 1 551.9 151H535.9Z"/>
+<path class="w" d="M569.9 133L581.9 133"/>
+<path class="s" fill="#ffffff" d="M701.7 100Q715.7 118 701.7 136Q723.7 136 737.7 118Q723.7 100 701.7 100Z"/>
+<path class="s" fill="#ffffff" d="M698.7 103Q712.7 121 698.7 139Q720.7 139 734.7 121Q720.7 103 698.7 103Z"/>
+<a href="issue_queue_detailed_p05.svg"><text y="119.3" font-size="12" x="685.7" text-anchor="end">gnt[e]</text></a>
+<circle class="s" cx="645.6" cy="115" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="119" font-size="11" class="tl" x="645.6" text-anchor="middle">5</text></a>
+<path class="w" d="M689.7 115L700.9 115"/>
+<path class="w" d="M638.6 133L700.9 133"/>
+<path class="s" fill="#ffffff" d="M695.7 106Q709.7 124 695.7 142Q717.7 142 731.7 124Q717.7 106 695.7 106Z"/>
+<path class="w" d="M731.7 124L743.7 124"/>
+<circle class="s" cx="758.5" cy="174" r="14" fill="#ffffff"/>
+<circle class="s" cx="755.5" cy="177" r="14" fill="#ffffff"/>
+<path class="w" d="M715.3 176L721.3 166"/>
+<text y="167" font-size="11" class="tg" x="723.3">6</text>
+<a href="issue_queue_detailed_p02.svg"><text y="175.3" font-size="12" x="708.3" text-anchor="end">rem[e]</text></a>
+<circle class="s" cx="664.3" cy="171" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p02.svg"><text y="175" font-size="11" class="tl" x="664.3" text-anchor="middle">2</text></a>
+<path class="w b" d="M712.3 171L741.7 171"/>
+<path class="w" d="M715.3 194L721.3 184"/>
+<text y="185" font-size="11" class="tg" x="723.3">6</text>
+<text y="193.3" font-size="12" class="tg" x="708.3" text-anchor="end">0</text>
+<path class="w b" d="M712.3 189L741.7 189"/>
+<circle class="s" cx="752.5" cy="180" r="14" fill="#e9e2fb"/>
+<text y="185.8" font-size="16" class="B" x="752.5" text-anchor="middle">=</text>
+<path class="w" d="M766.5 180L778.5 180"/>
+<path class="s" fill="#ffffff" d="M812.5 109H828.5A18 18 0 0 1 828.5 145H812.5Z"/>
+<path class="s" fill="#ffffff" d="M809.5 112H825.5A18 18 0 0 1 825.5 148H809.5Z"/>
+<path class="w" d="M800.5 124L806.5 124"/>
+<path class="w" d="M800.5 142L806.5 142"/>
+<path class="s" fill="#ffffff" d="M806.5 115H822.5A18 18 0 0 1 822.5 151H806.5Z"/>
+<circle class="s" cx="844" cy="133" r="3.5" fill="#ffffff"/>
+<path class="w" d="M847.5 133L904.8 133"/>
+<text y="146" font-size="11" class="tg" x="859.5">e=0..7</text>
+<text y="128.3" font-size="12" x="859.5">keep[e]</text>
+<path class="w b" d="M196.6 389L270.6 389"/>
+<path class="w b" d="M489.2 302L511.2 302"/>
+<path class="w b" d="M437.2 380L499.2 380L499.2 320L511.2 320"/>
+<path class="w b" d="M653.8 311L675.8 311"/>
+<path class="w b" d="M196.6 311L218.6 311"/>
+<path class="w" d="M113.4 385L119.4 375"/>
+<text y="376" font-size="11" class="tg" x="121.4">8</text>
+<path class="s" fill="#ffffff" d="M26 372L102.4 372L110.4 380L102.4 388L26 388Z"/>
+<text y="384.3" font-size="12" x="102.4" text-anchor="end">wr_op.bmask</text>
+<path class="w b" d="M110.4 380L136.5 380"/>
+<circle class="s" cx="133" cy="398" r="3.5" fill="#ffffff"/>
+<path class="w" d="M106.4 403L112.4 393"/>
+<text y="394" font-size="11" class="tg" x="114.4">8</text>
+<path class="s" fill="#ffffff" d="M44.3 390L95.4 390L103.4 398L95.4 406L44.3 406Z"/>
+<text y="402.3" font-size="12" x="95.4" text-anchor="end">res.clear</text>
+<path class="w b" d="M103.4 398L129.5 398"/>
+<path class="s" fill="#ffffff" d="M136.5 371H152.5A18 18 0 0 1 152.5 407H136.5Z"/>
+<path class="w b" d="M170.5 389L196.6 389"/>
+<path class="w" d="M175.5 394L181.5 384"/>
+<text y="385" font-size="11" class="tg" x="183.5">8</text>
+<path class="s" fill="#ffffff" d="M301.3 406L351 406L359 414L351 422L301.3 422Z"/>
+<text y="418.3" font-size="12" class="tc" x="351" text-anchor="end">res.valid</text>
+<path class="w c" d="M359 414L398.1 414L398.1 398"/>
+<path class="w" d="M362 376L368 366"/>
+<text y="367" font-size="11" class="tg" x="370">8</text>
+<path class="s" fill="#ffffff" d="M274.6 363L351 363L359 371L351 379L274.6 379Z"/>
+<text y="375.3" font-size="12" x="351" text-anchor="end">wr_op.bmask</text>
+<path class="w b" d="M359 371L385.1 371"/>
+<path class="w" d="M362 394L368 384"/>
+<text y="385" font-size="11" class="tg" x="370">8</text>
+<path class="w b" d="M270.6 389L385.1 389"/>
+<path class="s" fill="#dff5e3" d="M385.1 358L411.1 366L411.1 394L385.1 402Z"/>
+<text y="375" font-size="11" x="390.1">0</text>
+<text y="393" font-size="11" x="390.1">1</text>
+<path class="w b" d="M411.1 380L437.2 380"/>
+<path class="w" d="M416.1 385L422.1 375"/>
+<text y="376" font-size="11" class="tg" x="424.1">8</text>
+<path class="s" fill="#ffffff" d="M601.7 283L627.7 291L627.7 319L601.7 327Z"/>
+<path class="s" fill="#ffffff" d="M598.7 286L624.7 294L624.7 322L598.7 330Z"/>
+<a href="issue_queue_detailed_p01.svg"><text y="349.3" font-size="12" class="tc" x="565.6" text-anchor="end">wsel[e]</text></a>
+<circle class="s" cx="518.2" cy="345" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p01.svg"><text y="349" font-size="11" class="tl" x="518.2" text-anchor="middle">1</text></a>
+<path class="w c" d="M569.6 345L608.7 345L608.7 329"/>
+<path class="w" d="M572.6 307L578.6 297"/>
+<text y="298" font-size="11" class="tg" x="580.6">8</text>
+<path class="w b" d="M511.2 302L595.7 302"/>
+<path class="w" d="M572.6 325L578.6 315"/>
+<text y="316" font-size="11" class="tg" x="580.6">8</text>
+<path class="w b" d="M511.2 320L595.7 320"/>
+<path class="s" fill="#dff5e3" d="M595.7 289L621.7 297L621.7 325L595.7 333Z"/>
+<text y="306" font-size="11" x="600.7">0</text>
+<text y="324" font-size="11" x="600.7">1</text>
+<path class="w b" d="M621.7 311L653.8 311"/>
+<path class="w" d="M632.7 316L638.7 306"/>
+<text y="307" font-size="11" class="tg" x="640.7">8</text>
+<rect class="s" x="720.6" y="292" width="54" height="44" fill="#ffffff"/>
+<rect class="s" x="717.6" y="295" width="54" height="44" fill="#ffffff"/>
+<path class="w" d="M691.5 316L697.5 306"/>
+<text y="307" font-size="11" class="tg" x="699.5">8</text>
+<path class="w b" d="M675.8 311L714.6 311"/>
+<text y="333.3" font-size="12" class="tc" x="690.5" text-anchor="end">clk</text>
+<path class="w c" d="M694.5 329L714.6 329"/>
+<rect class="s" x="714.6" y="298" width="54" height="44" fill="#d9e8fb"/>
+<text y="315" font-size="11" x="719.6">D</text>
+<path class="s" fill="none" d="M714.6 323L723.6 329L714.6 335"/>
+<text y="315" font-size="11" x="763.6" text-anchor="end">Q</text>
+<path class="w b" d="M768.6 311L872.1 311"/>
+<path class="w" d="M779.6 316L785.6 306"/>
+<text y="307" font-size="11" class="tg" x="787.6">8</text>
+<text y="324" font-size="11" class="tg" x="800.7">e=0..7</text>
+<text y="306.3" font-size="12" x="800.7">op[e].bmask</text>
+<circle class="s" cx="881.1" cy="311" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p04.svg"><text y="315" font-size="11" class="tl" x="881.1" text-anchor="middle">4</text></a>
+<path class="s" fill="#ffffff" d="M136.5 287H152.5A18 18 0 0 1 152.5 323H136.5Z"/>
+<path class="s" fill="#ffffff" d="M133.5 290H149.5A18 18 0 0 1 149.5 326H133.5Z"/>
+<path class="w" d="M107.4 307L113.4 297"/>
+<text y="298" font-size="11" class="tg" x="115.4">8</text>
+<text y="306.3" font-size="12" x="100.4" text-anchor="end">op[e].bmask</text>
+<path class="w b" d="M104.4 302L130.5 302"/>
+<circle class="s" cx="127" cy="320" r="3.5" fill="#ffffff"/>
+<path class="w" d="M100.4 325L106.4 315"/>
+<text y="316" font-size="11" class="tg" x="108.4">8</text>
+<path class="s" fill="#ffffff" d="M38.3 312L89.4 312L97.4 320L89.4 328L38.3 328Z"/>
+<text y="324.3" font-size="12" x="89.4" text-anchor="end">res.clear</text>
+<path class="w b" d="M97.4 320L123.5 320"/>
+<path class="s" fill="#ffffff" d="M130.5 293H146.5A18 18 0 0 1 146.5 329H130.5Z"/>
+<path class="w b" d="M164.5 311L196.6 311"/>
+<path class="w" d="M175.5 316L181.5 306"/>
+<text y="307" font-size="11" class="tg" x="183.5">8</text>
+<path class="s" fill="#ffffff" d="M320.1 274L346.1 282L346.1 310L320.1 318Z"/>
+<path class="s" fill="#ffffff" d="M317.1 277L343.1 285L343.1 313L317.1 321Z"/>
+<path class="s" fill="#ffffff" d="M230.3 328L279.9 328L287.9 336L279.9 344L230.3 344Z"/>
+<text y="340.3" font-size="12" class="tc" x="279.9" text-anchor="end">res.valid</text>
+<path class="w c" d="M287.9 336L327.1 336L327.1 320"/>
+<path class="w" d="M290.9 298L296.9 288"/>
+<text y="289" font-size="11" class="tg" x="298.9">8</text>
+<text y="297.3" font-size="12" x="283.9" text-anchor="end">op[e].bmask</text>
+<path class="w b" d="M287.9 293L314.1 293"/>
+<path class="w" d="M290.9 316L296.9 306"/>
+<text y="307" font-size="11" class="tg" x="298.9">8</text>
+<path class="w b" d="M218.6 311L314.1 311"/>
+<path class="s" fill="#dff5e3" d="M314.1 280L340.1 288L340.1 316L314.1 324Z"/>
+<text y="297" font-size="11" x="319.1">0</text>
+<text y="315" font-size="11" x="319.1">1</text>
+<path class="w b" d="M340.1 302L489.2 302"/>
+<path class="w" d="M351.1 307L357.1 297"/>
+<text y="298" font-size="11" class="tg" x="359.1">8</text>
+<text y="315" font-size="11" class="tg" x="372.2">e=0..7</text>
+<text y="297.3" font-size="12" x="372.2">op_now[e].bmask</text>
+<circle class="s" cx="481.2" cy="292" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="296" font-size="11" class="tl" x="481.2" text-anchor="middle">5</text></a>
+<path class="w b" d="M336.6 467L358.6 467"/>
+<rect class="s" x="155.3" y="448" width="54" height="62" fill="#ffffff"/>
+<rect class="s" x="152.3" y="451" width="54" height="62" fill="#ffffff"/>
+<path class="w" d="M120 472L126 462"/>
+<text y="463" font-size="11" class="tg" x="128">75</text>
+<path class="s" fill="#ffffff" d="M26 459L109 459L117 467L109 475L26 475Z"/>
+<text y="471.3" font-size="12" x="109" text-anchor="end">wr_op.{fu..rob}</text>
+<path class="w b" d="M117 467L149.3 467"/>
+<a href="issue_queue_detailed_p01.svg"><text y="489.3" font-size="12" class="tc" x="113" text-anchor="end">wsel[e]</text></a>
+<circle class="s" cx="65.7" cy="485" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p01.svg"><text y="489" font-size="11" class="tl" x="65.7" text-anchor="middle">1</text></a>
+<path class="w c" d="M117 485L149.3 485"/>
+<text y="507.3" font-size="12" class="tc" x="119" text-anchor="end">clk</text>
+<path class="w c" d="M123 503L149.3 503"/>
+<rect class="s" x="149.3" y="454" width="54" height="62" fill="#d9e8fb"/>
+<text y="471" font-size="11" x="154.3">D</text>
+<text y="489" font-size="11" x="154.3">EN</text>
+<path class="s" fill="none" d="M149.3 497L158.3 503L149.3 509"/>
+<text y="471" font-size="11" x="198.3" text-anchor="end">Q</text>
+<path class="w b" d="M203.3 467L336.6 467"/>
+<path class="w" d="M214.3 472L220.3 462"/>
+<text y="463" font-size="11" class="tg" x="222.3">75</text>
+<text y="480" font-size="11" class="tg" x="241.5">e=0..7</text>
+<text y="462.3" font-size="12" x="241.5">op[e].{fu..rob}</text>
+<circle class="s" cx="328.6" cy="457" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p04.svg"><text y="461" font-size="11" class="tl" x="328.6" text-anchor="middle">4</text></a>
+<path class="w" d="M481.1 472L487.1 462"/>
+<text y="463" font-size="11" class="tg" x="489.1">10</text>
+<path class="w b" d="M478.1 467L510.3 467"/>
+<rect class="s" x="389.8" y="459" width="88.3" height="16" rx="7" fill="#f4f6f8"/>
+<text y="471" font-size="11" x="433.9" text-anchor="middle">op[e].{btag..rob}</text>
+<path class="w" d="M361.6 472L367.6 462"/>
+<text y="463" font-size="11" class="tg" x="369.6">75</text>
+<path class="w b" d="M358.6 467L389.8 467"/>
+<path class="w b" d="M510.3 467L520.3 467"/>
+<path class="w b" d="M520.3 467L678.6 467"/>
+<path class="w" d="M531.3 472L537.3 462"/>
+<text y="463" font-size="11" class="tg" x="539.3">10</text>
+<text y="480" font-size="11" class="tg" x="558.6">e=0..7</text>
+<text y="462.3" font-size="12" x="558.6">op_now[e].{btag..rob}</text>
+<circle class="s" cx="687.6" cy="467" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="471" font-size="11" class="tl" x="687.6" text-anchor="middle">5</text></a>
+<path class="w" d="M1011.8 298L1017.8 288"/>
+<text y="289" font-size="11" class="tg" x="1019.8">7</text>
+<a href="issue_queue_detailed_p02.svg"><text y="297.3" font-size="12" x="1004.8" text-anchor="end">g_ent[e].ps[1]</text></a>
+<circle class="s" cx="922.1" cy="293" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p02.svg"><text y="297" font-size="11" class="tl" x="922.1" text-anchor="middle">2</text></a>
+<path class="w b" d="M1008.8 293L1034.9 293"/>
+<path class="w b" d="M1034.9 293L1044.9 293"/>
+<path class="w b" d="M1044.9 293L1161.1 293"/>
+<path class="w" d="M1055.9 298L1061.9 288"/>
+<text y="289" font-size="11" class="tg" x="1063.9">7</text>
+<text y="306" font-size="11" class="tg" x="1077">e=0..7</text>
+<text y="288.3" font-size="12" x="1077">op_now[e].ps2</text>
+<circle class="s" cx="1170.1" cy="293" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="297" font-size="11" class="tl" x="1170.1" text-anchor="middle">5</text></a>
+<path class="w" d="M1011.8 359L1017.8 349"/>
+<text y="350" font-size="11" class="tg" x="1019.8">7</text>
+<a href="issue_queue_detailed_p02.svg"><text y="358.3" font-size="12" x="1004.8" text-anchor="end">g_ent[e].ps[0]</text></a>
+<circle class="s" cx="922.1" cy="354" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p02.svg"><text y="358" font-size="11" class="tl" x="922.1" text-anchor="middle">2</text></a>
+<path class="w b" d="M1008.8 354L1034.9 354"/>
+<path class="w b" d="M1034.9 354L1044.9 354"/>
+<path class="w b" d="M1044.9 354L1161.1 354"/>
+<path class="w" d="M1055.9 359L1061.9 349"/>
+<text y="350" font-size="11" class="tg" x="1063.9">7</text>
+<text y="367" font-size="11" class="tg" x="1077">e=0..7</text>
+<text y="349.3" font-size="12" x="1077">op_now[e].ps1</text>
+<circle class="s" cx="1170.1" cy="354" r="7.5" fill="#fff7d6"/>
+<a href="issue_queue_detailed_p05.svg"><text y="358" font-size="11" class="tl" x="1170.1" text-anchor="middle">5</text></a>
+<path class="f" d="M22 528L1400.3 528"/>
+<path class="w" d="M22 541L46 541"/>
+<path class="w b" d="M22 548L46 548"/>
+<text y="548" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 544L286.2 544"/>
+<text y="548" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 537L484.2 537L491.2 544L484.2 551L468.2 551Z"/>
+<text y="548" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+<circle class="s" cx="571.2" cy="544" r="7.5" fill="#fff7d6"/>
+<text y="548" font-size="11" class="tl" x="571.2" text-anchor="middle">2</text>
+<text y="548" font-size="11" class="tg"><tspan x="585.2" class="z">离页连接，圆内为页号</tspan></text>
+<rect class="s" x="722.2" y="534" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="719.7" y="536.5" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="717.2" y="539" width="14" height="11" fill="#ffffff"/>
+<text y="548" font-size="11" class="tg"><tspan x="743.2" class="z">叠放：每个下标各一份</tspan></text>
+</svg>

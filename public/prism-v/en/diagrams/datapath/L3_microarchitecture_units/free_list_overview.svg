@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="284" viewBox="0 0 1460 284"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1460" height="284" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">free_list</text>
+<text y="40" font-size="14" x="114.7">A free bitmap supplies preselected candidates for each rename lane. Selection happens ahead of allocation to shorten the rename path.</text>
+<text y="34.7" font-size="13" class="B" x="1438.1" text-anchor="end">Overview datapath</text>
+<a href="free_list_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1151.3">Detailed datapath</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/free_list_structure.svg"><text y="52.3" font-size="12" class="tl" x="1259.4">Circuit</text></a>
+<a href="../L4_subsystems/rename_dispatch_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1307.4">Parent rename_dispatch</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn at the actual configuration: N=3, PRF_SZ=96</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1438.1 109"/>
+<path class="w u" d="M397.1 199L419.1 199"/>
+<path class="w u" d="M928.5 208L950.5 208"/>
+<path class="s" fill="#ffffff" d="M74.7 182L184.1 182L192.1 190L184.1 198L74.7 198Z"/>
+<text y="194.3" font-size="12" x="184.1" text-anchor="end">arch_busy, flush +3</text>
+<path class="w u" d="M192.1 190L198.1 190"/>
+<text y="212.3" font-size="12" x="188.1" text-anchor="end">gone[3*e+b], req[b][e] +6: gone</text>
+<path class="w u" d="M192.1 208L198.1 208"/>
+<rect class="s" x="198.1" y="134" width="193" height="87" rx="4" fill="#f1f5f9"/>
+<text y="153.7" font-size="13" class="B" x="294.6" text-anchor="middle">Free bitmap and reclamation</text>
+<text y="170" font-size="11" class="tg" x="294.6" text-anchor="middle">free, free_n[0] +2</text>
+<path class="w u" d="M391.1 199L397.1 199"/>
+<path class="s" fill="#ffffff" d="M566.5 173L596.9 173L604.9 181L596.9 189L566.5 189Z"/>
+<text y="185.3" font-size="12" x="596.9" text-anchor="end">flush</text>
+<path class="w u" d="M604.9 181L610.9 181"/>
+<path class="w u" d="M419.1 199L610.9 199"/>
+<text y="221.3" font-size="12" x="600.9" text-anchor="end">cand_valid[i], cand[i] +5: src, need</text>
+<path class="w u" d="M604.9 217L610.9 217"/>
+<rect class="s" x="610.9" y="125" width="139.5" height="105" rx="4" fill="#f1f5f9"/>
+<text y="144.7" font-size="13" class="B" x="680.6" text-anchor="middle">Per-bank arbitration</text>
+<text y="161" font-size="11" class="tg" x="680.6" text-anchor="middle">gone[3*e+b], req[b][e] +6</text>
+<text y="203" font-size="11" x="615.9">free</text>
+<path class="w u" d="M750.4 190L928.5 190"/>
+<text y="185.3" font-size="12" x="756.4">gone[3*e+b], req[b][e] +6: gone</text>
+<path class="w u" d="M750.4 208L928.5 208"/>
+<path class="s" fill="#ffffff" d="M954.5 182L1014.2 182L1022.2 190L1014.2 198L954.5 198Z"/>
+<text y="194.3" font-size="12" x="1014.2" text-anchor="end">flush, take</text>
+<path class="w u" d="M1022.2 190L1028.2 190"/>
+<path class="w u" d="M950.5 208L1028.2 208"/>
+<rect class="s" x="1028.2" y="131" width="216.1" height="93" rx="4" fill="#f1f5f9"/>
+<text y="150.7" font-size="13" class="B" x="1136.3" text-anchor="middle">Candidate registers and rotation</text>
+<text y="167" font-size="11" class="tg" x="1136.3" text-anchor="middle">cand_valid[i], cand[i] +5</text>
+<text y="212" font-size="11" x="1033.2">any, bank_pick</text>
+<path class="w u" d="M1244.3 187L1250.3 187"/>
+<path class="s" fill="#ffffff" d="M1250.3 179L1365.4 179L1373.4 187L1365.4 195L1250.3 195Z"/>
+<text y="191.3" font-size="12" x="1255.3">cand_valid, cand +2</text>
+<path class="w u" d="M1244.3 211L1438.1 211"/>
+<text y="206.3" font-size="12" x="1250.3">cand_valid[i], cand[i] +5: src, need</text>
+<path class="f" d="M22 242L1438.1 242"/>
+<path class="w" d="M22 255L46 255"/>
+<path class="w b" d="M22 262L46 262"/>
+<text y="262" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 251L305.8 251L312.8 258L305.8 265L289.8 265Z"/>
+<text y="262" font-size="11" class="tg" x="318.8">module port</text>
+</svg>

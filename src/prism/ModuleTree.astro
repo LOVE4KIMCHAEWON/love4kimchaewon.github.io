@@ -1,0 +1,42 @@
+---
+/** All modules in reading order, grouped by what they do. The filter also finds a module by the name of a port. */
+import Icon from '../components/Icon.astro';
+import { langOf } from '../lib/ui.ts';
+import { GROUPS, copy, findModule, link, moduleTitle } from './index.ts';
+interface Props { current?: string }
+const { current } = Astro.props, lang = langOf(Astro.params), L = copy(lang), url = link(lang);
+---
+<details open data-responsive-details id="module-tree">
+  <summary><span>{L('硬件手册', 'Hardware manual')}</span><Icon name="chevron" size={15} class="disclosure"/></summary>
+  <nav aria-label={L('模块', 'Modules')}>
+    <label class="tree-filter needs-script"><span class="sr-only">{L('按模块名或端口名筛选', 'Filter by module or port name')}</span><input id="filter-module" type="search" autocomplete="off" spellcheck="false" placeholder={L('筛选模块或端口', 'Module or port')}/></label>
+    <p class="tree-count" role="status" hidden data-template={L('{n} 个模块', '{n} modules')} data-one={L('1 个模块', '1 module')}></p>
+    {GROUPS.map((g) => <details class="branch" open={!!current && g.modules.includes(current)}>
+      <summary><span>{g.title[lang]}</span><Icon name="chevron" size={13} class="arrow"/></summary>
+      <ol>{g.modules.map((name) => { const m = findModule(name)!; return (
+        <li data-find={[name, moduleTitle(name, lang), ...m.ports.map((p) => p.name)].join(' ').toLowerCase()}><a href={url('manual/' + name)} aria-current={name === current ? 'page' : undefined}><span class={'dot ' + m.level} title={m.level}></span><span>{moduleTitle(name, lang)} <code>{name}</code></span></a></li>
+      ); })}</ol>
+    </details>)}
+  </nav>
+</details>
+<script>
+  const tree = document.querySelector<HTMLElement>('#module-tree');
+  if (tree) {
+    const input = tree.querySelector('input')!, count = tree.querySelector<HTMLElement>('.tree-count')!, branches = [...tree.querySelectorAll<HTMLDetailsElement>('.branch')];
+    const opened = branches.map((b) => b.open);
+    input.addEventListener('input', () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      branches.forEach((branch, i) => {
+        let any = false;
+        for (const item of branch.querySelectorAll<HTMLElement>('li')) { item.hidden = !words.every((w) => item.dataset.find!.includes(w)); if (!item.hidden) { any = true; shown++; } }
+        branch.hidden = !any; branch.open = words.length ? any : opened[i]!;
+      });
+      count.hidden = !words.length;
+      count.textContent = shown === 1 ? count.dataset.one! : count.dataset.template!.replace('{n}', String(shown));
+    });
+    // The list is long: bring the current module into view inside its own box, without moving the page.
+    const here = tree.querySelector<HTMLElement>('[aria-current]'), box = tree.closest<HTMLElement>('.docs-nav');
+    if (here && box && box.scrollHeight > box.clientHeight) box.scrollTop = here.offsetTop - box.clientHeight / 3;
+  }
+</script>

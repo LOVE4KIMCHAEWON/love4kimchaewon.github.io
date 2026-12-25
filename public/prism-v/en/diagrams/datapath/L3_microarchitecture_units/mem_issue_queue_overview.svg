@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1882" height="508" viewBox="0 0 1882 508"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1882" height="508" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">mem_issue_queue</text>
+<text y="40" font-size="14" x="217">Loads need one address event. Stores can schedule address and data separately, letting a ready address unblock younger loads.</text>
+<text y="34.7" font-size="13" class="B" x="1859.8" text-anchor="end">Overview datapath</text>
+<a href="mem_issue_queue_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1649.8">Detailed datapath</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/mem_issue_queue_structure.svg"><text y="52.3" font-size="12" class="tl" x="1757.8">Circuit</text></a>
+<a href="../L4_subsystems/lsu_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1805.8">Parent lsu</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with SZ=8 at the actual configuration: MIQ_SZ=8, MEMP=2</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1859.8 109"/>
+<path class="w u c" d="M442.1 387L464.1 387"/>
+<path class="w u" d="M442.1 190L702.4 190L702.4 273L714.4 273"/>
+<path class="w u" d="M442.1 291L714.4 291"/>
+<path class="w u" d="M442.1 405L452.1 405L452.1 309L714.4 309"/>
+<path class="w u" d="M692.4 399L702.4 399L702.4 327L714.4 327"/>
+<path class="w u c" d="M442.1 423L1340.8 423"/>
+<path class="w u" d="M1318.8 330L1328.8 330L1328.8 441L1340.8 441"/>
+<path class="w u" d="M1318.8 348L1568.5 348L1568.5 423L1580.5 423"/>
+<path class="w u" d="M1558.5 441L1580.5 441"/>
+<path class="s" fill="#ffffff" d="M230.7 173L328.1 173L336.1 181L328.1 189L230.7 189Z"/>
+<text y="185.3" font-size="12" x="328.1" text-anchor="end">wr_op, wr_rdy +3</text>
+<path class="w u" d="M336.1 181L342.1 181"/>
+<text y="203.3" font-size="12" x="332.1" text-anchor="end">sel_valid, wsel +28: wsel</text>
+<path class="w u" d="M336.1 199L342.1 199"/>
+<rect class="s" x="342.1" y="125" width="94" height="87" rx="4" fill="#fef3c7"/>
+<a href="wakeup_cell_detailed.svg"><text y="144.7" font-size="13" class="B" x="389.1" text-anchor="middle">wakeup_cell</text></a>
+<text y="161" font-size="11" class="tg" x="389.1" text-anchor="middle">g_ent[e].u_s1</text>
+<path class="w u" d="M436.1 190L442.1 190"/>
+<path class="s" fill="#ffffff" d="M230.7 274L328.1 274L336.1 282L328.1 290L230.7 290Z"/>
+<text y="286.3" font-size="12" x="328.1" text-anchor="end">wr_op, wr_rdy +3</text>
+<path class="w u" d="M336.1 282L342.1 282"/>
+<text y="304.3" font-size="12" x="332.1" text-anchor="end">sel_valid, wsel +28: wsel</text>
+<path class="w u" d="M336.1 300L342.1 300"/>
+<rect class="s" x="342.1" y="226" width="94" height="87" rx="4" fill="#fef3c7"/>
+<a href="wakeup_cell_detailed.svg"><text y="245.7" font-size="13" class="B" x="389.1" text-anchor="middle">wakeup_cell</text></a>
+<text y="262" font-size="11" class="tg" x="389.1" text-anchor="middle">g_ent[e].u_s2</text>
+<path class="w u" d="M436.1 291L442.1 291"/>
+<path class="s" fill="#ffffff" d="M236.8 388L314.9 388L322.9 396L314.9 404L236.8 404Z"/>
+<text y="400.3" font-size="12" x="314.9" text-anchor="end">wr_op, res +1</text>
+<path class="w u" d="M322.9 396L328.9 396"/>
+<text y="418.3" font-size="12" x="318.9" text-anchor="end">sel_valid, wsel +28: g_ent[*].pend_n, g_ent[*].hold_n +3</text>
+<path class="w u" d="M322.9 414L328.9 414"/>
+<rect class="s" x="328.9" y="331" width="107.3" height="105" rx="4" fill="#fce7f3"/>
+<text y="350.7" font-size="13" class="B" x="382.5" text-anchor="middle">State storage</text>
+<text y="367" font-size="11" class="tg" x="382.5" text-anchor="middle">valid[e], pend[e] +3</text>
+<path class="w u c" d="M436.1 387L442.1 387"/>
+<path class="w u" d="M436.1 405L442.1 405"/>
+<path class="w u c" d="M436.1 423L442.1 423"/>
+<path class="w u c" d="M464.1 387L470.1 387"/>
+<rect class="s" x="470.1" y="319" width="121.6" height="93" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/ps_multi_detailed.svg"><text y="338.7" font-size="13" class="B" x="530.9" text-anchor="middle">ps_multi</text></a>
+<text y="355" font-size="11" class="tg" x="530.9" text-anchor="middle">u_free</text>
+<text y="391" font-size="11" x="475.1">valid</text>
+<path class="w u" d="M591.7 375L597.7 375"/>
+<path class="s" fill="#ffffff" d="M597.7 367L680.4 367L688.4 375L680.4 383L597.7 383Z"/>
+<text y="379.3" font-size="12" x="602.7">room2, room1</text>
+<path class="w u" d="M591.7 399L692.4 399"/>
+<path class="s" fill="#ffffff" d="M718.4 247L787.1 247L795.1 255L787.1 263L718.4 263Z"/>
+<text y="259.3" font-size="12" x="787.1" text-anchor="end">wr, allow +1</text>
+<path class="w u" d="M795.1 255L801.1 255"/>
+<path class="w u" d="M714.4 273L801.1 273"/>
+<path class="w u" d="M714.4 291L801.1 291"/>
+<path class="w u" d="M714.4 309L801.1 309"/>
+<path class="w u" d="M714.4 327L801.1 327"/>
+<text y="349.3" font-size="12" x="791.1" text-anchor="end">u_age: gnt</text>
+<path class="w u" d="M795.1 345L801.1 345"/>
+<rect class="s" x="801.1" y="196" width="208.9" height="165" rx="4" fill="#fce7f3"/>
+<text y="215.7" font-size="13" class="B" x="905.5" text-anchor="middle">Wiring and combinational logic</text>
+<text y="232" font-size="11" class="tg" x="905.5" text-anchor="middle">sel_valid, wsel +28</text>
+<text y="277" font-size="11" x="806.1">ps[0], ldn[0] +2</text>
+<text y="295" font-size="11" x="806.1">ps[1], ldn[1] +2</text>
+<text y="313" font-size="11" x="806.1">op, valid +2</text>
+<text y="331" font-size="11" x="806.1">fpick</text>
+<path class="w u" d="M1010 252L1016 252"/>
+<path class="s" fill="#ffffff" d="M1016 244L1070.7 244L1078.7 252L1070.7 260L1016 260Z"/>
+<text y="256.3" font-size="12" x="1021">sel_valid</text>
+<path class="w u" d="M1010 276L1153.7 276"/>
+<text y="271.3" font-size="12" x="1016">sel_valid, wsel +28: wsel</text>
+<path class="w u" d="M1010 294L1153.7 294"/>
+<text y="289.3" font-size="12" x="1016">sel_valid, wsel +28: wsel</text>
+<path class="w u" d="M1010 312L1318.8 312"/>
+<text y="307.3" font-size="12" x="1016">sel_valid, wsel +28: g_ent[*].pend_n, g_ent[*].hold_n +3</text>
+<path class="w u" d="M1010 330L1318.8 330"/>
+<path class="w u" d="M1010 348L1318.8 348"/>
+<path class="w u c" d="M1340.8 423L1346.8 423"/>
+<path class="w u" d="M1340.8 441L1346.8 441"/>
+<rect class="s" x="1346.8" y="367" width="143" height="87" rx="4" fill="#fef3c7"/>
+<a href="../L2_building_blocks/age_matrix_detailed.svg"><text y="386.7" font-size="13" class="B" x="1418.3" text-anchor="middle">age_matrix</text></a>
+<text y="403" font-size="11" class="tg" x="1418.3" text-anchor="middle">u_age</text>
+<text y="427" font-size="11" x="1351.8">valid</text>
+<text y="445" font-size="11" x="1351.8">wsel, req</text>
+<path class="w u" d="M1489.8 423L1558.5 423"/>
+<text y="418.3" font-size="12" x="1495.8">u_age: gnt</text>
+<path class="w u" d="M1489.8 441L1558.5 441"/>
+<path class="w u" d="M1580.5 423L1586.5 423"/>
+<path class="w u" d="M1580.5 441L1586.5 441"/>
+<rect class="s" x="1586.5" y="367" width="122.2" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_onehot_detailed.svg"><text y="386.7" font-size="13" class="B" x="1647.7" text-anchor="middle">mux_onehot</text></a>
+<text y="403" font-size="11" class="tg" x="1647.7" text-anchor="middle">u_sel</text>
+<text y="427" font-size="11" x="1591.5">pack</text>
+<text y="445" font-size="11" x="1591.5">gnt</text>
+<path class="w u" d="M1708.8 432L1714.8 432"/>
+<path class="s" fill="#ffffff" d="M1714.8 424L1847.8 424L1855.8 432L1847.8 440L1714.8 440Z"/>
+<text y="436.3" font-size="12" x="1719.8">sel_ldv_d, sel_ldv_a +1</text>
+<path class="f" d="M22 466L1859.8 466"/>
+<path class="w" d="M22 479L46 479"/>
+<path class="w b" d="M22 486L46 486"/>
+<text y="486" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 482L313.8 482"/>
+<text y="486" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 475L526.6 475L533.6 482L526.6 489L510.6 489Z"/>
+<text y="486" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

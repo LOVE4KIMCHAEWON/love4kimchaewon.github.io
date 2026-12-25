@@ -1,0 +1,559 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2692" height="1331" viewBox="0 0 2692 1331"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2692" height="1331" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">branch_table</text>
+<text y="40" font-size="14" x="162.5">Each unresolved branch owns a tag and recovery state. Tracking physical allocations after that point lets recovery reclaim speculative destinations.</text>
+<text y="34.7" font-size="13" class="B" x="2669.9" text-anchor="end">Detailed datapath · sheet 2/3: kill_free</text>
+<a href="branch_table_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2250.5">Sheet index</text></a>
+<a href="branch_table_detailed_p01.svg"><text y="52.3" font-size="12" class="tl" x="2327.8">Previous</text></a>
+<a href="branch_table_detailed_p03.svg"><text y="52.3" font-size="12" class="tl" x="2388.5">Next</text></a>
+<a href="branch_table_overview.svg"><text y="52.3" font-size="12" class="tl" x="2427.2">Overview</text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/branch_table_structure.svg"><text y="52.3" font-size="12" class="tl" x="2491.2">Circuit</text></a>
+<a href="../L4_subsystems/rename_dispatch_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2539.2">Parent rename_dispatch</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn at the actual configuration: N=3, PRF_SZ=96, BR_TAGS=8</text>
+<path class="w" d="M22 75L2669.9 75"/>
+<path class="w c" d="M169 176L191 176"/>
+<path class="w b" d="M412.9 177L431.9 177L431.9 402L441.9 402"/>
+<path class="w c" d="M169 326L191 326"/>
+<path class="w b" d="M580.7 393L590.7 393L590.7 426L602.7 426"/>
+<path class="w b" d="M412.9 327L422.9 327L422.9 444L602.7 444"/>
+<path class="w b" d="M580.7 393L713.2 393L713.2 417L725.2 417"/>
+<path class="w b" d="M703.2 435L725.2 435"/>
+<path class="w c" d="M169 476L191 476"/>
+<path class="w b" d="M864 426L874 426L874 459L886 459"/>
+<path class="w b" d="M412.9 477L886 477"/>
+<path class="w b" d="M864 426L1005.4 426L1005.4 567L1015.4 567"/>
+<path class="w b" d="M986.4 468L996.4 468L996.4 585L1015.4 585"/>
+<path class="w c" d="M169 626L191 626"/>
+<path class="w b" d="M1154.2 576L1164.2 576L1164.2 609L1176.2 609"/>
+<path class="w b" d="M412.9 627L1176.2 627"/>
+<path class="w b" d="M1154.2 576L1295.7 576L1295.7 717L1305.7 717"/>
+<path class="w b" d="M1276.7 618L1286.7 618L1286.7 735L1305.7 735"/>
+<path class="w c" d="M169 776L191 776"/>
+<path class="w b" d="M1444.5 726L1454.5 726L1454.5 759L1466.5 759"/>
+<path class="w b" d="M412.9 777L1466.5 777"/>
+<path class="w b" d="M1444.5 726L1586 726L1586 867L1596 867"/>
+<path class="w b" d="M1567 768L1577 768L1577 885L1596 885"/>
+<path class="w c" d="M169 926L191 926"/>
+<path class="w b" d="M1734.8 876L1744.8 876L1744.8 909L1756.8 909"/>
+<path class="w b" d="M412.9 927L1756.8 927"/>
+<path class="w b" d="M1734.8 876L1876.2 876L1876.2 1017L1886.2 1017"/>
+<path class="w b" d="M1857.2 918L1867.2 918L1867.2 1035L1886.2 1035"/>
+<path class="w c" d="M169 1076L191 1076"/>
+<path class="w b" d="M2025 1026L2035 1026L2035 1059L2047 1059"/>
+<path class="w b" d="M412.9 1077L2047 1077"/>
+<path class="w b" d="M2025 1026L2157.5 1026L2157.5 1050L2169.5 1050"/>
+<path class="w b" d="M2147.5 1068L2169.5 1068"/>
+<path class="w c" d="M169 1226L191 1226"/>
+<path class="w b" d="M2308.3 1059L2318.3 1059L2318.3 1078L2330.3 1078"/>
+<path class="w b" d="M412.9 1227L422.9 1227L422.9 1110L2318.3 1110L2318.3 1096L2330.3 1096"/>
+<path class="w b" d="M2308.3 1059L2452.8 1059"/>
+<path class="w b" d="M2430.8 1087L2440.8 1087L2440.8 1077L2452.8 1077"/>
+<circle class="" cx="590.7" cy="393" r="3.2" fill="#1b2733"/>
+<circle class="" cx="874" cy="426" r="3.2" fill="#1b2733"/>
+<circle class="" cx="1164.2" cy="576" r="3.2" fill="#1b2733"/>
+<circle class="" cx="1454.5" cy="726" r="3.2" fill="#1b2733"/>
+<circle class="" cx="1744.8" cy="876" r="3.2" fill="#1b2733"/>
+<circle class="" cx="2035" cy="1026" r="3.2" fill="#1b2733"/>
+<circle class="" cx="2318.3" cy="1059" r="3.2" fill="#1b2733"/>
+<path class="s" fill="#ffffff" d="M129 152H145A18 18 0 0 1 145 188H129Z"/>
+<path class="s" fill="#ffffff" d="M126 155H142A18 18 0 0 1 142 191H126Z"/>
+<path class="s" fill="#ffffff" d="M50 159L109 159L117 167L109 175L50 175Z"/>
+<text y="171.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 167L123 167"/>
+<path class="s" fill="#ffffff" d="M26 177L109 177L117 185L109 193L26 193Z"/>
+<text y="189.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][0]</text>
+<path class="w c" d="M117 185L123 185"/>
+<path class="s" fill="#ffffff" d="M123 158H139A18 18 0 0 1 139 194H123Z"/>
+<path class="w c" d="M157 176L169 176"/>
+<path class="w" d="M249.7 147L255.7 137"/>
+<text y="138" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="146.3" font-size="12" x="242.7" text-anchor="end">alist[0]</text></a>
+<circle class="s" cx="198" cy="142" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="146" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 142L278.9 142"/>
+<path class="w c" d="M191 176L278.9 176"/>
+<path class="w c" d="M255.8 199L261.8 189"/>
+<text y="190" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 186L244.8 186L252.8 194L244.8 202L197.1 202Z"/>
+<text y="198.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 194L278.9 194"/>
+<text y="216.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 212L278.9 212"/>
+<rect class="s" x="278.9" y="91" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="109.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="124" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="163" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="146" font-size="11" x="283.9">old value</text>
+<text y="180" font-size="11" x="283.9">WE</text>
+<text y="198" font-size="11" x="283.9">WA</text>
+<text y="216" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 177L412.9 177"/>
+<path class="w" d="M385.7 182L391.7 172"/>
+<text y="173" font-size="11" class="tg" x="393.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="431.3" font-size="12" class="tc" x="486.3" text-anchor="end">kill[0]</text></a>
+<circle class="s" cx="448.9" cy="427" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="431" font-size="11" class="tl" x="448.9" text-anchor="middle">3</text></a>
+<path class="w c" d="M490.3 427L535.5 427L535.5 411"/>
+<path class="w" d="M493.3 389L499.3 379"/>
+<text y="380" font-size="11" class="tg" x="501.3">96</text>
+<text y="388.3" font-size="12" class="tg" x="486.3" text-anchor="end">0</text>
+<path class="w b" d="M490.3 384L522.5 384"/>
+<path class="w" d="M493.3 407L499.3 397"/>
+<text y="398" font-size="11" class="tg" x="501.3">96</text>
+<path class="w b" d="M441.9 402L522.5 402"/>
+<path class="s" fill="#dff5e3" d="M522.5 371L548.5 379L548.5 407L522.5 415Z"/>
+<text y="388" font-size="11" x="527.5">0</text>
+<text y="406" font-size="11" x="527.5">1</text>
+<path class="w b" d="M548.5 393L580.7 393"/>
+<path class="w" d="M553.5 398L559.5 388"/>
+<text y="389" font-size="11" class="tg" x="561.5">96</text>
+<path class="s" fill="#ffffff" d="M129 302H145A18 18 0 0 1 145 338H129Z"/>
+<path class="s" fill="#ffffff" d="M126 305H142A18 18 0 0 1 142 341H126Z"/>
+<path class="s" fill="#ffffff" d="M50 309L109 309L117 317L109 325L50 325Z"/>
+<text y="321.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 317L123 317"/>
+<path class="s" fill="#ffffff" d="M26 327L109 327L117 335L109 343L26 343Z"/>
+<text y="339.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][1]</text>
+<path class="w c" d="M117 335L123 335"/>
+<path class="s" fill="#ffffff" d="M123 308H139A18 18 0 0 1 139 344H123Z"/>
+<path class="w c" d="M157 326L169 326"/>
+<path class="w" d="M249.7 297L255.7 287"/>
+<text y="288" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="296.3" font-size="12" x="242.7" text-anchor="end">alist[1]</text></a>
+<circle class="s" cx="198" cy="292" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="296" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 292L278.9 292"/>
+<path class="w c" d="M191 326L278.9 326"/>
+<path class="w c" d="M255.8 349L261.8 339"/>
+<text y="340" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 336L244.8 336L252.8 344L244.8 352L197.1 352Z"/>
+<text y="348.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 344L278.9 344"/>
+<text y="366.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 362L278.9 362"/>
+<rect class="s" x="278.9" y="241" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="259.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="274" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="313" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="296" font-size="11" x="283.9">old value</text>
+<text y="330" font-size="11" x="283.9">WE</text>
+<text y="348" font-size="11" x="283.9">WA</text>
+<text y="366" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 327L412.9 327"/>
+<path class="w" d="M385.7 332L391.7 322"/>
+<text y="323" font-size="11" class="tg" x="393.7">96</text>
+<path class="w" d="M605.7 431L611.7 421"/>
+<text y="422" font-size="11" class="tg" x="613.7">96</text>
+<path class="w b" d="M602.7 426L640.2 426"/>
+<path class="w" d="M605.7 449L611.7 439"/>
+<text y="440" font-size="11" class="tg" x="613.7">96</text>
+<path class="w b" d="M602.7 444L640.2 444"/>
+<path class="s" fill="#ffffff" d="M634.9 417Q648.9 435 634.9 453Q656.9 453 670.9 435Q656.9 417 634.9 417Z"/>
+<path class="w b" d="M670.9 435L703.2 435"/>
+<path class="w" d="M675.9 440L681.9 430"/>
+<text y="431" font-size="11" class="tg" x="683.9">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="464.3" font-size="12" class="tc" x="769.5" text-anchor="end">kill[1]</text></a>
+<circle class="s" cx="732.2" cy="460" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="464" font-size="11" class="tl" x="732.2" text-anchor="middle">3</text></a>
+<path class="w c" d="M773.5 460L818.7 460L818.7 444"/>
+<path class="w" d="M776.5 422L782.5 412"/>
+<text y="413" font-size="11" class="tg" x="784.5">96</text>
+<path class="w b" d="M725.2 417L805.7 417"/>
+<path class="w" d="M776.5 440L782.5 430"/>
+<text y="431" font-size="11" class="tg" x="784.5">96</text>
+<path class="w b" d="M725.2 435L805.7 435"/>
+<path class="s" fill="#dff5e3" d="M805.7 404L831.7 412L831.7 440L805.7 448Z"/>
+<text y="421" font-size="11" x="810.7">0</text>
+<text y="439" font-size="11" x="810.7">1</text>
+<path class="w b" d="M831.7 426L864 426"/>
+<path class="w" d="M836.7 431L842.7 421"/>
+<text y="422" font-size="11" class="tg" x="844.7">96</text>
+<path class="s" fill="#ffffff" d="M129 452H145A18 18 0 0 1 145 488H129Z"/>
+<path class="s" fill="#ffffff" d="M126 455H142A18 18 0 0 1 142 491H126Z"/>
+<path class="s" fill="#ffffff" d="M50 459L109 459L117 467L109 475L50 475Z"/>
+<text y="471.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 467L123 467"/>
+<path class="s" fill="#ffffff" d="M26 477L109 477L117 485L109 493L26 493Z"/>
+<text y="489.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][2]</text>
+<path class="w c" d="M117 485L123 485"/>
+<path class="s" fill="#ffffff" d="M123 458H139A18 18 0 0 1 139 494H123Z"/>
+<path class="w c" d="M157 476L169 476"/>
+<path class="w" d="M249.7 447L255.7 437"/>
+<text y="438" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="446.3" font-size="12" x="242.7" text-anchor="end">alist[2]</text></a>
+<circle class="s" cx="198" cy="442" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="446" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 442L278.9 442"/>
+<path class="w c" d="M191 476L278.9 476"/>
+<path class="w c" d="M255.8 499L261.8 489"/>
+<text y="490" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 486L244.8 486L252.8 494L244.8 502L197.1 502Z"/>
+<text y="498.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 494L278.9 494"/>
+<text y="516.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 512L278.9 512"/>
+<rect class="s" x="278.9" y="391" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="409.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="424" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="463" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="446" font-size="11" x="283.9">old value</text>
+<text y="480" font-size="11" x="283.9">WE</text>
+<text y="498" font-size="11" x="283.9">WA</text>
+<text y="516" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 477L412.9 477"/>
+<path class="w" d="M385.7 482L391.7 472"/>
+<text y="473" font-size="11" class="tg" x="393.7">96</text>
+<path class="w" d="M889 464L895 454"/>
+<text y="455" font-size="11" class="tg" x="897">96</text>
+<path class="w b" d="M886 459L923.5 459"/>
+<path class="w" d="M889 482L895 472"/>
+<text y="473" font-size="11" class="tg" x="897">96</text>
+<path class="w b" d="M886 477L923.5 477"/>
+<path class="s" fill="#ffffff" d="M918.2 450Q932.2 468 918.2 486Q940.2 486 954.2 468Q940.2 450 918.2 450Z"/>
+<path class="w b" d="M954.2 468L986.4 468"/>
+<path class="w" d="M959.2 473L965.2 463"/>
+<text y="464" font-size="11" class="tg" x="967.2">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="614.3" font-size="12" class="tc" x="1059.8" text-anchor="end">kill[2]</text></a>
+<circle class="s" cx="1022.4" cy="610" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="614" font-size="11" class="tl" x="1022.4" text-anchor="middle">3</text></a>
+<path class="w c" d="M1063.8 610L1109 610L1109 594"/>
+<path class="w" d="M1066.8 572L1072.8 562"/>
+<text y="563" font-size="11" class="tg" x="1074.8">96</text>
+<path class="w b" d="M1015.4 567L1096 567"/>
+<path class="w" d="M1066.8 590L1072.8 580"/>
+<text y="581" font-size="11" class="tg" x="1074.8">96</text>
+<path class="w b" d="M1015.4 585L1096 585"/>
+<path class="s" fill="#dff5e3" d="M1096 554L1122 562L1122 590L1096 598Z"/>
+<text y="571" font-size="11" x="1101">0</text>
+<text y="589" font-size="11" x="1101">1</text>
+<path class="w b" d="M1122 576L1154.2 576"/>
+<path class="w" d="M1127 581L1133 571"/>
+<text y="572" font-size="11" class="tg" x="1135">96</text>
+<path class="s" fill="#ffffff" d="M129 602H145A18 18 0 0 1 145 638H129Z"/>
+<path class="s" fill="#ffffff" d="M126 605H142A18 18 0 0 1 142 641H126Z"/>
+<path class="s" fill="#ffffff" d="M50 609L109 609L117 617L109 625L50 625Z"/>
+<text y="621.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 617L123 617"/>
+<path class="s" fill="#ffffff" d="M26 627L109 627L117 635L109 643L26 643Z"/>
+<text y="639.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][3]</text>
+<path class="w c" d="M117 635L123 635"/>
+<path class="s" fill="#ffffff" d="M123 608H139A18 18 0 0 1 139 644H123Z"/>
+<path class="w c" d="M157 626L169 626"/>
+<path class="w" d="M249.7 597L255.7 587"/>
+<text y="588" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="596.3" font-size="12" x="242.7" text-anchor="end">alist[3]</text></a>
+<circle class="s" cx="198" cy="592" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="596" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 592L278.9 592"/>
+<path class="w c" d="M191 626L278.9 626"/>
+<path class="w c" d="M255.8 649L261.8 639"/>
+<text y="640" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 636L244.8 636L252.8 644L244.8 652L197.1 652Z"/>
+<text y="648.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 644L278.9 644"/>
+<text y="666.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 662L278.9 662"/>
+<rect class="s" x="278.9" y="541" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="559.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="574" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="613" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="596" font-size="11" x="283.9">old value</text>
+<text y="630" font-size="11" x="283.9">WE</text>
+<text y="648" font-size="11" x="283.9">WA</text>
+<text y="666" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 627L412.9 627"/>
+<path class="w" d="M385.7 632L391.7 622"/>
+<text y="623" font-size="11" class="tg" x="393.7">96</text>
+<path class="w" d="M1179.2 614L1185.2 604"/>
+<text y="605" font-size="11" class="tg" x="1187.2">96</text>
+<path class="w b" d="M1176.2 609L1213.7 609"/>
+<path class="w" d="M1179.2 632L1185.2 622"/>
+<text y="623" font-size="11" class="tg" x="1187.2">96</text>
+<path class="w b" d="M1176.2 627L1213.7 627"/>
+<path class="s" fill="#ffffff" d="M1208.5 600Q1222.5 618 1208.5 636Q1230.5 636 1244.5 618Q1230.5 600 1208.5 600Z"/>
+<path class="w b" d="M1244.5 618L1276.7 618"/>
+<path class="w" d="M1249.5 623L1255.5 613"/>
+<text y="614" font-size="11" class="tg" x="1257.5">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="764.3" font-size="12" class="tc" x="1350" text-anchor="end">kill[3]</text></a>
+<circle class="s" cx="1312.7" cy="760" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="764" font-size="11" class="tl" x="1312.7" text-anchor="middle">3</text></a>
+<path class="w c" d="M1354 760L1399.3 760L1399.3 744"/>
+<path class="w" d="M1357 722L1363 712"/>
+<text y="713" font-size="11" class="tg" x="1365">96</text>
+<path class="w b" d="M1305.7 717L1386.3 717"/>
+<path class="w" d="M1357 740L1363 730"/>
+<text y="731" font-size="11" class="tg" x="1365">96</text>
+<path class="w b" d="M1305.7 735L1386.3 735"/>
+<path class="s" fill="#dff5e3" d="M1386.3 704L1412.3 712L1412.3 740L1386.3 748Z"/>
+<text y="721" font-size="11" x="1391.3">0</text>
+<text y="739" font-size="11" x="1391.3">1</text>
+<path class="w b" d="M1412.3 726L1444.5 726"/>
+<path class="w" d="M1417.3 731L1423.3 721"/>
+<text y="722" font-size="11" class="tg" x="1425.3">96</text>
+<path class="s" fill="#ffffff" d="M129 752H145A18 18 0 0 1 145 788H129Z"/>
+<path class="s" fill="#ffffff" d="M126 755H142A18 18 0 0 1 142 791H126Z"/>
+<path class="s" fill="#ffffff" d="M50 759L109 759L117 767L109 775L50 775Z"/>
+<text y="771.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 767L123 767"/>
+<path class="s" fill="#ffffff" d="M26 777L109 777L117 785L109 793L26 793Z"/>
+<text y="789.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][4]</text>
+<path class="w c" d="M117 785L123 785"/>
+<path class="s" fill="#ffffff" d="M123 758H139A18 18 0 0 1 139 794H123Z"/>
+<path class="w c" d="M157 776L169 776"/>
+<path class="w" d="M249.7 747L255.7 737"/>
+<text y="738" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="746.3" font-size="12" x="242.7" text-anchor="end">alist[4]</text></a>
+<circle class="s" cx="198" cy="742" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="746" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 742L278.9 742"/>
+<path class="w c" d="M191 776L278.9 776"/>
+<path class="w c" d="M255.8 799L261.8 789"/>
+<text y="790" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 786L244.8 786L252.8 794L244.8 802L197.1 802Z"/>
+<text y="798.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 794L278.9 794"/>
+<text y="816.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 812L278.9 812"/>
+<rect class="s" x="278.9" y="691" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="709.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="724" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="763" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="746" font-size="11" x="283.9">old value</text>
+<text y="780" font-size="11" x="283.9">WE</text>
+<text y="798" font-size="11" x="283.9">WA</text>
+<text y="816" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 777L412.9 777"/>
+<path class="w" d="M385.7 782L391.7 772"/>
+<text y="773" font-size="11" class="tg" x="393.7">96</text>
+<path class="w" d="M1469.5 764L1475.5 754"/>
+<text y="755" font-size="11" class="tg" x="1477.5">96</text>
+<path class="w b" d="M1466.5 759L1504 759"/>
+<path class="w" d="M1469.5 782L1475.5 772"/>
+<text y="773" font-size="11" class="tg" x="1477.5">96</text>
+<path class="w b" d="M1466.5 777L1504 777"/>
+<path class="s" fill="#ffffff" d="M1498.7 750Q1512.7 768 1498.7 786Q1520.7 786 1534.7 768Q1520.7 750 1498.7 750Z"/>
+<path class="w b" d="M1534.7 768L1567 768"/>
+<path class="w" d="M1539.7 773L1545.7 763"/>
+<text y="764" font-size="11" class="tg" x="1547.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="914.3" font-size="12" class="tc" x="1640.3" text-anchor="end">kill[4]</text></a>
+<circle class="s" cx="1603" cy="910" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="914" font-size="11" class="tl" x="1603" text-anchor="middle">3</text></a>
+<path class="w c" d="M1644.3 910L1689.5 910L1689.5 894"/>
+<path class="w" d="M1647.3 872L1653.3 862"/>
+<text y="863" font-size="11" class="tg" x="1655.3">96</text>
+<path class="w b" d="M1596 867L1676.5 867"/>
+<path class="w" d="M1647.3 890L1653.3 880"/>
+<text y="881" font-size="11" class="tg" x="1655.3">96</text>
+<path class="w b" d="M1596 885L1676.5 885"/>
+<path class="s" fill="#dff5e3" d="M1676.5 854L1702.5 862L1702.5 890L1676.5 898Z"/>
+<text y="871" font-size="11" x="1681.5">0</text>
+<text y="889" font-size="11" x="1681.5">1</text>
+<path class="w b" d="M1702.5 876L1734.8 876"/>
+<path class="w" d="M1707.5 881L1713.5 871"/>
+<text y="872" font-size="11" class="tg" x="1715.5">96</text>
+<path class="s" fill="#ffffff" d="M129 902H145A18 18 0 0 1 145 938H129Z"/>
+<path class="s" fill="#ffffff" d="M126 905H142A18 18 0 0 1 142 941H126Z"/>
+<path class="s" fill="#ffffff" d="M50 909L109 909L117 917L109 925L50 925Z"/>
+<text y="921.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 917L123 917"/>
+<path class="s" fill="#ffffff" d="M26 927L109 927L117 935L109 943L26 943Z"/>
+<text y="939.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][5]</text>
+<path class="w c" d="M117 935L123 935"/>
+<path class="s" fill="#ffffff" d="M123 908H139A18 18 0 0 1 139 944H123Z"/>
+<path class="w c" d="M157 926L169 926"/>
+<path class="w" d="M249.7 897L255.7 887"/>
+<text y="888" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="896.3" font-size="12" x="242.7" text-anchor="end">alist[5]</text></a>
+<circle class="s" cx="198" cy="892" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="896" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 892L278.9 892"/>
+<path class="w c" d="M191 926L278.9 926"/>
+<path class="w c" d="M255.8 949L261.8 939"/>
+<text y="940" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 936L244.8 936L252.8 944L244.8 952L197.1 952Z"/>
+<text y="948.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 944L278.9 944"/>
+<text y="966.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 962L278.9 962"/>
+<rect class="s" x="278.9" y="841" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="859.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="874" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="913" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="896" font-size="11" x="283.9">old value</text>
+<text y="930" font-size="11" x="283.9">WE</text>
+<text y="948" font-size="11" x="283.9">WA</text>
+<text y="966" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 927L412.9 927"/>
+<path class="w" d="M385.7 932L391.7 922"/>
+<text y="923" font-size="11" class="tg" x="393.7">96</text>
+<path class="w" d="M1759.8 914L1765.8 904"/>
+<text y="905" font-size="11" class="tg" x="1767.8">96</text>
+<path class="w b" d="M1756.8 909L1794.3 909"/>
+<path class="w" d="M1759.8 932L1765.8 922"/>
+<text y="923" font-size="11" class="tg" x="1767.8">96</text>
+<path class="w b" d="M1756.8 927L1794.3 927"/>
+<path class="s" fill="#ffffff" d="M1789 900Q1803 918 1789 936Q1811 936 1825 918Q1811 900 1789 900Z"/>
+<path class="w b" d="M1825 918L1857.2 918"/>
+<path class="w" d="M1830 923L1836 913"/>
+<text y="914" font-size="11" class="tg" x="1838">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="1064.3" font-size="12" class="tc" x="1930.6" text-anchor="end">kill[5]</text></a>
+<circle class="s" cx="1893.2" cy="1060" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="1064" font-size="11" class="tl" x="1893.2" text-anchor="middle">3</text></a>
+<path class="w c" d="M1934.6 1060L1979.8 1060L1979.8 1044"/>
+<path class="w" d="M1937.6 1022L1943.6 1012"/>
+<text y="1013" font-size="11" class="tg" x="1945.6">96</text>
+<path class="w b" d="M1886.2 1017L1966.8 1017"/>
+<path class="w" d="M1937.6 1040L1943.6 1030"/>
+<text y="1031" font-size="11" class="tg" x="1945.6">96</text>
+<path class="w b" d="M1886.2 1035L1966.8 1035"/>
+<path class="s" fill="#dff5e3" d="M1966.8 1004L1992.8 1012L1992.8 1040L1966.8 1048Z"/>
+<text y="1021" font-size="11" x="1971.8">0</text>
+<text y="1039" font-size="11" x="1971.8">1</text>
+<path class="w b" d="M1992.8 1026L2025 1026"/>
+<path class="w" d="M1997.8 1031L2003.8 1021"/>
+<text y="1022" font-size="11" class="tg" x="2005.8">96</text>
+<path class="s" fill="#ffffff" d="M129 1052H145A18 18 0 0 1 145 1088H129Z"/>
+<path class="s" fill="#ffffff" d="M126 1055H142A18 18 0 0 1 142 1091H126Z"/>
+<path class="s" fill="#ffffff" d="M50 1059L109 1059L117 1067L109 1075L50 1075Z"/>
+<text y="1071.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 1067L123 1067"/>
+<path class="s" fill="#ffffff" d="M26 1077L109 1077L117 1085L109 1093L26 1093Z"/>
+<text y="1089.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][6]</text>
+<path class="w c" d="M117 1085L123 1085"/>
+<path class="s" fill="#ffffff" d="M123 1058H139A18 18 0 0 1 139 1094H123Z"/>
+<path class="w c" d="M157 1076L169 1076"/>
+<path class="w" d="M249.7 1047L255.7 1037"/>
+<text y="1038" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="1046.3" font-size="12" x="242.7" text-anchor="end">alist[6]</text></a>
+<circle class="s" cx="198" cy="1042" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="1046" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 1042L278.9 1042"/>
+<path class="w c" d="M191 1076L278.9 1076"/>
+<path class="w c" d="M255.8 1099L261.8 1089"/>
+<text y="1090" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 1086L244.8 1086L252.8 1094L244.8 1102L197.1 1102Z"/>
+<text y="1098.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 1094L278.9 1094"/>
+<text y="1116.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 1112L278.9 1112"/>
+<rect class="s" x="278.9" y="991" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="1009.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="1024" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="1063" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="1046" font-size="11" x="283.9">old value</text>
+<text y="1080" font-size="11" x="283.9">WE</text>
+<text y="1098" font-size="11" x="283.9">WA</text>
+<text y="1116" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 1077L412.9 1077"/>
+<path class="w" d="M385.7 1082L391.7 1072"/>
+<text y="1073" font-size="11" class="tg" x="393.7">96</text>
+<path class="w" d="M2050 1064L2056 1054"/>
+<text y="1055" font-size="11" class="tg" x="2058">96</text>
+<path class="w b" d="M2047 1059L2084.5 1059"/>
+<path class="w" d="M2050 1082L2056 1072"/>
+<text y="1073" font-size="11" class="tg" x="2058">96</text>
+<path class="w b" d="M2047 1077L2084.5 1077"/>
+<path class="s" fill="#ffffff" d="M2079.3 1050Q2093.3 1068 2079.3 1086Q2101.3 1086 2115.3 1068Q2101.3 1050 2079.3 1050Z"/>
+<path class="w b" d="M2115.3 1068L2147.5 1068"/>
+<path class="w" d="M2120.3 1073L2126.3 1063"/>
+<text y="1064" font-size="11" class="tg" x="2128.3">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="1097.3" font-size="12" class="tc" x="2213.8" text-anchor="end">kill[6]</text></a>
+<circle class="s" cx="2176.5" cy="1093" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="1097" font-size="11" class="tl" x="2176.5" text-anchor="middle">3</text></a>
+<path class="w c" d="M2217.8 1093L2263.1 1093L2263.1 1077"/>
+<path class="w" d="M2220.8 1055L2226.8 1045"/>
+<text y="1046" font-size="11" class="tg" x="2228.8">96</text>
+<path class="w b" d="M2169.5 1050L2250.1 1050"/>
+<path class="w" d="M2220.8 1073L2226.8 1063"/>
+<text y="1064" font-size="11" class="tg" x="2228.8">96</text>
+<path class="w b" d="M2169.5 1068L2250.1 1068"/>
+<path class="s" fill="#dff5e3" d="M2250.1 1037L2276.1 1045L2276.1 1073L2250.1 1081Z"/>
+<text y="1054" font-size="11" x="2255.1">0</text>
+<text y="1072" font-size="11" x="2255.1">1</text>
+<path class="w b" d="M2276.1 1059L2308.3 1059"/>
+<path class="w" d="M2281.1 1064L2287.1 1054"/>
+<text y="1055" font-size="11" class="tg" x="2289.1">96</text>
+<path class="s" fill="#ffffff" d="M129 1202H145A18 18 0 0 1 145 1238H129Z"/>
+<path class="s" fill="#ffffff" d="M126 1205H142A18 18 0 0 1 142 1241H126Z"/>
+<path class="s" fill="#ffffff" d="M50 1209L109 1209L117 1217L109 1225L50 1225Z"/>
+<text y="1221.3" font-size="12" class="tc" x="109" text-anchor="end">dp_alloc[i]</text>
+<path class="w c" d="M117 1217L123 1217"/>
+<path class="s" fill="#ffffff" d="M26 1227L109 1227L117 1235L109 1243L26 1243Z"/>
+<text y="1239.3" font-size="12" class="tc" x="109" text-anchor="end">dp_bmask[i][7]</text>
+<path class="w c" d="M117 1235L123 1235"/>
+<path class="s" fill="#ffffff" d="M123 1208H139A18 18 0 0 1 139 1244H123Z"/>
+<path class="w c" d="M157 1226L169 1226"/>
+<path class="w" d="M249.7 1197L255.7 1187"/>
+<text y="1188" font-size="11" class="tg" x="257.7">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="1196.3" font-size="12" x="242.7" text-anchor="end">alist[7]</text></a>
+<circle class="s" cx="198" cy="1192" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="1196" font-size="11" class="tl" x="198" text-anchor="middle">3</text></a>
+<path class="w b" d="M246.7 1192L278.9 1192"/>
+<path class="w c" d="M191 1226L278.9 1226"/>
+<path class="w c" d="M255.8 1249L261.8 1239"/>
+<text y="1240" font-size="11" class="tc" x="263.8">7</text>
+<path class="s" fill="#ffffff" d="M197.1 1236L244.8 1236L252.8 1244L244.8 1252L197.1 1252Z"/>
+<text y="1248.3" font-size="12" class="tc" x="244.8" text-anchor="end">dp_pd[i]</text>
+<path class="w b c" d="M252.8 1244L278.9 1244"/>
+<text y="1266.3" font-size="12" class="tg" x="242.7" text-anchor="end">1</text>
+<path class="w" d="M246.7 1262L278.9 1262"/>
+<rect class="s" x="278.9" y="1141" width="101.7" height="136" fill="#f4f6f8"/>
+<text y="1159.3" font-size="12" class="B" x="329.8" text-anchor="middle">write by entry</text>
+<text y="1174" font-size="11" class="tg" x="329.8" text-anchor="middle">96 × 1 bit</text>
+<text y="1213" font-size="11" class="tg" x="284.9">write port 1, i=0..2</text>
+<text y="1196" font-size="11" x="283.9">old value</text>
+<text y="1230" font-size="11" x="283.9">WE</text>
+<text y="1248" font-size="11" x="283.9">WA</text>
+<text y="1266" font-size="11" x="283.9">WD</text>
+<path class="w b" d="M380.7 1227L412.9 1227"/>
+<path class="w" d="M385.7 1232L391.7 1222"/>
+<text y="1223" font-size="11" class="tg" x="393.7">96</text>
+<path class="w" d="M2333.3 1083L2339.3 1073"/>
+<text y="1074" font-size="11" class="tg" x="2341.3">96</text>
+<path class="w b" d="M2330.3 1078L2367.8 1078"/>
+<path class="w" d="M2333.3 1101L2339.3 1091"/>
+<text y="1092" font-size="11" class="tg" x="2341.3">96</text>
+<path class="w b" d="M2330.3 1096L2367.8 1096"/>
+<path class="s" fill="#ffffff" d="M2362.5 1069Q2376.5 1087 2362.5 1105Q2384.5 1105 2398.5 1087Q2384.5 1069 2362.5 1069Z"/>
+<path class="w b" d="M2398.5 1087L2430.8 1087"/>
+<path class="w" d="M2403.5 1092L2409.5 1082"/>
+<text y="1083" font-size="11" class="tg" x="2411.5">96</text>
+<a href="branch_table_detailed_p03.svg"><text y="1106.3" font-size="12" class="tc" x="2497.1" text-anchor="end">kill[7]</text></a>
+<circle class="s" cx="2459.8" cy="1102" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="1106" font-size="11" class="tl" x="2459.8" text-anchor="middle">3</text></a>
+<path class="w c" d="M2501.1 1102L2546.3 1102L2546.3 1086"/>
+<path class="w" d="M2504.1 1064L2510.1 1054"/>
+<text y="1055" font-size="11" class="tg" x="2512.1">96</text>
+<path class="w b" d="M2452.8 1059L2533.3 1059"/>
+<path class="w" d="M2504.1 1082L2510.1 1072"/>
+<text y="1073" font-size="11" class="tg" x="2512.1">96</text>
+<path class="w b" d="M2452.8 1077L2533.3 1077"/>
+<path class="s" fill="#dff5e3" d="M2533.3 1046L2559.3 1054L2559.3 1082L2533.3 1090Z"/>
+<text y="1063" font-size="11" x="2538.3">0</text>
+<text y="1081" font-size="11" x="2538.3">1</text>
+<path class="w b" d="M2559.3 1068L2591.6 1068"/>
+<path class="w" d="M2564.3 1073L2570.3 1063"/>
+<text y="1064" font-size="11" class="tg" x="2572.3">96</text>
+<path class="s" fill="#ffffff" d="M2591.6 1060L2640.9 1060L2648.9 1068L2640.9 1076L2591.6 1076Z"/>
+<text y="1072.3" font-size="12" x="2596.6">kill_free</text>
+<circle class="s" cx="2657.9" cy="1068" r="7.5" fill="#fff7d6"/>
+<a href="branch_table_detailed_p03.svg"><text y="1072" font-size="11" class="tl" x="2657.9" text-anchor="middle">3</text></a>
+<path class="f" d="M22 1289L2669.9 1289"/>
+<path class="w" d="M22 1302L46 1302"/>
+<path class="w b" d="M22 1309L46 1309"/>
+<text y="1309" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 1305L313.8 1305"/>
+<text y="1309" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 1298L526.6 1298L533.6 1305L526.6 1312L510.6 1312Z"/>
+<text y="1309" font-size="11" class="tg" x="539.6">module port</text>
+<circle class="s" cx="627.6" cy="1305" r="7.5" fill="#fff7d6"/>
+<text y="1309" font-size="11" class="tl" x="627.6" text-anchor="middle">2</text>
+<text y="1309" font-size="11" class="tg" x="641.6">off-sheet link, sheet number in the circle</text>
+<rect class="s" x="863.1" y="1295" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="860.6" y="1297.5" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="858.1" y="1300" width="14" height="11" fill="#ffffff"/>
+<text y="1309" font-size="11" class="tg" x="884.1">stack: one copy per index</text>
+</svg>

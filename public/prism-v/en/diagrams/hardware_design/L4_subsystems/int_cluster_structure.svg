@@ -1,0 +1,643 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2305" height="1004" viewBox="0 0 2305 1004"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2305" height="1004" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">int_cluster</text>
+<text y="40" font-size="14" x="139.1">N issue queues and execution ports share branch, multiply and divide resources. N result buses arbitrate completion and wakeup.</text>
+<text y="34.7" font-size="13" class="B" x="2283.1" text-anchor="end">Circuit design · structure</text>
+<a href="../../datapath/L4_subsystems/int_cluster_overview.svg"><text y="52.3" font-size="12" class="tl" x="2022.3">Overview</text></a>
+<a href="../../datapath/L4_subsystems/int_cluster_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2086.3">Detailed datapath</text></a>
+<a href="../L5_processor/ooo_core_structure.svg"><text y="52.3" font-size="12" class="tl" x="2194.3">Parent ooo_core</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn at the actual configuration: N=3, MEMP=2, MUL_STAGES=3</text>
+<text y="81.3" font-size="12" class="tg" x="22">Circuit counts follow the RTL operators; synthesis optimizes further. clk and rst reach every register and are not drawn.</text>
+<path class="w" d="M22 92L2283.1 92"/>
+<path class="w u" d="M518.1 535L547.2 535"/>
+<path class="w b" d="M384.7 256L967.5 256L967.5 560L977.5 560"/>
+<path class="w u" d="M948.5 472L958.5 472L958.5 614L977.5 614"/>
+<path class="w u" d="M518.1 632L977.5 632"/>
+<path class="w u" d="M525.2 819L535.2 819L535.2 739L958.5 739L958.5 650L977.5 650"/>
+<path class="w b" d="M384.7 280L394.7 280L394.7 266L1464.1 266"/>
+<path class="w b" d="M1426.1 662L1445.1 662L1445.1 284L1464.1 284"/>
+<path class="w b" d="M384.7 256L1454.1 256L1454.1 320L1464.1 320"/>
+<path class="w b" d="M384.7 517L403.7 517L403.7 276L1436.1 276L1436.1 338L1464.1 338"/>
+<path class="w b" d="M1426.1 680L1454.1 680L1454.1 374L1464.1 374"/>
+<path class="w b" d="M1887.3 341L1897.3 341L1897.3 711L1909.3 711"/>
+<path class="w u" d="M518.1 729L1909.3 729"/>
+<path class="w u" d="M384.7 535L420.8 535"/>
+<path class="w u" d="M821.8 472L843.8 472"/>
+<path class="w u" d="M384.7 553L403.7 553L403.7 632L420.8 632"/>
+<path class="w u" d="M384.7 913L394.7 913L394.7 819L413.7 819"/>
+<path class="w u" d="M384.7 571L394.7 571L394.7 729L420.8 729"/>
+<circle class="" cx="967.5" cy="256" r="3.2" fill="#1b2733"/>
+<rect class="s" x="120.4" y="326" width="180.9" height="297" rx="4" fill="#ffffff"/>
+<rect class="s" x="117.4" y="329" width="180.9" height="297" rx="4" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M31.2 464L61.6 464L69.6 472L61.6 480L31.2 480Z"/>
+<text y="476.3" font-size="12" x="61.6" text-anchor="end">flush</text>
+<path class="w" d="M69.6 472L114.4 472"/>
+<path class="w" d="M79 495L85 485"/>
+<text y="486" font-size="11" class="tg" x="87">211</text>
+<text y="494.3" font-size="12" x="72" text-anchor="end">res</text>
+<path class="w b" d="M76 490L114.4 490"/>
+<path class="w" d="M91.2 513L97.2 503"/>
+<text y="504" font-size="11" class="tg" x="99.2">2</text>
+<path class="s" fill="#ffffff" d="M59.9 500L80.2 500L88.2 508L80.2 516L59.9 516Z"/>
+<text y="512.3" font-size="12" x="80.2" text-anchor="end">fail</text>
+<path class="w b" d="M88.2 508L114.4 508"/>
+<path class="w" d="M91.2 531L97.2 521"/>
+<text y="522" font-size="11" class="tg" x="99.2">3</text>
+<text y="530.3" font-size="12" x="84.2" text-anchor="end">sel_v</text>
+<path class="w b" d="M88.2 526L114.4 526"/>
+<path class="w" d="M72.6 549L78.6 539"/>
+<text y="540" font-size="11" class="tg" x="80.6">3×83</text>
+<text y="548.3" font-size="12" x="65.6" text-anchor="end">sel_op</text>
+<path class="w b" d="M69.6 544L114.4 544"/>
+<path class="w" d="M78.7 567L84.7 557"/>
+<text y="558" font-size="11" class="tg" x="86.7">6×3</text>
+<text y="566.3" font-size="12" x="71.7" text-anchor="end">sel_ldv</text>
+<path class="w b" d="M75.7 562L114.4 562"/>
+<path class="w" d="M72.6 585L78.6 575"/>
+<text y="576" font-size="11" class="tg" x="80.6">6×32</text>
+<path class="s" fill="#ffffff" d="M31.9 572L61.6 572L69.6 580L61.6 588L31.9 588Z"/>
+<text y="584.3" font-size="12" x="61.6" text-anchor="end">rf_rd</text>
+<path class="w b" d="M69.6 580L114.4 580"/>
+<path class="w" d="M72.6 603L78.6 593"/>
+<text y="594" font-size="11" class="tg" x="80.6">3×32</text>
+<text y="602.3" font-size="12" x="65.6" text-anchor="end">s2</text>
+<path class="w b" d="M69.6 598L114.4 598"/>
+<path class="w" d="M72.6 621L78.6 611"/>
+<text y="612" font-size="11" class="tg" x="80.6">3×49</text>
+<text y="620.3" font-size="12" x="65.6" text-anchor="end">cdb</text>
+<path class="w b" d="M69.6 616L114.4 616"/>
+<rect class="s" x="114.4" y="332" width="180.9" height="297" rx="4" fill="#eceff3"/>
+<a href="../L3_microarchitecture_units/exec_port_structure.svg"><text y="351.7" font-size="13" class="B" x="204.8" text-anchor="middle">exec_port</text></a>
+<text y="368" font-size="11" class="tg" x="204.8" text-anchor="middle">g_port[p].u_ex</text>
+<text y="382" font-size="11" class="tg" x="204.8" text-anchor="middle">p=0..2</text>
+<text y="396" font-size="11" class="tg" x="204.8" text-anchor="middle">Register read supplies two </text>
+<text y="410" font-size="11" class="tg" x="204.8" text-anchor="middle">physical operands. Execution can </text>
+<text y="424" font-size="11" class="tg" x="204.8" text-anchor="middle">bypass either value from a result </text>
+<text y="438" font-size="11" class="tg" x="204.8" text-anchor="middle">bus and cancel work on a failed </text>
+<text y="452" font-size="11" class="tg" x="204.8" text-anchor="middle">speculative wakeup.</text>
+<rect class="i" x="124.4" y="466" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="476" font-size="11" x="147.4">operand_bypass ×2</text>
+<rect class="i" x="124.4" y="484" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="494" font-size="11" x="147.4">alu</text>
+<rect class="i" x="124.4" y="501" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M124.4 509l4 2.5l-4 2.5"/>
+<text y="512" font-size="11" x="147.4">register, 1 bit ×2</text>
+<rect class="i" x="124.4" y="519" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M124.4 527l4 2.5l-4 2.5"/>
+<text y="530" font-size="11" x="147.4">register, 6 bits ×2</text>
+<rect class="i" x="124.4" y="537" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M124.4 545l4 2.5l-4 2.5"/>
+<text y="548" font-size="11" x="147.4">register, 83 bits</text>
+<rect class="i" x="124.4" y="555" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M124.4 563l4 2.5l-4 2.5"/>
+<text y="566" font-size="11" x="147.4">register, 8 bits</text>
+<text y="584" font-size="11" x="147.4">……</text>
+<path class="w b" d="M295.3 517L384.7 517"/>
+<path class="w" d="M306.3 522L312.3 512"/>
+<text y="513" font-size="11" class="tg" x="314.3">3×83</text>
+<text y="512.3" font-size="12" x="346">ex_op</text>
+<path class="w u" d="M295.3 535L384.7 535"/>
+<path class="w u" d="M295.3 553L384.7 553"/>
+<path class="w u" d="M295.3 571L384.7 571"/>
+<path class="w" d="M611.2 414L617.2 404"/>
+<text y="405" font-size="11" class="tg" x="619.2">3</text>
+<text y="413.3" font-size="12" x="604.2" text-anchor="end">sel_v</text>
+<path class="w b" d="M608.2 409L634.3 409"/>
+<path class="w" d="M598.6 432L604.6 422"/>
+<text y="423" font-size="11" class="tg" x="606.6">3×4</text>
+<text y="431.3" font-size="12" x="591.6" text-anchor="end">sel_cls</text>
+<path class="w b" d="M595.6 427L634.3 427"/>
+<path class="w" d="M592.5 450L598.5 440"/>
+<text y="441" font-size="11" class="tg" x="600.5">3×32</text>
+<text y="449.3" font-size="12" x="585.5" text-anchor="end">s2</text>
+<path class="w b" d="M589.5 445L634.3 445"/>
+<path class="s" fill="#ffffff" d="M551.2 455L581.5 455L589.5 463L581.5 471L551.2 471Z"/>
+<text y="467.3" font-size="12" x="581.5" text-anchor="end">flush</text>
+<path class="w" d="M589.5 463L634.3 463"/>
+<path class="w" d="M598.9 486L604.9 476"/>
+<text y="477" font-size="11" class="tg" x="606.9">211</text>
+<text y="485.3" font-size="12" x="591.9" text-anchor="end">res</text>
+<path class="w b" d="M595.9 481L634.3 481"/>
+<path class="w" d="M611.2 504L617.2 494"/>
+<text y="495" font-size="11" class="tg" x="619.2">2</text>
+<path class="s" fill="#ffffff" d="M579.8 491L600.2 491L608.2 499L600.2 507L579.8 507Z"/>
+<text y="503.3" font-size="12" x="600.2" text-anchor="end">fail</text>
+<path class="w b" d="M608.2 499L634.3 499"/>
+<path class="w" d="M605 522L611 512"/>
+<text y="513" font-size="11" class="tg" x="613">32</text>
+<text y="521.3" font-size="12" x="598" text-anchor="end">md_slot</text>
+<path class="w b" d="M602 517L634.3 517"/>
+<path class="w u" d="M547.2 535L634.3 535"/>
+<rect class="s" x="634.3" y="297" width="181.5" height="251" rx="4" fill="#eceff3"/>
+<a href="../L3_microarchitecture_units/muldiv_unit_structure.svg"><text y="316.7" font-size="13" class="B" x="725" text-anchor="middle">muldiv_unit</text></a>
+<text y="333" font-size="11" class="tg" x="725" text-anchor="middle">u_md</text>
+<text y="347" font-size="11" class="tg" x="725" text-anchor="middle">A pipelined multiplier and an </text>
+<text y="361" font-size="11" class="tg" x="725" text-anchor="middle">iterative divider share scheduling </text>
+<text y="375" font-size="11" class="tg" x="725" text-anchor="middle">resources. Each operation must </text>
+<text y="389" font-size="11" class="tg" x="725" text-anchor="middle">reserve a wakeup and result slot.</text>
+<rect class="i" x="644.3" y="403" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="413" font-size="11" x="667.3">mul_unit</text>
+<rect class="i" x="644.3" y="421" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="431" font-size="11" x="667.3">divider</text>
+<rect class="i" x="644.3" y="438" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M644.3 446l4 2.5l-4 2.5"/>
+<text y="449" font-size="11" x="667.3">register, 1 bit ×8</text>
+<rect class="i" x="644.3" y="456" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M644.3 464l4 2.5l-4 2.5"/>
+<text y="467" font-size="11" x="667.3">register, 31 bits ×7</text>
+<path class="i" fill="#dff5e3" d="M646.3 473L657.3 476.5L657.3 485.5L646.3 489Z"/>
+<text y="485" font-size="11" x="667.3">MUX 2:1, 8 bits ×7</text>
+<path class="i" fill="#dff5e3" d="M646.3 491L657.3 494.5L657.3 503.5L646.3 507Z"/>
+<text y="503" font-size="11" x="667.3">MUX 2:1, 31 bits</text>
+<path class="i" fill="#ffffff" d="M645.3 511h6a6 6 0 0 1 0 12h-6z"/>
+<text y="521" font-size="11" x="667.3">AND ×147, OR ×17, NOR ×1</text>
+<path class="w u" d="M815.8 472L821.8 472"/>
+<rect class="s" x="121.1" y="643" width="167.5" height="301" rx="4" fill="#ffffff"/>
+<rect class="s" x="118.1" y="646" width="167.5" height="301" rx="4" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M32 767L62.3 767L70.3 775L62.3 783L32 783Z"/>
+<text y="779.3" font-size="12" x="62.3" text-anchor="end">flush</text>
+<path class="w" d="M70.3 775L115.1 775"/>
+<path class="w" d="M79.8 798L85.8 788"/>
+<text y="789" font-size="11" class="tg" x="87.8">211</text>
+<text y="797.3" font-size="12" x="72.8" text-anchor="end">res</text>
+<path class="w b" d="M76.8 793L115.1 793"/>
+<path class="w" d="M92 816L98 806"/>
+<text y="807" font-size="11" class="tg" x="100">3</text>
+<path class="s" fill="#ffffff" d="M47.3 803L81 803L89 811L81 819L47.3 819Z"/>
+<text y="815.3" font-size="12" x="81" text-anchor="end">iq_wr</text>
+<path class="w b" d="M89 811L115.1 811"/>
+<path class="w" d="M73.3 834L79.3 824"/>
+<text y="825" font-size="11" class="tg" x="81.3">3×83</text>
+<path class="s" fill="#ffffff" d="M28 821L62.3 821L70.3 829L62.3 837L28 837Z"/>
+<text y="833.3" font-size="12" x="62.3" text-anchor="end">iq_op</text>
+<path class="w b" d="M70.3 829L115.1 829"/>
+<path class="w" d="M79.5 852L85.5 842"/>
+<text y="843" font-size="11" class="tg" x="87.5">3×4</text>
+<path class="s" fill="#ffffff" d="M32.8 839L68.5 839L76.5 847L68.5 855L32.8 855Z"/>
+<text y="851.3" font-size="12" x="68.5" text-anchor="end">iq_cls</text>
+<path class="w b" d="M76.5 847L115.1 847"/>
+<path class="w" d="M79.5 870L85.5 860"/>
+<text y="861" font-size="11" class="tg" x="87.5">3×2</text>
+<path class="s" fill="#ffffff" d="M30.8 857L68.5 857L76.5 865L68.5 873L30.8 873Z"/>
+<text y="869.3" font-size="12" x="68.5" text-anchor="end">iq_rdy</text>
+<path class="w b" d="M76.5 865L115.1 865"/>
+<path class="w" d="M73.3 888L79.3 878"/>
+<text y="879" font-size="11" class="tg" x="81.3">12×3</text>
+<path class="s" fill="#ffffff" d="M26 875L62.3 875L70.3 883L62.3 891L26 891Z"/>
+<text y="887.3" font-size="12" x="62.3" text-anchor="end">iq_ldv</text>
+<path class="w b" d="M70.3 883L115.1 883"/>
+<path class="w" d="M73.3 906L79.3 896"/>
+<text y="897" font-size="11" class="tg" x="81.3">3×14</text>
+<text y="905.3" font-size="12" x="66.3" text-anchor="end">wake</text>
+<path class="w b" d="M70.3 901L115.1 901"/>
+<path class="w" d="M92 924L98 914"/>
+<text y="915" font-size="11" class="tg" x="100">2</text>
+<path class="s" fill="#ffffff" d="M60.7 911L81 911L89 919L81 927L60.7 927Z"/>
+<text y="923.3" font-size="12" x="81" text-anchor="end">fail</text>
+<path class="w b" d="M89 919L115.1 919"/>
+<path class="w" d="M79.5 942L85.5 932"/>
+<text y="933" font-size="11" class="tg" x="87.5">3×4</text>
+<text y="941.3" font-size="12" x="72.5" text-anchor="end">allow</text>
+<path class="w b" d="M76.5 937L115.1 937"/>
+<rect class="s" x="115.1" y="649" width="167.5" height="301" rx="4" fill="#eceff3"/>
+<a href="../L3_microarchitecture_units/issue_queue_structure.svg"><text y="668.7" font-size="13" class="B" x="198.9" text-anchor="middle">issue_queue</text></a>
+<text y="685" font-size="11" class="tg" x="198.9" text-anchor="middle">g_port[p].u_iq</text>
+<text y="699" font-size="11" class="tg" x="198.9" text-anchor="middle">p=0..2</text>
+<text y="713" font-size="11" class="tg" x="198.9" text-anchor="middle">Each integer port has its own </text>
+<text y="727" font-size="11" class="tg" x="198.9" text-anchor="middle">queue. One new operation can </text>
+<text y="741" font-size="11" class="tg" x="198.9" text-anchor="middle">enter while the oldest eligible </text>
+<text y="755" font-size="11" class="tg" x="198.9" text-anchor="middle">resident wins selection.</text>
+<rect class="i" x="125.1" y="769" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="779" font-size="11" x="148.1">ps_multi</text>
+<rect class="i" x="125.1" y="787" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="797" font-size="11" x="148.1">wakeup_cell ×16</text>
+<rect class="i" x="125.1" y="805" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="815" font-size="11" x="148.1">age_matrix</text>
+<rect class="i" x="125.1" y="823" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="833" font-size="11" x="148.1">mux_onehot</text>
+<rect class="i" x="125.1" y="840" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M125.1 848l4 2.5l-4 2.5"/>
+<text y="851" font-size="11" x="148.1">register, 1 bit ×16</text>
+<rect class="i" x="125.1" y="858" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M125.1 866l4 2.5l-4 2.5"/>
+<text y="869" font-size="11" x="148.1">register, 8 bits ×8</text>
+<text y="887" font-size="11" x="148.1">……</text>
+<path class="w b" d="M282.6 799L314.7 799"/>
+<path class="w" d="M293.6 804L299.6 794"/>
+<text y="795" font-size="11" class="tg" x="301.6">3</text>
+<path class="s" fill="#ffffff" d="M314.7 791L372.7 791L380.7 799L372.7 807L314.7 807Z"/>
+<text y="803.3" font-size="12" x="319.7">iq_room1</text>
+<path class="w b" d="M282.6 817L314.7 817"/>
+<path class="w" d="M293.6 822L299.6 812"/>
+<text y="813" font-size="11" class="tg" x="301.6">3</text>
+<path class="s" fill="#ffffff" d="M314.7 809L372.7 809L380.7 817L372.7 825L314.7 825Z"/>
+<text y="821.3" font-size="12" x="319.7">iq_room2</text>
+<path class="w b" d="M282.6 841L348.7 841"/>
+<path class="w" d="M293.6 846L299.6 836"/>
+<text y="837" font-size="11" class="tg" x="301.6">3</text>
+<text y="836.3" font-size="12" x="314.7">sel_v</text>
+<path class="w b" d="M282.6 859L374.7 859"/>
+<path class="w" d="M293.6 864L299.6 854"/>
+<text y="855" font-size="11" class="tg" x="301.6">3×83</text>
+<text y="854.3" font-size="12" x="333.4">sel_op</text>
+<path class="w b" d="M282.6 877L369.9 877"/>
+<path class="w" d="M293.6 882L299.6 872"/>
+<text y="873" font-size="11" class="tg" x="301.6">3×4</text>
+<text y="872.3" font-size="12" x="327.3">sel_cls</text>
+<path class="w b" d="M282.6 895L370.6 895"/>
+<path class="w" d="M293.6 900L299.6 890"/>
+<text y="891" font-size="11" class="tg" x="301.6">6×3</text>
+<text y="890.3" font-size="12" x="327.3">sel_ldv</text>
+<path class="w u" d="M282.6 913L384.7 913"/>
+<rect class="s" x="134.9" y="108" width="172.4" height="195" rx="4" fill="#ffffff"/>
+<rect class="s" x="131.9" y="111" width="172.4" height="195" rx="4" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M45.8 233L76.1 233L84.1 241L76.1 249L45.8 249Z"/>
+<text y="245.3" font-size="12" x="76.1" text-anchor="end">flush</text>
+<path class="w" d="M84.1 241L128.9 241"/>
+<path class="w" d="M93.6 264L99.6 254"/>
+<text y="255" font-size="11" class="tg" x="101.6">211</text>
+<text y="263.3" font-size="12" x="86.6" text-anchor="end">res</text>
+<path class="w b" d="M90.6 259L128.9 259"/>
+<path class="w" d="M105.8 282L111.8 272"/>
+<text y="273" font-size="11" class="tg" x="113.8">2</text>
+<path class="s" fill="#ffffff" d="M74.5 269L94.8 269L102.8 277L94.8 285L74.5 285Z"/>
+<text y="281.3" font-size="12" x="94.8" text-anchor="end">fail</text>
+<path class="w b" d="M102.8 277L128.9 277"/>
+<path class="w" d="M87.1 300L93.1 290"/>
+<text y="291" font-size="11" class="tg" x="95.1">3×32</text>
+<text y="299.3" font-size="12" x="80.1" text-anchor="end">win</text>
+<path class="w b" d="M84.1 295L128.9 295"/>
+<rect class="s" x="128.9" y="114" width="172.4" height="195" rx="4" fill="#eceff3"/>
+<a href="../L3_microarchitecture_units/slot_pipe_structure.svg"><text y="133.7" font-size="13" class="B" x="215.1" text-anchor="middle">slot_pipe</text></a>
+<text y="150" font-size="11" class="tg" x="215.1" text-anchor="middle">g_port[p].u_slot</text>
+<text y="164" font-size="11" class="tg" x="215.1" text-anchor="middle">p=0..2</text>
+<text y="178" font-size="11" class="tg" x="215.1" text-anchor="middle">A result bus has a pipeline of </text>
+<text y="192" font-size="11" class="tg" x="215.1" text-anchor="middle">reservations. A winning wakeup </text>
+<text y="206" font-size="11" class="tg" x="215.1" text-anchor="middle">advances through two stages to </text>
+<text y="220" font-size="11" class="tg" x="215.1" text-anchor="middle">result selection.</text>
+<rect class="i" x="138.9" y="233" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M138.9 241l4 2.5l-4 2.5"/>
+<text y="244" font-size="11" x="161.9">register, 31 bits ×2</text>
+<rect class="i" x="138.9" y="251" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M138.9 259l4 2.5l-4 2.5"/>
+<text y="262" font-size="11" x="161.9">register, 1 bit ×2</text>
+<path class="i" fill="#dff5e3" d="M140.9 268L151.9 271.5L151.9 280.5L140.9 284Z"/>
+<text y="280" font-size="11" x="161.9">MUX 2:1, 8 bits ×2</text>
+<path class="i" fill="#ffffff" d="M139.9 288h6a6 6 0 0 1 0 12h-6z"/>
+<text y="298" font-size="11" x="161.9">OR ×5, AND ×40</text>
+<path class="w b" d="M301.3 256L384.7 256"/>
+<path class="w" d="M312.3 261L318.3 251"/>
+<text y="252" font-size="11" class="tg" x="320.3">3×32</text>
+<path class="s" fill="#ffffff" d="M352.1 248L372.7 248L380.7 256L372.7 264L352.1 264Z"/>
+<text y="260.3" font-size="12" x="357.1">s2</text>
+<path class="w b" d="M301.3 280L384.7 280"/>
+<path class="w" d="M312.3 285L318.3 275"/>
+<text y="276" font-size="11" class="tg" x="320.3">3×32</text>
+<text y="275.3" font-size="12" x="352.1">s2s</text>
+<path class="w" d="M1056.7 493L1062.7 483"/>
+<text y="484" font-size="11" class="tg" x="1064.7">2×32</text>
+<path class="s" fill="#ffffff" d="M1006.7 480L1045.7 480L1053.7 488L1045.7 496L1006.7 496Z"/>
+<text y="492.3" font-size="12" x="1045.7" text-anchor="end">ld_win</text>
+<path class="w b" d="M1053.7 488L1098.4 488"/>
+<path class="w" d="M1069.2 511L1075.2 501"/>
+<text y="502" font-size="11" class="tg" x="1077.2">32</text>
+<path class="s" fill="#ffffff" d="M1003.2 498L1058.2 498L1066.2 506L1058.2 514L1003.2 514Z"/>
+<text y="510.3" font-size="12" x="1058.2" text-anchor="end">csr_rdata</text>
+<path class="w b" d="M1066.2 506L1098.4 506"/>
+<path class="w" d="M1069.2 529L1075.2 519"/>
+<text y="520" font-size="11" class="tg" x="1077.2">30</text>
+<text y="528.3" font-size="12" x="1062.2" text-anchor="end">ex_b_ent.alt_pc</text>
+<path class="w b" d="M1066.2 524L1098.4 524"/>
+<path class="w" d="M1075.3 547L1081.3 537"/>
+<text y="538" font-size="11" class="tg" x="1083.3">2</text>
+<path class="s" fill="#ffffff" d="M1021.3 534L1064.3 534L1072.3 542L1064.3 550L1021.3 550Z"/>
+<text y="546.3" font-size="12" x="1064.3" text-anchor="end">ld_now</text>
+<path class="w b" d="M1072.3 542L1098.4 542"/>
+<path class="w" d="M1056.7 565L1062.7 555"/>
+<text y="556" font-size="11" class="tg" x="1064.7">3×32</text>
+<path class="w b" d="M977.5 560L1098.4 560"/>
+<path class="w" d="M1075.3 583L1081.3 573"/>
+<text y="574" font-size="11" class="tg" x="1083.3">2</text>
+<path class="s" fill="#ffffff" d="M1030.7 570L1064.3 570L1072.3 578L1064.3 586L1030.7 586Z"/>
+<text y="582.3" font-size="12" x="1064.3" text-anchor="end">ld_ok</text>
+<path class="w b" d="M1072.3 578L1098.4 578"/>
+<path class="w" d="M1056.7 601L1062.7 591"/>
+<text y="592" font-size="11" class="tg" x="1064.7">2×32</text>
+<path class="s" fill="#ffffff" d="M1001.3 588L1045.7 588L1053.7 596L1045.7 604L1001.3 604Z"/>
+<text y="600.3" font-size="12" x="1045.7" text-anchor="end">ld_data</text>
+<path class="w b" d="M1053.7 596L1098.4 596"/>
+<path class="w u" d="M977.5 614L1098.4 614"/>
+<path class="w u" d="M977.5 632L1098.4 632"/>
+<path class="w u" d="M977.5 650L1098.4 650"/>
+<rect class="s" x="1098.4" y="286" width="208.9" height="425" rx="4" fill="#fbfcfd"/>
+<text y="305.7" font-size="13" class="B" x="1202.9" text-anchor="middle">Wiring and combinational logic</text>
+<text y="322" font-size="11" class="tg" x="1202.9" text-anchor="middle">ld_slot_ok, rf_ra, bt_tag, csr_en, </text>
+<text y="336" font-size="11" class="tg" x="1202.9" text-anchor="middle">csr_addr, csr_op, csr_wr, csr_src, </text>
+<text y="350" font-size="11" class="tg" x="1202.9" text-anchor="middle">wake, issued, busy_now, allow, </text>
+<text y="364" font-size="11" class="tg" x="1202.9" text-anchor="middle">sel_slot, win, int_y, </text>
+<text y="378" font-size="11" class="tg" x="1202.9" text-anchor="middle">g_port[*].ld_here, g_port[*].ok, </text>
+<text y="392" font-size="11" class="tg" x="1202.9" text-anchor="middle">g_port[*].y, md_slot.{rd_en..ldv}, </text>
+<text y="406" font-size="11" class="tg" x="1202.9" text-anchor="middle">md_slot.cpl, md_slot.src, </text>
+<text y="420" font-size="11" class="tg" x="1202.9" text-anchor="middle">md_slot.valid</text>
+<path class="i" fill="#dff5e3" d="M1127.1 432L1138.1 435.5L1138.1 444.5L1127.1 448Z"/>
+<text y="444" font-size="11" x="1148.1">MUX 2:1, 32 bits ×12</text>
+<path class="i" fill="#dff5e3" d="M1127.1 450L1138.1 453.5L1138.1 462.5L1127.1 466Z"/>
+<text y="462" font-size="11" x="1148.1">MUX 2:1, 2 bits</text>
+<circle class="i" cx="1133.1" cy="476" r="7" fill="#e9e2fb"/>
+<path class="i" d="M1130.1 474.5L1136.1 474.5"/>
+<path class="i" d="M1130.1 477.5L1136.1 477.5"/>
+<text y="480" font-size="11" x="1148.1">comparator =, 2 bits ×4</text>
+<circle class="i" cx="1133.1" cy="494" r="7" fill="#e9e2fb"/>
+<path class="i" d="M1130.1 492.5L1136.1 492.5"/>
+<path class="i" d="M1130.1 495.5L1136.1 495.5"/>
+<text y="498" font-size="11" x="1148.1">comparator ≠, 2 bits ×3</text>
+<circle class="i" cx="1133.1" cy="512" r="7" fill="#e9e2fb"/>
+<path class="i" d="M1130.1 510.5L1136.1 510.5"/>
+<path class="i" d="M1130.1 513.5L1136.1 513.5"/>
+<text y="516" font-size="11" x="1148.1">comparator ≠, 3 bits ×3</text>
+<circle class="i" cx="1133.1" cy="530" r="7" fill="#e9e2fb"/>
+<path class="i" d="M1130.1 528.5L1136.1 528.5"/>
+<path class="i" d="M1130.1 531.5L1136.1 531.5"/>
+<text y="534" font-size="11" x="1148.1">comparator =, 3 bits ×2</text>
+<path class="i" fill="#ffffff" d="M1126.1 542h6a6 6 0 0 1 0 12h-6z"/>
+<text y="552" font-size="11" x="1148.1">OR ×8, AND ×11, NOT ×3</text>
+<text y="564" font-size="11" x="1103.4">s2</text>
+<path class="w b" d="M1307.3 440L1352.1 440"/>
+<path class="w" d="M1312.3 445L1318.3 435"/>
+<text y="436" font-size="11" class="tg" x="1320.3">2</text>
+<path class="s" fill="#ffffff" d="M1352.1 432L1414.1 432L1422.1 440L1414.1 448L1352.1 448Z"/>
+<text y="444.3" font-size="12" x="1357.1">ld_slot_ok</text>
+<path class="w b" d="M1307.3 458L1352.1 458"/>
+<path class="w" d="M1312.3 463L1318.3 453"/>
+<text y="454" font-size="11" class="tg" x="1320.3">6×7</text>
+<path class="s" fill="#ffffff" d="M1352.1 450L1384.8 450L1392.8 458L1384.8 466L1352.1 466Z"/>
+<text y="462.3" font-size="12" x="1357.1">rf_ra</text>
+<path class="w b" d="M1307.3 476L1352.1 476"/>
+<path class="w" d="M1312.3 481L1318.3 471"/>
+<text y="472" font-size="11" class="tg" x="1320.3">3</text>
+<path class="s" fill="#ffffff" d="M1352.1 468L1393.4 468L1401.4 476L1393.4 484L1352.1 484Z"/>
+<text y="480.3" font-size="12" x="1357.1">bt_tag</text>
+<path class="w" d="M1307.3 494L1352.1 494"/>
+<path class="s" fill="#ffffff" d="M1352.1 486L1396.1 486L1404.1 494L1396.1 502L1352.1 502Z"/>
+<text y="498.3" font-size="12" x="1357.1">csr_en</text>
+<path class="w b" d="M1307.3 512L1352.1 512"/>
+<path class="w" d="M1312.3 517L1318.3 507"/>
+<text y="508" font-size="11" class="tg" x="1320.3">12</text>
+<path class="s" fill="#ffffff" d="M1352.1 504L1406.8 504L1414.8 512L1406.8 520L1352.1 520Z"/>
+<text y="516.3" font-size="12" x="1357.1">csr_addr</text>
+<path class="w b" d="M1307.3 530L1352.1 530"/>
+<path class="w" d="M1312.3 535L1318.3 525"/>
+<text y="526" font-size="11" class="tg" x="1320.3">2</text>
+<path class="s" fill="#ffffff" d="M1352.1 522L1396.1 522L1404.1 530L1396.1 538L1352.1 538Z"/>
+<text y="534.3" font-size="12" x="1357.1">csr_op</text>
+<path class="w" d="M1307.3 548L1352.1 548"/>
+<path class="s" fill="#ffffff" d="M1352.1 540L1395.4 540L1403.4 548L1395.4 556L1352.1 556Z"/>
+<text y="552.3" font-size="12" x="1357.1">csr_wr</text>
+<path class="w b" d="M1307.3 566L1352.1 566"/>
+<path class="w" d="M1312.3 571L1318.3 561"/>
+<text y="562" font-size="11" class="tg" x="1320.3">32</text>
+<path class="s" fill="#ffffff" d="M1352.1 558L1398.8 558L1406.8 566L1398.8 574L1352.1 574Z"/>
+<text y="570.3" font-size="12" x="1357.1">csr_src</text>
+<path class="w b" d="M1307.3 584L1352.1 584"/>
+<path class="w" d="M1312.3 589L1318.3 579"/>
+<text y="580" font-size="11" class="tg" x="1320.3">3×14</text>
+<path class="s" fill="#ffffff" d="M1352.1 576L1388.1 576L1396.1 584L1388.1 592L1352.1 592Z"/>
+<text y="588.3" font-size="12" x="1357.1">wake</text>
+<path class="w b" d="M1307.3 602L1352.1 602"/>
+<path class="w" d="M1312.3 607L1318.3 597"/>
+<text y="598" font-size="11" class="tg" x="1320.3">3</text>
+<path class="s" fill="#ffffff" d="M1352.1 594L1394.8 594L1402.8 602L1394.8 610L1352.1 610Z"/>
+<text y="606.3" font-size="12" x="1357.1">issued</text>
+<path class="w b" d="M1307.3 626L1379.3 626"/>
+<path class="w" d="M1312.3 631L1318.3 621"/>
+<text y="622" font-size="11" class="tg" x="1320.3">3×4</text>
+<text y="621.3" font-size="12" x="1346">allow</text>
+<path class="w b" d="M1307.3 644L1376.1 644"/>
+<path class="w" d="M1312.3 649L1318.3 639"/>
+<text y="640" font-size="11" class="tg" x="1320.3">3×32</text>
+<text y="639.3" font-size="12" x="1352.1">win</text>
+<path class="w b" d="M1307.3 662L1426.1 662"/>
+<path class="w" d="M1312.3 667L1318.3 657"/>
+<text y="658" font-size="11" class="tg" x="1320.3">3</text>
+<text y="657.3" font-size="12" x="1333.4">g_port[*].ok</text>
+<path class="w b" d="M1307.3 680L1426.1 680"/>
+<path class="w" d="M1312.3 685L1318.3 675"/>
+<text y="676" font-size="11" class="tg" x="1320.3">3×32</text>
+<text y="675.3" font-size="12" x="1352.1">g_port[*].y</text>
+<path class="w b" d="M1307.3 698L1387.6 698"/>
+<path class="w" d="M1312.3 703L1318.3 693"/>
+<text y="694" font-size="11" class="tg" x="1320.3">32</text>
+<text y="693.3" font-size="12" x="1339.5">md_slot</text>
+<path class="w" d="M1537.5 271L1543.5 261"/>
+<text y="262" font-size="11" class="tg" x="1545.5">3×32</text>
+<path class="w b" d="M1464.1 266L1579.2 266"/>
+<path class="w" d="M1556.1 289L1562.1 279"/>
+<text y="280" font-size="11" class="tg" x="1564.1">3</text>
+<path class="w b" d="M1464.1 284L1579.2 284"/>
+<path class="s" fill="#ffffff" d="M1496.1 294L1526.5 294L1534.5 302L1526.5 310L1496.1 310Z"/>
+<text y="306.3" font-size="12" x="1526.5" text-anchor="end">flush</text>
+<path class="w" d="M1534.5 302L1579.2 302"/>
+<path class="w" d="M1537.5 325L1543.5 315"/>
+<text y="316" font-size="11" class="tg" x="1545.5">3×32</text>
+<path class="w b" d="M1464.1 320L1579.2 320"/>
+<path class="w" d="M1537.5 343L1543.5 333"/>
+<text y="334" font-size="11" class="tg" x="1545.5">3×83</text>
+<path class="w b" d="M1464.1 338L1579.2 338"/>
+<path class="s" fill="#ffffff" d="M1468.1 348L1526.5 348L1534.5 356L1526.5 364L1468.1 364Z"/>
+<text y="360.3" font-size="12" x="1526.5" text-anchor="end">csr_illegal</text>
+<path class="w" d="M1534.5 356L1579.2 356"/>
+<path class="w" d="M1537.5 379L1543.5 369"/>
+<text y="370" font-size="11" class="tg" x="1545.5">3×32</text>
+<path class="w b" d="M1464.1 374L1579.2 374"/>
+<path class="w" d="M1543.9 397L1549.9 387"/>
+<text y="388" font-size="11" class="tg" x="1551.9">157</text>
+<path class="s" fill="#ffffff" d="M1504.5 384L1532.9 384L1540.9 392L1532.9 400L1504.5 400Z"/>
+<text y="396.3" font-size="12" x="1532.9" text-anchor="end">bt_d</text>
+<path class="w b" d="M1540.9 392L1579.2 392"/>
+<rect class="s" x="1579.2" y="210" width="214.4" height="195" rx="4" fill="#fbfcfd"/>
+<text y="229.7" font-size="13" class="B" x="1686.4" text-anchor="middle">State storage</text>
+<text y="246" font-size="11" class="tg" x="1686.4" text-anchor="middle">cdb, ex_b_ent</text>
+<rect class="i" x="1650.5" y="259" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1650.5 267l4 2.5l-4 2.5"/>
+<text y="270" font-size="11" x="1673.5">register, 49 bits ×3</text>
+<rect class="i" x="1650.5" y="277" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M1650.5 285l4 2.5l-4 2.5"/>
+<text y="288" font-size="11" x="1673.5">register, 157 bits</text>
+<circle class="i" cx="1658.5" cy="302" r="7" fill="#e9e2fb"/>
+<path class="i" d="M1655.5 300.5L1661.5 300.5"/>
+<path class="i" d="M1655.5 303.5L1661.5 303.5"/>
+<text y="306" font-size="11" x="1673.5">comparator =, 2 bits ×3</text>
+<circle class="i" cx="1658.5" cy="320" r="7" fill="#e9e2fb"/>
+<path class="i" d="M1655.5 318.5L1661.5 318.5"/>
+<path class="i" d="M1655.5 321.5L1661.5 321.5"/>
+<text y="324" font-size="11" x="1673.5">comparator =, 3 bits ×3</text>
+<path class="i" fill="#ffffff" d="M1651.5 332h6a6 6 0 0 1 0 12h-6z"/>
+<text y="342" font-size="11" x="1673.5">AND ×6</text>
+<text y="270" font-size="11" x="1584.2">s2s</text>
+<text y="288" font-size="11" x="1584.2">g_port[*].ok</text>
+<text y="324" font-size="11" x="1584.2">s2</text>
+<text y="342" font-size="11" x="1584.2">ex_op</text>
+<text y="378" font-size="11" x="1584.2">g_port[*].y</text>
+<path class="w b" d="M1793.6 317L1838.4 317"/>
+<path class="w" d="M1798.6 322L1804.6 312"/>
+<text y="313" font-size="11" class="tg" x="1806.6">3×49</text>
+<path class="s" fill="#ffffff" d="M1838.4 309L1865.7 309L1873.7 317L1865.7 325L1838.4 325Z"/>
+<text y="321.3" font-size="12" x="1843.4">cdb</text>
+<path class="w b" d="M1793.6 341L1887.3 341"/>
+<path class="w" d="M1798.6 346L1804.6 336"/>
+<text y="337" font-size="11" class="tg" x="1806.6">157</text>
+<text y="336.3" font-size="12" x="1831.9">ex_b_ent</text>
+<path class="s" fill="#ffffff" d="M1913.3 667L1943.7 667L1951.7 675L1943.7 683L1913.3 683Z"/>
+<text y="679.3" font-size="12" x="1943.7" text-anchor="end">flush</text>
+<path class="w" d="M1951.7 675L1990 675"/>
+<path class="w" d="M1966.9 698L1972.9 688"/>
+<text y="689" font-size="11" class="tg" x="1974.9">6</text>
+<path class="s" fill="#ffffff" d="M1924.2 685L1955.9 685L1963.9 693L1955.9 701L1924.2 701Z"/>
+<text y="697.3" font-size="12" x="1955.9" text-anchor="end">head</text>
+<path class="w b" d="M1963.9 693L1990 693"/>
+<path class="w" d="M1954.7 716L1960.7 706"/>
+<text y="707" font-size="11" class="tg" x="1962.7">157</text>
+<path class="w b" d="M1909.3 711L1990 711"/>
+<path class="w u" d="M1909.3 729L1990 729"/>
+<rect class="s" x="1990" y="521" width="183.3" height="249" rx="4" fill="#eceff3"/>
+<a href="../L3_microarchitecture_units/branch_unit_structure.svg"><text y="540.7" font-size="13" class="B" x="2081.7" text-anchor="middle">branch_unit</text></a>
+<text y="557" font-size="11" class="tg" x="2081.7" text-anchor="middle">u_bru</text>
+<text y="571" font-size="11" class="tg" x="2081.7" text-anchor="middle">Execution compares the resolved </text>
+<text y="585" font-size="11" class="tg" x="2081.7" text-anchor="middle">direction and target against </text>
+<text y="599" font-size="11" class="tg" x="2081.7" text-anchor="middle">prediction. A redirect can start </text>
+<text y="613" font-size="11" class="tg" x="2081.7" text-anchor="middle">immediately, before the registered </text>
+<text y="627" font-size="11" class="tg" x="2081.7" text-anchor="middle">resolution broadcasts.</text>
+<rect class="i" x="2050.3" y="641" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="651" font-size="11" x="2073.3">branch_cond</text>
+<rect class="i" x="2050.3" y="659" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="669" font-size="11" x="2073.3">prefix_adder</text>
+<rect class="i" x="2050.3" y="677" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="687" font-size="11" x="2073.3">sum_eq</text>
+<rect class="i" x="2050.3" y="694" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2050.3 702l4 2.5l-4 2.5"/>
+<text y="705" font-size="11" x="2073.3">register, 1 bit ×2</text>
+<rect class="i" x="2050.3" y="712" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2050.3 720l4 2.5l-4 2.5"/>
+<text y="723" font-size="11" x="2073.3">register, 210 bits</text>
+<rect class="i" x="2050.3" y="730" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M2050.3 738l4 2.5l-4 2.5"/>
+<text y="741" font-size="11" x="2073.3">register, 32 bits</text>
+<text y="759" font-size="11" x="2073.3">……</text>
+<text y="715" font-size="11" x="1995">ex_b_ent</text>
+<path class="w b" d="M2173.3 657L2211.7 657"/>
+<path class="w" d="M2178.3 662L2184.3 652"/>
+<text y="653" font-size="11" class="tg" x="2186.3">211</text>
+<path class="s" fill="#ffffff" d="M2211.7 649L2236.4 649L2244.4 657L2236.4 665L2211.7 665Z"/>
+<text y="661.3" font-size="12" x="2216.7">res</text>
+<path class="w" d="M2173.3 675L2211.7 675"/>
+<path class="s" fill="#ffffff" d="M2211.7 667L2261.7 667L2269.7 675L2261.7 683L2211.7 683Z"/>
+<text y="679.3" font-size="12" x="2216.7">rd_valid</text>
+<path class="w" d="M2173.3 693L2211.7 693"/>
+<path class="s" fill="#ffffff" d="M2211.7 685L2252.4 685L2260.4 693L2252.4 701L2211.7 701Z"/>
+<text y="697.3" font-size="12" x="2216.7">rd_ctx</text>
+<path class="w b" d="M2173.3 711L2211.7 711"/>
+<path class="w" d="M2178.3 716L2184.3 706"/>
+<text y="707" font-size="11" class="tg" x="2186.3">73</text>
+<path class="s" fill="#ffffff" d="M2211.7 703L2230.4 703L2238.4 711L2230.4 719L2211.7 719Z"/>
+<text y="715.3" font-size="12" x="2216.7">rd</text>
+<path class="w" d="M2173.3 729L2211.7 729"/>
+<path class="s" fill="#ffffff" d="M2211.7 721L2271.1 721L2279.1 729L2271.1 737L2211.7 737Z"/>
+<text y="733.3" font-size="12" x="2216.7">bad_valid</text>
+<path class="w b" d="M2173.3 747L2211.7 747"/>
+<path class="w" d="M2178.3 752L2184.3 742"/>
+<text y="743" font-size="11" class="tg" x="2186.3">32</text>
+<path class="s" fill="#ffffff" d="M2211.7 739L2265.1 739L2273.1 747L2265.1 755L2211.7 755Z"/>
+<text y="751.3" font-size="12" x="2216.7">bad_tval</text>
+<path class="w u" d="M420.8 535L426.8 535"/>
+<rect class="i" x="426.8" y="497" width="85.4" height="76" rx="3" fill="#ffffff"/>
+<text y="510" font-size="11" class="tg" x="469.4" text-anchor="middle">from exec_port</text>
+<path class="f" d="M426.8 514L512.1 514"/>
+<text y="526" font-size="11" x="431.8">ex_v</text>
+<text y="526" font-size="11" class="tg" x="507.1" text-anchor="end">3</text>
+<text y="540" font-size="11" x="431.8">ex_op</text>
+<text y="540" font-size="11" class="tg" x="507.1" text-anchor="end">3×83</text>
+<text y="554" font-size="11" x="431.8">ex_a</text>
+<text y="554" font-size="11" class="tg" x="507.1" text-anchor="end">3×32</text>
+<text y="568" font-size="11" x="431.8">ex_b</text>
+<text y="568" font-size="11" class="tg" x="507.1" text-anchor="end">3×32</text>
+<path class="w u" d="M512.1 535L518.1 535"/>
+<path class="w u" d="M843.8 472L849.8 472"/>
+<rect class="i" x="849.8" y="399" width="92.7" height="146" rx="3" fill="#ffffff"/>
+<text y="412" font-size="11" class="tg" x="896.2" text-anchor="middle">from muldiv_unit</text>
+<path class="f" d="M849.8 416L942.5 416"/>
+<text y="428" font-size="11" x="854.8">mul_next</text>
+<text y="428" font-size="11" class="tg" x="937.5" text-anchor="end">1</text>
+<text y="442" font-size="11" x="854.8">div_hold</text>
+<text y="442" font-size="11" class="tg" x="937.5" text-anchor="end">1</text>
+<text y="456" font-size="11" x="854.8">mul_now</text>
+<text y="456" font-size="11" class="tg" x="937.5" text-anchor="end">1</text>
+<text y="470" font-size="11" x="854.8">div_now</text>
+<text y="470" font-size="11" class="tg" x="937.5" text-anchor="end">1</text>
+<text y="484" font-size="11" x="854.8">div_idle</text>
+<text y="484" font-size="11" class="tg" x="937.5" text-anchor="end">1</text>
+<text y="498" font-size="11" x="854.8">mul_win</text>
+<text y="498" font-size="11" class="tg" x="937.5" text-anchor="end">32</text>
+<text y="512" font-size="11" x="854.8">div_win</text>
+<text y="512" font-size="11" class="tg" x="937.5" text-anchor="end">32</text>
+<text y="526" font-size="11" x="854.8">mul_y</text>
+<text y="526" font-size="11" class="tg" x="937.5" text-anchor="end">32</text>
+<text y="540" font-size="11" x="854.8">div_y</text>
+<text y="540" font-size="11" class="tg" x="937.5" text-anchor="end">32</text>
+<path class="w u" d="M942.5 472L948.5 472"/>
+<path class="w u" d="M420.8 632L426.8 632"/>
+<rect class="i" x="426.8" y="587" width="85.4" height="90" rx="3" fill="#ffffff"/>
+<text y="600" font-size="11" class="tg" x="469.4" text-anchor="middle">from exec_port</text>
+<path class="f" d="M426.8 604L512.1 604"/>
+<text y="616" font-size="11" x="431.8">rr_op</text>
+<text y="616" font-size="11" class="tg" x="507.1" text-anchor="end">3×83</text>
+<text y="630" font-size="11" x="431.8">ex_op</text>
+<text y="630" font-size="11" class="tg" x="507.1" text-anchor="end">3×83</text>
+<text y="644" font-size="11" x="431.8">ex_v</text>
+<text y="644" font-size="11" class="tg" x="507.1" text-anchor="end">3</text>
+<text y="658" font-size="11" x="431.8">ex_a</text>
+<text y="658" font-size="11" class="tg" x="507.1" text-anchor="end">3×32</text>
+<text y="672" font-size="11" x="431.8">ex_y</text>
+<text y="672" font-size="11" class="tg" x="507.1" text-anchor="end">3×32</text>
+<path class="w u" d="M512.1 632L518.1 632"/>
+<path class="w u" d="M413.7 819L419.7 819"/>
+<rect class="i" x="419.7" y="781" width="99.4" height="76" rx="3" fill="#ffffff"/>
+<text y="794" font-size="11" class="tg" x="469.4" text-anchor="middle">from issue_queue</text>
+<path class="f" d="M419.7 798L519.2 798"/>
+<text y="810" font-size="11" x="424.7">sel_v</text>
+<text y="810" font-size="11" class="tg" x="514.2" text-anchor="end">3</text>
+<text y="824" font-size="11" x="424.7">sel_cls</text>
+<text y="824" font-size="11" class="tg" x="514.2" text-anchor="end">3×4</text>
+<text y="838" font-size="11" x="424.7">sel_op</text>
+<text y="838" font-size="11" class="tg" x="514.2" text-anchor="end">3×83</text>
+<text y="852" font-size="11" x="424.7">sel_ldv</text>
+<text y="852" font-size="11" class="tg" x="514.2" text-anchor="end">6×3</text>
+<path class="w u" d="M519.2 819L525.2 819"/>
+<path class="w u" d="M420.8 729L426.8 729"/>
+<rect class="i" x="426.8" y="691" width="85.4" height="76" rx="3" fill="#ffffff"/>
+<text y="704" font-size="11" class="tg" x="469.4" text-anchor="middle">from exec_port</text>
+<path class="f" d="M426.8 708L512.1 708"/>
+<text y="720" font-size="11" x="431.8">ex_v</text>
+<text y="720" font-size="11" class="tg" x="507.1" text-anchor="end">3</text>
+<text y="734" font-size="11" x="431.8">ex_op</text>
+<text y="734" font-size="11" class="tg" x="507.1" text-anchor="end">3×83</text>
+<text y="748" font-size="11" x="431.8">ex_a</text>
+<text y="748" font-size="11" class="tg" x="507.1" text-anchor="end">3×32</text>
+<text y="762" font-size="11" x="431.8">ex_b</text>
+<text y="762" font-size="11" class="tg" x="507.1" text-anchor="end">3×32</text>
+<path class="w u" d="M512.1 729L518.1 729"/>
+<path class="f" d="M22 962L2283.1 962"/>
+<path class="w" d="M22 975L46 975"/>
+<path class="w b" d="M22 982L46 982"/>
+<text y="982" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 971L305.8 971L312.8 978L305.8 985L289.8 985Z"/>
+<text y="982" font-size="11" class="tg" x="318.8">module port</text>
+<path class="w u" d="M398.9 978L422.9 978"/>
+<text y="982" font-size="11" class="tg" x="428.9">bundle: the box lists its signals</text>
+<rect class="s" x="604.5" y="968" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="602" y="970.5" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="599.5" y="973" width="14" height="11" fill="#ffffff"/>
+<text y="982" font-size="11" class="tg" x="625.5">stack: one copy per index</text>
+</svg>

@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3272" height="1000" viewBox="0 0 3272 1000"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="3272" height="1000" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">inorder_core</text>
+<text y="40" font-size="14" x="160.3">Fetch, decode, execute, memory and writeback form the single-issue reference pipeline. Static prediction chooses fall-through.</text>
+<text y="34.7" font-size="13" class="B" x="3250.3" text-anchor="end">Overview datapath</text>
+<a href="inorder_core_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2861.5">Detailed datapath</text></a>
+<a href="../../hardware_design/L5_processor/inorder_core_structure.svg"><text y="52.3" font-size="12" class="tl" x="2969.5">Circuit</text></a>
+<a href="inorder_p3_top_detailed.svg"><text y="52.3" font-size="12" class="tl" x="3017.5">Parent inorder_p3_top</text></a>
+<a href="inorder_top_detailed.svg"><text y="52.3" font-size="12" class="tl" x="3150.9">Parent inorder_top</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with MUL_STAGES=3, MEM_BASE=2147483648, MEM_AW=22</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L3250.3 109"/>
+<path class="w u" d="M628.7 759L638.7 759L638.7 504L657.7 504"/>
+<path class="w u" d="M1247.7 441L1266.7 441L1266.7 428L1385.8 428"/>
+<path class="w u" d="M1247.7 459L1257.7 459L1257.7 318L1656.2 318"/>
+<path class="w u" d="M1581.7 437L1637.2 437L1637.2 336L1656.2 336"/>
+<path class="w u" d="M1247.7 477L1646.2 477L1646.2 437L1656.2 437"/>
+<path class="w u" d="M1581.7 455L1656.2 455"/>
+<path class="w u" d="M1247.7 495L1937.1 495L1937.1 282L1956.1 282"/>
+<path class="w u" d="M1918.1 455L1928.1 455L1928.1 300L1956.1 300"/>
+<path class="w u" d="M1247.7 513L1257.7 513L1257.7 505L1946.1 505L1946.1 455L1956.1 455"/>
+<path class="w u" d="M1918.1 473L1956.1 473"/>
+<path class="w u" d="M1247.7 531L2257.3 531L2257.3 181L2434.3 181"/>
+<path class="w u" d="M2238.3 282L2248.3 282L2248.3 199L2434.3 199"/>
+<path class="w u" d="M1247.7 549L2275.3 549L2275.3 287L2434.3 287"/>
+<path class="w u" d="M2238.3 437L2248.3 437L2248.3 305L2434.3 305"/>
+<path class="w u" d="M1247.7 567L1266.7 567L1266.7 583L2754.7 583"/>
+<path class="w u" d="M2571.6 190L2744.7 190L2744.7 601L2754.7 601"/>
+<path class="w u" d="M2571.6 296L2735.7 296L2735.7 619L2754.7 619"/>
+<path class="w u" d="M1247.7 585L1257.7 585L1257.7 593L2293.3 593L2293.3 725L2973.3 725L2973.3 574L2992.3 574"/>
+<path class="w u" d="M2238.3 455L2266.3 455L2266.3 221L2982.3 221L2982.3 592L2992.3 592"/>
+<path class="w u" d="M2963.3 610L2992.3 610"/>
+<path class="w u" d="M628.7 777L647.7 777L647.7 729L2311.3 729L2311.3 507L2357.3 507"/>
+<path class="w u" d="M1247.7 603L2338.3 603L2338.3 525L2357.3 525"/>
+<path class="w u" d="M2238.3 300L2347.3 300L2347.3 543L2357.3 543"/>
+<path class="w u" d="M2238.3 473L2329.3 473L2329.3 561L2357.3 561"/>
+<path class="w u" d="M1247.7 621L1257.7 621L1257.7 613L2284.3 613L2284.3 388L2357.3 388"/>
+<path class="w u" d="M2238.3 318L2329.3 318L2329.3 406L2357.3 406"/>
+<path class="w u" d="M2238.3 491L2338.3 491L2338.3 424L2357.3 424"/>
+<path class="w u" d="M628.7 795L1294.7 795"/>
+<path class="w u" d="M1247.7 639L1284.7 639L1284.7 813L1294.7 813"/>
+<path class="w u" d="M628.7 813L1257.7 813L1257.7 936L2329.3 936L2329.3 649L2357.3 649"/>
+<path class="w u" d="M1247.7 657L1266.7 657L1266.7 623L2338.3 623L2338.3 667L2357.3 667"/>
+<path class="w u" d="M2238.3 336L2320.3 336L2320.3 685L2357.3 685"/>
+<path class="w u" d="M2238.3 509L2302.3 509L2302.3 703L2357.3 703"/>
+<path class="w u" d="M1247.7 675L1275.7 675L1275.7 707L1294.7 707"/>
+<path class="w u" d="M628.7 831L638.7 831L638.7 946L1275.7 946L1275.7 896L1294.7 896"/>
+<path class="w u" d="M1247.7 693L1266.7 693L1266.7 914L1294.7 914"/>
+<path class="s" fill="#ffffff" d="M115.1 667L236.1 667L244.1 675L236.1 683L115.1 683Z"/>
+<text y="679.3" font-size="12" x="236.1" text-anchor="end">imem_gnt, dmem_gnt</text>
+<path class="w u" d="M244.1 675L250.1 675"/>
+<text y="697.3" font-size="12" x="240.1" text-anchor="end">if_id.ifault, if_id.instr +41: pc, ex_mem +6</text>
+<path class="w u" d="M244.1 693L250.1 693"/>
+<text y="715.3" font-size="12" x="240.1" text-anchor="end">u_dec: dec</text>
+<path class="w u" d="M244.1 711L250.1 711"/>
+<text y="733.3" font-size="12" class="tc" x="240.1" text-anchor="end">u_haz: stall_id</text>
+<path class="w u c" d="M244.1 729L250.1 729"/>
+<text y="751.3" font-size="12" x="240.1" text-anchor="end">u_fa: op_a</text>
+<path class="w u" d="M244.1 747L250.1 747"/>
+<text y="769.3" font-size="12" x="240.1" text-anchor="end">u_alu: alu_y</text>
+<path class="w u" d="M244.1 765L250.1 765"/>
+<text y="787.3" font-size="12" x="240.1" text-anchor="end">u_sta: ex_misal</text>
+<path class="w u" d="M244.1 783L250.1 783"/>
+<text y="805.3" font-size="12" x="240.1" text-anchor="end">u_mul: mul_y, mul_done</text>
+<path class="w u" d="M244.1 801L250.1 801"/>
+<text y="823.3" font-size="12" x="240.1" text-anchor="end">u_br: taken</text>
+<path class="w u" d="M244.1 819L250.1 819"/>
+<text y="841.3" font-size="12" x="240.1" text-anchor="end">u_tgt: tgt_sum</text>
+<path class="w u" d="M244.1 837L250.1 837"/>
+<text y="859.3" font-size="12" x="240.1" text-anchor="end">u_div: div_y, div_rdy +1</text>
+<path class="w u" d="M244.1 855L250.1 855"/>
+<text y="877.3" font-size="12" x="240.1" text-anchor="end">u_lda: ld_y</text>
+<path class="w u" d="M244.1 873L250.1 873"/>
+<text y="895.3" font-size="12" x="240.1" text-anchor="end">u_csr: mtvec, mepc +2</text>
+<path class="w u" d="M244.1 891L250.1 891"/>
+<rect class="s" x="250.1" y="619" width="208.9" height="285" rx="4" fill="#fed7aa"/>
+<text y="638.7" font-size="13" class="B" x="354.5" text-anchor="middle">Wiring and combinational logic</text>
+<text y="655" font-size="11" class="tg" x="354.5" text-anchor="middle">imem_req, imem_addr +48</text>
+<path class="w u" d="M459 735L465 735"/>
+<path class="s" fill="#ffffff" d="M465 727L616.7 727L624.7 735L616.7 743L465 743Z"/>
+<text y="739.3" font-size="12" x="470">imem_req, imem_addr +22</text>
+<path class="w u" d="M459 759L628.7 759"/>
+<path class="w u" d="M459 777L628.7 777"/>
+<path class="w u" d="M459 795L628.7 795"/>
+<path class="w u" d="M459 813L628.7 813"/>
+<path class="w u" d="M459 831L628.7 831"/>
+<path class="s" fill="#ffffff" d="M661.7 478L789.4 478L797.4 486L789.4 494L661.7 494Z"/>
+<text y="490.3" font-size="12" x="789.4" text-anchor="end">imem_rdata, imem_gnt</text>
+<path class="w u" d="M797.4 486L803.4 486"/>
+<path class="w u" d="M657.7 504L803.4 504"/>
+<text y="526.3" font-size="12" x="793.4" text-anchor="end">u_dec: dec</text>
+<path class="w u" d="M797.4 522L803.4 522"/>
+<text y="544.3" font-size="12" x="793.4" text-anchor="end">u_rf: rf_r</text>
+<path class="w u" d="M797.4 540L803.4 540"/>
+<text y="562.3" font-size="12" class="tc" x="793.4" text-anchor="end">u_haz: stall_id</text>
+<path class="w u c" d="M797.4 558L803.4 558"/>
+<text y="580.3" font-size="12" x="793.4" text-anchor="end">u_fa: op_a</text>
+<path class="w u" d="M797.4 576L803.4 576"/>
+<text y="598.3" font-size="12" x="793.4" text-anchor="end">u_fb: op_b</text>
+<path class="w u" d="M797.4 594L803.4 594"/>
+<text y="616.3" font-size="12" x="793.4" text-anchor="end">u_sta: ex_be, st_data</text>
+<path class="w u" d="M797.4 612L803.4 612"/>
+<text y="634.3" font-size="12" x="793.4" text-anchor="end">u_mul: mul_done, mul_y</text>
+<path class="w u" d="M797.4 630L803.4 630"/>
+<rect class="s" x="803.4" y="367" width="214.2" height="339" rx="4" fill="#fed7aa"/>
+<text y="386.7" font-size="13" class="B" x="910.5" text-anchor="middle">State storage</text>
+<text y="403" font-size="11" class="tg" x="910.5" text-anchor="middle">if_id.ifault, if_id.instr +41</text>
+<text y="508" font-size="11" x="808.4">stall_mem, stall_ex +20</text>
+<path class="w u" d="M1017.6 423L1247.7 423"/>
+<text y="418.3" font-size="12" x="1023.6">if_id.ifault, if_id.instr +41: pc, ex_mem +6</text>
+<path class="w u" d="M1017.6 441L1247.7 441"/>
+<path class="w u" d="M1017.6 459L1247.7 459"/>
+<path class="w u" d="M1017.6 477L1247.7 477"/>
+<path class="w u" d="M1017.6 495L1247.7 495"/>
+<path class="w u" d="M1017.6 513L1247.7 513"/>
+<path class="w u" d="M1017.6 531L1247.7 531"/>
+<path class="w u" d="M1017.6 549L1247.7 549"/>
+<path class="w u" d="M1017.6 567L1247.7 567"/>
+<path class="w u" d="M1017.6 585L1247.7 585"/>
+<path class="w u" d="M1017.6 603L1247.7 603"/>
+<path class="w u" d="M1017.6 621L1247.7 621"/>
+<path class="w u" d="M1017.6 639L1247.7 639"/>
+<path class="w u" d="M1017.6 657L1247.7 657"/>
+<path class="w u" d="M1017.6 675L1247.7 675"/>
+<path class="w u" d="M1017.6 693L1247.7 693"/>
+<path class="w u" d="M1385.8 428L1391.8 428"/>
+<rect class="s" x="1391.8" y="345" width="119.2" height="123" rx="4" fill="#dbeafe"/>
+<a href="../L3_microarchitecture_units/decoder_detailed.svg"><text y="364.7" font-size="13" class="B" x="1451.4" text-anchor="middle">decoder</text></a>
+<text y="381" font-size="11" class="tg" x="1451.4" text-anchor="middle">u_dec</text>
+<text y="432" font-size="11" x="1396.8">if_id</text>
+<path class="w u" d="M1511 401L1581.7 401"/>
+<text y="396.3" font-size="12" x="1517">u_dec: dec</text>
+<path class="w u" d="M1511 419L1581.7 419"/>
+<text y="414.3" font-size="12" x="1517">u_dec: dec</text>
+<path class="w u" d="M1511 437L1581.7 437"/>
+<path class="w u" d="M1511 455L1581.7 455"/>
+<path class="w u" d="M1656.2 318L1662.2 318"/>
+<path class="w u" d="M1656.2 336L1662.2 336"/>
+<rect class="s" x="1662.2" y="262" width="143.6" height="87" rx="4" fill="#e9d5ff"/>
+<a href="../L2_building_blocks/regfile_mp_detailed.svg"><text y="281.7" font-size="13" class="B" x="1734" text-anchor="middle">regfile_mp</text></a>
+<text y="298" font-size="11" class="tg" x="1734" text-anchor="middle">u_rf</text>
+<text y="322" font-size="11" x="1667.2">mem_wb</text>
+<text y="340" font-size="11" x="1667.2">dec</text>
+<path class="w u" d="M1805.8 327L1863.2 327"/>
+<text y="322.3" font-size="12" x="1811.8">u_rf: rf_r</text>
+<path class="w u" d="M1656.2 437L1662.2 437"/>
+<path class="w u" d="M1656.2 455L1662.2 455"/>
+<rect class="s" x="1662.2" y="363" width="167.2" height="123" rx="4" fill="#f1f5f9"/>
+<a href="../L3_microarchitecture_units/hazard_unit_detailed.svg"><text y="382.7" font-size="13" class="B" x="1745.8" text-anchor="middle">hazard_unit</text></a>
+<text y="399" font-size="11" class="tg" x="1745.8" text-anchor="middle">u_haz</text>
+<text y="441" font-size="11" x="1667.2">if_id, id_ex +2</text>
+<text y="459" font-size="11" x="1667.2">dec</text>
+<path class="w u c" d="M1829.4 419L1918.1 419"/>
+<text y="414.3" font-size="12" class="tc" x="1835.4">u_haz: stall_id</text>
+<path class="w u c" d="M1829.4 437L1918.1 437"/>
+<text y="432.3" font-size="12" class="tc" x="1835.4">u_haz: stall_id</text>
+<path class="w u" d="M1829.4 455L1918.1 455"/>
+<path class="w u" d="M1829.4 473L1918.1 473"/>
+<path class="w u" d="M1956.1 282L1962.1 282"/>
+<path class="w u" d="M1956.1 300L1962.1 300"/>
+<rect class="s" x="1962.1" y="190" width="207.5" height="159" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_n_detailed.svg"><text y="209.7" font-size="13" class="B" x="2065.9" text-anchor="middle">mux_n</text></a>
+<text y="226" font-size="11" class="tg" x="2065.9" text-anchor="middle">u_fa</text>
+<text y="286" font-size="11" x="1967.1">ex_mem, mem_wb +1</text>
+<text y="304" font-size="11" x="1967.1">fwd_a</text>
+<path class="w u" d="M2169.6 246L2238.3 246"/>
+<text y="241.3" font-size="12" x="2175.6">u_fa: op_a</text>
+<path class="w u" d="M2169.6 264L2238.3 264"/>
+<text y="259.3" font-size="12" x="2175.6">u_fa: op_a</text>
+<path class="w u" d="M2169.6 282L2238.3 282"/>
+<path class="w u" d="M2169.6 300L2238.3 300"/>
+<path class="w u" d="M2169.6 318L2238.3 318"/>
+<path class="w u" d="M2169.6 336L2238.3 336"/>
+<path class="w u" d="M1956.1 455L1962.1 455"/>
+<path class="w u" d="M1956.1 473L1962.1 473"/>
+<rect class="s" x="1962.1" y="363" width="207.5" height="159" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_n_detailed.svg"><text y="382.7" font-size="13" class="B" x="2065.9" text-anchor="middle">mux_n</text></a>
+<text y="399" font-size="11" class="tg" x="2065.9" text-anchor="middle">u_fb</text>
+<text y="459" font-size="11" x="1967.1">ex_mem, mem_wb +1</text>
+<text y="477" font-size="11" x="1967.1">fwd_b</text>
+<path class="w u" d="M2169.6 419L2238.3 419"/>
+<text y="414.3" font-size="12" x="2175.6">u_fb: op_b</text>
+<path class="w u" d="M2169.6 437L2238.3 437"/>
+<path class="w u" d="M2169.6 455L2238.3 455"/>
+<path class="w u" d="M2169.6 473L2238.3 473"/>
+<path class="w u" d="M2169.6 491L2238.3 491"/>
+<path class="w u" d="M2169.6 509L2238.3 509"/>
+<path class="w u" d="M2434.3 181L2440.3 181"/>
+<path class="w u" d="M2434.3 199L2440.3 199"/>
+<rect class="s" x="2440.3" y="125" width="125.3" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_n_detailed.svg"><text y="144.7" font-size="13" class="B" x="2503" text-anchor="middle">mux_n</text></a>
+<text y="161" font-size="11" class="tg" x="2503" text-anchor="middle">u_sa</text>
+<text y="185" font-size="11" x="2445.3">id_ex</text>
+<text y="203" font-size="11" x="2445.3">op_a</text>
+<path class="w u" d="M2565.6 190L2571.6 190"/>
+<path class="w u" d="M2434.3 287L2440.3 287"/>
+<path class="w u" d="M2434.3 305L2440.3 305"/>
+<rect class="s" x="2440.3" y="231" width="125.3" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/mux_n_detailed.svg"><text y="250.7" font-size="13" class="B" x="2503" text-anchor="middle">mux_n</text></a>
+<text y="267" font-size="11" class="tg" x="2503" text-anchor="middle">u_sb</text>
+<text y="291" font-size="11" x="2445.3">id_ex</text>
+<text y="309" font-size="11" x="2445.3">op_b</text>
+<path class="w u" d="M2565.6 296L2571.6 296"/>
+<path class="w u" d="M2754.7 583L2760.7 583"/>
+<path class="w u" d="M2754.7 601L2760.7 601"/>
+<path class="w u" d="M2754.7 619L2760.7 619"/>
+<rect class="s" x="2760.7" y="527" width="125.9" height="105" rx="4" fill="#fed7aa"/>
+<a href="../L3_microarchitecture_units/alu_detailed.svg"><text y="546.7" font-size="13" class="B" x="2823.6" text-anchor="middle">alu</text></a>
+<text y="563" font-size="11" class="tg" x="2823.6" text-anchor="middle">u_alu</text>
+<text y="587" font-size="11" x="2765.7">id_ex</text>
+<text y="605" font-size="11" x="2765.7">alu_a</text>
+<text y="623" font-size="11" x="2765.7">alu_b</text>
+<path class="w u" d="M2886.6 592L2963.3 592"/>
+<text y="587.3" font-size="12" x="2892.6">u_alu: alu_y</text>
+<path class="w u" d="M2886.6 610L2963.3 610"/>
+<path class="w u" d="M2992.3 574L2998.3 574"/>
+<path class="w u" d="M2992.3 592L2998.3 592"/>
+<path class="w u" d="M2992.3 610L2998.3 610"/>
+<rect class="s" x="2998.3" y="518" width="125.3" height="105" rx="4" fill="#d1fae5"/>
+<a href="../L3_microarchitecture_units/store_align_detailed.svg"><text y="537.7" font-size="13" class="B" x="3060.9" text-anchor="middle">store_align</text></a>
+<text y="554" font-size="11" class="tg" x="3060.9" text-anchor="middle">u_sta</text>
+<text y="578" font-size="11" x="3003.3">id_ex</text>
+<text y="596" font-size="11" x="3003.3">op_b</text>
+<text y="614" font-size="11" x="3003.3">alu_y</text>
+<path class="w u" d="M3123.6 583L3218.9 583"/>
+<text y="578.3" font-size="12" x="3129.6">u_sta: ex_misal</text>
+<path class="w u" d="M3123.6 601L3250.3 601"/>
+<text y="596.3" font-size="12" x="3129.6">u_sta: ex_be, st_data</text>
+<path class="w u" d="M2357.3 507L2363.3 507"/>
+<path class="w u" d="M2357.3 525L2363.3 525"/>
+<path class="w u" d="M2357.3 543L2363.3 543"/>
+<path class="w u" d="M2357.3 561L2363.3 561"/>
+<rect class="s" x="2363.3" y="451" width="204.1" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L3_microarchitecture_units/mul_unit_detailed.svg"><text y="470.7" font-size="13" class="B" x="2465.4" text-anchor="middle">mul_unit</text></a>
+<text y="487" font-size="11" class="tg" x="2465.4" text-anchor="middle">u_mul</text>
+<text y="511" font-size="11" x="2368.3">flush_mem, mul_start</text>
+<text y="529" font-size="11" x="2368.3">id_ex</text>
+<text y="547" font-size="11" x="2368.3">op_a</text>
+<text y="565" font-size="11" x="2368.3">op_b</text>
+<path class="w u" d="M2567.5 525L2710.2 525"/>
+<text y="520.3" font-size="12" x="2573.5">u_mul: mul_y, mul_done</text>
+<path class="w u" d="M2567.5 543L2710.2 543"/>
+<text y="538.3" font-size="12" x="2573.5">u_mul: mul_done, mul_y</text>
+<path class="w u" d="M2357.3 388L2363.3 388"/>
+<path class="w u" d="M2357.3 406L2363.3 406"/>
+<path class="w u" d="M2357.3 424L2363.3 424"/>
+<rect class="s" x="2363.3" y="332" width="125.3" height="105" rx="4" fill="#f1f5f9"/>
+<a href="../L3_microarchitecture_units/branch_cond_detailed.svg"><text y="351.7" font-size="13" class="B" x="2426" text-anchor="middle">branch_cond</text></a>
+<text y="368" font-size="11" class="tg" x="2426" text-anchor="middle">u_br</text>
+<text y="392" font-size="11" x="2368.3">id_ex</text>
+<text y="410" font-size="11" x="2368.3">op_a</text>
+<text y="428" font-size="11" x="2368.3">op_b</text>
+<path class="w u" d="M2488.6 406L2560.6 406"/>
+<text y="401.3" font-size="12" x="2494.6">u_br: taken</text>
+<path class="w u" d="M1294.7 795L1300.7 795"/>
+<path class="w u" d="M1294.7 813L1300.7 813"/>
+<rect class="s" x="1300.7" y="739" width="141.2" height="87" rx="4" fill="#f1f5f9"/>
+<a href="../L2_building_blocks/prefix_adder_detailed.svg"><text y="758.7" font-size="13" class="B" x="1371.3" text-anchor="middle">prefix_adder</text></a>
+<text y="775" font-size="11" class="tg" x="1371.3" text-anchor="middle">u_tgt</text>
+<text y="799" font-size="11" x="1305.7">tgt_base</text>
+<text y="817" font-size="11" x="1305.7">id_ex</text>
+<path class="w u" d="M1441.9 804L1530 804"/>
+<text y="799.3" font-size="12" x="1447.9">u_tgt: tgt_sum</text>
+<path class="w u" d="M2357.3 649L2363.3 649"/>
+<path class="w u" d="M2357.3 667L2363.3 667"/>
+<path class="w u" d="M2357.3 685L2363.3 685"/>
+<path class="w u" d="M2357.3 703L2363.3 703"/>
+<rect class="s" x="2363.3" y="593" width="224.6" height="123" rx="4" fill="#fed7aa"/>
+<a href="../L3_microarchitecture_units/divider_detailed.svg"><text y="612.7" font-size="13" class="B" x="2475.6" text-anchor="middle">divider</text></a>
+<text y="629" font-size="11" class="tg" x="2475.6" text-anchor="middle">u_div</text>
+<text y="653" font-size="11" x="2368.3">stall_mem, flush_mem +1</text>
+<text y="671" font-size="11" x="2368.3">id_ex</text>
+<text y="689" font-size="11" x="2368.3">op_a</text>
+<text y="707" font-size="11" x="2368.3">op_b</text>
+<path class="w u" d="M2587.9 676L2725.7 676"/>
+<text y="671.3" font-size="12" x="2593.9">u_div: div_y, div_rdy +1</text>
+<path class="s" fill="#ffffff" d="M1298.7 681L1371.1 681L1379.1 689L1371.1 697L1298.7 697Z"/>
+<text y="693.3" font-size="12" x="1371.1" text-anchor="end">dmem_rdata</text>
+<path class="w u" d="M1379.1 689L1385.1 689"/>
+<path class="w u" d="M1294.7 707L1385.1 707"/>
+<rect class="s" x="1385.1" y="633" width="141.2" height="87" rx="4" fill="#d1fae5"/>
+<a href="../L3_microarchitecture_units/load_align_detailed.svg"><text y="652.7" font-size="13" class="B" x="1455.7" text-anchor="middle">load_align</text></a>
+<text y="669" font-size="11" class="tg" x="1455.7" text-anchor="middle">u_lda</text>
+<text y="711" font-size="11" x="1390.1">ex_mem</text>
+<path class="w u" d="M1526.2 698L1596.3 698"/>
+<text y="693.3" font-size="12" x="1532.2">u_lda: ld_y</text>
+<path class="w u" d="M1294.7 896L1300.7 896"/>
+<path class="w u" d="M1294.7 914L1300.7 914"/>
+<rect class="s" x="1300.7" y="840" width="193.5" height="87" rx="4" fill="#fce7f3"/>
+<a href="../L3_microarchitecture_units/csr_file_detailed.svg"><text y="859.7" font-size="13" class="B" x="1397.4" text-anchor="middle">csr_file</text></a>
+<text y="876" font-size="11" class="tg" x="1397.4" text-anchor="middle">u_csr</text>
+<text y="900" font-size="11" x="1305.7">flush_mem, trap +3</text>
+<text y="918" font-size="11" x="1305.7">ex_mem, mem_wb</text>
+<path class="w u" d="M1494.2 905L1627.2 905"/>
+<text y="900.3" font-size="12" x="1500.2">u_csr: mtvec, mepc +2</text>
+<path class="f" d="M22 958L3250.3 958"/>
+<path class="w" d="M22 971L46 971"/>
+<path class="w b" d="M22 978L46 978"/>
+<text y="978" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 974L313.8 974"/>
+<text y="978" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 967L526.6 967L533.6 974L526.6 981L510.6 981Z"/>
+<text y="978" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

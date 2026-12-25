@@ -1,0 +1,40 @@
+---
+/**
+ * Frame of every reading page of the section: navigation on the left, the text, its contents on the right. It uses the
+ * columns of the site's documentation pages, a little wider, because the drawings need the room.
+ */
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import Neighbours from '../components/Neighbours.astro';
+import Toc from '../components/Toc.astro';
+import type { TocEntry } from '../lib/markdown.ts';
+import { href, paths } from '../lib/routes.ts';
+import { langOf } from '../lib/ui.ts';
+import { SECTIONS, copy, link, pageTitle, partsOf } from './index.ts';
+
+interface Props { part: string; title: string; summary: string; toc: TocEntry[]; order?: string[] }
+const { part, title, summary, toc, order } = Astro.props, lang = langOf(Astro.params), L = copy(lang), url = link(lang);
+const [section] = part.split('/'), current = SECTIONS.find((s) => s.part === section)!, pages = order ?? partsOf(section!), at = pages.indexOf(part);
+const neighbour = (i: number) => (pages[i] ? { href: url(pages[i]!), title: pageTitle(pages[i]!, lang) } : null);
+// Pages that lie below another page appear in the breadcrumb and are indented in the list.
+const above = part.split('/').slice(0, -1).map((_, i, all) => all.slice(0, i + 1).join('/')).slice(1);
+---
+<div class="docs pv-docs">
+  <Breadcrumbs items={[{ title: L('项目', 'Projects'), href: href(lang, paths.projects) }, { title: 'PRISM-V', href: url() }, ...(part === section ? [] : [{ title: L(current.zh, current.en), href: url(section) }]), ...above.map((p) => ({ title: pageTitle(p, lang), href: url(p) })), { title }]}/>
+  <aside class="docs-nav pv-side"><slot name="nav">
+    <details open data-responsive-details>
+      <summary><span>{L(current.zh, current.en)}</span><Icon name="chevron" size={15} class="disclosure"/></summary>
+      <nav aria-label={L(current.zh, current.en)}><ol>{partsOf(section!).map((p) => <li class:list={{ sub: p.split('/').length > 2 }}><a href={url(p)} aria-current={p === part ? 'page' : undefined}>{p === section ? L('本章首页', 'Introduction') : pageTitle(p, lang)}</a></li>)}</ol></nav>
+    </details>
+  </slot></aside>
+  <article class="docs-text">
+    <header class="article-header">
+      <slot name="eyebrow"/>
+      <h1>{title}</h1>
+      <slot name="summary"><p class="abstract">{summary}</p></slot>
+      <slot name="facts"/>
+    </header>
+    <Toc headings={toc}/>
+    <div class="pv-body"><slot/><Neighbours prev={neighbour(at - 1)} next={at < 0 ? null : neighbour(at + 1)}/></div>
+  </article>
+</div>

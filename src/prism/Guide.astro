@@ -1,0 +1,67 @@
+---
+import {hardware,copy,link,asset,diagram} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+const lang=langOf(Astro.params), L=copy(lang),url=link(lang);
+const steps=[
+ ['full_adder','先学会相加','Start with one bit',
+ '把两个输入位与低位的进位相加，结果有两位。最低位是和，最高位是传给下一级的进位。将相同单元串起来很直观，但高位必须等待低位。打开前缀加法器，看成组产生与传播如何缩短这条依赖链。',
+ 'Add two bits and the carry from a lower position. The low bit of the result is the sum. The high bit becomes the next carry. Chaining these cells puts every carry on the way to the top bit. Follow the generate and propagate groups in the prefix adder to see how work can overlap.',
+ 'half_adder ripple_adder prefix_adder'],
+ ['inorder_core','顺序执行的代价','Why a pipeline waits',
+ '取指、译码、执行、访存、写回五级同时处理不同的指令。转发能把已有的结果直接交给使用者。如果下一条指令需要刚发出的 Load 的结果，旁路上还没有它。此时停顿还会挡住后面的独立运算。',
+ 'Fetch, decode, execute, memory and writeback can each hold a different instruction. Forwarding skips a register-file round trip. But a dependent instruction immediately after a load may need a value that has yet to arrive. In program order, that wait can block independent work too.',
+ 'hazard_unit operand_bypass inorder_p3_top inorder_top','p3_hazard'],
+ ['frontend','选择下一条指令','Find the next PC',
+ '跟随一条 Load。前端首先预测取指块的长度和下个地址。BTB 提供目标，方向预测器决定是否采用，返回栈预测返回地址。取指目标队列允许预取先走一步。每个路径上下文保存自己的取指位置，共享预测器和非阻塞指令缓存。',
+ 'Follow a load through the speculative machine. The front end predicts a block length and a successor PC. A target buffer supplies destinations, the direction predictor chooses taken branches, and a stack anticipates returns. Fetch targets guide prefetch. Path contexts keep separate fetch positions but share prediction hardware and a nonblocking instruction cache.',
+ 'bpu dir_predictor btb ras ftq icache'],
+ ['rename_dispatch','给每次写入新名字','Give each write a name',
+ '假设 Load 写入 x5，后一条加法读取 x5，第三条独立指令也写入 x5。第二条指令记录 Load 的物理标签，第三条指令获得新标签，因而能提前执行。分配资源不足时保留已接收的前缀。分派时查忙表，决定源操作数是否就绪。',
+ 'Suppose the load writes x5, an add reads x5 and a third independent operation overwrites x5. The add keeps the physical tag of the load. The third instruction gets a fresh tag and can run early. Allocation stops at the first slot without enough resources. At dispatch the busy table supplies operand readiness.',
+ 'rat free_list busy_table branch_table rob'],
+ ['int_cluster','先执行已就绪的工作','Issue ready work',
+ '每个整数端口独立选择就绪指令。提前广播目的标签可以唤醒依赖者，使它在结果到达时通过旁路取值。端口 0 负责乘除与 CSR。Load 也要预留结果总线时隙，多个结果不能在同一槽中相撞。',
+ 'Each integer port selects ready work. An early destination tag can wake a consumer in time to bypass the result. Port zero handles multiply, divide and CSR operations. Loads reserve result slots too. A scheduler must keep two producers from claiming one slot.',
+ 'issue_queue wakeup_cell exec_port muldiv_unit','early_tag'],
+ ['lsu','推测式访存如何纠错','Speculate on memory order',
+ '已知较老 Store 地址且数据就绪时，Load 可从存储队列取值。若地址尚未计算，相关预测器可以让它先走。后来发现别名时，在队头从违规 Load 的 PC 重新执行。Bank 冲突的重试则不需要重取整个指令流。',
+ 'A load may obtain its bytes directly from older stores. If their addresses are unknown, a dependence predictor can let it proceed. A late alias triggers replay from the offending load’s PC when it reaches the head. A bank conflict instead calls for a local retry.',
+ 'sq_forward memdep_pred load_queue store_queue dcache mshr_file victim_cache stride_prefetcher','store_forward'],
+ ['recovery_ctrl','舍弃错误路径','Discard a wrong path',
+ '分支执行后可以提前重定向，下一拍恢复映射和队列。双路径模式允许在低置信度时探索两个方向。另一条路径仍有活指令时，不能简单回退队尾。错误项会被标死，到队头再弹出。全局清空使用提交映射，并不重建全局历史和返回栈。',
+ 'Branch execution can redirect fetch a cycle before queue and map repair. Optional dual-path execution explores both successors on low confidence. If the other path still has live work, rewinding the tail could erase it. Dead entries drain at the head. A global flush uses the retirement map and does not reconstruct global history or the return stack.',
+ 'branch_unit branch_table path_ctrl conf_estimator','branch_recovery'],
+ ['retirement','完成和提交可以相隔很久','Completion can precede retirement',
+ '真实轨迹 micro/longlat_hide 中，第 68 周期队头 Load 仍在等待，ROB 9 和 12 已经发射。第 71 周期两条年轻指令在结果总线 1 和 2 上写回，仍有零条指令提交。队头检查保留精确异常边界，Store 仅在退休后写入缓存。',
+ 'In the recorded micro/longlat_hide run the head load is waiting at cycle 68, yet ROB entries 9 and 12 issue. At cycle 71 both write back on result buses 1 and 2. Zero instructions commit. Checking the head preserves a precise exception boundary. A store writes the data cache only after retirement.',
+ 'rob commit_unit csr_file','ooo_issue'],
+ ['ooo_axi_top','把请求交给外部存储器','Leave the core',
+ '仲裁器按行转发请求，ID 将乱序返回的数据导向原客户。AXI4 适配器把一行拆成总线拍，并跟踪未完成事务。总线错误通过 bus_err 报告，尚未转成精确异常。对比内存并发与阻塞配置，观察吞吐量与成本。',
+ 'Line requests compete for a shared interface. IDs route out-of-order responses to the requesting client. The AXI4 adapter translates lines into beats and tracks outstanding transactions. Bus errors raise bus_err without a precise trap. Compare concurrent and blocking configurations to measure the cost of serialization.',
+ 'ooo_top mem_arbiter axi4_master_adapter','axi_response']
+] as const;
+---
+<div class="book">
+  <aside class="rail">{steps.map(([id,z,e],i)=><a href={'#'+id}>{i+1}. {L(z,e)}</a>)}</aside>
+  <article class="body">
+    {steps.map(([name,z,e,zh,en,related,fig],i)=>{
+      const m=hardware.find(m=>m.name===name)!;
+      const path=i===0?m.circuit:m.overview||m.details[0]!;
+      return <section id={name}>
+        <h2>{i+1}. {L(z,e)}</h2><p>{L(zh,en)}</p>
+        <figure><a href={diagram(lang,path)}><img loading="lazy" src={asset(path,lang)} alt={name+' · '+L(z,e)}/></a><figcaption>{m.level} · <a href={url('manual/'+name)}>{name}</a> · <a href={diagram(lang,path)}>{L('查看图纸','Inspect drawing')} →</a></figcaption></figure>
+        {fig && <figure><a href={asset('figures/'+fig+'.svg',lang)}><img loading="lazy" src={asset('figures/'+fig+'.svg',lang)} alt={fig.replaceAll('_',' ')}/></a><figcaption>{L('时序','Timing')} · {fig.replaceAll('_',' ')}</figcaption></figure>}
+        <div class="row">
+          <a href={url('debugger')+'#'+(i===5||i===8?'store_forward':i===2||i===6?'dual_path':'mispredict')}>{L('在整机调试器中观察','Inspect the core replay')} →</a>
+          <a href={url('verification')+'#'+(i<2?'unit':i===7?'formal':'features')}>{L('查验证据','Review evidence')}</a>
+          <a href={url('performance')+'?group=micro&program=micro/'+(['alu_indep','load_use','br_mispred','waw_rename','raw_chain','st_fwd','multipath','longlat_hide','mlp'][i])}>{L('查看测量值','Inspect measurements')}</a>
+        </div>
+        <div class="tokens">{related.split(' ').map(n=><a href={url('manual/'+n)}>{n}</a>)}</div>
+      </section>
+    })}
+    <h2>{L('检验你的判断','Test a prediction')}</h2>
+    <p>{L('打开转发示例，用 F 找到清空，再逐周期后退检查存储队列。在性能页选择消融实验，比较 no_spec_load 与 w3。强制顺序访存后，33 个程序的执行时间几何平均增加 51.8%。最后查看提交端的 Spike 比对范围。','Open the forwarding example. Press F to find a flush and step back through the store queue. Compare no_spec_load to w3 in the ablations. Enforcing load order increases geometric mean time by 51.8% across 33 programs. Then inspect the Spike checks at retirement.')}</p>
+    <div class="row">{['debugger','performance','verification'].map(p=><a class="button" href={url(p)}>{p} →</a>)}</div>
+  </article>
+  <aside class="rail toc"><a href={url('glossary')}>{L('术语','Glossary')}</a><a href={url('manual/ooo_core')}>ooo_core</a><a href={url('debugger')}>{L('调试器','Debugger')}</a></aside>
+</div>

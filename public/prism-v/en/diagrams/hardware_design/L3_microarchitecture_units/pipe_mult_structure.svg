@@ -1,0 +1,536 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4972" height="483" viewBox="0 0 4972 483"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="4972" height="483" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">pipe_mult</text>
+<text y="40" font-size="14" x="132.5">A staged W by W multiplier produces a double-width result. With the pipeline advancing it can accept a new operation every cycle.</text>
+<text y="34.7" font-size="13" class="B" x="4949.9" text-anchor="end">Circuit design · structure</text>
+<a href="../../datapath/L3_microarchitecture_units/pipe_mult_overview.svg"><text y="52.3" font-size="12" class="tl" x="4618.4">Overview</text></a>
+<a href="../../datapath/L3_microarchitecture_units/pipe_mult_detailed.svg"><text y="52.3" font-size="12" class="tl" x="4682.4">Detailed datapath</text></a>
+<a href="isqrt_structure.svg"><text y="52.3" font-size="12" class="tl" x="4790.5">Parent isqrt</text></a>
+<a href="mul_unit_structure.svg"><text y="52.3" font-size="12" class="tl" x="4865.9">Parent mul_unit</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with W=64, STAGES=8</text>
+<text y="81.3" font-size="12" class="tg" x="22">Circuit counts follow the RTL operators; synthesis optimizes further. clk and rst reach every register and are not drawn.</text>
+<path class="w" d="M22 92L4949.9 92"/>
+<path class="w u" d="M632.1 329L654.1 329"/>
+<path class="w u" d="M1142.3 329L1164.3 329"/>
+<path class="w u" d="M1671.2 320L1693.2 320"/>
+<path class="w u" d="M2200.1 311L2222.1 311"/>
+<path class="w u" d="M2729 302L2751 302"/>
+<path class="w u" d="M3257.8 293L3279.8 293"/>
+<path class="w u" d="M3780.6 284L3802.6 284"/>
+<path class="w b" d="M4158.4 275L4177.4 275L4177.4 376L4187.4 376"/>
+<path class="w b" d="M4158.4 293L4168.4 293L4168.4 394L4187.4 394"/>
+<path class="w" d="M4158.4 239L4554.5 239"/>
+<path class="w b" d="M4532.5 385L4542.5 385L4542.5 257L4554.5 257"/>
+<path class="w u" d="M411.8 329L433.8 329"/>
+<path class="w u" d="M1017.4 329L1039.4 329"/>
+<path class="w u" d="M1546.3 320L1568.3 320"/>
+<path class="w u" d="M2075.2 311L2097.2 311"/>
+<path class="w u" d="M2604.1 302L2626.1 302"/>
+<path class="w u" d="M3133 293L3155 293"/>
+<path class="w u" d="M3655.8 284L3677.8 284"/>
+<path class="w" d="M107.8 205L113.8 195"/>
+<text y="196" font-size="11" class="tg" x="115.8">8</text>
+<text y="204.3" font-size="12" x="100.8" text-anchor="end">r</text>
+<path class="w b" d="M104.8 200L131 200"/>
+<path class="s" fill="#ffffff" d="M45 210L90.7 210L98.7 218L90.7 226L45 226Z"/>
+<text y="222.3" font-size="12" x="90.7" text-anchor="end">in_valid</text>
+<path class="w" d="M98.7 218L131 218"/>
+<path class="s" fill="#ffffff" d="M37 228L90.7 228L98.7 236L90.7 244L37 244Z"/>
+<text y="240.3" font-size="12" x="90.7" text-anchor="end">a_signed</text>
+<path class="w" d="M98.7 236L131 236"/>
+<path class="w" d="M101.7 259L107.7 249"/>
+<text y="250" font-size="11" class="tg" x="109.7">64</text>
+<path class="s" fill="#ffffff" d="M79 246L90.7 246L98.7 254L90.7 262L79 262Z"/>
+<text y="258.3" font-size="12" x="90.7" text-anchor="end">a</text>
+<path class="w b" d="M98.7 254L131 254"/>
+<path class="w" d="M101.7 277L107.7 267"/>
+<text y="268" font-size="11" class="tg" x="109.7">64</text>
+<path class="s" fill="#ffffff" d="M79 264L90.7 264L98.7 272L90.7 280L79 280Z"/>
+<text y="276.3" font-size="12" x="90.7" text-anchor="end">b</text>
+<path class="w b" d="M98.7 272L131 272"/>
+<path class="w" d="M101.7 295L107.7 285"/>
+<text y="286" font-size="11" class="tg" x="109.7">57</text>
+<text y="294.3" font-size="12" x="94.7" text-anchor="end">g_stage[0].bo</text>
+<path class="w b" d="M98.7 290L131 290"/>
+<path class="w" d="M101.7 313L107.7 303"/>
+<text y="304" font-size="11" class="tg" x="109.7">47</text>
+<text y="312.3" font-size="12" x="94.7" text-anchor="end">g_stage[1].bo</text>
+<path class="w b" d="M98.7 308L131 308"/>
+<path class="w" d="M101.7 331L107.7 321"/>
+<text y="322" font-size="11" class="tg" x="109.7">37</text>
+<text y="330.3" font-size="12" x="94.7" text-anchor="end">g_stage[2].bo</text>
+<path class="w b" d="M98.7 326L131 326"/>
+<path class="w" d="M101.7 349L107.7 339"/>
+<text y="340" font-size="11" class="tg" x="109.7">27</text>
+<text y="348.3" font-size="12" x="94.7" text-anchor="end">g_stage[3].bo</text>
+<path class="w b" d="M98.7 344L131 344"/>
+<path class="w" d="M101.7 367L107.7 357"/>
+<text y="358" font-size="11" class="tg" x="109.7">17</text>
+<text y="366.3" font-size="12" x="94.7" text-anchor="end">g_stage[4].bo</text>
+<path class="w b" d="M98.7 362L131 362"/>
+<path class="w" d="M107.8 385L113.8 375"/>
+<text y="376" font-size="11" class="tg" x="115.8">7</text>
+<text y="384.3" font-size="12" x="100.8" text-anchor="end">g_stage[5].bo</text>
+<path class="w b" d="M104.8 380L131 380"/>
+<text y="402.3" font-size="12" x="94.7" text-anchor="end">g_stage[6].bo</text>
+<path class="w" d="M98.7 398L131 398"/>
+<path class="s" fill="#ffffff" d="M37 408L90.7 408L98.7 416L90.7 424L37 424Z"/>
+<text y="420.3" font-size="12" x="90.7" text-anchor="end">b_signed</text>
+<path class="w" d="M98.7 416L131 416"/>
+<rect class="s" x="131" y="130" width="208.9" height="299" rx="4" fill="#fbfcfd"/>
+<text y="149.7" font-size="13" class="B" x="235.4" text-anchor="middle">Wiring and combinational logic</text>
+<text y="166" font-size="11" class="tg" x="235.4" text-anchor="middle">in_ready, v, neg, sa, sb, ss, sc, </text>
+<text y="180" font-size="11" class="tg" x="235.4" text-anchor="middle">b_ext</text>
+<path class="i" fill="#ffffff" d="M142 194h6a6 6 0 0 1 0 12h-6z"/>
+<text y="204" font-size="11" x="164">AND ×2</text>
+<path class="w" d="M339.8 287L345.8 287"/>
+<path class="s" fill="#ffffff" d="M345.8 279L399.8 279L407.8 287L399.8 295L345.8 295Z"/>
+<text y="291.3" font-size="12" x="350.8">in_ready</text>
+<path class="w b" d="M339.8 311L403.3 311"/>
+<path class="w" d="M344.8 316L350.8 306"/>
+<text y="307" font-size="11" class="tg" x="352.8">8×67</text>
+<text y="306.3" font-size="12" x="384.6">sb</text>
+<path class="w u" d="M339.8 329L411.8 329"/>
+<path class="s" fill="#ffffff" d="M658.1 285L688.4 285L696.4 293L688.4 301L658.1 301Z"/>
+<text y="297.3" font-size="12" x="688.4" text-anchor="end">flush</text>
+<path class="w" d="M696.4 293L722.5 293"/>
+<path class="w" d="M699.4 316L705.4 306"/>
+<text y="307" font-size="11" class="tg" x="707.4">8</text>
+<text y="315.3" font-size="12" x="692.4" text-anchor="end">r</text>
+<path class="w b" d="M696.4 311L722.5 311"/>
+<path class="w u" d="M654.1 329L722.5 329"/>
+<rect class="s" x="722.5" y="162" width="184" height="199" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="181.7" font-size="13" class="B" x="814.5" text-anchor="middle">mult_stage</text></a>
+<text y="198" font-size="11" class="tg" x="814.5" text-anchor="middle">g_stage[0].u_stage</text>
+<text y="212" font-size="11" class="tg" x="814.5" text-anchor="middle">Each stage processes a group of </text>
+<text y="226" font-size="11" class="tg" x="814.5" text-anchor="middle">Booth digits and adds their partial </text>
+<text y="240" font-size="11" class="tg" x="814.5" text-anchor="middle">products to the running carry-save </text>
+<text y="254" font-size="11" class="tg" x="814.5" text-anchor="middle">pair.</text>
+<rect class="i" x="732.5" y="268" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="278" font-size="11" x="755.5">booth_row ×5</text>
+<rect class="i" x="732.5" y="286" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="296" font-size="11" x="755.5">csa_tree</text>
+<rect class="i" x="732.5" y="304" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="314" font-size="11" x="755.5">pipe_reg</text>
+<rect class="i" x="732.5" y="321" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M736.5 325l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="332" font-size="11" x="755.5">shifter, 196 bits ×8</text>
+<path class="i" fill="#ffffff" d="M733.5 340h6a6 6 0 0 1 0 12h-6z"/>
+<text y="350" font-size="11" x="755.5">OR ×784</text>
+<path class="w" d="M906.5 293L935.8 293"/>
+<text y="288.3" font-size="12" x="912.5">r[0]</text>
+<path class="w b" d="M906.5 311L1017.4 311"/>
+<path class="w" d="M911.5 316L917.5 306"/>
+<text y="307" font-size="11" class="tg" x="919.5">57</text>
+<text y="306.3" font-size="12" x="938.7">g_stage[0].bo</text>
+<path class="w u" d="M906.5 329L1017.4 329"/>
+<path class="s" fill="#ffffff" d="M1168.3 267L1198.6 267L1206.6 275L1198.6 283L1168.3 283Z"/>
+<text y="279.3" font-size="12" x="1198.6" text-anchor="end">flush</text>
+<path class="w" d="M1206.6 275L1251.4 275"/>
+<path class="w" d="M1209.6 298L1215.6 288"/>
+<text y="289" font-size="11" class="tg" x="1217.6">8×67</text>
+<text y="297.3" font-size="12" x="1202.6" text-anchor="end">sb</text>
+<path class="w b" d="M1206.6 293L1251.4 293"/>
+<path class="w" d="M1228.3 316L1234.3 306"/>
+<text y="307" font-size="11" class="tg" x="1236.3">8</text>
+<text y="315.3" font-size="12" x="1221.3" text-anchor="end">r</text>
+<path class="w b" d="M1225.3 311L1251.4 311"/>
+<path class="w u" d="M1164.3 329L1251.4 329"/>
+<rect class="s" x="1251.4" y="153" width="184" height="199" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="172.7" font-size="13" class="B" x="1343.4" text-anchor="middle">mult_stage</text></a>
+<text y="189" font-size="11" class="tg" x="1343.4" text-anchor="middle">g_stage[1].u_stage</text>
+<text y="203" font-size="11" class="tg" x="1343.4" text-anchor="middle">Each stage processes a group of </text>
+<text y="217" font-size="11" class="tg" x="1343.4" text-anchor="middle">Booth digits and adds their partial </text>
+<text y="231" font-size="11" class="tg" x="1343.4" text-anchor="middle">products to the running carry-save </text>
+<text y="245" font-size="11" class="tg" x="1343.4" text-anchor="middle">pair.</text>
+<rect class="i" x="1261.4" y="259" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="269" font-size="11" x="1284.4">booth_row ×5</text>
+<rect class="i" x="1261.4" y="277" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="287" font-size="11" x="1284.4">csa_tree</text>
+<rect class="i" x="1261.4" y="295" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="305" font-size="11" x="1284.4">pipe_reg</text>
+<rect class="i" x="1261.4" y="312" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M1265.4 316l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="323" font-size="11" x="1284.4">shifter, 196 bits ×10</text>
+<path class="i" fill="#ffffff" d="M1262.4 331h6a6 6 0 0 1 0 12h-6z"/>
+<text y="341" font-size="11" x="1284.4">OR ×980</text>
+<path class="w" d="M1435.4 284L1464.7 284"/>
+<text y="279.3" font-size="12" x="1441.4">r[1]</text>
+<path class="w b" d="M1435.4 302L1546.3 302"/>
+<path class="w" d="M1440.4 307L1446.4 297"/>
+<text y="298" font-size="11" class="tg" x="1448.4">47</text>
+<text y="297.3" font-size="12" x="1467.6">g_stage[1].bo</text>
+<path class="w u" d="M1435.4 320L1546.3 320"/>
+<path class="s" fill="#ffffff" d="M1697.2 258L1727.5 258L1735.5 266L1727.5 274L1697.2 274Z"/>
+<text y="270.3" font-size="12" x="1727.5" text-anchor="end">flush</text>
+<path class="w" d="M1735.5 266L1780.3 266"/>
+<path class="w" d="M1738.5 289L1744.5 279"/>
+<text y="280" font-size="11" class="tg" x="1746.5">8×67</text>
+<text y="288.3" font-size="12" x="1731.5" text-anchor="end">sb</text>
+<path class="w b" d="M1735.5 284L1780.3 284"/>
+<path class="w" d="M1757.2 307L1763.2 297"/>
+<text y="298" font-size="11" class="tg" x="1765.2">8</text>
+<text y="306.3" font-size="12" x="1750.2" text-anchor="end">r</text>
+<path class="w b" d="M1754.2 302L1780.3 302"/>
+<path class="w u" d="M1693.2 320L1780.3 320"/>
+<rect class="s" x="1780.3" y="144" width="184" height="199" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="163.7" font-size="13" class="B" x="1872.3" text-anchor="middle">mult_stage</text></a>
+<text y="180" font-size="11" class="tg" x="1872.3" text-anchor="middle">g_stage[2].u_stage</text>
+<text y="194" font-size="11" class="tg" x="1872.3" text-anchor="middle">Each stage processes a group of </text>
+<text y="208" font-size="11" class="tg" x="1872.3" text-anchor="middle">Booth digits and adds their partial </text>
+<text y="222" font-size="11" class="tg" x="1872.3" text-anchor="middle">products to the running carry-save </text>
+<text y="236" font-size="11" class="tg" x="1872.3" text-anchor="middle">pair.</text>
+<rect class="i" x="1790.3" y="250" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="260" font-size="11" x="1813.3">booth_row ×5</text>
+<rect class="i" x="1790.3" y="268" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="278" font-size="11" x="1813.3">csa_tree</text>
+<rect class="i" x="1790.3" y="286" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="296" font-size="11" x="1813.3">pipe_reg</text>
+<rect class="i" x="1790.3" y="303" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M1794.3 307l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="314" font-size="11" x="1813.3">shifter, 196 bits ×10</text>
+<path class="i" fill="#ffffff" d="M1791.3 322h6a6 6 0 0 1 0 12h-6z"/>
+<text y="332" font-size="11" x="1813.3">OR ×980</text>
+<path class="w" d="M1964.3 275L1993.6 275"/>
+<text y="270.3" font-size="12" x="1970.3">r[2]</text>
+<path class="w b" d="M1964.3 293L2075.2 293"/>
+<path class="w" d="M1969.3 298L1975.3 288"/>
+<text y="289" font-size="11" class="tg" x="1977.3">37</text>
+<text y="288.3" font-size="12" x="1996.5">g_stage[2].bo</text>
+<path class="w u" d="M1964.3 311L2075.2 311"/>
+<path class="s" fill="#ffffff" d="M2226.1 249L2256.4 249L2264.4 257L2256.4 265L2226.1 265Z"/>
+<text y="261.3" font-size="12" x="2256.4" text-anchor="end">flush</text>
+<path class="w" d="M2264.4 257L2309.2 257"/>
+<path class="w" d="M2267.4 280L2273.4 270"/>
+<text y="271" font-size="11" class="tg" x="2275.4">8×67</text>
+<text y="279.3" font-size="12" x="2260.4" text-anchor="end">sb</text>
+<path class="w b" d="M2264.4 275L2309.2 275"/>
+<path class="w" d="M2286.1 298L2292.1 288"/>
+<text y="289" font-size="11" class="tg" x="2294.1">8</text>
+<text y="297.3" font-size="12" x="2279.1" text-anchor="end">r</text>
+<path class="w b" d="M2283.1 293L2309.2 293"/>
+<path class="w u" d="M2222.1 311L2309.2 311"/>
+<rect class="s" x="2309.2" y="135" width="184" height="199" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="154.7" font-size="13" class="B" x="2401.2" text-anchor="middle">mult_stage</text></a>
+<text y="171" font-size="11" class="tg" x="2401.2" text-anchor="middle">g_stage[3].u_stage</text>
+<text y="185" font-size="11" class="tg" x="2401.2" text-anchor="middle">Each stage processes a group of </text>
+<text y="199" font-size="11" class="tg" x="2401.2" text-anchor="middle">Booth digits and adds their partial </text>
+<text y="213" font-size="11" class="tg" x="2401.2" text-anchor="middle">products to the running carry-save </text>
+<text y="227" font-size="11" class="tg" x="2401.2" text-anchor="middle">pair.</text>
+<rect class="i" x="2319.2" y="241" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="251" font-size="11" x="2342.2">booth_row ×5</text>
+<rect class="i" x="2319.2" y="259" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="269" font-size="11" x="2342.2">csa_tree</text>
+<rect class="i" x="2319.2" y="277" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="287" font-size="11" x="2342.2">pipe_reg</text>
+<rect class="i" x="2319.2" y="294" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M2323.2 298l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="305" font-size="11" x="2342.2">shifter, 196 bits ×10</text>
+<path class="i" fill="#ffffff" d="M2320.2 313h6a6 6 0 0 1 0 12h-6z"/>
+<text y="323" font-size="11" x="2342.2">OR ×980</text>
+<path class="w" d="M2493.1 266L2522.5 266"/>
+<text y="261.3" font-size="12" x="2499.1">r[3]</text>
+<path class="w b" d="M2493.1 284L2604.1 284"/>
+<path class="w" d="M2498.1 289L2504.1 279"/>
+<text y="280" font-size="11" class="tg" x="2506.1">27</text>
+<text y="279.3" font-size="12" x="2525.4">g_stage[3].bo</text>
+<path class="w u" d="M2493.1 302L2604.1 302"/>
+<path class="s" fill="#ffffff" d="M2755 240L2785.3 240L2793.3 248L2785.3 256L2755 256Z"/>
+<text y="252.3" font-size="12" x="2785.3" text-anchor="end">flush</text>
+<path class="w" d="M2793.3 248L2838.1 248"/>
+<path class="w" d="M2796.3 271L2802.3 261"/>
+<text y="262" font-size="11" class="tg" x="2804.3">8×67</text>
+<text y="270.3" font-size="12" x="2789.3" text-anchor="end">sb</text>
+<path class="w b" d="M2793.3 266L2838.1 266"/>
+<path class="w" d="M2815 289L2821 279"/>
+<text y="280" font-size="11" class="tg" x="2823">8</text>
+<text y="288.3" font-size="12" x="2808" text-anchor="end">r</text>
+<path class="w b" d="M2812 284L2838.1 284"/>
+<path class="w u" d="M2751 302L2838.1 302"/>
+<rect class="s" x="2838.1" y="126" width="184" height="199" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="145.7" font-size="13" class="B" x="2930.1" text-anchor="middle">mult_stage</text></a>
+<text y="162" font-size="11" class="tg" x="2930.1" text-anchor="middle">g_stage[4].u_stage</text>
+<text y="176" font-size="11" class="tg" x="2930.1" text-anchor="middle">Each stage processes a group of </text>
+<text y="190" font-size="11" class="tg" x="2930.1" text-anchor="middle">Booth digits and adds their partial </text>
+<text y="204" font-size="11" class="tg" x="2930.1" text-anchor="middle">products to the running carry-save </text>
+<text y="218" font-size="11" class="tg" x="2930.1" text-anchor="middle">pair.</text>
+<rect class="i" x="2848.1" y="232" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="242" font-size="11" x="2871.1">booth_row ×5</text>
+<rect class="i" x="2848.1" y="250" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="260" font-size="11" x="2871.1">csa_tree</text>
+<rect class="i" x="2848.1" y="268" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="278" font-size="11" x="2871.1">pipe_reg</text>
+<rect class="i" x="2848.1" y="285" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M2852.1 289l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="296" font-size="11" x="2871.1">shifter, 196 bits ×10</text>
+<path class="i" fill="#ffffff" d="M2849.1 304h6a6 6 0 0 1 0 12h-6z"/>
+<text y="314" font-size="11" x="2871.1">OR ×980</text>
+<path class="w" d="M3022 257L3051.4 257"/>
+<text y="252.3" font-size="12" x="3028">r[4]</text>
+<path class="w b" d="M3022 275L3133 275"/>
+<path class="w" d="M3027 280L3033 270"/>
+<text y="271" font-size="11" class="tg" x="3035">17</text>
+<text y="270.3" font-size="12" x="3054.3">g_stage[4].bo</text>
+<path class="w u" d="M3022 293L3133 293"/>
+<path class="s" fill="#ffffff" d="M3283.8 231L3314.2 231L3322.2 239L3314.2 247L3283.8 247Z"/>
+<text y="243.3" font-size="12" x="3314.2" text-anchor="end">flush</text>
+<path class="w" d="M3322.2 239L3367 239"/>
+<path class="w" d="M3325.2 262L3331.2 252"/>
+<text y="253" font-size="11" class="tg" x="3333.2">8×67</text>
+<text y="261.3" font-size="12" x="3318.2" text-anchor="end">sb</text>
+<path class="w b" d="M3322.2 257L3367 257"/>
+<path class="w" d="M3343.8 280L3349.8 270"/>
+<text y="271" font-size="11" class="tg" x="3351.8">8</text>
+<text y="279.3" font-size="12" x="3336.8" text-anchor="end">r</text>
+<path class="w b" d="M3340.8 275L3367 275"/>
+<path class="w u" d="M3279.8 293L3367 293"/>
+<rect class="s" x="3367" y="117" width="184" height="199" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="136.7" font-size="13" class="B" x="3458.9" text-anchor="middle">mult_stage</text></a>
+<text y="153" font-size="11" class="tg" x="3458.9" text-anchor="middle">g_stage[5].u_stage</text>
+<text y="167" font-size="11" class="tg" x="3458.9" text-anchor="middle">Each stage processes a group of </text>
+<text y="181" font-size="11" class="tg" x="3458.9" text-anchor="middle">Booth digits and adds their partial </text>
+<text y="195" font-size="11" class="tg" x="3458.9" text-anchor="middle">products to the running carry-save </text>
+<text y="209" font-size="11" class="tg" x="3458.9" text-anchor="middle">pair.</text>
+<rect class="i" x="3377" y="223" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="233" font-size="11" x="3400">booth_row ×5</text>
+<rect class="i" x="3377" y="241" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="251" font-size="11" x="3400">csa_tree</text>
+<rect class="i" x="3377" y="259" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="269" font-size="11" x="3400">pipe_reg</text>
+<rect class="i" x="3377" y="276" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M3381 280l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="287" font-size="11" x="3400">shifter, 196 bits ×10</text>
+<path class="i" fill="#ffffff" d="M3378 295h6a6 6 0 0 1 0 12h-6z"/>
+<text y="305" font-size="11" x="3400">OR ×980</text>
+<path class="w" d="M3550.9 248L3580.3 248"/>
+<text y="243.3" font-size="12" x="3556.9">r[5]</text>
+<path class="w b" d="M3550.9 266L3655.8 266"/>
+<path class="w" d="M3555.9 271L3561.9 261"/>
+<text y="262" font-size="11" class="tg" x="3563.9">7</text>
+<text y="261.3" font-size="12" x="3577">g_stage[5].bo</text>
+<path class="w u" d="M3550.9 284L3655.8 284"/>
+<path class="s" fill="#ffffff" d="M3806.6 222L3837 222L3845 230L3837 238L3806.6 238Z"/>
+<text y="234.3" font-size="12" x="3837" text-anchor="end">flush</text>
+<path class="w" d="M3845 230L3889.7 230"/>
+<path class="w" d="M3848 253L3854 243"/>
+<text y="244" font-size="11" class="tg" x="3856">8×67</text>
+<text y="252.3" font-size="12" x="3841" text-anchor="end">sb</text>
+<path class="w b" d="M3845 248L3889.7 248"/>
+<path class="w" d="M3866.6 271L3872.6 261"/>
+<text y="262" font-size="11" class="tg" x="3874.6">8</text>
+<text y="270.3" font-size="12" x="3859.6" text-anchor="end">r</text>
+<path class="w b" d="M3863.6 266L3889.7 266"/>
+<path class="w u" d="M3802.6 284L3889.7 284"/>
+<rect class="s" x="3889.7" y="108" width="184" height="199" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/mult_stage_schematic.svg"><text y="127.7" font-size="13" class="B" x="3981.7" text-anchor="middle">mult_stage</text></a>
+<text y="144" font-size="11" class="tg" x="3981.7" text-anchor="middle">g_stage[6].u_stage</text>
+<text y="158" font-size="11" class="tg" x="3981.7" text-anchor="middle">Each stage processes a group of </text>
+<text y="172" font-size="11" class="tg" x="3981.7" text-anchor="middle">Booth digits and adds their partial </text>
+<text y="186" font-size="11" class="tg" x="3981.7" text-anchor="middle">products to the running carry-save </text>
+<text y="200" font-size="11" class="tg" x="3981.7" text-anchor="middle">pair.</text>
+<rect class="i" x="3899.7" y="214" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="224" font-size="11" x="3922.7">booth_row ×3</text>
+<rect class="i" x="3899.7" y="232" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="242" font-size="11" x="3922.7">csa_tree</text>
+<rect class="i" x="3899.7" y="250" width="16" height="12" rx="2" fill="#eceff3"/>
+<text y="260" font-size="11" x="3922.7">pipe_reg</text>
+<rect class="i" x="3899.7" y="267" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M3903.7 271l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="278" font-size="11" x="3922.7">shifter, 196 bits ×6</text>
+<path class="i" fill="#ffffff" d="M3900.7 286h6a6 6 0 0 1 0 12h-6z"/>
+<text y="296" font-size="11" x="3922.7">OR ×588</text>
+<path class="w" d="M4073.7 221L4103 221"/>
+<text y="216.3" font-size="12" x="4079.7">r[6]</text>
+<path class="w" d="M4073.7 239L4158.4 239"/>
+<text y="234.3" font-size="12" x="4079.7">v[7]</text>
+<path class="w" d="M4073.7 257L4158.4 257"/>
+<text y="252.3" font-size="12" x="4079.7">g_stage[6].bo</text>
+<path class="w b" d="M4073.7 275L4158.4 275"/>
+<path class="w" d="M4078.7 280L4084.7 270"/>
+<text y="271" font-size="11" class="tg" x="4086.7">128</text>
+<text y="270.3" font-size="12" x="4112">ss[7]</text>
+<path class="w b" d="M4073.7 293L4158.4 293"/>
+<path class="w" d="M4078.7 298L4084.7 288"/>
+<text y="289" font-size="11" class="tg" x="4086.7">128</text>
+<text y="288.3" font-size="12" x="4112">sc[7]</text>
+<path class="w" d="M4190.4 381L4196.4 371"/>
+<text y="372" font-size="11" class="tg" x="4198.4">128</text>
+<path class="w b" d="M4187.4 376L4225.8 376"/>
+<path class="w" d="M4190.4 399L4196.4 389"/>
+<text y="390" font-size="11" class="tg" x="4198.4">128</text>
+<path class="w b" d="M4187.4 394L4225.8 394"/>
+<rect class="s" x="4225.8" y="249" width="239.7" height="159" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/prefix_adder_schematic.svg"><text y="268.7" font-size="13" class="B" x="4345.6" text-anchor="middle">prefix_adder</text></a>
+<text y="285" font-size="11" class="tg" x="4345.6" text-anchor="middle">u_cpa</text>
+<text y="299" font-size="11" class="tg" x="4345.6" text-anchor="middle">Prefix nodes combine generate </text>
+<text y="313" font-size="11" class="tg" x="4345.6" text-anchor="middle">and propagate information. </text>
+<text y="327" font-size="11" class="tg" x="4345.6" text-anchor="middle">KOGGE selects Kogge–Stone or </text>
+<text y="341" font-size="11" class="tg" x="4345.6" text-anchor="middle">Sklansky wiring for different fanout </text>
+<text y="355" font-size="11" class="tg" x="4345.6" text-anchor="middle">and routing costs.</text>
+<rect class="i" x="4264" y="368" width="16" height="14" fill="#fde3cc"/>
+<path class="i" fill="none" d="M4268 372l3 3l-3 3m4 -6l3 3l-3 3"/>
+<text y="379" font-size="11" x="4287">shifter, 129 bits ×16</text>
+<path class="i" fill="#ffffff" d="M4265 387h6a6 6 0 0 1 0 12h-6z"/>
+<text y="397" font-size="11" x="4287">XOR ×256, AND ×2192, OR ×1032</text>
+<text y="380" font-size="11" x="4230.8">ss[7]</text>
+<text y="398" font-size="11" x="4230.8">sc[7]</text>
+<path class="w b" d="M4465.5 385L4532.5 385"/>
+<path class="w" d="M4470.5 390L4476.5 380"/>
+<text y="381" font-size="11" class="tg" x="4478.5">128</text>
+<text y="380.3" font-size="12" x="4503.9">sum</text>
+<path class="s" fill="#ffffff" d="M4586.5 213L4616.9 213L4624.9 221L4616.9 229L4586.5 229Z"/>
+<text y="225.3" font-size="12" x="4616.9" text-anchor="end">flush</text>
+<path class="w" d="M4624.9 221L4663.2 221"/>
+<path class="w" d="M4554.5 239L4663.2 239"/>
+<path class="w" d="M4627.9 262L4633.9 252"/>
+<text y="253" font-size="11" class="tg" x="4635.9">128</text>
+<path class="w b" d="M4554.5 257L4663.2 257"/>
+<path class="s" fill="#ffffff" d="M4558.5 267L4616.9 267L4624.9 275L4616.9 283L4558.5 283Z"/>
+<text y="279.3" font-size="12" x="4616.9" text-anchor="end">out_ready</text>
+<path class="w" d="M4624.9 275L4663.2 275"/>
+<rect class="s" x="4663.2" y="109" width="180.3" height="179" rx="4" fill="#eceff3"/>
+<a href="../L2_building_blocks/pipe_reg_schematic.svg"><text y="128.7" font-size="13" class="B" x="4753.4" text-anchor="middle">pipe_reg</text></a>
+<text y="145" font-size="11" class="tg" x="4753.4" text-anchor="middle">u_out</text>
+<text y="159" font-size="11" class="tg" x="4753.4" text-anchor="middle">One elastic slot separates valid </text>
+<text y="173" font-size="11" class="tg" x="4753.4" text-anchor="middle">data from downstream readiness. </text>
+<text y="187" font-size="11" class="tg" x="4753.4" text-anchor="middle">An unaccepted item must remain </text>
+<text y="201" font-size="11" class="tg" x="4753.4" text-anchor="middle">available.</text>
+<rect class="i" x="4699" y="214" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M4699 222l4 2.5l-4 2.5"/>
+<text y="225" font-size="11" x="4722">register, 1 bit</text>
+<rect class="i" x="4699" y="232" width="15" height="14" fill="#d9e8fb"/>
+<path class="i" fill="none" d="M4699 240l4 2.5l-4 2.5"/>
+<text y="243" font-size="11" x="4722">register, 128 bits</text>
+<path class="i" fill="#ffffff" d="M4700 251h6a6 6 0 0 1 0 12h-6z"/>
+<text y="261" font-size="11" x="4722">OR ×2, AND ×1</text>
+<text y="243" font-size="11" x="4668.2">v[7]</text>
+<text y="261" font-size="11" x="4668.2">sum</text>
+<path class="w" d="M4843.5 230L4872.9 230"/>
+<text y="225.3" font-size="12" x="4849.5">r[7]</text>
+<path class="w" d="M4843.5 248L4881.9 248"/>
+<path class="s" fill="#ffffff" d="M4881.9 240L4937.9 240L4945.9 248L4937.9 256L4881.9 256Z"/>
+<text y="252.3" font-size="12" x="4886.9">out_valid</text>
+<path class="w b" d="M4843.5 266L4881.9 266"/>
+<path class="w" d="M4848.5 271L4854.5 261"/>
+<text y="262" font-size="11" class="tg" x="4856.5">128</text>
+<path class="s" fill="#ffffff" d="M4881.9 258L4896.5 258L4904.5 266L4896.5 274L4881.9 274Z"/>
+<text y="270.3" font-size="12" x="4886.9">p</text>
+<path class="w u" d="M433.8 329L439.8 329"/>
+<rect class="i" x="439.8" y="277" width="186.2" height="104" rx="3" fill="#ffffff"/>
+<text y="290" font-size="11" class="tg" x="532.9" text-anchor="middle">from Wiring and combinational logic</text>
+<path class="f" d="M439.8 294L626.1 294"/>
+<text y="306" font-size="11" x="444.8">v[0]</text>
+<text y="306" font-size="11" class="tg" x="621.1" text-anchor="end">1</text>
+<text y="320" font-size="11" x="444.8">sa[0]</text>
+<text y="320" font-size="11" class="tg" x="621.1" text-anchor="end">65</text>
+<text y="334" font-size="11" x="444.8">sb</text>
+<text y="334" font-size="11" class="tg" x="621.1" text-anchor="end">8×67</text>
+<text y="348" font-size="11" x="444.8">neg[0]</text>
+<text y="348" font-size="11" class="tg" x="621.1" text-anchor="end">1</text>
+<text y="362" font-size="11" x="444.8">ss[0]</text>
+<text y="362" font-size="11" class="tg" x="621.1" text-anchor="end">128</text>
+<text y="376" font-size="11" x="444.8">sc[0]</text>
+<text y="376" font-size="11" class="tg" x="621.1" text-anchor="end">128</text>
+<path class="w u" d="M626.1 329L632.1 329"/>
+<path class="w u" d="M1039.4 329L1045.4 329"/>
+<rect class="i" x="1045.4" y="284" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="297" font-size="11" class="tg" x="1090.9" text-anchor="middle">from mult_stage</text>
+<path class="f" d="M1045.4 301L1136.3 301"/>
+<text y="313" font-size="11" x="1050.4">v[1]</text>
+<text y="313" font-size="11" class="tg" x="1131.3" text-anchor="end">1</text>
+<text y="327" font-size="11" x="1050.4">sa[1]</text>
+<text y="327" font-size="11" class="tg" x="1131.3" text-anchor="end">65</text>
+<text y="341" font-size="11" x="1050.4">neg[1]</text>
+<text y="341" font-size="11" class="tg" x="1131.3" text-anchor="end">1</text>
+<text y="355" font-size="11" x="1050.4">ss[1]</text>
+<text y="355" font-size="11" class="tg" x="1131.3" text-anchor="end">128</text>
+<text y="369" font-size="11" x="1050.4">sc[1]</text>
+<text y="369" font-size="11" class="tg" x="1131.3" text-anchor="end">128</text>
+<path class="w u" d="M1136.3 329L1142.3 329"/>
+<path class="w u" d="M1568.3 320L1574.3 320"/>
+<rect class="i" x="1574.3" y="275" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="288" font-size="11" class="tg" x="1619.7" text-anchor="middle">from mult_stage</text>
+<path class="f" d="M1574.3 292L1665.2 292"/>
+<text y="304" font-size="11" x="1579.3">v[2]</text>
+<text y="304" font-size="11" class="tg" x="1660.2" text-anchor="end">1</text>
+<text y="318" font-size="11" x="1579.3">sa[2]</text>
+<text y="318" font-size="11" class="tg" x="1660.2" text-anchor="end">65</text>
+<text y="332" font-size="11" x="1579.3">neg[2]</text>
+<text y="332" font-size="11" class="tg" x="1660.2" text-anchor="end">1</text>
+<text y="346" font-size="11" x="1579.3">ss[2]</text>
+<text y="346" font-size="11" class="tg" x="1660.2" text-anchor="end">128</text>
+<text y="360" font-size="11" x="1579.3">sc[2]</text>
+<text y="360" font-size="11" class="tg" x="1660.2" text-anchor="end">128</text>
+<path class="w u" d="M1665.2 320L1671.2 320"/>
+<path class="w u" d="M2097.2 311L2103.2 311"/>
+<rect class="i" x="2103.2" y="266" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="279" font-size="11" class="tg" x="2148.6" text-anchor="middle">from mult_stage</text>
+<path class="f" d="M2103.2 283L2194.1 283"/>
+<text y="295" font-size="11" x="2108.2">v[3]</text>
+<text y="295" font-size="11" class="tg" x="2189.1" text-anchor="end">1</text>
+<text y="309" font-size="11" x="2108.2">sa[3]</text>
+<text y="309" font-size="11" class="tg" x="2189.1" text-anchor="end">65</text>
+<text y="323" font-size="11" x="2108.2">neg[3]</text>
+<text y="323" font-size="11" class="tg" x="2189.1" text-anchor="end">1</text>
+<text y="337" font-size="11" x="2108.2">ss[3]</text>
+<text y="337" font-size="11" class="tg" x="2189.1" text-anchor="end">128</text>
+<text y="351" font-size="11" x="2108.2">sc[3]</text>
+<text y="351" font-size="11" class="tg" x="2189.1" text-anchor="end">128</text>
+<path class="w u" d="M2194.1 311L2200.1 311"/>
+<path class="w u" d="M2626.1 302L2632.1 302"/>
+<rect class="i" x="2632.1" y="257" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="270" font-size="11" class="tg" x="2677.5" text-anchor="middle">from mult_stage</text>
+<path class="f" d="M2632.1 274L2723 274"/>
+<text y="286" font-size="11" x="2637.1">v[4]</text>
+<text y="286" font-size="11" class="tg" x="2718" text-anchor="end">1</text>
+<text y="300" font-size="11" x="2637.1">sa[4]</text>
+<text y="300" font-size="11" class="tg" x="2718" text-anchor="end">65</text>
+<text y="314" font-size="11" x="2637.1">neg[4]</text>
+<text y="314" font-size="11" class="tg" x="2718" text-anchor="end">1</text>
+<text y="328" font-size="11" x="2637.1">ss[4]</text>
+<text y="328" font-size="11" class="tg" x="2718" text-anchor="end">128</text>
+<text y="342" font-size="11" x="2637.1">sc[4]</text>
+<text y="342" font-size="11" class="tg" x="2718" text-anchor="end">128</text>
+<path class="w u" d="M2723 302L2729 302"/>
+<path class="w u" d="M3155 293L3161 293"/>
+<rect class="i" x="3161" y="248" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="261" font-size="11" class="tg" x="3206.4" text-anchor="middle">from mult_stage</text>
+<path class="f" d="M3161 265L3251.8 265"/>
+<text y="277" font-size="11" x="3166">v[5]</text>
+<text y="277" font-size="11" class="tg" x="3246.8" text-anchor="end">1</text>
+<text y="291" font-size="11" x="3166">sa[5]</text>
+<text y="291" font-size="11" class="tg" x="3246.8" text-anchor="end">65</text>
+<text y="305" font-size="11" x="3166">neg[5]</text>
+<text y="305" font-size="11" class="tg" x="3246.8" text-anchor="end">1</text>
+<text y="319" font-size="11" x="3166">ss[5]</text>
+<text y="319" font-size="11" class="tg" x="3246.8" text-anchor="end">128</text>
+<text y="333" font-size="11" x="3166">sc[5]</text>
+<text y="333" font-size="11" class="tg" x="3246.8" text-anchor="end">128</text>
+<path class="w u" d="M3251.8 293L3257.8 293"/>
+<path class="w u" d="M3677.8 284L3683.8 284"/>
+<rect class="i" x="3683.8" y="239" width="90.9" height="90" rx="3" fill="#ffffff"/>
+<text y="252" font-size="11" class="tg" x="3729.2" text-anchor="middle">from mult_stage</text>
+<path class="f" d="M3683.8 256L3774.6 256"/>
+<text y="268" font-size="11" x="3688.8">v[6]</text>
+<text y="268" font-size="11" class="tg" x="3769.6" text-anchor="end">1</text>
+<text y="282" font-size="11" x="3688.8">sa[6]</text>
+<text y="282" font-size="11" class="tg" x="3769.6" text-anchor="end">65</text>
+<text y="296" font-size="11" x="3688.8">neg[6]</text>
+<text y="296" font-size="11" class="tg" x="3769.6" text-anchor="end">1</text>
+<text y="310" font-size="11" x="3688.8">ss[6]</text>
+<text y="310" font-size="11" class="tg" x="3769.6" text-anchor="end">128</text>
+<text y="324" font-size="11" x="3688.8">sc[6]</text>
+<text y="324" font-size="11" class="tg" x="3769.6" text-anchor="end">128</text>
+<path class="w u" d="M3774.6 284L3780.6 284"/>
+<path class="f" d="M22 441L4949.9 441"/>
+<path class="w" d="M22 454L46 454"/>
+<path class="w b" d="M22 461L46 461"/>
+<text y="461" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 450L305.8 450L312.8 457L305.8 464L289.8 464Z"/>
+<text y="461" font-size="11" class="tg" x="318.8">module port</text>
+<path class="w u" d="M398.9 457L422.9 457"/>
+<text y="461" font-size="11" class="tg" x="428.9">bundle: the box lists its signals</text>
+</svg>

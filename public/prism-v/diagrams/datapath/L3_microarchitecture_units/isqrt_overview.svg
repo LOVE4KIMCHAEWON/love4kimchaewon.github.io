@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="279" viewBox="0 0 990 279"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="990" height="279" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">isqrt</text>
+<text y="40" font-size="14"><tspan x="81.3">64 </tspan><tspan x="100.8" class="z">位无符号整数平方根，结果为</tspan><tspan x="282.8"> 32 </tspan><tspan x="306.2" class="z">位向下取整（</tspan><tspan x="390.2">EECS 470 P2 ISR</tspan><tspan x="503.8" class="z">）</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="890.3" class="z">概览数据通路</tspan></text>
+<a href="isqrt_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="846.3" class="z">详细数据通路</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/isqrt_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="932.3" class="z">硬件图</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> MUL_STAGES=8 </tspan><tspan x="135" class="z">画出</tspan></text>
+<text y="81.3" font-size="12" class="tg"><tspan x="22" class="z">蓝：取指</tspan><tspan x="70">/</tspan><tspan x="73.3" class="z">译码；紫：重命名；黄：调度；橙：执行；绿：存储；粉：退休；灰：恢复</tspan><tspan x="469.3">/</tspan><tspan x="472.7" class="z">其他。线束为代表信号；回馈用同名标签，蓝色线及标签为控制。全部信号及位宽见详细图。</tspan></text>
+<path class="w" d="M22 92L968.3 92"/>
+<path class="w u" d="M270.4 185L292.4 185"/>
+<path class="w u" d="M270.4 203L280.4 203L280.4 225L636.3 225L636.3 176L648.3 176"/>
+<path class="w u" d="M626.3 194L648.3 194"/>
+<path class="s" fill="#ffffff" d="M89.4 168L156.4 168L164.4 176L156.4 184L89.4 184Z"/>
+<text y="180.3" font-size="12" x="156.4" text-anchor="end">reset, value</text>
+<path class="w u" d="M164.4 176L170.4 176"/>
+<text y="198.3" font-size="12" class="tc" x="160.4" text-anchor="end">u_mul: sq_valid</text>
+<path class="w u c" d="M164.4 194L170.4 194"/>
+<text y="216.3" font-size="12" x="160.4" text-anchor="end">result, done +2: keep, trial</text>
+<path class="w u" d="M164.4 212L170.4 212"/>
+<rect class="s" x="170.4" y="120" width="94" height="105" rx="4" fill="#f1f5f9"/>
+<text y="139.7" font-size="13" class="B"><tspan x="191.4" class="z">状态存储</tspan></text>
+<text y="156" font-size="11" class="tg" x="217.4" text-anchor="middle">state, val_q +2</text>
+<path class="w u" d="M264.4 185L270.4 185"/>
+<path class="w u" d="M264.4 203L270.4 203"/>
+<path class="s" fill="#ffffff" d="M328.4 159L394.1 159L402.1 167L394.1 175L328.4 175Z"/>
+<text y="171.3" font-size="12" x="394.1" text-anchor="end">clock, reset</text>
+<path class="w u" d="M402.1 167L408.1 167"/>
+<path class="w u" d="M292.4 185L408.1 185"/>
+<text y="207.3" font-size="12" x="398.1" text-anchor="end">result, done +2: trial</text>
+<path class="w u" d="M402.1 203L408.1 203"/>
+<rect class="s" x="408.1" y="111" width="122.8" height="105" rx="4" fill="#fed7aa"/>
+<a href="pipe_mult_detailed.svg"><text y="130.7" font-size="13" class="B" x="469.6" text-anchor="middle">pipe_mult</text></a>
+<text y="147" font-size="11" class="tg" x="469.6" text-anchor="middle">u_mul</text>
+<text y="189" font-size="11" x="413.1">state</text>
+<path class="w u c" d="M531 176L626.3 176"/>
+<text y="171.3" font-size="12" class="tc" x="537">u_mul: sq_valid</text>
+<path class="w u" d="M531 194L626.3 194"/>
+<path class="w u" d="M648.3 176L654.3 176"/>
+<path class="w u" d="M648.3 194L654.3 194"/>
+<rect class="s" x="654.3" y="108" width="163.5" height="111" rx="4" fill="#f1f5f9"/>
+<text y="127.7" font-size="13" class="B"><tspan x="690.6" class="z">连接与组合逻辑</tspan></text>
+<text y="144" font-size="11" class="tg" x="736.1" text-anchor="middle">result, done +2</text>
+<text y="180" font-size="11" x="659.3">root, state +2</text>
+<text y="198" font-size="11" x="659.3">square</text>
+<path class="w u" d="M817.9 164L823.9 164"/>
+<path class="s" fill="#ffffff" d="M823.9 156L894.6 156L902.6 164L894.6 172L823.9 172Z"/>
+<text y="168.3" font-size="12" x="828.9">result, done</text>
+<path class="w u" d="M817.9 188L968.3 188"/>
+<text y="183.3" font-size="12" x="823.9">result, done +2: keep, trial</text>
+<path class="w u" d="M817.9 206L935.6 206"/>
+<text y="201.3" font-size="12" x="823.9">result, done +2: trial</text>
+<path class="f" d="M22 237L968.3 237"/>
+<path class="w" d="M22 250L46 250"/>
+<path class="w b" d="M22 257L46 257"/>
+<text y="257" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 253L286.2 253"/>
+<text y="257" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 246L484.2 246L491.2 253L484.2 260L468.2 260Z"/>
+<text y="257" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+</svg>

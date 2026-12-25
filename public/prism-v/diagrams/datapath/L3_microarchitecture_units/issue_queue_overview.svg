@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1597" height="378" viewBox="0 0 1597 378"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1597" height="378" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">issue_queue</text>
+<text y="40" font-size="14"><tspan x="159.2" class="z">整数发射队列（每个发射端口一个）：每周期写入一条、发射一条，最老就绪优先</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="1496.8" class="z">概览数据通路</tspan></text>
+<a href="issue_queue_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1356.7" class="z">详细数据通路</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/issue_queue_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1442.7" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/int_cluster_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1492.7" class="z">上级</tspan><tspan x="1516.7"> int_cluster</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> SZ=8</tspan><tspan x="66.4" class="z">、</tspan><tspan x="78.4">CLS=4 </tspan><tspan x="118.7" class="z">画出；按实际配置画出：</tspan><tspan x="250.7">IQ_SZ=8</tspan><tspan x="299.1" class="z">、</tspan><tspan x="311.1">MEMP=2</tspan></text>
+<text y="81.3" font-size="12" class="tg"><tspan x="22" class="z">蓝：取指</tspan><tspan x="70">/</tspan><tspan x="73.3" class="z">译码；紫：重命名；黄：调度；橙：执行；绿：存储；粉：退休；灰：恢复</tspan><tspan x="469.3">/</tspan><tspan x="472.7" class="z">其他。线束为代表信号；回馈用同名标签，蓝色线及标签为控制。全部信号及位宽见详细图。</tspan></text>
+<path class="w" d="M22 92L1574.8 92"/>
+<path class="w u" d="M374.4 248L384.4 248L384.4 182L396.4 182"/>
+<path class="w u" d="M374.4 266L673.3 266"/>
+<path class="w u" d="M651.3 164L661.3 164L661.3 284L673.3 284"/>
+<path class="w u" d="M374.4 284L384.4 284L384.4 324L1176.5 324L1176.5 248L1195.5 248"/>
+<path class="w u" d="M651.3 182L1185.5 182L1185.5 266L1195.5 266"/>
+<path class="w u" d="M1166.5 284L1195.5 284"/>
+<path class="s" fill="#ffffff" d="M148.1 237L165.7 237L173.7 245L165.7 253L148.1 253Z"/>
+<text y="249.3" font-size="12" x="165.7" text-anchor="end">wr</text>
+<path class="w u" d="M173.7 245L179.7 245"/>
+<text y="267.3" font-size="12" class="tc" x="169.7" text-anchor="end">valid[e], issued[e] +10: valid</text>
+<path class="w u c" d="M173.7 263L179.7 263"/>
+<rect class="s" x="179.7" y="168" width="94" height="129" rx="4" fill="#fed7aa"/>
+<a href="../L2_building_blocks/ps_multi_detailed.svg"><text y="187.7" font-size="13" class="B"><tspan x="194.2" class="z">空闲项选择</tspan></text></a>
+<text y="204" font-size="11" class="tg" x="226.7" text-anchor="middle">wsel, u_free</text>
+<path class="w u" d="M273.7 224L279.7 224"/>
+<path class="s" fill="#ffffff" d="M279.7 216L362.4 216L370.4 224L362.4 232L279.7 232Z"/>
+<text y="228.3" font-size="12" x="284.7">room2, room1</text>
+<path class="w u" d="M273.7 248L374.4 248"/>
+<path class="w u" d="M273.7 266L374.4 266"/>
+<path class="w u" d="M273.7 284L374.4 284"/>
+<path class="s" fill="#ffffff" d="M400.4 156L497.8 156L505.8 164L497.8 172L400.4 172Z"/>
+<text y="168.3" font-size="12" x="497.8" text-anchor="end">wr_op, wr_rdy +3</text>
+<path class="w u" d="M505.8 164L511.8 164"/>
+<path class="w u" d="M396.4 182L511.8 182"/>
+<rect class="s" x="511.8" y="108" width="133.5" height="87" rx="4" fill="#fef3c7"/>
+<text y="127.7" font-size="13" class="B"><tspan x="533.1" class="z">唤醒单元与标签</tspan></text>
+<text y="144" font-size="11" class="tg" x="578.6" text-anchor="middle">rem[e], g_ent[e].u_s1 +1</text>
+<text y="186" font-size="11" x="516.8">wsel</text>
+<path class="w u" d="M645.3 164L651.3 164"/>
+<path class="w u" d="M645.3 182L651.3 182"/>
+<path class="s" fill="#ffffff" d="M715.7 240L793.7 240L801.7 248L793.7 256L715.7 256Z"/>
+<text y="252.3" font-size="12" x="793.7" text-anchor="end">wr_op, res +2</text>
+<path class="w u" d="M801.7 248L807.7 248"/>
+<path class="w u" d="M673.3 266L807.7 266"/>
+<path class="w u" d="M673.3 284L807.7 284"/>
+<text y="306.3" font-size="12" x="797.7" text-anchor="end">sel_valid, req[e] +3: gnt</text>
+<path class="w u" d="M801.7 302L807.7 302"/>
+<rect class="s" x="807.7" y="192" width="199" height="123" rx="4" fill="#fef3c7"/>
+<text y="211.7" font-size="13" class="B"><tspan x="842.2" class="z">条目存储、恢复与重放</tspan></text>
+<text y="228" font-size="11" class="tg" x="907.2" text-anchor="middle">valid[e], issued[e] +10</text>
+<text y="270" font-size="11" x="812.7">wsel</text>
+<text y="288" font-size="11" x="812.7">g_ent[*].bad, rem +1</text>
+<path class="w u c" d="M1006.7 266L1166.5 266"/>
+<text y="261.3" font-size="12" class="tc" x="1012.7">valid[e], issued[e] +10: valid</text>
+<path class="w u" d="M1006.7 284L1166.5 284"/>
+<path class="s" fill="#ffffff" d="M1199.5 222L1231.8 222L1239.8 230L1231.8 238L1199.5 238Z"/>
+<text y="234.3" font-size="12" x="1231.8" text-anchor="end">allow</text>
+<path class="w u" d="M1239.8 230L1245.8 230"/>
+<path class="w u" d="M1195.5 248L1245.8 248"/>
+<path class="w u" d="M1195.5 266L1245.8 266"/>
+<path class="w u" d="M1195.5 284L1245.8 284"/>
+<rect class="s" x="1245.8" y="174" width="192.5" height="123" rx="4" fill="#fef3c7"/>
+<text y="193.7" font-size="13" class="B"><tspan x="1296.6" class="z">年龄选择与读口</tspan></text>
+<text y="210" font-size="11" class="tg" x="1342.1" text-anchor="middle">sel_valid, req[e] +3</text>
+<text y="252" font-size="11" x="1250.8">wsel</text>
+<text y="270" font-size="11" x="1250.8">g_ent[*].ready, rem</text>
+<text y="288" font-size="11" x="1250.8">cls, valid +3</text>
+<path class="w u" d="M1438.4 245L1444.4 245"/>
+<path class="s" fill="#ffffff" d="M1444.4 237L1560.1 237L1568.1 245L1560.1 253L1444.4 253Z"/>
+<text y="249.3" font-size="12" x="1449.4">sel_valid, sel_ldv +2</text>
+<path class="w u" d="M1438.4 269L1574.8 269"/>
+<text y="264.3" font-size="12" x="1444.4">sel_valid, req[e] +3: gnt</text>
+<path class="f" d="M22 336L1574.8 336"/>
+<path class="w" d="M22 349L46 349"/>
+<path class="w b" d="M22 356L46 356"/>
+<text y="356" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 352L286.2 352"/>
+<text y="356" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 345L484.2 345L491.2 352L484.2 359L468.2 359Z"/>
+<text y="356" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+</svg>

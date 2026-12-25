@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2713" height="605" viewBox="0 0 2713 605"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="2713" height="605" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">ooo_core</text>
+<text y="40" font-size="14" x="128">Independent scheduling allows younger operations to execute during an older miss. Renaming, speculation and in-order retirement preserve the architectural result.</text>
+<text y="34.7" font-size="13" class="B" x="2690.9" text-anchor="end">Overview datapath</text>
+<a href="ooo_core_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2452.8">Detailed datapath</text></a>
+<a href="../../hardware_design/L5_processor/ooo_core_structure.svg"><text y="52.3" font-size="12" class="tl" x="2560.9">Circuit</text></a>
+<a href="ooo_top_detailed.svg"><text y="52.3" font-size="12" class="tl" x="2608.9">Parent ooo_top</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with CW=2, IIW=4 at the actual configuration: N=3, PRF_SZ=96, LQ_SZ=16, SQ_SZ=16, MEMP=2, IC_SETS=4, IC_WAYS=4, DC_BANKS=2</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L2690.9 109"/>
+<path class="w u" d="M407.8 220L429.8 220"/>
+<path class="w u" d="M898.6 238L917.6 238L917.6 409L927.6 409"/>
+<path class="w u" d="M898.6 494L908.6 494L908.6 427L927.6 427"/>
+<path class="w u" d="M898.6 256L908.6 256L908.6 264L1400.9 264L1400.9 368L1419.9 368"/>
+<path class="w u" d="M898.6 512L1400.9 512L1400.9 386L1419.9 386"/>
+<path class="w u" d="M1390.9 436L1409.9 436L1409.9 404L1419.9 404"/>
+<path class="w u" d="M898.6 274L1892.2 274L1892.2 396L1911.2 396"/>
+<path class="w u" d="M1390.9 454L1409.9 454L1409.9 462L1892.2 462L1892.2 414L1911.2 414"/>
+<path class="w u" d="M1882.2 434L1901.2 434L1901.2 432L1911.2 432"/>
+<path class="w u" d="M898.6 292L908.6 292L908.6 284L2353.1 284L2353.1 414L2365.1 414"/>
+<path class="w u" d="M1390.9 472L2353.1 472L2353.1 432L2365.1 432"/>
+<path class="w u c" d="M2343.1 450L2365.1 450"/>
+<path class="w u" d="M1390.9 490L1409.9 490L1409.9 538L1419.9 538"/>
+<path class="s" fill="#ffffff" d="M33.7 173L149.7 173L157.7 181L149.7 189L33.7 189Z"/>
+<text y="185.3" font-size="12" x="149.7" text-anchor="end">im_ready, ir_valid +2</text>
+<path class="w u" d="M157.7 181L163.7 181"/>
+<text y="203.3" font-size="12" x="153.7" text-anchor="end">u_rd: dec_wr, dec_pc +4</text>
+<path class="w u" d="M157.7 199L163.7 199"/>
+<text y="221.3" font-size="12" class="tc" x="153.7" text-anchor="end">u_int: res</text>
+<path class="w u c" d="M157.7 217L163.7 217"/>
+<text y="239.3" font-size="12" class="tc" x="153.7" text-anchor="end">u_rc: act, redir</text>
+<path class="w u c" d="M157.7 235L163.7 235"/>
+<rect class="s" x="163.7" y="125" width="107" height="123" rx="4" fill="#dbeafe"/>
+<a href="../L4_subsystems/frontend_detailed.svg"><text y="144.7" font-size="13" class="B" x="217.2" text-anchor="middle">Fetch / decode</text></a>
+<text y="161" font-size="11" class="tg" x="217.2" text-anchor="middle">u_fe</text>
+<path class="w u" d="M270.8 196L276.8 196"/>
+<path class="s" fill="#ffffff" d="M276.8 188L395.8 188L403.8 196L395.8 204L276.8 204Z"/>
+<text y="200.3" font-size="12" x="281.8">im_valid, im_addr +1</text>
+<path class="w u" d="M270.8 220L407.8 220"/>
+<path class="w u" d="M429.8 220L566.9 220"/>
+<text y="242.3" font-size="12" x="556.9" text-anchor="end">u_int: res, iq_room1 +3</text>
+<path class="w u" d="M560.9 238L566.9 238"/>
+<text y="260.3" font-size="12" x="556.9" text-anchor="end">u_lsu: lq_tail, lq_free +9</text>
+<path class="w u" d="M560.9 256L566.9 256"/>
+<text y="278.3" font-size="12" x="556.9" text-anchor="end">u_ret: flush, al_idx +6</text>
+<path class="w u" d="M560.9 274L566.9 274"/>
+<text y="296.3" font-size="12" class="tc" x="556.9" text-anchor="end">u_rc: restore, act +1</text>
+<path class="w u c" d="M560.9 292L566.9 292"/>
+<rect class="s" x="566.9" y="164" width="188" height="141" rx="4" fill="#e9d5ff"/>
+<a href="../L4_subsystems/rename_dispatch_detailed.svg"><text y="183.7" font-size="13" class="B" x="660.9" text-anchor="middle">Rename / dispatch</text></a>
+<text y="200" font-size="11" class="tg" x="660.9" text-anchor="middle">u_rd</text>
+<text y="224" font-size="11" x="571.9">fe_valid, fe_ins +1</text>
+<path class="w u" d="M754.8 220L898.6 220"/>
+<text y="215.3" font-size="12" x="760.8">u_rd: dec_wr, dec_pc +4</text>
+<path class="w u" d="M754.8 238L898.6 238"/>
+<path class="w u" d="M754.8 256L898.6 256"/>
+<path class="w u" d="M754.8 274L898.6 274"/>
+<path class="w u" d="M754.8 292L898.6 292"/>
+<text y="489.3" font-size="12" x="740.1" text-anchor="end">u_int: rf_ra[5:0]</text>
+<path class="w u" d="M744.1 485L750.1 485"/>
+<text y="507.3" font-size="12" x="740.1" text-anchor="end">u_lsu: rf_ra[9:6]</text>
+<path class="w u" d="M744.1 503L750.1 503"/>
+<text y="525.3" font-size="12" x="740.1" text-anchor="end">rf_we[i], rf_wa[i] +1: rf_we, rf_wa +1</text>
+<path class="w u" d="M744.1 521L750.1 521"/>
+<rect class="s" x="750.1" y="429" width="142.5" height="105" rx="4" fill="#e9d5ff"/>
+<a href="../L2_building_blocks/regfile_mp_detailed.svg"><text y="448.7" font-size="13" class="B" x="821.3" text-anchor="middle">Physical register file</text></a>
+<text y="465" font-size="11" class="tg" x="821.3" text-anchor="middle">u_prf</text>
+<path class="w u" d="M892.6 494L898.6 494"/>
+<path class="w u" d="M892.6 512L898.6 512"/>
+<path class="w u" d="M927.6 409L1068.6 409"/>
+<path class="w u" d="M927.6 427L1068.6 427"/>
+<text y="449.3" font-size="12" x="1058.6" text-anchor="end">u_lsu: ld_win, ld_now +3</text>
+<path class="w u" d="M1062.6 445L1068.6 445"/>
+<text y="467.3" font-size="12" x="1058.6" text-anchor="end">u_ret: flush, head +2</text>
+<path class="w u" d="M1062.6 463L1068.6 463"/>
+<rect class="s" x="1068.6" y="326" width="187.2" height="177" rx="4" fill="#fed7aa"/>
+<a href="../L4_subsystems/int_cluster_detailed.svg"><text y="345.7" font-size="13" class="B" x="1162.2" text-anchor="middle">Integer issue and execution</text></a>
+<text y="362" font-size="11" class="tg" x="1162.2" text-anchor="middle">u_int</text>
+<text y="413" font-size="11" x="1073.6">iq_wr, iq_op +4</text>
+<text y="431" font-size="11" x="1073.6">rf_rd</text>
+<path class="w u c" d="M1255.9 382L1317.2 382"/>
+<text y="377.3" font-size="12" class="tc" x="1261.9">u_int: res</text>
+<path class="w u" d="M1255.9 400L1390.9 400"/>
+<text y="395.3" font-size="12" x="1261.9">u_int: res, iq_room1 +3</text>
+<path class="w u" d="M1255.9 418L1348.6 418"/>
+<text y="413.3" font-size="12" x="1261.9">u_int: rf_ra[5:0]</text>
+<path class="w u" d="M1255.9 436L1390.9 436"/>
+<path class="w u" d="M1255.9 454L1390.9 454"/>
+<path class="w u" d="M1255.9 472L1390.9 472"/>
+<path class="w u" d="M1255.9 490L1390.9 490"/>
+<path class="s" fill="#ffffff" d="M1429.6 342L1553.6 342L1561.6 350L1553.6 358L1429.6 358Z"/>
+<text y="354.3" font-size="12" x="1553.6" text-anchor="end">dm_ready, dr_valid +2</text>
+<path class="w u" d="M1561.6 350L1567.6 350"/>
+<path class="w u" d="M1419.9 368L1567.6 368"/>
+<path class="w u" d="M1419.9 386L1567.6 386"/>
+<path class="w u" d="M1419.9 404L1567.6 404"/>
+<text y="426.3" font-size="12" x="1557.6" text-anchor="end">u_ret: flush, st_commit +4</text>
+<path class="w u" d="M1561.6 422L1567.6 422"/>
+<text y="444.3" font-size="12" class="tc" x="1557.6" text-anchor="end">u_rc: rollback</text>
+<path class="w u c" d="M1561.6 440L1567.6 440"/>
+<rect class="s" x="1567.6" y="294" width="171.5" height="159" rx="4" fill="#d1fae5"/>
+<a href="../L4_subsystems/lsu_detailed.svg"><text y="313.7" font-size="13" class="B" x="1653.4" text-anchor="middle">LSU / data cache</text></a>
+<text y="330" font-size="11" class="tg" x="1653.4" text-anchor="middle">u_lsu</text>
+<text y="372" font-size="11" x="1572.6">n_lq, n_sq +11</text>
+<text y="390" font-size="11" x="1572.6">rf_rd</text>
+<text y="408" font-size="11" x="1572.6">res, wake +3</text>
+<path class="w u" d="M1739.1 356L1745.1 356"/>
+<path class="s" fill="#ffffff" d="M1745.1 348L1863.5 348L1871.5 356L1863.5 364L1745.1 364Z"/>
+<text y="360.3" font-size="12" x="1750.1">dm_valid, dm_we +4</text>
+<path class="w u" d="M1739.1 380L1878.2 380"/>
+<text y="375.3" font-size="12" x="1745.1">u_lsu: lq_tail, lq_free +9</text>
+<path class="w u" d="M1739.1 398L1834.5 398"/>
+<text y="393.3" font-size="12" x="1745.1">u_lsu: rf_ra[9:6]</text>
+<path class="w u" d="M1739.1 416L1882.2 416"/>
+<text y="411.3" font-size="12" x="1745.1">u_lsu: ld_win, ld_now +3</text>
+<path class="w u" d="M1739.1 434L1882.2 434"/>
+<path class="w u" d="M1911.2 396L1992.5 396"/>
+<path class="w u" d="M1911.2 414L1992.5 414"/>
+<path class="w u" d="M1911.2 432L1992.5 432"/>
+<text y="454.3" font-size="12" class="tc" x="1982.5" text-anchor="end">u_rc: rollback</text>
+<path class="w u c" d="M1986.5 450L1992.5 450"/>
+<rect class="s" x="1992.5" y="340" width="200.8" height="123" rx="4" fill="#fce7f3"/>
+<a href="../L4_subsystems/retirement_detailed.svg"><text y="359.7" font-size="13" class="B" x="2092.9" text-anchor="middle">ROB / in-order retirement</text></a>
+<text y="376" font-size="11" class="tg" x="2092.9" text-anchor="middle">u_ret</text>
+<text y="400" font-size="11" x="1997.5">n_rob, rob_wr +5</text>
+<text y="418" font-size="11" x="1997.5">cdb, res +7</text>
+<text y="436" font-size="11" x="1997.5">sq_ready, sq_exc +4</text>
+<path class="w u" d="M2193.3 396L2319.7 396"/>
+<text y="391.3" font-size="12" x="2199.3">u_ret: flush, al_idx +6</text>
+<path class="w u" d="M2193.3 414L2315.1 414"/>
+<text y="409.3" font-size="12" x="2199.3">u_ret: flush, head +2</text>
+<path class="w u" d="M2193.3 432L2343.1 432"/>
+<text y="427.3" font-size="12" x="2199.3">u_ret: flush, st_commit +4</text>
+<path class="w u c" d="M2193.3 450L2343.1 450"/>
+<path class="w u" d="M2365.1 414L2371.1 414"/>
+<path class="w u" d="M2365.1 432L2371.1 432"/>
+<path class="w u c" d="M2365.1 450L2371.1 450"/>
+<rect class="s" x="2371.1" y="349" width="200.8" height="123" rx="4" fill="#e2e8f0"/>
+<a href="../L4_subsystems/recovery_ctrl_detailed.svg"><text y="368.7" font-size="13" class="B" x="2471.5" text-anchor="middle">Recovery control</text></a>
+<text y="385" font-size="11" class="tg" x="2471.5" text-anchor="middle">u_rc</text>
+<text y="418" font-size="11" x="2376.1">res_parent, dp_rv +9</text>
+<text y="436" font-size="11" x="2376.1">br_rv, br_rc +2</text>
+<text y="454" font-size="11" x="2376.1">flush, flush_pc</text>
+<path class="w u c" d="M2571.9 405L2660.6 405"/>
+<text y="400.3" font-size="12" class="tc" x="2577.9">u_rc: act, redir</text>
+<path class="w u c" d="M2571.9 423L2690.9 423"/>
+<text y="418.3" font-size="12" class="tc" x="2577.9">u_rc: restore, act +1</text>
+<path class="w u c" d="M2571.9 441L2655.2 441"/>
+<text y="436.3" font-size="12" class="tc" x="2577.9">u_rc: rollback</text>
+<path class="w u c" d="M2571.9 459L2655.2 459"/>
+<text y="454.3" font-size="12" class="tc" x="2577.9">u_rc: rollback</text>
+<path class="w u" d="M1419.9 538L1425.9 538"/>
+<rect class="s" x="1425.9" y="482" width="208.9" height="69" rx="4" fill="#f1f5f9"/>
+<text y="501.7" font-size="13" class="B" x="1530.4" text-anchor="middle">Wiring and combinational logic</text>
+<text y="518" font-size="11" class="tg" x="1530.4" text-anchor="middle">rf_we[i], rf_wa[i] +1</text>
+<text y="542" font-size="11" x="1430.9">cdb</text>
+<path class="w u" d="M1634.8 538L1836.9 538"/>
+<text y="533.3" font-size="12" x="1640.8">rf_we[i], rf_wa[i] +1: rf_we, rf_wa +1</text>
+<path class="f" d="M22 563L2690.9 563"/>
+<path class="w" d="M22 576L46 576"/>
+<path class="w b" d="M22 583L46 583"/>
+<text y="583" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="w c" d="M289.8 579L313.8 579"/>
+<text y="583" font-size="11" class="tg" x="319.8">blue: control (select, enable, reset)</text>
+<path class="s" fill="#ffffff" d="M510.6 572L526.6 572L533.6 579L526.6 586L510.6 586Z"/>
+<text y="583" font-size="11" class="tg" x="539.6">module port</text>
+</svg>

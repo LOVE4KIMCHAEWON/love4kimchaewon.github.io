@@ -1,0 +1,25 @@
+---
+import Mark from './Mark.astro';
+import {sections,copy,link,diagram,asset,hardware} from './index.ts';
+import {langOf} from '../lib/ui.ts';
+import {getContent} from '../lib/content.ts';
+const lang=langOf(Astro.params), L=copy(lang), url=link(lang), core=hardware.find(m=>m.name==='ooo_core')!;
+---
+<header class="intro">
+  <div class="hero-mark"><Mark/></div>
+  <h1>PRISM-V</h1>
+  <strong>Superscalar Out-of-Order RISC-V Processor</strong>
+  <p>From logic gates to speculative execution.</p>
+  <p>{L('从逻辑门到推测执行，跟随一条 RV32IM 指令，观察它何时能执行、何时能提交，以及等待一次访存的代价。','When can a waiting instruction execute? When can its result become visible? Follow the two decisions through an RV32IM core and measure what a cache miss costs.')}</p>
+  <div class="row"><a class="button primary" href={url('guide')}>{L('开始导读','Start walkthrough')} →</a><a class="button" href={url('debugger')}>{L('互动调试器','Interactive debugger')} →</a></div>
+</header>
+<div class="stats">{[['1–4',L('发射宽度','issue width')],['122',L('RTL 模块','RTL modules')],['881',L('工程图','diagrams')],['2.79×',L('三发射加速比','W3 speedup')],['37',L('设计空间点','DSE variants')],['19',L('消融配置','ablations')]].map(([n,s])=><span><b>{n}</b>{s}</span>)}</div>
+<p class="sub">Independent implementation based on the public technical specifications of University of Michigan EECS 470 Projects 1–4.</p>
+<h2>{L('从取指到提交','From fetch to commit')}</h2>
+<p>{L('默认三发射核用 96 个物理寄存器消除名字冲突。每个整数端口有 8 个发射队列项，两条访存流水线可以与整数指令并行工作。64 项重排序缓冲按程序顺序提交结果。','The default three-wide design renames into 96 physical registers. Each integer port has eight issue slots. Two memory pipes can work alongside integer instructions. A 64-entry reorder buffer restores program order at commit.')}</p>
+<figure><a href={diagram(lang,core.overview)}><img src={asset(core.overview,lang)} alt={L('乱序处理器数据通路总览','Out-of-order core datapath overview')}/></a><figcaption>L5 · ooo_core · <a href={url('manual/ooo_core')}>{L('查看接口','Inspect interfaces')}</a> · <a href={diagram(lang,core.overview)}>{L('放大图纸','Explore drawing')} →</a></figcaption></figure>
+<p>{L('在 33 个应用程序上，以带缓存的五级顺序核为基线，三发射核执行时间加速比的几何平均值为 2.787×。四发射核的峰值吞吐量更高，但其时钟周期更长，平均加速比为 2.781×。','Across 33 workloads, the geometric mean speedup over a cached five-stage in-order core is 2.787×. Four-wide issue raises peak throughput but requires a longer clock period and delivers 2.781×.')}</p>
+<h2>{L('选择阅读路径','Explore PRISM-V')}</h2>
+<div class="grid">{sections.slice(1).map(([part,z,e,zh,en])=><a href={url(part)}><strong>{L(z,e)} →</strong><small>{L(zh,en)}</small></a>)}</div>
+<h2>{L('源代码与许可','Source and licensing')}</h2>
+<p>{L('完整工程源代码未公开发布。','The complete engineering source code is private.')} For source code access, please contact me directly. <a href={getContent().site.github}>GitHub ↗</a> · <a href={url('glossary')+'#rights'}>{L('授权说明','Licensing notes')}</a></p>

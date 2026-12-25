@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="614" viewBox="0 0 1156 614"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1156" height="614" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">mem_pipe</text>
+<text y="40" font-size="14"><tspan x="136.9" class="z">一条存储管线的</tspan><tspan x="234.9"> RR / AG / MEM </tspan><tspan x="339.2" class="z">三级：地址生成、对齐检查、</tspan><tspan x="521.2">D$ </tspan><tspan x="542.9" class="z">与</tspan><tspan x="556.9"> Store </tspan><tspan x="598.2" class="z">队列并行查找、</tspan><tspan x="696.2">Load </tspan><tspan x="731.2" class="z">数据合并</tspan></text>
+<text y="34.7" font-size="13" class="B"><tspan x="848.4" class="z">详细数据通路</tspan><tspan x="926.4"> · </tspan><tspan x="937.9" class="z">第</tspan><tspan x="950.9"> 3/5 </tspan><tspan x="976.2" class="z">页：</tspan><tspan x="1002.2">m_pch</tspan><tspan x="1044.1" class="z">、</tspan><tspan x="1057.1">rr_va</tspan><tspan x="1088.9" class="z">、</tspan><tspan x="1101.9">rr_vd</tspan></text>
+<a href="mem_pipe_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="865.8" class="z">目录</tspan></text></a>
+<a href="mem_pipe_detailed_p02.svg"><text y="52.3" font-size="12" class="tl"><tspan x="903.8" class="z">上一页</tspan></text></a>
+<a href="mem_pipe_detailed_p04.svg"><text y="52.3" font-size="12" class="tl"><tspan x="953.8" class="z">下一页</tspan></text></a>
+<a href="mem_pipe_overview.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1003.8" class="z">概览</tspan></text></a>
+<a href="../../hardware_design/L3_microarchitecture_units/mem_pipe_structure.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1041.8" class="z">硬件图</tspan></text></a>
+<a href="../L4_subsystems/lsu_detailed.svg"><text y="52.3" font-size="12" class="tl"><tspan x="1091.8" class="z">上级</tspan><tspan x="1115.8"> lsu</tspan></text></a>
+<text y="64.3" font-size="12" class="tg"><tspan x="22" class="z">按</tspan><tspan x="34"> K=0 </tspan><tspan x="62.4" class="z">画出；按实际配置画出：</tspan><tspan x="194.4">N=3</tspan><tspan x="216.7" class="z">、</tspan><tspan x="228.7">LQ_SZ=16</tspan><tspan x="287.1" class="z">、</tspan><tspan x="299.1">SQ_SZ=16</tspan><tspan x="358.8" class="z">、</tspan><tspan x="370.8">MEMP=2</tspan><tspan x="420.4" class="z">、</tspan><tspan x="432.4">MEM_AW=22</tspan></text>
+<path class="w" d="M22 75L1134.4 75"/>
+<path class="w" d="M77.4 113L83.4 103"/>
+<text y="104" font-size="11" class="tg" x="85.4">10</text>
+<path class="s" fill="#ffffff" d="M26 100L66.4 100L74.4 108L66.4 116L26 116Z"/>
+<text y="112.3" font-size="12" x="66.4" text-anchor="end">lq_pch</text>
+<path class="w b" d="M74.4 108L106.6 108"/>
+<text y="130.3" font-size="12" class="tc" x="76.4" text-anchor="end">clk</text>
+<path class="w c" d="M80.4 126L106.6 126"/>
+<rect class="s" x="106.6" y="95" width="54" height="44" fill="#d9e8fb"/>
+<text y="112" font-size="11" x="111.6">D</text>
+<path class="s" fill="none" d="M106.6 120L115.6 126L106.6 132"/>
+<text y="112" font-size="11" x="155.6" text-anchor="end">Q</text>
+<path class="w b" d="M160.6 108L192.8 108"/>
+<path class="w" d="M165.6 113L171.6 103"/>
+<text y="104" font-size="11" class="tg" x="173.6">10</text>
+<path class="s" fill="#ffffff" d="M192.8 100L236.8 100L244.8 108L236.8 116L192.8 116Z"/>
+<text y="112.3" font-size="12" x="197.8">m_pch</text>
+<path class="w" d="M436.1 192L473.6 192"/>
+<path class="w" d="M568.9 201L606.4 201"/>
+<path class="w" d="M584.4 392L614.9 392"/>
+<path class="w b" d="M251.1 320L273.1 320"/>
+<path class="w b" d="M436.1 329L487.2 329"/>
+<path class="w" d="M555.3 329L617.1 329"/>
+<path class="w" d="M584.4 275L614.2 275"/>
+<path class="w" d="M735.4 201L745.4 201L745.4 239L757.4 239"/>
+<path class="w" d="M724.8 320L745.4 320L745.4 257L757.4 257"/>
+<path class="w" d="M727.6 275L757.4 275"/>
+<path class="w" d="M584.4 466L614.2 466"/>
+<path class="w" d="M726.9 392L761.7 392"/>
+<path class="w" d="M724.8 320L745.4 320L745.4 410L761.7 410"/>
+<path class="w" d="M727.6 466L745.4 466L745.4 428L761.7 428"/>
+<path class="w" d="M860.7 257L882.7 257"/>
+<path class="w" d="M978.1 275L1000.1 275"/>
+<path class="w" d="M848 410L882.7 410"/>
+<path class="w" d="M978.1 428L1000.1 428"/>
+<circle class="" cx="745.4" cy="320" r="2.6" fill="#1b2733"/>
+<path class="s" fill="#ffffff" d="M318.4 175L380.1 175L388.1 183L380.1 191L318.4 191Z"/>
+<text y="187.3" font-size="12" x="380.1" text-anchor="end">is_op.is_ld</text>
+<path class="w" d="M388.1 183L399.3 183"/>
+<path class="s" fill="#ffffff" d="M311.7 193L380.1 193L388.1 201L380.1 209L311.7 209Z"/>
+<text y="205.3" font-size="12" x="380.1" text-anchor="end">is_op.is_sta</text>
+<path class="w" d="M388.1 201L399.3 201"/>
+<path class="s" fill="#ffffff" d="M394.1 174Q408.1 192 394.1 210Q416.1 210 430.1 192Q416.1 174 394.1 174Z"/>
+<path class="w" d="M430.1 192L436.1 192"/>
+<path class="s" fill="#ffffff" d="M488.6 166L514.9 166L522.9 174L514.9 182L488.6 182Z"/>
+<text y="178.3" font-size="12" x="514.9" text-anchor="end">is_v</text>
+<path class="w" d="M522.9 174L528.9 174"/>
+<path class="w" d="M473.6 192L528.9 192"/>
+<circle class="s" cx="525.4" cy="210" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M489.6 202L507.9 202L515.9 210L507.9 218L489.6 218Z"/>
+<text y="214.3" font-size="12" class="tc" x="507.9" text-anchor="end">rst</text>
+<path class="w c" d="M515.9 210L521.9 210"/>
+<circle class="s" cx="525.4" cy="228" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M477.6 220L507.9 220L515.9 228L507.9 236L477.6 236Z"/>
+<text y="232.3" font-size="12" x="507.9" text-anchor="end">flush</text>
+<path class="w" d="M515.9 228L521.9 228"/>
+<path class="s" fill="#ffffff" d="M528.9 181H544.9A18 20 0 0 1 544.9 221H528.9Z"/>
+<path class="s" d="M528.9 170L528.9 181"/>
+<path class="s" d="M528.9 221L528.9 232"/>
+<path class="w" d="M562.9 201L568.9 201"/>
+<path class="w" d="M606.4 201L625.1 201"/>
+<text y="223.3" font-size="12" class="tc" x="621.1" text-anchor="end">clk</text>
+<rect class="s" x="625.1" y="188" width="54" height="44" fill="#d9e8fb"/>
+<text y="205" font-size="11" x="630.1">D</text>
+<path class="s" fill="none" d="M625.1 213L634.1 219L625.1 225"/>
+<text y="205" font-size="11" x="674.1" text-anchor="end">Q</text>
+<path class="w" d="M679.1 201L735.4 201"/>
+<text y="196.3" font-size="12" x="685.1">rr_va</text>
+<circle class="s" cx="727.4" cy="191" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p01.svg"><text y="195" font-size="11" class="tl" x="727.4" text-anchor="middle">1</text></a>
+<path class="s" fill="#ffffff" d="M504.1 357L530.4 357L538.4 365L530.4 373L504.1 373Z"/>
+<text y="369.3" font-size="12" x="530.4" text-anchor="end">is_v</text>
+<path class="w" d="M538.4 365L544.4 365"/>
+<path class="s" fill="#ffffff" d="M462.1 375L530.4 375L538.4 383L530.4 391L462.1 391Z"/>
+<text y="387.3" font-size="12" x="530.4" text-anchor="end">is_op.is_std</text>
+<path class="w" d="M538.4 383L544.4 383"/>
+<circle class="s" cx="540.9" cy="401" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M505.1 393L523.4 393L531.4 401L523.4 409L505.1 409Z"/>
+<text y="405.3" font-size="12" class="tc" x="523.4" text-anchor="end">rst</text>
+<path class="w c" d="M531.4 401L537.4 401"/>
+<circle class="s" cx="540.9" cy="419" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M493.1 411L523.4 411L531.4 419L523.4 427L493.1 427Z"/>
+<text y="423.3" font-size="12" x="523.4" text-anchor="end">flush</text>
+<path class="w" d="M531.4 419L537.4 419"/>
+<path class="s" fill="#ffffff" d="M544.4 372H560.4A18 20 0 0 1 560.4 412H544.4Z"/>
+<path class="s" d="M544.4 361L544.4 372"/>
+<path class="s" d="M544.4 412L544.4 423"/>
+<path class="w" d="M578.4 392L584.4 392"/>
+<path class="w" d="M614.9 392L633.6 392"/>
+<text y="414.3" font-size="12" class="tc" x="629.6" text-anchor="end">clk</text>
+<rect class="s" x="633.6" y="379" width="54" height="44" fill="#d9e8fb"/>
+<text y="396" font-size="11" x="638.6">D</text>
+<path class="s" fill="none" d="M633.6 404L642.6 410L633.6 416"/>
+<text y="396" font-size="11" x="682.6" text-anchor="end">Q</text>
+<path class="w" d="M687.6 392L726.9 392"/>
+<text y="387.3" font-size="12" x="693.6">rr_vd</text>
+<path class="w" d="M352.8 325L358.8 315"/>
+<text y="316" font-size="11" class="tg" x="360.8">8</text>
+<path class="w b" d="M349.8 320L375.9 320"/>
+<rect class="s" x="304.4" y="312" width="45.5" height="16" rx="7" fill="#f4f6f8"/>
+<text y="324" font-size="11" x="327.1" text-anchor="middle">.bmask</text>
+<path class="w" d="M276.1 325L282.1 315"/>
+<text y="316" font-size="11" class="tg" x="284.1">83</text>
+<path class="w b" d="M273.1 320L304.4 320"/>
+<path class="w" d="M352.8 343L358.8 333"/>
+<text y="334" font-size="11" class="tg" x="360.8">8</text>
+<path class="s" fill="#ffffff" d="M302.8 330L341.8 330L349.8 338L341.8 346L302.8 346Z"/>
+<text y="342.3" font-size="12" x="341.8" text-anchor="end">res.kill</text>
+<path class="w b" d="M349.8 338L375.9 338"/>
+<path class="s" fill="#ffffff" d="M375.9 311H391.9A18 18 0 0 1 391.9 347H375.9Z"/>
+<path class="w b" d="M409.9 329L436.1 329"/>
+<path class="w" d="M414.9 334L420.9 324"/>
+<text y="325" font-size="11" class="tg" x="422.9">8</text>
+<path class="w" d="M490.2 334L496.2 324"/>
+<text y="325" font-size="11" class="tg" x="498.2">8</text>
+<path class="w b" d="M487.2 329L520.3 329"/>
+<path class="s" fill="#ffffff" d="M513.3 316Q527.3 329 513.3 342Q535.3 342 549.3 329Q535.3 316 513.3 316Z"/>
+<path class="w" d="M549.3 329L555.3 329"/>
+<path class="s" fill="#ffffff" d="M621.1 303L670.8 303L678.8 311L670.8 319L621.1 319Z"/>
+<text y="315.3" font-size="12" x="670.8" text-anchor="end">res.valid</text>
+<path class="w" d="M678.8 311L684.8 311"/>
+<path class="w" d="M617.1 329L684.8 329"/>
+<path class="s" fill="#ffffff" d="M684.8 302H700.8A18 18 0 0 1 700.8 338H684.8Z"/>
+<path class="w" d="M718.8 320L724.8 320"/>
+<path class="s" fill="#ffffff" d="M544.4 251H560.4A18 18 0 0 1 560.4 287H544.4Z"/>
+<path class="s" fill="#ffffff" d="M541.4 254H557.4A18 18 0 0 1 557.4 290H541.4Z"/>
+<text y="270.3" font-size="12" x="528.4" text-anchor="end">rr_la[k][0]</text>
+<path class="w" d="M532.4 266L538.4 266"/>
+<path class="s" fill="#ffffff" d="M491.4 276L524.4 276L532.4 284L524.4 292L491.4 292Z"/>
+<text y="288.3" font-size="12" x="524.4" text-anchor="end">fail[k]</text>
+<path class="w" d="M532.4 284L538.4 284"/>
+<path class="s" fill="#ffffff" d="M538.4 257H554.4A18 18 0 0 1 554.4 293H538.4Z"/>
+<path class="w" d="M572.4 275L584.4 275"/>
+<path class="w" d="M662.5 280L668.5 270"/>
+<text y="271" font-size="11" class="tg" x="670.5">2</text>
+<path class="w b" d="M659.5 275L692.6 275"/>
+<rect class="s" x="619.2" y="267" width="40.3" height="16" rx="7" fill="#e3e8ee"/>
+<text y="279" font-size="11" x="639.4" text-anchor="middle">k=0..1</text>
+<path class="w" d="M614.2 275L619.2 275"/>
+<path class="s" fill="#ffffff" d="M685.6 262Q699.6 275 685.6 288Q707.6 288 721.6 275Q707.6 262 685.6 262Z"/>
+<path class="w" d="M721.6 275L727.6 275"/>
+<path class="w" d="M757.4 239L770.4 239"/>
+<circle class="s" cx="766.9" cy="257" r="3.5" fill="#ffffff"/>
+<path class="w" d="M757.4 257L763.4 257"/>
+<circle class="s" cx="766.9" cy="275" r="3.5" fill="#ffffff"/>
+<path class="w" d="M757.4 275L763.4 275"/>
+<path class="s" fill="#ffffff" d="M770.4 237H786.4A18 20 0 0 1 786.4 277H770.4Z"/>
+<path class="s" d="M770.4 235L770.4 237"/>
+<path class="s" d="M770.4 277L770.4 279"/>
+<path class="w" d="M804.4 257L860.7 257"/>
+<text y="252.3" font-size="12" x="810.4">rr_ka</text>
+<circle class="s" cx="852.7" cy="247" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p01.svg"><text y="251" font-size="11" class="tl" x="852.7" text-anchor="middle">1</text></a>
+<path class="s" fill="#ffffff" d="M544.4 442H560.4A18 18 0 0 1 560.4 478H544.4Z"/>
+<path class="s" fill="#ffffff" d="M541.4 445H557.4A18 18 0 0 1 557.4 481H541.4Z"/>
+<text y="461.3" font-size="12" x="528.4" text-anchor="end">rr_ld[k][0]</text>
+<path class="w" d="M532.4 457L538.4 457"/>
+<path class="s" fill="#ffffff" d="M491.4 467L524.4 467L532.4 475L524.4 483L491.4 483Z"/>
+<text y="479.3" font-size="12" x="524.4" text-anchor="end">fail[k]</text>
+<path class="w" d="M532.4 475L538.4 475"/>
+<path class="s" fill="#ffffff" d="M538.4 448H554.4A18 18 0 0 1 554.4 484H538.4Z"/>
+<path class="w" d="M572.4 466L584.4 466"/>
+<path class="w" d="M662.5 471L668.5 461"/>
+<text y="462" font-size="11" class="tg" x="670.5">2</text>
+<path class="w b" d="M659.5 466L692.6 466"/>
+<rect class="s" x="619.2" y="458" width="40.3" height="16" rx="7" fill="#e3e8ee"/>
+<text y="470" font-size="11" x="639.4" text-anchor="middle">k=0..1</text>
+<path class="w" d="M614.2 466L619.2 466"/>
+<path class="s" fill="#ffffff" d="M685.6 453Q699.6 466 685.6 479Q707.6 479 721.6 466Q707.6 453 685.6 453Z"/>
+<path class="w" d="M721.6 466L727.6 466"/>
+<path class="w" d="M761.7 392L774.7 392"/>
+<circle class="s" cx="771.2" cy="410" r="3.5" fill="#ffffff"/>
+<path class="w" d="M761.7 410L767.7 410"/>
+<circle class="s" cx="771.2" cy="428" r="3.5" fill="#ffffff"/>
+<path class="w" d="M761.7 428L767.7 428"/>
+<path class="s" fill="#ffffff" d="M774.7 390H790.7A18 20 0 0 1 790.7 430H774.7Z"/>
+<path class="s" d="M774.7 388L774.7 390"/>
+<path class="s" d="M774.7 430L774.7 432"/>
+<path class="w" d="M808.7 410L848 410"/>
+<text y="405.3" font-size="12" x="814.7">rr_kd</text>
+<path class="w" d="M70.7 325L76.7 315"/>
+<text y="316" font-size="11" class="tg" x="78.7">83</text>
+<path class="s" fill="#ffffff" d="M26 312L59.7 312L67.7 320L59.7 328L26 328Z"/>
+<text y="324.3" font-size="12" x="59.7" text-anchor="end">is_op</text>
+<path class="w b" d="M67.7 320L99.9 320"/>
+<text y="342.3" font-size="12" class="tc" x="69.7" text-anchor="end">clk</text>
+<path class="w c" d="M73.7 338L99.9 338"/>
+<rect class="s" x="99.9" y="307" width="54" height="44" fill="#d9e8fb"/>
+<text y="324" font-size="11" x="104.9">D</text>
+<path class="s" fill="none" d="M99.9 332L108.9 338L99.9 344"/>
+<text y="324" font-size="11" x="148.9" text-anchor="end">Q</text>
+<path class="w b" d="M153.9 320L251.1 320"/>
+<path class="w" d="M158.9 325L164.9 315"/>
+<text y="316" font-size="11" class="tg" x="166.9">83</text>
+<text y="315.3" font-size="12" x="186.1">rr</text>
+<circle class="s" cx="209.1" cy="310" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p01.svg"><text y="314" font-size="11" class="tl" x="209.1" text-anchor="middle">1</text></a>
+<circle class="s" cx="226.1" cy="310" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p04.svg"><text y="314" font-size="11" class="tl" x="226.1" text-anchor="middle">4</text></a>
+<circle class="s" cx="243.1" cy="310" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p05.svg"><text y="314" font-size="11" class="tl" x="243.1" text-anchor="middle">5</text></a>
+<path class="w" d="M882.7 257L938.1 257"/>
+<circle class="s" cx="934.6" cy="275" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M898.8 267L917.1 267L925.1 275L917.1 283L898.8 283Z"/>
+<text y="279.3" font-size="12" class="tc" x="917.1" text-anchor="end">rst</text>
+<path class="w c" d="M925.1 275L931.1 275"/>
+<circle class="s" cx="934.6" cy="293" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M886.7 285L917.1 285L925.1 293L917.1 301L886.7 301Z"/>
+<text y="297.3" font-size="12" x="917.1" text-anchor="end">flush</text>
+<path class="w" d="M925.1 293L931.1 293"/>
+<path class="s" fill="#ffffff" d="M938.1 255H954.1A18 20 0 0 1 954.1 295H938.1Z"/>
+<path class="s" d="M938.1 253L938.1 255"/>
+<path class="s" d="M938.1 295L938.1 297"/>
+<path class="w" d="M972.1 275L978.1 275"/>
+<path class="w" d="M1000.1 275L1018.8 275"/>
+<text y="297.3" font-size="12" class="tc" x="1014.8" text-anchor="end">clk</text>
+<rect class="s" x="1018.8" y="262" width="54" height="44" fill="#d9e8fb"/>
+<text y="279" font-size="11" x="1023.8">D</text>
+<path class="s" fill="none" d="M1018.8 287L1027.8 293L1018.8 299"/>
+<text y="279" font-size="11" x="1067.8" text-anchor="end">Q</text>
+<path class="w" d="M1072.8 275L1117.4 275"/>
+<text y="270.3" font-size="12" x="1078.8">ag_va</text>
+<circle class="s" cx="1126.4" cy="275" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p04.svg"><text y="279" font-size="11" class="tl" x="1126.4" text-anchor="middle">4</text></a>
+<path class="w" d="M882.7 410L938.1 410"/>
+<circle class="s" cx="934.6" cy="428" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M898.8 420L917.1 420L925.1 428L917.1 436L898.8 436Z"/>
+<text y="432.3" font-size="12" class="tc" x="917.1" text-anchor="end">rst</text>
+<path class="w c" d="M925.1 428L931.1 428"/>
+<circle class="s" cx="934.6" cy="446" r="3.5" fill="#ffffff"/>
+<path class="s" fill="#ffffff" d="M886.7 438L917.1 438L925.1 446L917.1 454L886.7 454Z"/>
+<text y="450.3" font-size="12" x="917.1" text-anchor="end">flush</text>
+<path class="w" d="M925.1 446L931.1 446"/>
+<path class="s" fill="#ffffff" d="M938.1 408H954.1A18 20 0 0 1 954.1 448H938.1Z"/>
+<path class="s" d="M938.1 406L938.1 408"/>
+<path class="s" d="M938.1 448L938.1 450"/>
+<path class="w" d="M972.1 428L978.1 428"/>
+<path class="w" d="M1000.1 428L1018.8 428"/>
+<text y="450.3" font-size="12" class="tc" x="1014.8" text-anchor="end">clk</text>
+<rect class="s" x="1018.8" y="415" width="54" height="44" fill="#d9e8fb"/>
+<text y="432" font-size="11" x="1023.8">D</text>
+<path class="s" fill="none" d="M1018.8 440L1027.8 446L1018.8 452"/>
+<text y="432" font-size="11" x="1067.8" text-anchor="end">Q</text>
+<path class="w" d="M1072.8 428L1117.4 428"/>
+<text y="423.3" font-size="12" x="1078.8">ag_vd</text>
+<circle class="s" cx="1126.4" cy="428" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p01.svg"><text y="432" font-size="11" class="tl" x="1126.4" text-anchor="middle">1</text></a>
+<path class="w" d="M66.7 534L72.7 524"/>
+<text y="525" font-size="11" class="tg" x="74.7">6</text>
+<path class="s" fill="#ffffff" d="M26 521L55.7 521L63.7 529L55.7 537L26 537Z"/>
+<text y="533.3" font-size="12" x="55.7" text-anchor="end">is_la</text>
+<path class="w b" d="M63.7 529L89.8 529"/>
+<text y="551.3" font-size="12" class="tc" x="65.7" text-anchor="end">clk</text>
+<path class="w c" d="M69.7 547L89.8 547"/>
+<rect class="s" x="89.8" y="516" width="54" height="44" fill="#d9e8fb"/>
+<text y="533" font-size="11" x="94.8">D</text>
+<path class="s" fill="none" d="M89.8 541L98.8 547L89.8 553"/>
+<text y="533" font-size="11" x="138.8" text-anchor="end">Q</text>
+<path class="w b" d="M143.8 529L199.9 529"/>
+<path class="w" d="M148.8 534L154.8 524"/>
+<text y="525" font-size="11" class="tg" x="156.8">6</text>
+<text y="524.3" font-size="12" x="169.9">rr_la</text>
+<circle class="s" cx="208.9" cy="529" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p01.svg"><text y="533" font-size="11" class="tl" x="208.9" text-anchor="middle">1</text></a>
+<circle class="s" cx="225.9" cy="529" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p04.svg"><text y="533" font-size="11" class="tl" x="225.9" text-anchor="middle">4</text></a>
+<path class="w" d="M304.6 534L310.6 524"/>
+<text y="525" font-size="11" class="tg" x="312.6">6</text>
+<path class="s" fill="#ffffff" d="M263.9 521L293.6 521L301.6 529L293.6 537L263.9 537Z"/>
+<text y="533.3" font-size="12" x="293.6" text-anchor="end">is_ld</text>
+<path class="w b" d="M301.6 529L327.7 529"/>
+<text y="551.3" font-size="12" class="tc" x="303.6" text-anchor="end">clk</text>
+<path class="w c" d="M307.6 547L327.7 547"/>
+<rect class="s" x="327.7" y="516" width="54" height="44" fill="#d9e8fb"/>
+<text y="533" font-size="11" x="332.7">D</text>
+<path class="s" fill="none" d="M327.7 541L336.7 547L327.7 553"/>
+<text y="533" font-size="11" x="376.7" text-anchor="end">Q</text>
+<path class="w b" d="M381.7 529L437.8 529"/>
+<path class="w" d="M386.7 534L392.7 524"/>
+<text y="525" font-size="11" class="tg" x="394.7">6</text>
+<text y="524.3" font-size="12" x="407.8">rr_ld</text>
+<circle class="s" cx="446.8" cy="529" r="7.5" fill="#fff7d6"/>
+<a href="mem_pipe_detailed_p04.svg"><text y="533" font-size="11" class="tl" x="446.8" text-anchor="middle">4</text></a>
+<path class="f" d="M22 572L1134.4 572"/>
+<path class="w" d="M22 585L46 585"/>
+<path class="w b" d="M22 592L46 592"/>
+<text y="592" font-size="11" class="tg"><tspan x="52" class="z">细线</tspan><tspan x="74"> 1 </tspan><tspan x="86.2" class="z">位，粗线总线（斜杠旁为位宽）</tspan></text>
+<path class="w c" d="M262.2 588L286.2 588"/>
+<text y="592" font-size="11" class="tg"><tspan x="292.2" class="z">蓝色：选择、使能、复位等控制</tspan></text>
+<path class="s" fill="#ffffff" d="M468.2 581L484.2 581L491.2 588L484.2 595L468.2 595Z"/>
+<text y="592" font-size="11" class="tg"><tspan x="497.2" class="z">模块端口</tspan></text>
+<circle class="s" cx="571.2" cy="588" r="7.5" fill="#fff7d6"/>
+<text y="592" font-size="11" class="tl" x="571.2" text-anchor="middle">2</text>
+<text y="592" font-size="11" class="tg"><tspan x="585.2" class="z">离页连接，圆内为页号</tspan></text>
+<rect class="s" x="722.2" y="578" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="719.7" y="580.5" width="14" height="11" fill="#ffffff"/>
+<rect class="s" x="717.2" y="583" width="14" height="11" fill="#ffffff"/>
+<text y="592" font-size="11" class="tg"><tspan x="743.2" class="z">叠放：每个下标各一份</tspan></text>
+</svg>

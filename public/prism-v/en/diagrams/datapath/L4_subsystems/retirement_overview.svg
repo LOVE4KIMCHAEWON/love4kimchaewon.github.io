@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1319" height="407" viewBox="0 0 1319 407"><style>text{font-family:Arial,'Liberation Sans',Helvetica,'Microsoft YaHei','Noto Sans SC',sans-serif;fill:#1b2733}
+.z{font-family:'Microsoft YaHei','Noto Sans SC','PingFang SC','Noto Sans CJK SC',sans-serif}
+.w{fill:none;stroke:#1b2733;stroke-width:1.2}.b{stroke-width:2.6}.u{stroke-width:5;stroke:#5b6b7b}.c{stroke:#1f5fbf}
+.s{stroke:#1b2733;stroke-width:1.4;stroke-linejoin:round}.i{stroke:#1b2733;stroke-width:1}.f{fill:none;stroke:#8494a5;stroke-width:1.1;stroke-dasharray:6 4}.h{fill:none;stroke:#d5dce3;stroke-width:1}
+.tc{fill:#1f5fbf}.tg{fill:#5b6b7b}.tl{fill:#0b5cad}.B{font-weight:bold}a:hover text{text-decoration:underline}</style><rect width="1319" height="407" fill="#ffffff"/>
+<text y="41.2" font-size="20" class="B" x="22">retirement</text>
+<text y="40" font-size="14" x="135.8">The reorder buffer, commit logic and machine CSRs turn a completed prefix into architectural state. Exceptions take effect only at the head.</text>
+<text y="34.7" font-size="13" class="B" x="1296.7" text-anchor="end">Overview datapath</text>
+<a href="retirement_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1052">Detailed datapath</text></a>
+<a href="../../hardware_design/L4_subsystems/retirement_structure.svg"><text y="52.3" font-size="12" class="tl" x="1160">Circuit</text></a>
+<a href="../L5_processor/ooo_core_detailed.svg"><text y="52.3" font-size="12" class="tl" x="1208">Parent ooo_core</text></a>
+<text y="64.3" font-size="12" class="tg" x="22">Drawn with CW=2 at the actual configuration: N=3, PRF_SZ=96, LQ_SZ=16, SQ_SZ=16</text>
+<text y="81.3" font-size="12" class="tg" x="22">Blue: fetch and decode. Purple: rename. Yellow: scheduling. Orange: execution. Green: memory. Pink: retirement. Gray: recovery and other.</text>
+<text y="98.3" font-size="12" class="tg" x="22">A bundle shows representative signals, feedback uses equal labels, blue wires and labels are control. The detailed sheets list every signal and width.</text>
+<path class="w" d="M22 109L1296.7 109"/>
+<path class="w u" d="M432.2 268L442.2 268L442.2 181L544.3 181"/>
+<path class="w u" d="M432.2 286L451.2 286L451.2 203L797.7 203"/>
+<path class="w u" d="M692.6 181L785.7 181L785.7 221L797.7 221"/>
+<path class="w u" d="M432.2 304L442.2 304L442.2 297L461.2 297"/>
+<path class="w u" d="M432.2 322L797.7 322"/>
+<path class="w u" d="M775.7 300L785.7 300L785.7 340L797.7 340"/>
+<path class="s" fill="#ffffff" d="M54.4 257L170.4 257L178.4 265L170.4 273L54.4 273Z"/>
+<text y="269.3" font-size="12" x="170.4" text-anchor="end">sq_ready, sq_exc +7</text>
+<path class="w u" d="M178.4 265L184.4 265"/>
+<text y="287.3" font-size="12" x="174.4" text-anchor="end">u_csr: mtvec, mepc</text>
+<path class="w u" d="M178.4 283L184.4 283"/>
+<text y="305.3" font-size="12" x="174.4" text-anchor="end">u_rob: hd_valid, hd_done +2</text>
+<path class="w u" d="M178.4 301L184.4 301"/>
+<rect class="s" x="184.4" y="188" width="94" height="147" rx="4" fill="#fce7f3"/>
+<a href="../L3_microarchitecture_units/commit_unit_detailed.svg"><text y="207.7" font-size="13" class="B" x="231.4" text-anchor="middle">commit_unit</text></a>
+<text y="224" font-size="11" class="tg" x="231.4" text-anchor="middle">u_cm</text>
+<path class="w u" d="M278.4 244L284.4 244"/>
+<path class="s" fill="#ffffff" d="M284.4 236L420.2 236L428.2 244L420.2 252L284.4 252Z"/>
+<text y="248.3" font-size="12" x="289.4">lq_pop_n, st_commit +8</text>
+<path class="w u" d="M278.4 268L432.2 268"/>
+<path class="w u" d="M278.4 286L432.2 286"/>
+<path class="w u" d="M278.4 304L432.2 304"/>
+<path class="w u" d="M278.4 322L432.2 322"/>
+<path class="w u" d="M544.3 181L550.3 181"/>
+<rect class="s" x="550.3" y="125" width="136.3" height="69" rx="4" fill="#fce7f3"/>
+<text y="144.7" font-size="13" class="B" x="618.4" text-anchor="middle">State storage</text>
+<text y="161" font-size="11" class="tg" x="618.4" text-anchor="middle">retired_q</text>
+<text y="185" font-size="11" x="555.3">retire_n</text>
+<path class="w u" d="M686.6 181L692.6 181"/>
+<path class="s" fill="#ffffff" d="M801.7 177L913.1 177L921.1 185L913.1 193L801.7 193Z"/>
+<text y="189.3" font-size="12" x="913.1" text-anchor="end">csr_en, csr_addr +3</text>
+<path class="w u" d="M921.1 185L927.1 185"/>
+<path class="w u" d="M797.7 203L927.1 203"/>
+<path class="w u" d="M797.7 221L927.1 221"/>
+<rect class="s" x="927.1" y="129" width="169" height="105" rx="4" fill="#fce7f3"/>
+<a href="../L3_microarchitecture_units/csr_file_detailed.svg"><text y="148.7" font-size="13" class="B" x="1011.6" text-anchor="middle">csr_file</text></a>
+<text y="165" font-size="11" class="tg" x="1011.6" text-anchor="middle">u_csr</text>
+<text y="207" font-size="11" x="932.1">trap, cause +3</text>
+<text y="225" font-size="11" x="932.1">retired_q</text>
+<path class="w u" d="M1096.1 191L1102.1 191"/>
+<path class="s" fill="#ffffff" d="M1102.1 183L1220.1 183L1228.1 191L1220.1 199L1102.1 199Z"/>
+<text y="195.3" font-size="12" x="1107.1">csr_rdata, csr_illegal</text>
+<path class="w u" d="M1096.1 215L1212.1 215"/>
+<text y="210.3" font-size="12" x="1102.1">u_csr: mtvec, mepc</text>
+<path class="s" fill="#ffffff" d="M465.2 271L489.5 271L497.5 279L489.5 287L465.2 287Z"/>
+<text y="283.3" font-size="12" x="489.5" text-anchor="end">cdb</text>
+<path class="w u" d="M497.5 279L503.5 279"/>
+<path class="w u" d="M461.2 297L503.5 297"/>
+<rect class="s" x="503.5" y="220" width="208.9" height="93" rx="4" fill="#f1f5f9"/>
+<text y="239.7" font-size="13" class="B" x="607.9" text-anchor="middle">Wiring and combinational logic</text>
+<text y="256" font-size="11" class="tg" x="607.9" text-anchor="middle">viol_pc, cp_valid[i] +2</text>
+<text y="301" font-size="11" x="508.5">trap_pc</text>
+<path class="w u" d="M712.4 276L718.4 276"/>
+<path class="s" fill="#ffffff" d="M718.4 268L763.7 268L771.7 276L763.7 284L718.4 284Z"/>
+<text y="280.3" font-size="12" x="723.4">viol_pc</text>
+<path class="w u" d="M712.4 300L775.7 300"/>
+<path class="s" fill="#ffffff" d="M801.7 296L877.8 296L885.8 304L877.8 312L801.7 312Z"/>
+<text y="308.3" font-size="12" x="877.8" text-anchor="end">res, n_rob +6</text>
+<path class="w u" d="M885.8 304L891.8 304"/>
+<path class="w u" d="M797.7 322L891.8 322"/>
+<path class="w u" d="M797.7 340L891.8 340"/>
+<rect class="s" x="891.8" y="248" width="192.9" height="105" rx="4" fill="#fce7f3"/>
+<a href="../L3_microarchitecture_units/rob_detailed.svg"><text y="267.7" font-size="13" class="B" x="988.2" text-anchor="middle">rob</text></a>
+<text y="284" font-size="11" class="tg" x="988.2" text-anchor="middle">u_rob</text>
+<text y="326" font-size="11" x="896.8">flush, pop_n</text>
+<text y="344" font-size="11" x="896.8">cp_valid, cp_idx +1</text>
+<path class="w u" d="M1084.6 310L1090.6 310"/>
+<path class="s" fill="#ffffff" d="M1090.6 302L1197 302L1205 310L1197 318L1090.6 318Z"/>
+<text y="314.3" font-size="12" x="1095.6">al_idx, al_room +2</text>
+<path class="w u" d="M1084.6 334L1249 334"/>
+<text y="329.3" font-size="12" x="1090.6">u_rob: hd_valid, hd_done +2</text>
+<path class="f" d="M22 365L1296.7 365"/>
+<path class="w" d="M22 378L46 378"/>
+<path class="w b" d="M22 385L46 385"/>
+<text y="385" font-size="11" class="tg" x="52">thin: 1 bit, thick: bus (width beside the slash)</text>
+<path class="s" fill="#ffffff" d="M289.8 374L305.8 374L312.8 381L305.8 388L289.8 388Z"/>
+<text y="385" font-size="11" class="tg" x="318.8">module port</text>
+</svg>
